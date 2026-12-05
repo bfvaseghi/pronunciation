@@ -118,6 +118,7 @@ h2{font-size:17px}
 .hardrow{flex-wrap:wrap;gap:10px}
 .hardrow .t{flex-basis:100%}
 .hardrow .btn{min-height:44px;font-size:14px;padding:0 14px}
+.field{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:500 16px ui-monospace,SFMono-Regular,Menlo,monospace}
 .pad{padding:16px;display:flex;flex-direction:column;gap:14px}
 .step{display:flex;align-items:center;gap:12px}
 .step .v{min-width:28px;text-align:center;font-weight:700;font-size:17px}
@@ -166,7 +167,7 @@ function ic(name, size, color) {
 }
 
 // ---------- storage ----------
-var db, CARDS = new Map(), ST = new Map(), PACKS = [], TAGLABELS = {}, SETTINGS = { k: 'settings', newPerDay: 5 }, LOG = null;
+var db, CARDS = new Map(), ST = new Map(), PACKS = [], TAGLABELS = {}, SETTINGS = { k: 'settings', newPerDay: 5 }, LOG = null, SYNC = { k: 'sync', key: null, done: [], last: 0 }, syncState = 'idle';
 function openDB() {
   return new Promise(function (res, rej) {
     var r = indexedDB.open('pron', 1);
@@ -431,7 +432,7 @@ async function importBackup(b) {
 }
 async function handleFile(file) {
   var data;
-  try { data = JSON.parse(await file.text()); } catch (e) { toast('That file isn’t a lesson pack.'); return; }
+  try { data = JSON.parse(await file.text()); } catch (e) { toast('That file isn’t one this app can read.'); return; }
   try {
     if (data && data.format === 'pron-pack-1' && Array.isArray(data.cards)) {
       var r = await importPack(data);
@@ -441,8 +442,8 @@ async function handleFile(file) {
       var n = await importBackup(data);
       toast('Restored your progress on ' + n + ' phrases.');
       go('home');
-    } else toast('That file isn’t a lesson pack.');
-  } catch (e) { toast('That pack couldn’t be added.'); }
+    } else toast('That file isn’t one this app can read.');
+  } catch (e) { toast('That file couldn’t be added.'); }
 }
 async function exportBackup() {
   var all = await getAll('meta');
@@ -454,6 +455,68 @@ async function exportBackup() {
   } catch (e) { if (e && e.name === 'AbortError') return; }
   var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+
+// ---------- lessons arrive on their own ----------
+// The site is public, so lessons are stored on it only in encrypted form. The setup code unlocks them on this device.
+function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
+async function unlockFile(buf, keyHex) {
+  var u = new Uint8Array(buf);
+  if (u.length < 32 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== 'PRN1') throw new Error('format');
+  var key = await crypto.subtle.importKey('raw', hexBytes(keyHex), { name: 'AES-GCM' }, false, ['decrypt']);
+  var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(4, 16) }, key, u.slice(16));
+  return new TextDecoder().decode(pt);
+}
+async function sync(manual) {
+  if (syncState === 'busy' || !SYNC.key) return;
+  syncState = 'busy';
+  if (!CARDS.size && view.name === 'home') render();
+  var added = 0, n = 0;
+  try {
+    var r = await fetch('packs/index.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('net');
+    var idx = await r.json(), list = Array.isArray(idx.packs) ? idx.packs : [];
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p || !/^[a-z0-9][a-z0-9._-]*$/i.test(String(p.file))) continue;
+      var tag = p.file + '@' + Number(p.rev || 1);
+      if (SYNC.done.indexOf(tag) >= 0) continue;
+      var fr = await fetch('packs/' + p.file + '?r=' + Number(p.rev || 1), { cache: 'no-store' });
+      if (!fr.ok) throw new Error('net');
+      var data = JSON.parse(await unlockFile(await fr.arrayBuffer(), SYNC.key));
+      if (!data || data.format !== 'pron-pack-1' || !Array.isArray(data.cards)) continue;
+      var res = await importPack(data);
+      added += res.added; n++;
+      SYNC.done.push(tag);
+      await put('meta', SYNC);
+    }
+    SYNC.last = Date.now(); await put('meta', SYNC);
+    syncState = 'idle';
+    if (n) toast(added ? 'New lesson added: ' + added + ' phrases.' : 'Your lessons were updated.');
+    else if (manual) toast('You’re up to date.');
+  } catch (e) {
+    syncState = 'error';
+    if (manual) toast('Couldn’t reach your lessons. Check your connection and try again.');
+  }
+  if (view.name !== 'card' && view.name !== 'done' && (n || !CARDS.size || view.name === 'more')) render();
+}
+async function connect(code) {
+  var key = String(code || '').toLowerCase().replace(/[^0-9a-f]/g, '');
+  if (key.length !== 32) { toast('That code looks incomplete. Copy the whole code and paste it again.'); return; }
+  var buf;
+  try {
+    var r = await fetch('packs/check.bin?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('net');
+    buf = await r.arrayBuffer();
+  } catch (e) { toast('Couldn’t reach your lessons. Check your connection and try again.'); return; }
+  try { if ((await unlockFile(buf, key)) !== 'ok') throw new Error('bad'); }
+  catch (e) { toast('That code didn’t work. Copy it again and paste it here.'); return; }
+  SYNC.key = key; SYNC.done = []; await put('meta', SYNC);
+  await render();
+  sync(true);
+}
+function connectBox() {
+  return '<div class="box empty"><b>Connect your lessons</b><p>Paste your setup code below. You do this once on this device. After that, new lessons show up here on their own.</p><input id="code" class="field" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Paste the code here" aria-label="Setup code"><button class="btn blue" data-act="connect">Connect</button></div>';
 }
 
 // ---------- views ----------
@@ -494,7 +557,10 @@ function vHome() {
   var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   var head = '<div><p class="sub">' + esc(today) + '</p><h1>Pronunciation</h1></div>';
   if (!CARDS.size) {
-    return '<div class="screen"><main class="scroll">' + head + '<div class="box empty"><b>No phrases yet</b><p>The app practices phrases from your lessons. They arrive in a lesson pack, a single file with the phrases and the recording.</p><ol><li>Save the lesson pack file to this device.</li><li>Tap the button below and choose it.</li></ol><button class="btn blue" data-act="import">Add a lesson pack</button></div></main></div>';
+    var body = !SYNC.key ? connectBox()
+      : syncState === 'error' ? '<div class="box empty"><b>Couldn’t reach your lessons</b><p>Check your connection, then try again.</p><button class="btn blue" data-act="sync-now">Try again</button></div>'
+      : '<div class="box empty"><b>Getting your lessons…</b><p>This takes a few seconds the first time.</p></div>';
+    return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
   }
   var q = buildQueue(), n = q.reviews.length + q.fresh.length, mins = Math.max(1, Math.round(n * 40 / 60));
   var hero;
@@ -502,7 +568,7 @@ function vHome() {
     hero = '<div class="hero"><span class="lab">Today’s session</span><div class="nums"><div><b>' + q.fresh.length + '</b><span>new</span></div><div><b>' + q.reviews.length + '</b><span>to review</span></div><div><b>~' + mins + '</b><span>' + (mins === 1 ? 'minute' : 'minutes') + '</span></div></div><button class="btn white" data-act="start">' + ic('mic', 18, '#14171F') + 'Start speaking</button><p class="small">Listen, record yourself, compare, then grade it. Your grade sets when the phrase comes back.</p></div>';
   } else {
     var did = LOG.grades.length;
-    hero = '<div class="hero"><span class="lab">Today’s session</span><div class="nums"><div><b>' + (did ? 'Done' : '0') + '</b><span>' + (did ? 'for today' : 'due today') + '</span></div></div>' + (q.freshLeft ? '<button class="btn white" data-act="more-new">Add 5 more new phrases</button>' : '') + '<p class="small">' + (q.freshLeft ? q.freshLeft + ' phrases are still waiting in your lesson packs.' : 'You have seen every phrase in your lesson packs. Reviews will come back on their own.') + '</p></div>';
+    hero = '<div class="hero"><span class="lab">Today’s session</span><div class="nums"><div><b>' + (did ? 'Done' : '0') + '</b><span>' + (did ? 'for today' : 'due today') + '</span></div></div>' + (q.freshLeft ? '<button class="btn white" data-act="more-new">Add 5 more new phrases</button>' : '') + '<p class="small">' + (q.freshLeft ? q.freshLeft + ' phrases are still waiting in your lessons.' : 'You have seen every phrase in your lessons. Reviews will come back on their own.') + '</p></div>';
   }
   var top = tagStats().filter(function (o) { return o.seen; }).slice(0, 3);
   if (!top.length) top = tagStats().slice(0, 3);
@@ -511,7 +577,7 @@ function vHome() {
 }
 function vSounds() {
   var rows = tagStats();
-  return '<div class="screen"><main class="scroll"><div><p class="sub">Drill one sound at a time</p><h1>Sounds</h1></div>' + (rows.length ? '<div class="box list">' + rows.map(tagRow).join('') + '</div>' : '<div class="box empty"><p>Sounds appear here once you add a lesson pack.</p></div>') + '</main></div>';
+  return '<div class="screen"><main class="scroll"><div><p class="sub">Drill one sound at a time</p><h1>Sounds</h1></div>' + (rows.length ? '<div class="box list">' + rows.map(tagRow).join('') + '</div>' : '<div class="box empty"><p>Sounds appear here once your lessons have loaded.</p></div>') + '</main></div>';
 }
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
@@ -534,10 +600,12 @@ function vHard() {
   return '<div class="screen"><main class="scroll"><div><p class="sub">The phrases that give you the most trouble</p><h1>For my lesson</h1></div>' + body + '</main></div>';
 }
 function vMore() {
-  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="t"><b>' + esc(p.title) + '</b><span>' + p.count + ' phrases · ' + p.audio + ' with a lesson recording · added ' + esc(niceDate(p.date)) + '</span></span></div>'; }).join('') + '</div>' : '<div class="box empty"><p>No lesson packs yet.</p></div>';
-  return '<div class="screen"><main class="scroll"><div><p class="sub">Packs, settings and backup</p><h1>Lessons</h1></div>' + packs + '<button class="btn blue" data-act="import">Add a lesson pack</button><p class="muted" style="font-size:14px;line-height:1.45">A lesson pack is one file with the phrases from a lesson and their recordings. Save it to this device, then choose it here. Adding the same pack twice updates it and keeps your progress.</p>' +
+  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="t"><b>' + esc(p.title) + '</b><span>' + p.count + ' phrases · ' + p.audio + ' with a lesson recording · added ' + esc(niceDate(p.date)) + '</span></span></div>'; }).join('') + '</div>' : '';
+  var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
+  var top = SYNC.key ? packs + '<div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">New lessons arrive on their own each time you open the app.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + connectBox();
+  return '<div class="screen"><main class="scroll"><div><p class="sub">Your lessons, settings and backup</p><h1>Lessons</h1></div>' + top +
     '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="muted" style="font-size:13px">Reviews are added on top</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
-    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. To restore, add the backup file the same way you add a lesson pack.</p><button class="btn" data-act="export">Save a backup file</button></div><p class="muted" style="font-size:12px;text-align:center">Version 1.0.1</p></main></div>';
+    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. </p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div><p class="muted" style="font-size:12px;text-align:center">Version 1.1</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -659,6 +727,8 @@ function playStored(id, which, name) {
 }
 var actions = {
   tab: function (el) { go(el.dataset.go); },
+  connect: function () { var i = $('#code'); connect(i ? i.value : ''); },
+  'sync-now': function () { sync(true); if (view.name === 'more') render(); },
   import: function () { var f = $('#file'); f.value = ''; f.click(); },
   export: function () { exportBackup(); },
   np: function (el) { SETTINGS.newPerDay = Math.min(15, Math.max(0, SETTINGS.newPerDay + Number(el.dataset.d))); put('meta', SETTINGS); render(); },
@@ -688,8 +758,9 @@ document.addEventListener('click', function (e) {
   var fn = actions[el.dataset.act];
   if (fn) fn(el);
 });
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'code') connect(e.target.value); });
 $('#file').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; if (f) handleFile(f); });
-document.addEventListener('visibilitychange', function () { if (document.hidden) { stopAll(); if (cv && cv.phase === 'recording') stopRec(); } else if (view.name !== 'card') render(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { stopAll(); if (cv && cv.phase === 'recording') stopRec(); } else { var ci = $('#code'); if (view.name !== 'card' && !(ci && ci.value)) render(); sync(false); } });
 
 async function init() {
   try {
@@ -698,6 +769,7 @@ async function init() {
     (await getAll('state')).forEach(function (s) { ST.set(s.id, s); });
     var m = await get('meta', 'packs'); PACKS = m ? m.list : []; rebuildLabels();
     var st = await get('meta', 'settings'); if (st) SETTINGS = st;
+    var sy = await get('meta', 'sync'); if (sy) SYNC = sy;
   } catch (e) {
     $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronunciation</h1><div class="box empty"><p>This browser is blocking storage, so the app can’t keep your phrases. Private browsing does this. Open the app in a normal Safari or Chrome window.</p></div></main></div>';
     return;
@@ -705,9 +777,10 @@ async function init() {
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); }; }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
-  render();
+  await render();
+  sync(false);
 }
-window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase }; } };
+window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, connected: !!SYNC.key, sync: syncState, done: SYNC.done.slice() }; } };
 init();
 })();
 </script>
