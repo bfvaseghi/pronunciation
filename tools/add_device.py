@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Register a device so the app on it can open the lessons.
 
-    python3 tools/add_device.py "DEVICE CODE" "label" k1=KEYFILE [k2=KEYFILE ...]
+    python3 tools/add_device.py "DEVICE CODE" "label" [k1=KEYFILE ...]
 
 The device code is shown in the app (70 hex characters; spaces are ignored). It is
 the device's public key plus a checksum, so it is not a secret. Each KEYFILE holds
-one lesson key as 32 hex characters. This writes keys/<device id>.json, which holds
-the lesson keys wrapped so that only that device can open them, and lists the device
-in keys/devices.json. Nothing secret is written to the repository.
+one lesson key as 32 hex characters. This lists the device in keys/devices.json and
+writes keys/<device id>.json with any keys given, wrapped so only that device can open
+them. Usually no keys are given: register the device, then run tools/publish_lesson.py on
+each lesson (kept in the "Pronunciation app lessons" folder in Bardia's Google Drive), which
+wraps every lesson's key for every registered device. Nothing secret goes in the repository.
 
 Wrapping: an ephemeral P-256 key agrees a secret with the device key (ECDH), HKDF-SHA256
 (info "pron-wrap-1") turns it into an AES-256-GCM key, and that encrypts the lesson key.
@@ -36,7 +38,7 @@ def wrap(pub33, key_id, key):
     return {"id": key_id, "eph": point.hex(), "iv": iv.hex(), "ct": AESGCM(aes).encrypt(iv, key, None).hex()}
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
+    if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     pub, dev_id = parse_code(sys.argv[1])
     label = sys.argv[2]
@@ -49,7 +51,10 @@ if __name__ == "__main__":
         keys.append(wrap(pub, key_id, raw))
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "keys")
     os.makedirs(root, exist_ok=True)
-    json.dump({"v": 1, "keys": keys}, open(os.path.join(root, dev_id + ".json"), "w"))
+    path = os.path.join(root, dev_id + ".json")
+    old = json.load(open(path))["keys"] if os.path.exists(path) else []
+    ids = {k["id"] for k in keys}
+    json.dump({"v": 1, "keys": [k for k in old if k["id"] not in ids] + keys}, open(path, "w"))
     reg_path = os.path.join(root, "devices.json")
     reg = json.load(open(reg_path)) if os.path.exists(reg_path) else {"v": 1, "devices": []}
     reg["devices"] = [d for d in reg["devices"] if d["id"] != dev_id] + [{"id": dev_id, "pub": pub.hex(), "label": label, "added": datetime.date.today().isoformat()}]

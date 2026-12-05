@@ -1,0 +1,66 @@
+# Adding lessons to the app
+
+This is the playbook for the scheduled job that turns Bardia's pronunciation lessons into app lessons. Bardia should never have to handle a file. The job decides what is worth a card.
+
+## Where lessons come from
+
+After each italki class, italki emails bfvaseghi@gmail.com from `noreply@italki.com` with the subject “Your lesson summary from … is ready!”. The email links to the lesson page, `https://www.italki.com/lesson/<lesson id>`. The page holds an AI summary (vocabulary, grammar) and, under **Notes**, the teacher's attachments: usually a dialogue recording (`Dialogue N.mp3`), the dialogue text (`Dialogue N.pdf`), and photos of the teacher's marked-up notes (`image.png`).
+
+Only pronunciation lessons become app lessons: French with **Lucas** (dialogue drills) or **Gaëlle** (accent coaching), and any other lesson whose notes include a recording of the teacher reading. Grammar and conversation lessons (Eliana, Valérie, Adrián, Dr. Leila, and others) are skipped.
+
+Lessons already handled are listed, one italki lesson id per line, in `processed.txt` in the Google Drive folder **Pronunciation app lessons** (folder id `1pFkxRl_6Rq-jp5F4FlU7VdxRiRUQJ-AG`). That folder also keeps the full text of every published lesson (`lesson-<id>.json`), which is needed to reconnect lessons when a new device is added. The repository is public, so plaintext lessons never go in it.
+
+## Steps
+
+1. Search Gmail for italki summary emails from the last 30 days. Keep pronunciation lessons whose lesson id is not in `processed.txt`. If none, stop quietly.
+2. Open each lesson page in Bardia's Chrome (he is signed in to italki) and read the summary and the Notes section.
+3. **Downloading the attachments needs Bardia's yes every time.** Ask once per run, naming each file, the lesson, and its size if shown, for example: “Lucas left Dialogue 4.mp3 and Dialogue 4.pdf on your Dec 10 lesson. OK to fetch them for the app?” Wait for the answer. If he says no or doesn't answer, build nothing from that lesson, leave it out of `processed.txt` so a later run asks again, and stop.
+4. Compare the dialogue with the lessons already in the Drive folder. If its text is already in an earlier lesson, add the lesson id to `processed.txt` and move on.
+5. Write the lesson (format below). Base the cards on what the teacher actually marked: underlines, curves for linking, notes in the margins, sounds the summary calls out. Add phrases from the dialogue that carry those sounds. Usually 15 to 35 cards. Skip vocabulary and grammar points that are not about sound.
+6. Cut the clips: `pip install --break-system-packages faster-whisper rapidfuzz numpy` if needed, then `python3 tools/add_audio.py lesson.json "Dialogue N.mp3" lesson-with-audio.json`. A card without a clip still works; the app reads it with the phone's French voice.
+7. Upload `lesson-with-audio.json` to the Drive folder as `lesson-<lesson id>.json` and add the italki lesson id to `processed.txt`.
+8. Publish: `python3 tools/publish_lesson.py lesson-with-audio.json`, then commit and push to both `main` and `gh-pages`. Bump nothing else.
+9. Send Bardia one short message: the lesson title, how many phrases, and that they're in the app.
+
+## Lesson format
+
+```json
+{
+  "format": "pron-pack-1",
+  "id": "fr-italki-1940530818",
+  "title": "Luca et Hugo, un voyage à Paris",
+  "lang": "fr",
+  "created": "2026-12-10",
+  "tagLabels": { "voiced-r": "Voiced R" },
+  "cards": [ … ]
+}
+```
+
+Each card:
+
+| field | what it holds |
+|---|---|
+| `id` | short, stable, unique within the lesson (`drill-cest-une`, `rule-nasal-on`). Never change an id once published: progress is keyed to it. |
+| `kind` | `phrase` for a line to say, `rule` for a sound rule shown with several examples |
+| `order` | the order new cards are introduced (1, 2, 3 …); put rules before the phrases that use them |
+| `category` | the sound, in a few words (“Linking + mouth-only UNE”) |
+| `prompt` | what's shown large: the phrase, or the rule's headline. Mark the target letters with `<span class="focus">…</span>` |
+| `examples` | rules only: the example words, with the same focus marks |
+| `tts` | exactly what should be heard. Phrases: the phrase. Rules: the example words separated by commas. This is also what `add_audio.py` looks for in the recording. |
+| `respelling` | an English-reader respelling with the stressed or target part in `<b>`: `bRa·vô, <b>sè·tün</b> trè bèl pro·fè·syohⁿ` |
+| `ipa` | IPA between slashes |
+| `hint` | one line: what the sentence means, and the one thing to listen for |
+| `cue` | how to make the sound with the mouth, in two to four sentences |
+| `contrast` | optional: the sound it's easy to confuse it with |
+| `note` | optional: what the teacher marked (“curve over c'est une, red underline under une”) |
+| `tags` | one or more sound tags from the list below |
+
+Allowed markup in text fields: `<b> <i> <u> <em> <strong> <br>` and `<span class="focus">`. Anything else is dropped by the app.
+
+Sound tags (the app shows these names and a symbol for each): `nasals` Nasal vowels, `oral-nasal-contrast` Mouth or nose vowels, `voiced-r` Voiced R, `voiceless-r` Breathy R, `clusters` Consonant clusters, `u-ou-ui` U, OU and UI, `e-contrasts` É, È and E, `closed-e` Closed É, `eu-contrasts` EU sounds, `o-contrasts` Open and closed O, `au-o` AU and O, `oral-a` Bright A, `liaison` Liaison, `linking` Linking words, `forbidden-liaison` Where not to link, `mute-h` Silent H, `silent-letters` Silent letters, `silent-e` Silent E, `zh-sh-dj` J, CH and DJ, `hard-g` Hard G, `gn` GN, `ien` The -IEN ending, `ille-exception` The -ILLE ending, `careful-consonants` Final consonants, `fait-t` The T in “fait”, `rhythm` Rhythm, `intonation` Intonation. A new tag is fine when none fits: give it a label in `tagLabels`.
+
+Write English in American spelling with curly quotes. Look at `lesson-fr-julien-et-sophie.json` in the Drive folder for the house style.
+
+## Adding a device
+
+Bardia shows the device's screen; the app prints a device code. Run `python3 tools/add_device.py "<code>" "<label>"`, then re-run `tools/publish_lesson.py` on every `lesson-*.json` from the Drive folder so the new device can open them, and push to `main` and `gh-pages`.

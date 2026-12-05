@@ -8,9 +8,7 @@ decrypts them on the device with a setup code that is never kept in this repo.
 
 KEYFILE holds the setup code: 32 hex characters (dashes and spaces are ignored).
 Output layout: the 4 bytes "PRN1", a 12-byte nonce, then AES-128-GCM ciphertext.
-After adding or changing a file, list it in packs/index.json and raise its "rev"
-so the app fetches it again. packs/check.bin is the text "ok", encrypted the
-same way; the app uses it to test a code.
+Normally this is called by tools/publish_lesson.py rather than by hand.
 """
 import os, re, sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
