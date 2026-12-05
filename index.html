@@ -195,7 +195,7 @@ function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEac
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
-function niceDate(ds) { var p = ds.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
+function niceDate(ds) { var p = ds.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 function nextIvl(s, g) {
   var i = s ? (s.ivl || 0) : 0;
   if (g === 'again') return 0;
@@ -488,13 +488,13 @@ function tagStats() {
   return Array.from(m.values()).sort(function (a, b) { return b.again - a.again || b.seen - a.seen || b.n - a.n || a.tag.localeCompare(b.tag); });
 }
 function tagRow(o) {
-  return '<button class="item" data-act="open-tag" data-tag="' + esc(o.tag) + '"><span class="badge">' + o.n + '</span><span class="t"><b>' + esc(tagLabel(o.tag)) + '</b><span>' + o.seen + ' of ' + o.n + ' practised' + (o.again ? ' · missed ' + o.again + (o.again === 1 ? ' time' : ' times') : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
+  return '<button class="item" data-act="open-tag" data-tag="' + esc(o.tag) + '"><span class="badge">' + o.n + '</span><span class="t"><b>' + esc(tagLabel(o.tag)) + '</b><span>' + o.seen + ' of ' + o.n + ' practiced' + (o.again ? ' · missed ' + o.again + (o.again === 1 ? ' time' : ' times') : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
 }
 function vHome() {
-  var today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   var head = '<div><p class="sub">' + esc(today) + '</p><h1>Pronunciation</h1></div>';
   if (!CARDS.size) {
-    return '<div class="screen"><main class="scroll">' + head + '<div class="box empty"><b>No phrases yet</b><p>The app practises phrases from your lessons. They arrive in a lesson pack, a single file with the phrases and the recording.</p><ol><li>Save the lesson pack file to this device.</li><li>Tap the button below and choose it.</li></ol><button class="btn blue" data-act="import">Add a lesson pack</button></div></main></div>';
+    return '<div class="screen"><main class="scroll">' + head + '<div class="box empty"><b>No phrases yet</b><p>The app practices phrases from your lessons. They arrive in a lesson pack, a single file with the phrases and the recording.</p><ol><li>Save the lesson pack file to this device.</li><li>Tap the button below and choose it.</li></ol><button class="btn blue" data-act="import">Add a lesson pack</button></div></main></div>';
   }
   var q = buildQueue(), n = q.reviews.length + q.fresh.length, mins = Math.max(1, Math.round(n * 40 / 60));
   var hero;
@@ -537,7 +537,7 @@ function vMore() {
   var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="t"><b>' + esc(p.title) + '</b><span>' + p.count + ' phrases · ' + p.audio + ' with a lesson recording · added ' + esc(niceDate(p.date)) + '</span></span></div>'; }).join('') + '</div>' : '<div class="box empty"><p>No lesson packs yet.</p></div>';
   return '<div class="screen"><main class="scroll"><div><p class="sub">Packs, settings and backup</p><h1>Lessons</h1></div>' + packs + '<button class="btn blue" data-act="import">Add a lesson pack</button><p class="muted" style="font-size:14px;line-height:1.45">A lesson pack is one file with the phrases from a lesson and their recordings. Save it to this device, then choose it here. Adding the same pack twice updates it and keeps your progress.</p>' +
     '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="muted" style="font-size:13px">Reviews are added on top</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
-    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. To restore, add the backup file the same way you add a lesson pack.</p><button class="btn" data-act="export">Save a backup file</button></div><p class="muted" style="font-size:12px;text-align:center">Version 1.0</p></main></div>';
+    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. To restore, add the backup file the same way you add a lesson pack.</p><button class="btn" data-act="export">Save a backup file</button></div><p class="muted" style="font-size:12px;text-align:center">Version 1.0.1</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -614,7 +614,7 @@ function showCard() {
   }).catch(function () {});
 }
 function startSession(mode, ids, tag) {
-  if (!ids.length) { toast('Nothing to practise here yet.'); return; }
+  if (!ids.length) { toast('Nothing to practice here yet.'); return; }
   session = { mode: mode, ids: ids.slice(), pos: 0, tag: tag };
   showCard();
 }
