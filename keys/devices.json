@@ -1,4 +1,23 @@
 {
  "v": 1,
- "devices": []
+ "devices": [
+  {
+   "id": "c44d5d2b4c31a079",
+   "pub": "034e1a4bd7d7638c6085f5d1cf1eaad34822ecc1c7f9fdba962bae09564710cac3",
+   "label": "iPhone home-screen app",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "21bf16e441d8c1d5",
+   "pub": "027e298a2a00e920c16d88372f13f98930f0e615879709bd1c18de89940d5683fa",
+   "label": "iPhone Safari",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "e92c81643c5f33ad",
+   "pub": "03c331ed5563534cef71bfc8d8b07c9e459fa4f365d381c48162eb1385af0b3e54",
+   "label": "Mac Chrome",
+   "added": "2026-12-05"
+  }
+ ]
 }
