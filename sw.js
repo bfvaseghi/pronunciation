@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without a connection. The network copy always wins when there is one.
-const CACHE = 'pron-v10';
-const SHELL = ['./', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest'];
+const CACHE = 'pron-v11';
+const SHELL = ['./', 'icon-180.png?v=2', 'icon-192.png?v=2', 'icon-512.png?v=2', 'manifest.webmanifest?v=2'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
