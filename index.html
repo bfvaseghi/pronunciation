@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pronounce">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Pronunciation pilot</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F6F5F1;color:#14171F;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 28px);max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.sub{font-size:14px;color:#5A5F6B;margin:4px 0 0}
+.card{background:#fff;border:1px solid #E6E4DC;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;gap:8px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:10px;background:#F0EEE7;color:#3B3F48}
+.tag.fr{background:#EAF0FF;color:#1A3F9E}
+.phrase{margin:0;font-size:28px;font-weight:700;line-height:1.2}
+.phrase b,.ipa b{color:#2457D6}
+.ipa{margin:0;font-size:16px;color:#3B3F48}
+.en{margin:0;font-size:14px;color:#5A5F6B}
+.label{font-size:13px;font-weight:600;color:#5A5F6B;text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;gap:10px}
+button{font:600 15px/1 inherit;font-family:inherit;color:#14171F;border-radius:14px;border:1px solid #DAD8D0;background:#fff;min-height:52px;padding:0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.4}
+.row button{flex:1}
+.dark{background:#14171F;color:#fff;border:none}
+.recwrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0}
+#rec{width:88px;height:88px;border-radius:44px;border:none;background:#D9480F;box-shadow:0 0 0 8px #FBE3D6;display:flex;align-items:center;justify-content:center;padding:0}
+#rec.on{background:#A3261A;box-shadow:0 0 0 8px #F2C6C0}
+#rec.on svg{display:none}
+#rec.on::after{content:"";width:28px;height:28px;border-radius:6px;background:#fff}
+#hint{font-size:14px;color:#5A5F6B;text-align:center;min-height:20px}
+#log{margin:0;padding:14px 16px;border-radius:14px;background:#EAF0FF;color:#1F2D52;font-size:13px;line-height:1.5;list-style:none;display:flex;flex-direction:column;gap:4px}
+#log .bad{color:#A3261A;font-weight:600}
+#log .ok{font-weight:600}
+</style>
+</head>
+<body>
+<div>
+  <h1>Pronunciation pilot</h1>
+  <p class="sub">One phrase, to test recording on this phone.</p>
+</div>
+
+<div class="card">
+  <div class="tags"><span class="tag fr">French</span><span class="tag">Sound: ʁ</span></div>
+  <p class="phrase" lang="fr">Je voudrais un <b>cr</b>oissant.</p>
+  <p class="ipa">/ʒə vu.d<b>ʁ</b>ɛ œ̃ k<b>ʁ</b>wa.sɑ̃/</p>
+  <p class="en">I would like a croissant.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+  <span class="label">1 · Listen</span>
+  <div class="row">
+    <button id="normal">Normal</button>
+    <button id="slow">Slow</button>
+  </div>
+</div>
+
+<div class="recwrap">
+  <span class="label">2 · Say it</span>
+  <button id="rec" aria-label="Record yourself">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path></svg>
+  </button>
+  <span id="hint">Tap to record, tap again to stop</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+  <span class="label">3 · Compare</span>
+  <div class="row">
+    <button id="mine" disabled>Play mine</button>
+    <button id="both" class="dark" disabled>Model, then mine</button>
+  </div>
+</div>
+
+<ul id="log" aria-live="polite"></ul>
+
+<script>
+(function () {
+  var PHRASE = 'Je voudrais un croissant.';
+  var $ = function (id) { return document.getElementById(id); };
+  var results = {};
+  var stream = null, recorder = null, chunks = [], clipUrl = null, clipType = '';
+  var player = new Audio();
+  player.setAttribute('playsinline', '');
+
+  function report(key, ok, text) {
+    results[key] = { ok: ok, text: text };
+    var order = ['where', 'voice', 'mic', 'clip', 'play'];
+    var log = $('log');
+    log.textContent = '';
+    order.forEach(function (k) {
+      if (!results[k]) return;
+      var li = document.createElement('li');
+      li.className = results[k].ok ? 'ok' : 'bad';
+      li.textContent = (results[k].ok ? '✓ ' : '✕ ') + results[k].text;
+      log.appendChild(li);
+    });
+  }
+
+  function frenchVoice() {
+    var voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    var fr = voices.filter(function (v) { return /^fr(-|_|$)/i.test(v.lang); });
+    return fr.filter(function (v) { return /fr[-_]FR/i.test(v.lang); })[0] || fr[0] || null;
+  }
+
+  function speak(rate) {
+    return new Promise(function (resolve) {
+      if (!window.speechSynthesis) {
+        report('voice', false, 'This browser has no built-in voice.');
+        return resolve(false);
+      }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(PHRASE);
+      var v = frenchVoice();
+      u.lang = 'fr-FR';
+      if (v) u.voice = v;
+      u.rate = rate;
+      var done = false;
+      var finish = function (ok, text) {
+        if (done) return;
+        done = true;
+        report('voice', ok, text);
+        resolve(ok);
+      };
+      u.onend = function () { finish(true, 'French voice played' + (v ? ' (' + v.name + ')' : '') + '.'); };
+      u.onerror = function (e) { finish(false, 'French voice failed: ' + (e.error || 'unknown') + '.'); };
+      speechSynthesis.speak(u);
+      setTimeout(function () { finish(false, 'French voice gave no sign of finishing.'); }, 9000);
+    });
+  }
+
+  function pickType() {
+    var types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+    return '';
+  }
+
+  function releaseMic() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+  }
+
+  function startRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      report('mic', false, 'Recording is not available in this browser.');
+      return;
+    }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    player.pause();
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      stream = s;
+      report('mic', true, 'Microphone allowed.');
+      var type = pickType();
+      recorder = type ? new MediaRecorder(s, { mimeType: type }) : new MediaRecorder(s);
+      chunks = [];
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = function () {
+        clipType = recorder.mimeType || type || 'audio/mp4';
+        var blob = new Blob(chunks, { type: clipType });
+        releaseMic();
+        if (clipUrl) URL.revokeObjectURL(clipUrl);
+        if (!blob.size) {
+          report('clip', false, 'The recording came back empty.');
+          return;
+        }
+        clipUrl = URL.createObjectURL(blob);
+        report('clip', true, 'Recorded ' + Math.round(blob.size / 1024) + ' KB as ' + clipType.split(';')[0] + '.');
+        $('mine').disabled = false;
+        $('both').disabled = false;
+        $('hint').textContent = 'Recorded. Now compare below, or record again.';
+      };
+      recorder.start();
+      $('rec').classList.add('on');
+      $('rec').setAttribute('aria-label', 'Stop recording');
+      $('hint').textContent = 'Recording… tap to stop';
+    }).catch(function (err) {
+      report('mic', false, 'Microphone blocked: ' + (err && err.name ? err.name : 'unknown') + '.');
+    });
+  }
+
+  function stopRecording() {
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
+    $('rec').classList.remove('on');
+    $('rec').setAttribute('aria-label', 'Record yourself');
+  }
+
+  function playMine() {
+    if (!clipUrl) return Promise.resolve(false);
+    if (player.src !== clipUrl) player.src = clipUrl;
+    player.muted = false;
+    player.currentTime = 0;
+    return player.play().then(function () {
+      report('play', true, 'Your recording played back.');
+      return true;
+    }).catch(function (err) {
+      report('play', false, 'Playback failed: ' + (err && err.name ? err.name : 'unknown') + '.');
+      return false;
+    });
+  }
+
+  $('normal').addEventListener('click', function () { speak(0.95); });
+  $('slow').addEventListener('click', function () { speak(0.6); });
+  $('rec').addEventListener('click', function () {
+    if (recorder && recorder.state === 'recording') stopRecording(); else startRecording();
+  });
+  $('mine').addEventListener('click', function () { playMine(); });
+  $('both').addEventListener('click', function () {
+    // Unlock the audio element inside the tap, so playback after the voice is allowed.
+    player.src = clipUrl;
+    player.muted = true;
+    var unlocked = player.play().then(function () {
+      player.pause();
+      player.currentTime = 0;
+      player.muted = false;
+    }).catch(function () { player.muted = false; });
+    speak(0.95).then(function () { return unlocked; }).then(function () { playMine(); });
+  });
+
+  if (window.speechSynthesis) {
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); };
+  }
+  var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  report('where', true, standalone ? 'Opened from the home screen.' : 'Opened in the browser.');
+  window.__pilot = { results: results };
+})();
+</script>
+</body>
+</html>
