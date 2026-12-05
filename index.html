@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pronounce">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F5FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1022" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
@@ -65,10 +65,6 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:-12px}
 .empty{padding:22px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5}
 .empty b{font-size:19px}
-#tabs{flex:none;display:flex;background:var(--sheet);padding:4px 6px env(safe-area-inset-bottom);border-top:1px solid var(--rule)}
-#tabs[hidden]{display:none}
-#tabs button{flex:1;border:none;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--soft);border-radius:14px}
-#tabs button.on{color:var(--bleu)}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;font-weight:550;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.show{opacity:1}
 .sbar{flex:none;display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px}
@@ -120,12 +116,12 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .mirror u i{background:var(--rose)}
 .mirror .off i{background:var(--bar-off)}
 .label{font-size:15px;font-weight:650;color:var(--ink)}
-.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.grades button{min-height:60px;border-radius:18px;border:1.5px solid var(--rule);background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:650;font-size:16px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grades button{min-height:64px;border-radius:18px;border:1.5px solid var(--rule);background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:650;font-size:16px}
 .grades button small{font-size:12px;font-weight:500;color:var(--soft)}
 .grades .again{border-color:var(--miss);color:var(--miss)}
-.grades .good{background:var(--bleu);color:var(--on-bleu);border-color:var(--bleu)}
-.grades .good small{color:var(--on-bleu);opacity:.85}
+.grades .good{background:var(--bleu-wash);color:var(--bleu-ink);border-color:var(--bleu-wash)}
+.grades .good small{color:var(--bleu-ink);opacity:.8}
 .meter{display:flex;align-items:center;gap:12px;font-size:15px}
 .meter .mt{width:124px;font-weight:650;flex:none}
 .meter .mb{flex:1;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
@@ -143,17 +139,33 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .check{width:56px;height:56px;border-radius:28px;background:var(--bleu);display:flex;align-items:center;justify-content:center}
 .back{display:flex;align-items:center;gap:14px}
 .devcode{font:600 17px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;background:var(--paper);border-radius:14px;padding:12px 14px;text-align:center;color:var(--ink);-webkit-user-select:all;user-select:all}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:6px}
+.first .big{font-size:64px;line-height:.95;font-weight:760;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.first .big small{font-size:24px;font-weight:650;letter-spacing:-.01em;margin-left:10px}
+.first .bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--on-bleu) 28%,transparent);overflow:hidden}
+.first .bar i{display:block;height:100%;background:var(--on-bleu);border-radius:3px}
+.how{margin-top:-8px;padding:0 4px}
+.note.small{font-size:14px}
+.center{align-self:center}
+.link.quiet{color:var(--soft);font-weight:550;font-size:14px}
+.link svg{vertical-align:-2px}
+.btn.sm{min-height:44px;font-size:15px}
+.week{display:flex;justify-content:space-between;gap:4px}
+.week span{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--soft)}
+.week i{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.week .did i{background:var(--bleu);border-color:var(--bleu)}
+.week .now{color:var(--ink)}
+.week .now i{border-color:var(--bleu)}
+.steps{display:flex;gap:6px}
+.steps span{flex:1;font-size:13px;font-weight:650;color:var(--soft);padding-top:8px;border-top:3px solid var(--rule)}
+.steps .on{color:var(--bleu-ink);border-color:var(--bleu)}
+.steps .was{border-color:var(--bleu)}
+.cat .pill{margin-right:8px}
 </style>
 
 </head>
 <body>
 <div id="app"></div>
-<nav id="tabs" hidden>
-  <button data-act="tab" data-go="home"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Today</button>
-  <button data-act="tab" data-go="sounds"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>Sounds</button>
-  <button data-act="tab" data-go="hard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v17l-7-4-7 4z"/></svg>For my lesson</button>
-  <button data-act="tab" data-go="more"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Lessons</button>
-</nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept=".json,application/json,text/plain" hidden>
 <script>
@@ -182,7 +194,7 @@ function clean(html) {
 }
 function plain(html) { return parse(html).textContent.replace(/\s+/g, ' ').trim(); }
 function ic(name, size, color) {
-  var p = { play: '<path d="M7 4l13 8-13 8z" fill="' + (color || 'currentColor') + '" stroke="none"/>', mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 18l-6-6 6-6"/>', chev: '<path d="M9 6l6 6-6 6"/>', check: '<path d="M5 12l5 5 9-10"/>', redo: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>' }[name];
+  var p = { play: '<path d="M7 4l13 8-13 8z" fill="' + (color || 'currentColor') + '" stroke="none"/>', mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 18l-6-6 6-6"/>', chev: '<path d="M9 6l6 6-6 6"/>', check: '<path d="M5 12l5 5 9-10"/>', redo: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>', sliders: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>' }[name];
   return '<svg aria-hidden="true" width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
 }
 
@@ -243,11 +255,11 @@ function buildQueue() {
   var n = Math.max(0, SETTINGS.newPerDay + (LOG.extraNew || 0) - introToday);
   return { reviews: reviews, fresh: fresh.slice(0, n), freshLeft: fresh.length };
 }
-async function applyGrade(id, g) {
+async function applyGrade(id, g, later) {
   var t = dayStr();
   var s = ST.get(id) || { id: id, ivl: 0, reps: 0, lapses: 0, again: 0, introduced: t };
   var n = nextIvl(s, g);
-  if (g === 'again') { if (s.ivl > 0) s.lapses++; s.again = (s.again || 0) + 1; s.ivl = 0; s.due = t; }
+  if (g === 'again') { if (s.ivl > 0) s.lapses++; s.again = (s.again || 0) + 1; s.ivl = 0; s.due = later ? addDays(t, 1) : t; }
   else { s.ivl = n; s.due = addDays(t, n); }
   s.reps++; s.last = g; s.lastDate = t;
   ST.set(id, s);
@@ -481,7 +493,7 @@ async function exportBackup() {
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.3', DEVICE = null;
+var APP_V = '1.4', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -582,7 +594,7 @@ function deviceBox() {
 }
 
 // ---------- views ----------
-var view = { name: 'home' }, session = null, cv = null, toastTimer = null;
+var view = { name: 'home' }, session = null, cv = null, toastTimer = null, WEEK = new Set();
 function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600); }
 function cleanupCard() {
   if (!cv) return;
@@ -591,90 +603,99 @@ function cleanupCard() {
   cv = null;
 }
 function go(name, extra) { stopAll(); cleanupCard(); if (name !== 'card') session = null; view = Object.assign({ name: name }, extra || {}); render(); }
-function tabFor(n) { return n === 'tag' ? 'sounds' : n; }
+async function loadWeek() {
+  var all = await getAll('meta'); WEEK = new Set();
+  all.forEach(function (m) { if (/^log:/.test(m.k) && m.grades && m.grades.length) WEEK.add(m.k.slice(4)); });
+}
 async function render() {
   await loadLog();
-  var fn = { home: vHome, card: vCard, done: vDone, sounds: vSounds, tag: vTag, hard: vHard, more: vMore }[view.name] || vHome;
+  if (view.name === 'home' || view.name === 'done') { try { await loadWeek(); } catch (e) {} }
+  var fn = { home: vHome, card: vCard, done: vDone, hard: vHard, more: vMore }[view.name] || vHome;
   $('#app').innerHTML = fn();
-  var tabs = $('#tabs'); tabs.hidden = view.name === 'card' || view.name === 'done';
-  tabs.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === tabFor(view.name)); });
   if (view.name === 'card') renderPanel();
 }
-function tagStats() {
-  var m = new Map();
-  CARDS.forEach(function (c) {
-    var s = ST.get(c.id);
-    c.tags.forEach(function (t) {
-      var o = m.get(t) || { tag: t, n: 0, seen: 0, again: 0 };
-      o.n++; if (s) { o.seen++; o.again += s.again || 0; }
-      m.set(t, o);
-    });
-  });
-  return Array.from(m.values()).sort(function (a, b) { return b.again - a.again || b.seen - a.seen || b.n - a.n || a.tag.localeCompare(b.tag); });
+function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
+function minutes(n) { var m = Math.max(1, Math.round(n * 40 / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
+function doneToday() {   // phrases finished today: graded and not coming back until another day
+  var s = new Set(), t = dayStr();
+  LOG.grades.forEach(function (x) { var st = ST.get(x.id); if (CARDS.has(x.id) && st && st.due > t) s.add(x.id); });
+  return s.size;
 }
-var GLYPH = { 'nasals': 'ɑ̃', 'voiced-r': 'ʁ', 'voiceless-r': 'χ', 'silent-letters': '∅', 'liaison': 'z‿', 'linking': '‿', 'u-ou-ui': 'y', 'e-contrasts': 'e ɛ', 'oral-nasal-contrast': 'ɔ̃', 'clusters': 'bʁ', 'forbidden-liaison': '|', 'zh-sh-dj': 'ʒ', 'ille-exception': 'ij', 'silent-e': 'ə', 'oral-a': 'a', 'mute-h': 'h', 'closed-e': 'e', 'hard-g': 'ɡ', 'eu-contrasts': 'ø', 'au-o': 'o', 'ien': 'jɛ̃', 'careful-consonants': 'k#', 'gn': 'ɲ', 'fait-t': 't', 'rhythm': '◡◡', 'o-contrasts': 'ɔ', 'intonation': '↗' };
-function glyph(t) { return GLYPH[t] || tagLabel(t).charAt(0); }
-function tagRow(o) {
-  return '<button class="item" data-act="open-tag" data-tag="' + esc(o.tag) + '"><span class="glyph" aria-hidden="true">' + esc(glyph(o.tag)) + '</span><span class="t"><b>' + esc(tagLabel(o.tag)) + '</b><span>' + o.seen + ' of ' + o.n + ' practiced' + (o.again ? ', missed ' + o.again + (o.again === 1 ? ' time' : ' times') : '') + '</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>';
+function tomorrowCount() {
+  var t1 = addDays(dayStr(), 1), rev = 0, fresh = 0;
+  CARDS.forEach(function (c) { var s = ST.get(c.id); if (!s) fresh++; else if (s.due && s.due <= t1) rev++; });
+  return rev + Math.min(SETTINGS.newPerDay, fresh);
+}
+function tomorrowLine() {
+  var n = tomorrowCount();
+  return n ? 'Tomorrow you’ll have about ' + phrases(n) + ', around ' + minutes(n) + '.' : 'Nothing is scheduled for tomorrow yet. New lessons show up here after your classes.';
+}
+function weekRow() {
+  var t = dayStr(), out = '', n = 0;
+  for (var i = 6; i >= 0; i--) {
+    var d = addDays(t, -i), p = d.split('-').map(Number), did = WEEK.has(d) || (i === 0 && LOG.grades.length > 0);
+    if (did) n++;
+    out += '<span class="' + (did ? 'did' : '') + (i === 0 ? ' now' : '') + '"><i>' + (did ? ic('check', 15, 'var(--on-bleu)') : '') + '</i>' + (i === 0 ? 'Today' : new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'short' })) + '</span>';
+  }
+  return '<section class="box pad"><div class="week" role="img" aria-label="Practice on ' + n + ' of the last 7 days">' + out + '</div><p class="note small">' + (n ? 'You practiced on ' + n + ' of the last 7 days.' : 'The days you practice will be checked off here.') + '</p></section>';
+}
+function hardList() {
+  return Array.from(ST.values()).filter(function (s) { return CARDS.has(s.id) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
 }
 function vHome() {
   var now = new Date(), today = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   var hello = now.getHours() < 5 || now.getHours() >= 18 ? 'Bonsoir.' : 'Bonjour.';
-  var head = '<div style="display:flex;flex-direction:column;gap:6px;padding-top:6px"><p class="sub">' + esc(today) + '</p><h1 lang="fr">' + hello + '</h1></div>';
+  var head = '<div class="head"><div style="display:flex;flex-direction:column;gap:6px"><p class="sub">' + esc(today) + '</p><h1 lang="fr">' + hello + '</h1></div>' + (CARDS.size ? '<button class="icon" data-act="tab" data-go="more" aria-label="Settings">' + ic('sliders', 20) + '</button>' : '') + '</div>';
   if (!CARDS.size) {
     var body = syncState === 'waiting' || (syncState === 'idle' && !SYNC.connected) ? deviceBox()
       : syncState === 'error' ? '<div class="box empty"><b>Your lessons didn’t load</b><p>The app needs a connection the first time. Check it, then try again.</p><button class="btn blue" data-act="sync-now">Try again</button></div>'
       : '<div class="box empty"><b>Getting your lessons…</b><p>This takes a few seconds the first time.</p></div>';
     return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
   }
-  var q = buildQueue(), n = q.reviews.length + q.fresh.length, mins = Math.max(1, Math.round(n * 40 / 60));
-  var hero;
+  var q = buildQueue(), n = q.reviews.length + q.fresh.length, did = doneToday(), hero;
   if (n) {
-    var fc = (q.reviews[0] || q.fresh[0]), line = fc.kind === 'rule' ? (plain(fc.examples) || cardTitle(fc)) : plain(fc.prompt);
-    var parts = [];
-    if (q.reviews.length) parts.push(q.reviews.length + (q.reviews.length === 1 ? ' review' : ' reviews'));
-    if (q.fresh.length) parts.push(q.fresh.length + ' new');
-    hero = '<section class="first"><p class="k">Today starts with</p><p class="lead" lang="fr">« ' + esc(line) + ' »</p><p class="meta">' + (n === 1 ? 'One phrase today' : n + ' phrases in all, ' + parts.join(' and ')) + '. About ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p><button class="btn" data-act="start">' + ic('mic', 19) + 'Start speaking</button></section>';
+    var r = q.reviews.length, f = q.fresh.length, mix;
+    if (did) mix = 'You’ve already finished ' + did + ' today.';
+    else if (r && f) mix = r + ' you’ve practiced before and ' + f + ' new.';
+    else if (r) mix = n === 1 ? 'You’ve practiced it before.' : 'You’ve practiced all of them before.';
+    else mix = n === 1 ? 'It’s a new one.' : 'All of them are new.';
+    hero = '<section class="first"><p class="k">' + (did ? 'Left for today' : 'Today’s practice') + '</p><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p><p class="meta">About ' + minutes(n) + '. ' + mix + '</p>' +
+      (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
+      '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
+      '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the lesson’s. The app walks you through it.</p>';
   } else {
-    var did = LOG.grades.length;
-    hero = '<section class="rest"><p class="lead">' + (did ? 'Done for today.' : 'Nothing due today.') + '</p><p class="note">' + (q.freshLeft ? q.freshLeft + ' new phrases are waiting. Add a few if you want more practice.' : 'You’ve seen every phrase in your lessons. Reviews come back on their own.') + '</p>' + (q.freshLeft ? '<button class="btn blue" data-act="more-new">Add 5 new phrases</button>' : '') + '</section>';
+    var any = LOG.grades.length > 0;
+    hero = '<section class="rest">' + (any ? '<span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span>' : '') + '<p class="lead">' + (any ? 'You’re done for today.' : 'Nothing to practice today.') + '</p><p class="note">' + tomorrowLine() + '</p>' +
+      (q.freshLeft && !any ? '<button class="btn blue" data-act="more-new">Practice 5 new phrases</button>' : '') + '</section>' +
+      (q.freshLeft && any ? '<button class="link center" data-act="more-new">I want more today: add 5 new phrases</button>' : '');
   }
-  var top = tagStats().filter(function (o) { return o.seen; }).slice(0, 3);
-  if (!top.length) top = tagStats().slice(0, 3);
-  var sounds = '<div class="rowhead"><h2>Your sounds</h2><button class="link" data-act="tab" data-go="sounds">See all</button></div><div class="box list">' + top.map(tagRow).join('') + '</div>';
-  return '<div class="screen"><main class="scroll">' + head + hero + sounds + '</main></div>';
-}
-function vSounds() {
-  var rows = tagStats();
-  return '<div class="screen"><main class="scroll"><div style="display:flex;flex-direction:column;gap:8px"><h1>Sounds</h1><p class="note">Practice one sound at a time. This doesn’t change your daily schedule.</p></div>' + (rows.length ? '<div class="box list">' + rows.map(tagRow).join('') + '</div>' : '<div class="box empty"><p>Sounds appear here once your lessons have loaded.</p></div>') + '</main></div>';
+  var hard = hardList().length;
+  var teacher = hard ? '<div class="box list"><button class="item" data-act="tab" data-go="hard"><span class="glyph" aria-hidden="true">' + ic('play', 18) + '</span><span class="t"><b>Play for your teacher</b><span>' + phrases(hard) + ' that gave you trouble, with your recordings</span></span>' + ic('chev', 18, 'var(--soft)') + '</button></div>' : '';
+  return '<div class="screen"><main class="scroll">' + head + hero + weekRow() + teacher + '</main></div>';
 }
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
 function cardTitle(c) { return c.kind === 'rule' ? (c.category.replace(/^Sound \d+\s*·\s*/, '') || plain(c.prompt)) : plain(c.prompt); }
-function vTag() {
-  var list = cardsForTag(view.tag);
-  var rows = list.map(function (c) {
-    var s = ST.get(c.id);
-    return '<button class="item" data-act="drill-card" data-id="' + esc(c.id) + '"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + (c.audio ? ', from the lesson recording' : ', phone voice') + (s && s.again ? ', missed ' + s.again : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
-  }).join('');
-  return '<div class="screen"><main class="scroll"><div class="back"><button class="icon" data-act="tab" data-go="sounds" aria-label="Back to sounds">' + ic('back') + '</button><span class="glyph" aria-hidden="true">' + esc(glyph(view.tag)) + '</span><div><h1 style="font-size:28px">' + esc(tagLabel(view.tag)) + '</h1><p class="sub">' + list.length + ' phrases</p></div></div><button class="btn blue" data-act="drill-tag">Practice this sound</button><div class="box list">' + rows + '</div></main></div>';
+function backHead(title, sub) {
+  return '<div class="back"><button class="icon" data-act="tab" data-go="home" aria-label="Back">' + ic('back') + '</button><h1 style="font-size:30px">' + title + '</h1></div>' + (sub ? '<p class="note">' + sub + '</p>' : '');
 }
 function vHard() {
-  var list = Array.from(ST.values()).filter(function (s) { return CARDS.has(s.id) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
+  var list = hardList();
   var body = list.length ? '<div class="box list">' + list.map(function (s) {
     var c = CARDS.get(s.id);
-    return '<div class="item hardrow"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Graded hard') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
-  }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases you grade Again or Hard land here with your latest recording, so you can play them for your teacher.</p></div>';
-  return '<div class="screen"><main class="scroll"><div style="display:flex;flex-direction:column;gap:8px"><h1>For my lesson</h1><p class="note">The phrases giving you the most trouble. Play them for your teacher.</p></div>' + body + '</main></div>';
+    return '<div class="item hardrow"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
+  }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases you mark “Not yet” or “Close” land here with your latest recording.</p></div>';
+  return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
 }
 function vMore() {
   var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="glyph" aria-hidden="true">' + ic('mic', 22) + '</span><span class="t"><b lang="fr">' + esc(p.title) + '</b><span>' + p.count + ' phrases, ' + p.audio + ' from the recording. Added ' + esc(niceDate(p.date)) + '.</span></span></div>'; }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
-  var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear here by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
-  return '<div class="screen"><main class="scroll"><h1>Lessons</h1>' + top +
-    '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="note" style="font-size:14px">Reviews come on top of these</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
-    '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version 1.3</p></main></div>';
+  var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
+  return '<div class="screen"><main class="scroll">' + backHead('Settings') +
+    '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="note small">Phrases you’ve practiced before come back on top of these</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
+    '<h2>Your lessons</h2>' + top +
+    '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -684,21 +705,23 @@ function vDone() {
   var mins = Math.max(1, Math.round((LOG.seconds || 0) / 60));
   var tags = new Map();
   ids.forEach(function (id) { CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
-  var tl = Array.from(tags.values()).sort(function (a, b) { return b.n - a.n || (a.ok / a.n) - (b.ok / b.n); }).slice(0, 4);
-  var worst = tl.slice().sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
-  var h = '<div style="display:flex;flex-direction:column;gap:12px;padding-top:20px"><span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span><h1 lang="fr">C’est fait.</h1><p class="note">' + ids.length + (ids.length === 1 ? ' phrase' : ' phrases') + ' in about ' + mins + (mins === 1 ? ' minute' : ' minutes') + '</p></div>';
-  if (back.length) h += '<h2>Coming back soon</h2><div class="box list">' + back.map(function (id) { var c = CARDS.get(id), s = ST.get(id); return '<div class="item"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s && s.due ? 'Back ' + (s.due <= dayStr() ? 'today' : 'on ' + esc(niceDate(s.due))) : '') + '</span></span><span class="pill ' + (missed.has(id) ? 'bad' : '') + '">' + (missed.has(id) ? 'Missed' : 'Hard') + '</span></div>'; }).join('') + '</div>';
-  if (tl.length) h += '<h2>How each sound went</h2><div class="box pad">' + tl.map(function (o) { return '<div class="meter"><span class="mt">' + esc(tagLabel(o.tag)) + '</span><span class="mb"><i style="width:' + Math.round(100 * o.ok / o.n) + '%"></i></span><span class="mv">' + o.ok + ' of ' + o.n + ' good</span></div>'; }).join('') + '</div>';
-  h += '<div style="flex:1"></div>' + (worst ? '<button class="btn" data-act="open-tag" data-tag="' + esc(worst.tag) + '">Practice ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
+  var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
+  var h = '<div style="display:flex;flex-direction:column;gap:12px;padding-top:20px"><span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span><h1>You’re done for today.</h1><p class="note">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></div>';
+  h += '<section class="box pad"><p class="note" style="color:var(--ink)">' + tomorrowLine() + (back.length ? ' ' + (back.length === 1 ? 'One of today’s phrases comes' : back.length + ' of today’s phrases come') + ' back sooner because ' + (back.length === 1 ? 'it still needs' : 'they still need') + ' work.' : '') + '</p></section>' + weekRow();
+  h += '<div style="flex:1"></div>' + (worst ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
 function vCard() {
-  var c = cv.card, s = ST.get(c.id), pos = session.pos + 1, total = session.ids.length;
-  var chips = '<span class="pill fr">' + (c.lang === 'fr' ? 'French' : esc(c.lang.toUpperCase())) + '</span><span class="pill">' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + '</span>' + (session.mode === 'daily' ? '<span class="pill' + (s && s.last === 'again' ? ' bad' : '') + '">' + (!s ? 'New' : s.last === 'again' ? 'Again' : s.ivl ? 'Review' : 'Learning') + '</span>' : '<span class="pill">Practice</span>');
-  var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Close the session">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span></header><main class="scroll cscroll"><section class="box pcard"><div class="chips">' + chips + '</div>' +
-    (c.category ? '<p class="cat">' + esc(c.category) + '</p>' : '') + '<p class="prompt" lang="fr">' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') + (c.ipa ? '<p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '') + '</section>';
-  if (c.cue || c.note || c.contrast) {
-    h += '<section class="cue"><h3>How to say it</h3>' + (c.cue ? '<p id="cuebody" class="' + (cv.open ? '' : 'clamp') + '">' + c.cue + '</p>' : '') + (cv.open ? (c.contrast ? '<h3>Contrast</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '') : '') + '<button class="link" data-act="cue">' + (cv.open ? 'Show less' : 'Show more') + '</button></section>';
+  var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id);
+  var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span></header><main class="scroll cscroll"><section class="pcard">' +
+    ((isNew && session.mode === 'daily') || c.category ? '<p class="cat">' + (isNew && session.mode === 'daily' ? '<span class="pill fr">New</span>' : '') + esc(c.category) + '</p>' : '') + '<p class="prompt" lang="fr">' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') + (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '') + '</section>';
+  var extra = c.ipa || c.contrast || c.note;
+  if (cv.open && (c.cue || extra)) {
+    h += '<section class="cue">' + (c.cue ? '<h3>How to say it</h3><p>' + c.cue + '</p>' : '') +
+      (cv.open > 1 ? (c.ipa ? '<h3>In phonetic symbols</h3><p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.contrast ? '<h3>Compare with</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '') : '') +
+      '<button class="link" data-act="cue">' + (cv.open > 1 || !extra ? 'Hide this' : 'Show more detail') + '</button></section>';
+  } else if (c.cue || extra) {
+    h += '<button class="link" data-act="cue" style="align-self:flex-start">Show me how to say it</button>';
   }
   return h + '</main><footer class="panel" id="panel"></footer></div>';
 }
@@ -715,23 +738,34 @@ function drawBars() {
   var hasA = !!cv.card.audio;
   w.innerHTML = '<div class="legend"><span><i></i>' + (hasA ? 'Lesson' : 'Phone voice, no picture') + '</span><span class="y"><i></i>You</span></div>' + mirrorHtml(cv.peaksModel, cv.peaksMine);
 }
+function when(n) { return n <= 0 ? 'again today' : n === 1 ? 'back tomorrow' : n < 14 ? 'back in ' + n + ' days' : n < 60 ? 'back in ' + Math.round(n / 7) + ' weeks' : 'back in ' + Math.round(n / 30) + ' months'; }
 function gradeRow() {
-  var s = ST.get(cv.card.id);
-  return '<p class="label">How close were you?</p><div class="grades">' + [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + ivlLabel(nextIvl(s, g[0])) + '</small></button>'; }).join('') + '</div>';
+  var id = cv.card.id, s = ST.get(id), last = ((session.again || {})[id] || 0) >= 2;
+  return '<p class="label">How close were you?</p><div class="grades">' + [['again', 'Not yet'], ['hard', 'Close'], ['good', 'Got it']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + (g[0] === 'again' && last ? 'back tomorrow' : when(nextIvl(s, g[0]))) + '</small></button>'; }).join('') + '</div>';
+}
+function stepsHtml(n) {
+  return '<div class="steps" role="img" aria-label="Step ' + n + ' of 3">' + ['1. Listen', '2. Say it', '3. Compare'].map(function (t, i) { return '<span class="' + (i + 1 === n ? 'on' : i + 1 < n ? 'was' : '') + '">' + t + '</span>'; }).join('') + '</div>';
 }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
   var c = cv.card, hasA = !!c.audio, daily = session.mode === 'daily', h = '';
-  var src = hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From the lesson recording') : 'No lesson recording for this one. You’ll hear the phone’s French voice.';
   if (cv.phase === 'recorded') {
-    h = '<div class="waves" id="waves"></div><div class="row"><button class="btn dark" data-act="both" data-play="both">' + ic('play', 14) + 'Both</button><button class="btn" data-act="listen" data-play="listen">' + (hasA ? 'Lesson' : 'Voice') + '</button><button class="btn" data-act="mine" data-play="mine">Mine</button><button class="btn" data-act="redo" aria-label="Record again">' + ic('redo', 16) + '</button></div>' +
-      (cv.first ? '<button class="link" data-act="firstthen" data-play="firstthen" style="align-self:flex-start">Hear your first try (' + esc(niceDate(cv.first.date)) + '), then today’s</button>' : '') +
-      (daily ? gradeRow() : '<button class="btn blue" data-act="next">Next</button>');
+    h = stepsHtml(3) + '<div class="waves" id="waves"></div>';
+    if (!cv.compared) {
+      h += '<button class="btn blue" data-act="both" data-play="both">' + ic('play', 15) + 'Hear the lesson, then you</button><button class="link center" data-act="redo">' + ic('redo', 15) + ' Record again</button>';
+    } else {
+      h += '<div class="row"><button class="btn sm" data-act="both" data-play="both">' + ic('play', 13) + 'Both</button><button class="btn sm" data-act="listen" data-play="listen">' + (hasA ? 'Lesson' : 'Voice') + '</button><button class="btn sm" data-act="mine" data-play="mine">Me</button><button class="btn sm" data-act="redo" aria-label="Record again">' + ic('redo', 15) + '</button></div>' +
+        (cv.first ? '<button class="link" data-act="firstthen" data-play="firstthen" style="align-self:flex-start">Hear your first try (' + esc(niceDate(cv.first.date)) + '), then today’s</button>' : '') +
+        (daily ? gradeRow() : '<button class="btn blue" data-act="next">Next phrase</button>');
+    }
+  } else if (!cv.heard && cv.phase === 'idle' && !cv.showGrades) {
+    var src = hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From your lesson’s recording') : 'There’s no lesson recording for this one, so you’ll hear the phone’s French voice.';
+    h = stepsHtml(1) + '<p class="src">' + esc(src) + '</p><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button><button class="link center" data-act="slow" data-play="slow">Play it slower</button>';
   } else {
     var on = cv.phase === 'recording';
-    h = '<p class="src">' + esc(src) + '</p><div class="row"><button class="btn" data-act="listen" data-play="listen"' + (on ? ' disabled' : '') + '>' + ic('play', 15) + 'Listen</button><button class="btn" data-act="slow" data-play="slow"' + (on ? ' disabled' : '') + '>' + ic('play', 15) + 'Slow</button></div>' +
-      '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Listening… <span id="rectime">0:00</span></b>Tap to stop' : '<b>Your turn</b>Tap, say it, tap again') + '</span></div>' +
-      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link" data-act="' + (daily ? 'nograde' : 'next') + '" style="align-self:center">' + (daily ? 'Grade without recording' : 'Skip') + '</button>'));
+    h = stepsHtml(2) + '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Recording… <span id="rectime">0:00</span></b>Tap again when you’ve said it' : '<b>Now you say it</b>Tap the button, say it out loud, then tap again') + '</span></div>' +
+      (on ? '' : '<div class="row"><button class="btn sm" data-act="listen" data-play="listen">' + ic('play', 13) + 'Listen again</button><button class="btn sm" data-act="slow" data-play="slow">' + ic('play', 13) + 'Slower</button></div>') +
+      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record right now' : 'Skip this one') + '</button>'));
   }
   el.innerHTML = h;
   if (cv.phase === 'recorded') drawBars();
@@ -740,7 +774,7 @@ function showCard() {
   stopAll(); cleanupCard();
   var c = CARDS.get(session.ids[session.pos]);
   if (!c) { advance(); return; }
-  var me = cv = { card: c, phase: 'idle', started: Date.now(), open: false };
+  var me = cv = { card: c, phase: 'idle', started: Date.now(), open: !ST.get(c.id) && session.mode === 'daily' ? 1 : 0, heard: false, compared: false };
   if (c.audio) {
     var blob = bufBlob(c.audio);
     me.modelUrl = URL.createObjectURL(blob);
@@ -765,7 +799,7 @@ function advance() {
   if (session.pos < session.ids.length) { showCard(); return; }
   var s = session;
   put('meta', LOG).catch(function () {});
-  if (s.mode === 'daily') go('done'); else { go('tag', { tag: s.tag }); toast('Drill finished.'); }
+  if (s.mode === 'daily') go('done'); else { go('home'); toast('Extra practice finished.'); }
 }
 function playModel(slow, name) {
   var c = cv.card; stopAll(); setPlaying(name);
@@ -798,6 +832,14 @@ function playStored(id, which, name) {
     un.then(function () { return my === token ? playEl(pA, u2, 1) : false; }).then(function () { URL.revokeObjectURL(u2); if (my === token) setPlaying(null); });
   }).catch(function () { setPlaying(null); });
 }
+function compared() { if (cv && cv.phase === 'recorded' && !cv.compared) { cv.compared = true; renderPanel(); } }
+function heardAfter(slow, name) {   // step 1 becomes step 2 once the lesson has played through
+  var c = cv, first = !c.heard && c.phase === 'idle';
+  if (c.phase === 'recorded') compared();
+  function adv() { if (cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } }
+  if (first) setTimeout(adv, 12000);
+  playModel(slow, name).then(adv);
+}
 var actions = {
   tab: function (el) { go(el.dataset.go); },
   'sync-now': function () { sync(true); },
@@ -806,20 +848,18 @@ var actions = {
   np: function (el) { SETTINGS.newPerDay = Math.min(15, Math.max(0, SETTINGS.newPerDay + Number(el.dataset.d))); put('meta', SETTINGS); render(); },
   start: function () { var q = buildQueue(); startSession('daily', q.reviews.concat(q.fresh).map(function (c) { return c.id; })); },
   'more-new': function () { LOG.extraNew = (LOG.extraNew || 0) + 5; put('meta', LOG); render(); },
-  'open-tag': function (el) { go('tag', { tag: el.dataset.tag }); },
-  'drill-tag': function () { startSession('drill', cardsForTag(view.tag).map(function (c) { return c.id; }), view.tag); },
-  'drill-card': function (el) { var ids = cardsForTag(view.tag).map(function (c) { return c.id; }), i = ids.indexOf(el.dataset.id); startSession('drill', ids.slice(i).concat(ids.slice(0, i)), view.tag); },
-  exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); if (s && s.mode === 'drill') go('tag', { tag: s.tag }); else go('home'); },
-  cue: function () { cv.open = !cv.open; var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; },
-  listen: function () { playModel(false, 'listen'); },
-  slow: function () { playModel(true, 'slow'); },
+  'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
+  exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); go('home'); },
+  cue: function () { cv.open = cv.open === 2 ? 0 : cv.open === 1 && !(cv.card.ipa || cv.card.contrast || cv.card.note) ? 0 : 2; var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; },
+  listen: function () { heardAfter(false, 'listen'); },
+  slow: function () { heardAfter(true, 'slow'); },
   rec: function () { if (cv.phase === 'recording') stopRec(); else startRec(); },
-  redo: function () { stopAll(); cv.phase = 'idle'; renderPanel(); startRec(); },
-  mine: function () { stopAll(); setPlaying('mine'); playEl(pB, cv.mine.url, 1).then(function (ok) { if (ok) setPlaying(null); }); },
-  both: function () { playPair(null, 'both'); },
+  redo: function () { stopAll(); cv.phase = 'idle'; cv.heard = true; renderPanel(); startRec(); },
+  mine: function () { compared(); stopAll(); setPlaying('mine'); playEl(pB, cv.mine.url, 1).then(function (ok) { if (ok) setPlaying(null); }); },
+  both: function () { compared(); playPair(null, 'both'); },
   firstthen: function () { playPair(cv.first.url, 'firstthen'); },
-  nograde: function () { cv.showGrades = true; renderPanel(); },
-  grade: function (el) { var id = cv.card.id, g = el.dataset.g; addTime(); stopAll(); applyGrade(id, g).then(function () { if (g === 'again') session.ids.push(id); advance(); }); },
+  nograde: function () { cv.showGrades = true; cv.heard = true; renderPanel(); },
+  grade: function (el) { var id = cv.card.id, g = el.dataset.g; addTime(); stopAll(); var a = session.again = session.again || {}, n = g === 'again' ? (a[id] = (a[id] || 0) + 1) : 0; applyGrade(id, g, n > 2).then(function () { if (n && n <= 2) session.ids.push(id); advance(); }); },
   next: function () { addTime(); advance(); },
   'hard-model': function (el) { playStored(el.dataset.id, 'model', el.dataset.play); },
   'hard-mine': function (el) { playStored(el.dataset.id, 'mine', el.dataset.play); }
@@ -853,7 +893,7 @@ async function init() {
   await render();
   sync(false);
 }
-window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
