@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Listen to practice recordings and report, sound by sound, how they differ from the lesson.
+
+    python3 tools/listen.py pronounce-recordings-2026-12-05.zip report.json
+
+The input is the file the app makes with “Send my recordings to Claude.” For every recording it holds the
+phrase, the learner's audio, and the teacher's clip of the same phrase when the lesson has one.
+
+Nothing here can hear. The script gathers evidence from four instruments and prints it; a person or
+Claude then decides what to tell the learner (see REVIEW.md):
+
+  1. French speech recognition (faster-whisper): the words a French listener would probably write down,
+     with a confidence for each word.
+  2. A sound-by-sound recognizer (wav2vec2 trained on phonetic labels): the string of sounds it hears,
+     and, for each sound the phrase should contain, how strongly the audio supports that sound and
+     which other sound fits better. The same test is run on the teacher's clip, so a weak score that
+     the teacher gets too is the instrument's fault and not the learner's.
+  3. Pitch (Praat): whether the voice rises or falls at the end.
+  4. Timing: length against the teacher's, and pauses inside the phrase.
+
+Setup (a few minutes, about 3 GB of downloads):
+    pip install --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+    pip install --break-system-packages transformers faster-whisper praat-parselmouth phonemizer espeakng-loader
+ffmpeg must be on the path.
+"""
+import base64, json, math, os, re, subprocess, sys, tempfile
+import numpy as np
+
+SR = 16000
+PHONE_MODEL = "facebook/wav2vec2-lv-60-espeak-cv-ft"
+SKIP = {"<pad>", "<s>", "</s>", "<unk>", "|"}
+# sounds worth naming to a learner when the recognizer prefers them over the expected one
+PLAIN = {"y": "French u", "u": "ou", "ɑ̃": "nose vowel an", "ɛ̃": "nose vowel in", "ɔ̃": "nose vowel on", "œ̃": "nose vowel un",
+         "ʁ": "throat R", "ɹ": "English r", "ø": "eu (peu)", "œ": "eu (peur)", "ə": "short e (le)", "e": "é", "ɛ": "è",
+         "o": "closed o", "ɔ": "open o", "ʒ": "French j", "dʒ": "English j", "ɲ": "gn", "ɥ": "u-glide (huit)", "n": "n", "m": "m",
+         "ŋ": "ng", "a": "a", "ɑ": "back a", "i": "i", "w": "w", "j": "y-glide", "l": "l", "ɫ": "heavy English l"}
+
+
+def decode(audio):
+    """Any audio (bytes, a data: URI, or a path) → 16 kHz mono float32."""
+    raw = audio if isinstance(audio, bytes) else base64.b64decode(audio.split(",", 1)[1]) if audio.startswith("data:") else None
+    if raw is not None:
+        with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
+            f.write(raw); path = f.name
+    else:
+        path = audio
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
+    if raw is not None:
+        os.unlink(path)
+    return np.frombuffer(out.stdout, dtype=np.float32).copy()
+
+
+def trim(wav, top_db=35):
+    """Cut leading and trailing silence; return audio and how much was cut at the front."""
+    if len(wav) < SR // 10:
+        return wav, 0.0
+    frame = SR // 100
+    n = len(wav) // frame
+    rms = np.sqrt((wav[: n * frame].reshape(n, frame) ** 2).mean(1) + 1e-12)
+    db = 20 * np.log10(rms / (rms.max() + 1e-12) + 1e-12)
+    keep = np.where(db > -top_db)[0]
+    if not len(keep):
+        return wav, 0.0
+    a, b = max(0, keep[0] - 8), min(n, keep[-1] + 12)
+    return wav[a * frame: b * frame], a * frame / SR
+
+
+class Ears:
+    def __init__(self, whisper_size="medium"):
+        import torch
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
+        from huggingface_hub import hf_hub_download
+        from faster_whisper import WhisperModel
+        self.torch = torch
+        self.fe = Wav2Vec2FeatureExtractor.from_pretrained(PHONE_MODEL)
+        self.model = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL).eval()
+        vocab = json.load(open(hf_hub_download(PHONE_MODEL, "vocab.json"), encoding="utf-8"))
+        self.vocab = vocab
+        self.inv = {v: k for k, v in vocab.items()}
+        self.blank = vocab["<pad>"]
+        self.whisper = WhisperModel(whisper_size, device="cpu", compute_type="int8")
+        import espeakng_loader
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+        EspeakWrapper.set_library(espeakng_loader.get_library_path())
+        try:
+            EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+        except Exception:
+            os.environ["ESPEAK_DATA_PATH"] = espeakng_loader.get_data_path()
+
+    # ---- what the phrase should contain
+    def expected(self, text):
+        from phonemizer import phonemize
+        from phonemizer.separator import Separator
+        text = re.sub(r"[‿|]", " ", text)
+        out = phonemize(text, language="fr-fr", backend="espeak", separator=Separator(phone=" ", word=" | "), strip=True,
+                        preserve_punctuation=False, with_stress=False, language_switch="remove-flags")
+        words = [w.split() for w in out.split("|")]
+        src = re.findall(r"[^\s,.;:!?«»“”\"()]+", text)
+        seq = []
+        for wi, ph in enumerate(words):
+            for p in ph:
+                if p in self.vocab:
+                    seq.append({"p": p, "word": src[wi] if wi < len(src) and len(src) == len(words) else ""})
+        return seq
+
+    # ---- frame-by-frame evidence
+    def posteriors(self, wav):
+        x = self.fe(wav, sampling_rate=SR, return_tensors="pt")
+        with self.torch.no_grad():
+            lg = self.model(x.input_values).logits[0]
+        return self.torch.log_softmax(lg, -1).numpy()
+
+    def heard(self, lp):
+        ids = lp.argmax(-1)
+        out, prev = [], None
+        for t, i in enumerate(ids):
+            if i != prev and self.inv[int(i)] not in SKIP:
+                out.append(self.inv[int(i)])
+            prev = i
+        return out
+
+    def align(self, lp, seq):
+        """Viterbi alignment of the expected sounds to the audio (CTC with blanks). Returns frame spans."""
+        ids = [self.vocab[s["p"]] for s in seq]
+        T, S = lp.shape[0], 2 * len(ids) + 1
+        if not ids or T < len(ids):
+            return None
+        ext = [self.blank if k % 2 == 0 else ids[k // 2] for k in range(S)]
+        NEG = -1e9
+        dp = np.full((T, S), NEG); bp = np.zeros((T, S), dtype=np.int8)
+        dp[0, 0] = lp[0, ext[0]]; dp[0, 1] = lp[0, ext[1]]
+        for t in range(1, T):
+            for k in range(S):
+                best, arg = dp[t - 1, k], 0
+                if k >= 1 and dp[t - 1, k - 1] > best:
+                    best, arg = dp[t - 1, k - 1], 1
+                if k >= 2 and ext[k] != self.blank and ext[k] != ext[k - 2] and dp[t - 1, k - 2] > best:
+                    best, arg = dp[t - 1, k - 2], 2
+                dp[t, k] = best + lp[t, ext[k]]; bp[t, k] = arg
+        k = S - 1 if dp[T - 1, S - 1] >= dp[T - 1, S - 2] else S - 2
+        path = []
+        for t in range(T - 1, -1, -1):
+            path.append(k); k -= bp[t, k]
+        path.reverse()
+        spans = [None] * len(ids)
+        for t, k in enumerate(path):
+            if k % 2 == 1:
+                j = k // 2
+                spans[j] = [t, t + 1] if spans[j] is None else [spans[j][0], t + 1]
+        return spans
+
+    def score(self, lp, seq):
+        """For each expected sound: support for it, and the sound that fits its stretch of audio best."""
+        spans = self.align(lp, seq)
+        if spans is None:
+            return None
+        prob = np.exp(lp)
+        out = []
+        for j, s in enumerate(seq):
+            if spans[j] is None:
+                out.append({**s, "support": 0.0, "best": None, "t": None}); continue
+            a, b = spans[j]
+            # widen to the neighbouring blanks: CTC puts each sound on very few frames
+            lo = spans[j - 1][1] if j > 0 and spans[j - 1] else max(0, a - 3)
+            hi = spans[j + 1][0] if j + 1 < len(seq) and spans[j + 1] else min(len(lp), b + 3)
+            seg = prob[max(lo, a - 3): min(hi, b + 3)].copy()
+            seg[:, self.blank] = 0
+            mass = seg.sum(0)
+            total = mass.sum() + 1e-9
+            want = mass[self.vocab[s["p"]]] / total
+            order = np.argsort(-mass)[:3]
+            best = [(self.inv[int(i)], round(float(mass[i] / total), 2)) for i in order if self.inv[int(i)] not in SKIP]
+            out.append({**s, "support": round(float(want), 2), "best": best, "t": [round(a * 0.02, 2), round(b * 0.02, 2)]})
+        return out
+
+    def words(self, wav):
+        segs, _ = self.whisper.transcribe(wav, language="fr", word_timestamps=True, beam_size=5, vad_filter=False,
+                                          condition_on_previous_text=False)
+        out = []
+        for s in segs:
+            for w in (s.words or []):
+                out.append({"w": w.word.strip(), "p": round(float(w.probability), 2), "t": [round(w.start, 2), round(w.end, 2)]})
+        return out
+
+
+def melody(wav):
+    """Pitch movement over the last part of the phrase, in semitones (+ rises, − falls)."""
+    import parselmouth
+    snd = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR)
+    f0 = snd.to_pitch(time_step=0.01, pitch_floor=65, pitch_ceiling=400).selected_array["frequency"]
+    v = f0[f0 > 0]
+    if len(v) < 12:
+        return None
+    k = max(4, len(v) // 5)
+    end, before = np.median(v[-k:]), np.median(v[-3 * k: -k]) if len(v) >= 3 * k else np.median(v[:-k])
+    # the last unbroken voiced stretch (roughly the last syllable): where it starts against where it ends
+    idx = np.where(f0 > 0)[0]
+    j = len(idx) - 1
+    while j > 0 and idx[j] - idx[j - 1] <= 3:
+        j -= 1
+    run = f0[idx[j]: idx[-1] + 1]; run = run[run > 0]
+    last = None
+    if len(run) >= 9:
+        third = max(3, len(run) // 3)
+        last = round(float(12 * math.log2(np.median(run[-third:]) / np.median(run[:third]))), 1)
+    return {"end_move_semitones": round(float(12 * math.log2(end / before)), 1), "last_syllable_semitones": last, "median_hz": round(float(np.median(v)))}
+
+
+def formants(wav, t0, t1):
+    import parselmouth
+    snd = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR)
+    fm = snd.to_formant_burg(time_step=0.005, max_number_of_formants=5, maximum_formant=5000)
+    ts = np.arange(max(0.0, t0 - 0.02), t1 + 0.04, 0.005)
+    f1 = [fm.get_value_at_time(1, t) for t in ts]; f2 = [fm.get_value_at_time(2, t) for t in ts]
+    f1 = [x for x in f1 if x == x]; f2 = [x for x in f2 if x == x]
+    return (round(float(np.median(f1))) if f1 else None, round(float(np.median(f2))) if f2 else None)
+
+
+def pauses(wav, min_len=0.18):
+    frame = SR // 100
+    n = len(wav) // frame
+    if n < 10:
+        return []
+    rms = np.sqrt((wav[: n * frame].reshape(n, frame) ** 2).mean(1) + 1e-12)
+    quiet = 20 * np.log10(rms / (rms.max() + 1e-12) + 1e-12) < -32
+    out, start = [], None
+    for i, q in enumerate(quiet):
+        if q and start is None:
+            start = i
+        if not q and start is not None:
+            if (i - start) / 100 >= min_len and start > 5 and i < n - 5:
+                out.append([round(start / 100, 2), round(i / 100, 2)])
+            start = None
+    return out
+
+
+def analyse(ears, audio, text):
+    wav = decode(audio)
+    if len(wav) < SR * 0.3 or float(np.abs(wav).max()) < 0.01:
+        return {"problem": "too short or too quiet to analyse", "seconds": round(len(wav) / SR, 2)}
+    wav, _ = trim(wav)
+    wav = wav / (np.abs(wav).max() + 1e-9) * 0.9
+    lp = ears.posteriors(wav)
+    seq = ears.expected(text)
+    scored = ears.score(lp, seq) or []
+    for s in scored:   # tell French u from ou by the second formant as well
+        if s["p"] in ("y", "u") and s.get("t"):
+            f1, f2 = formants(wav, s["t"][0], s["t"][1]); s["F1"], s["F2"] = f1, f2
+    heard = ears.heard(lp)
+    if len(heard) < max(2, 0.3 * len(seq)):   # speech recognition invents words on silence or noise, so stop here
+        return {"problem": "little or no speech was found in this recording", "seconds": round(len(wav) / SR, 2), "sounds_heard": " ".join(heard)}
+    return {"seconds": round(len(wav) / SR, 2), "words": ears.words(wav), "sounds_heard": " ".join(heard),
+            "sounds_expected": " ".join(s["p"] for s in seq), "sounds": scored, "melody": melody(wav), "pauses": pauses(wav)}
+
+
+# pairs this recognizer mixes up even on a native speaker: treat a flag on one of them as a hint only
+SHAKY = {("œ̃", "ɛ̃"), ("ɛ̃", "œ̃"), ("ɛ̃", "ɑ̃"), ("œ̃", "ɑ̃"), ("œ̃", "a"), ("e", "ɛ"), ("ɛ", "e"), ("ɛ", "a"), ("o", "ɔ"), ("ɔ", "o"), ("ø", "œ"), ("œ", "ø"),
+         ("ə", "ø"), ("ə", "œ"), ("a", "ɑ"), ("ɑ", "a"), ("ɒ", "o"), ("ɪ", "i"), ("ŋ", "n")}
+
+
+def extra_sounds(expected, heard):
+    """Sounds in the heard string that have no place in the expected one (edit-distance alignment)."""
+    a, b = expected.split(), heard.split()
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1): dp[i][0] = i
+    for j in range(m + 1): dp[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+    out, i, j = [], n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and dp[i][j] == dp[i - 1][j - 1] + (a[i - 1] != b[j - 1]):
+            i, j = i - 1, j - 1
+        elif j > 0 and dp[i][j] == dp[i][j - 1] + 1:
+            out.append({"sound": b[j - 1], "after": a[i - 1] if i > 0 else "(start)", "pos": i}); j -= 1
+        else:
+            i -= 1
+    return out[::-1]
+
+
+def compare(me, model):
+    """Flag expected sounds the learner's audio supports clearly less than the teacher's does."""
+    flags = []
+    ms = (model or {}).get("sounds") or []
+    for j, s in enumerate(me.get("sounds") or []):
+        ref = ms[j]["support"] if j < len(ms) and ms[j]["p"] == s["p"] else None
+        best = s["best"][0] if s.get("best") else None
+        weak = s["support"] < 0.35 and best and best[0] != s["p"]
+        if weak and (ref is None or ref - s["support"] > 0.3):
+            flags.append({"sound": s["p"], "name": PLAIN.get(s["p"], s["p"]), "in": s.get("word", ""), "support": s["support"],
+                          "teacher_support": ref, "fits_better": best[0], "fits_better_name": PLAIN.get(best[0], best[0]),
+                          "hint_only": (s["p"], best[0]) in SHAKY, **({"F2": s["F2"]} if "F2" in s else {})})
+    mine = extra_sounds(me.get("sounds_expected", ""), me.get("sounds_heard", ""))
+    theirs = {(x["sound"], x["pos"]) for x in extra_sounds(model.get("sounds_expected", ""), model.get("sounds_heard", ""))} if model and not model.get("problem") else set()
+    for x in mine:
+        if (x["sound"], x["pos"]) not in theirs:
+            flags.append({"added": x["sound"], "name": PLAIN.get(x["sound"], x["sound"]), "after": x["after"], "after_name": PLAIN.get(x["after"], x["after"])})
+    return flags
+
+
+def summary(item, me, model, flags):
+    lines = [f"## {item.get('text', '')}", f"id {item['id']} | learner's own grade: {item.get('grade') or 'none'} | recorded {item.get('date', '')}"]
+    if me.get("problem"):
+        return "\n".join(lines + ["  " + me["problem"], ""])
+    said = " ".join(f"{w['w']}({w['p']})" for w in me["words"])
+    lines.append(f"  speech recognition heard: {said}")
+    if model and not model.get("problem"):
+        lines.append("  on the teacher's clip:   " + " ".join(f"{w['w']}({w['p']})" for w in model["words"]))
+    lines.append(f"  sounds expected: {me['sounds_expected']}")
+    lines.append(f"  sounds heard:    {me['sounds_heard']}")
+    if model and not model.get("problem"):
+        lines.append(f"  teacher heard as: {model['sounds_heard']}")
+    if not model:
+        lines.append("  (no teacher clip for this phrase: scores are not calibrated, so read them with care)")
+    for f in flags:
+        if "added" in f:
+            lines.append(f"  + extra sound {f['name']} [{f['added']}] after {f['after_name']} [{f['after']}]")
+            continue
+        lines.append(f"  {'?' if f['hint_only'] else '!'} {f['name']} [{f['sound']}]" + (f" in “{f['in']}”" if f["in"] else "") + f": support {f['support']}" +
+                     (f" (teacher {f['teacher_support']})" if f["teacher_support"] is not None else "") +
+                     f", fits better: {f['fits_better_name']} [{f['fits_better']}]" + (f", F2 {f['F2']} Hz" if f.get("F2") else "") +
+                     (" (the recognizer often mixes these two up)" if f["hint_only"] else ""))
+    for s in me["sounds"]:
+        if s["p"] in ("y", "u") and s.get("F2"):
+            lines.append(f"  {PLAIN[s['p']]} in “{s.get('word', '')}”: F2 {s['F2']} Hz (French u is usually above 1600, ou below 1100)")
+    mm, tm = me.get("melody"), (model or {}).get("melody")
+    if mm:
+        lines.append(f"  melody at the end: {mm['end_move_semitones']:+} semitones" + (f" (teacher {tm['end_move_semitones']:+})" if tm else "") +
+                     (f"; within the last syllable {mm['last_syllable_semitones']:+}" + (f" (teacher {tm['last_syllable_semitones']:+})" if tm and tm.get('last_syllable_semitones') is not None else "") if mm.get('last_syllable_semitones') is not None else ""))
+    lines.append(f"  length {me['seconds']} s" + (f" (teacher {model['seconds']} s)" if model and model.get("seconds") else "") +
+                 (f", pauses inside the phrase at {me['pauses']}" if me["pauses"] else ", no pauses inside the phrase"))
+    return "\n".join(lines + [""])
+
+
+def main():
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    if sys.argv[1].lower().endswith(".zip"):   # the app's file: manifest.json plus one audio file per recording
+        import zipfile
+        z = zipfile.ZipFile(sys.argv[1])
+        data = json.loads(z.read("manifest.json").decode("utf-8"))
+        for item in data.get("recordings", []):
+            item["audio"] = z.read(item["audio"])
+            item["model"] = z.read(item["model"]) if item.get("model") else None
+    else:
+        data = json.load(open(sys.argv[1], encoding="utf-8"))
+    if data.get("format") != "pron-recordings-1":
+        raise SystemExit("not a recordings file from the app")
+    ears = Ears()
+    report, text = [], []
+    for item in data["recordings"]:
+        me = analyse(ears, item["audio"], item.get("text", ""))
+        model = analyse(ears, item["model"], item.get("text", "")) if item.get("model") else None
+        flags = [] if me.get("problem") else compare(me, model)
+        report.append({"id": item["id"], "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
+                       "date": item.get("date"), "learner": me, "teacher": model, "flags": flags})
+        text.append(summary(item, me, model, flags))
+    json.dump({"format": "pron-listen-1", "made": data.get("made"), "items": report}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("\n".join(text))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,61 @@
+# Listening to Bardia's recordings
+
+Bardia practices French pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
+
+Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through French speech recognition, a sound-by-sound recognizer, pitch tracking and timing, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
+
+## Steps
+
+1. Attach and clone `bfvaseghi/pronunciation` (push access), then install the tools. This takes a few minutes and about 3 GB of downloads:
+
+   ```
+   pip install --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+   pip install --break-system-packages transformers faster-whisper praat-parselmouth phonemizer espeakng-loader
+   ```
+
+   If the downloads are blocked in the session, say so plainly and stop. Do not guess at how he sounded.
+
+2. Run `python3 tools/listen.py <the zip> report.json`. It prints one block per phrase and writes the full numbers to `report.json`.
+
+3. Read each block with the lesson card beside it. The cards are in the private Drive folder “Pronunciation app lessons” (id `1pFkxRl_6Rq-jp5F4FlU7VdxRiRUQJ-AG`): `lesson-*.json`. Each card's `steps` and `tags` say what the phrase is practicing, and that is what the note should be about.
+
+4. Write `notes.json` (format below), publish it with `python3 tools/publish_lesson.py notes.json`, commit, and push to both `main` and `gh-pages`. The notes then appear in the app on each phrase and under “Claude's notes.”
+
+5. Reply to him in the chat with the short version: how many recordings, the two or three things that matter most, and what sounded right. Plain English, full sentences, curly quotes.
+
+## Reading the evidence
+
+- **“speech recognition heard”** is what a French listener would probably write down, with a confidence per word. A wrong word (for example “où” where the phrase has “une”) is strong evidence. A correct transcript is weak evidence, because the recognizer repairs accents. On silence or noise it invents sentences such as “Sous-titres réalisés par la communauté d'Amara.org”; the script drops those recordings as “little or no speech.”
+- **“sounds expected / heard”** compares the sounds the phrase should have with the string the sound recognizer heard. The expected string comes from a dictionary tool that gets some things wrong: linking and its absence, the h that blocks linking, “plus,” borrowed words. Trust the lesson card over it.
+- **Lines starting with `!`** are sounds his audio supports much less than the teacher's clip does, with the sound that fits better. These are the main findings. Typical ones: French u heard as ou, a nose vowel heard as a mouth vowel, a throat R heard as an English r.
+- **Lines starting with `?`** involve pairs the recognizer mixes up even on a native speaker (in and an, é and è, the two o's, the two eu's). Mention one only if the same pair is flagged across several recordings, and say it is a hint.
+- **Lines starting with `+`** are extra sounds the teacher's clip does not have. An extra n or m right after a nose vowel means he closed the vowel with a consonant. An extra short e at the end means he added “uh.”
+- **F2 for u and ou** is a direct measurement. French u is usually above 1600 Hz and ou below 1100 Hz. A value in between means the tongue was partway.
+- **Melody** is in semitones, with the teacher's value beside it. Compare direction, not size: a question should rise in the last syllable and a statement should fall.
+- **Length and pauses**: a pause where the teacher has none usually means a link was broken.
+- **“no teacher clip”** means the phrase is one of the extra phrases read by the phone's voice. The scores are not calibrated there, so only report clear findings (wrong word, u versus ou by F2, a pause that breaks a link, the wrong melody).
+
+When the evidence is thin or mixed, say the recording sounded right as far as the tools can tell, or say nothing about that sound. A wrong correction costs him more than a missed one.
+
+## Writing the notes
+
+`notes.json`:
+
+```json
+{
+  "format": "pron-notes-1",
+  "id": "notes",
+  "made": "2026-12-06",
+  "notes": [
+    { "id": "fr-julien-et-sophie:drill-pour-enfants", "date": "2026-12-06", "verdict": "work",
+      "sounds": ["nasals"],
+      "text": "You closed <b>en</b> with an “n.” Keep the tip of your tongue down and let the vowel end in your nose." }
+  ]
+}
+```
+
+- `id` is the recording's `id` from the report, unchanged. One note per recording.
+- `verdict` is `good` (nothing to fix), `close` (one small thing), or `work` (the target sound of the card was off). Use `work` only on clear evidence about the sound the card is practicing.
+- `sounds` lists the sound tags to bring back sooner. Give it only with `work`.
+- `text` is one or two plain sentences: what was heard, then what to do with the mouth or voice, in the app's own words (“nose vowel,” “throat R,” “the tip of your tongue,” “hum”). No phonetic symbols, no scores, no hedging stacked on hedging. `<b>` may mark the letters in question. Name what was right when the verdict is `good`.
+- Each published notes file replaces the previous one. The app keeps the latest note per phrase, so include only the recordings from this file.

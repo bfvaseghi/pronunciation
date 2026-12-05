@@ -2,6 +2,7 @@
 """Publish a finished lesson so every connected device loads it on its own.
 
     python3 tools/publish_lesson.py lesson.json
+    python3 tools/publish_lesson.py notes.json      (Claude's notes on recordings, see REVIEW.md)
 
 Makes a new random key for this lesson, encrypts the lesson into packs/, wraps the key
 for every device listed in keys/devices.json (using each device's public key, so no secret
@@ -22,11 +23,12 @@ def main():
         raise SystemExit(__doc__)
     data = open(sys.argv[1], "rb").read()
     lesson = json.loads(data)
-    if lesson.get("format") != "pron-pack-1" or not lesson.get("cards"):
-        raise SystemExit("not a lesson in the app's format")
+    notes = lesson.get("format") == "pron-notes-1" and lesson.get("notes")   # Claude's notes on recordings travel the same way
+    if not notes and (lesson.get("format") != "pron-pack-1" or not lesson.get("cards")):
+        raise SystemExit("not a lesson or a notes file in the app's format")
     idx_path = os.path.join(ROOT, "packs", "index.json")
     idx = json.load(open(idx_path))
-    lid = str(lesson["id"])
+    lid = "notes" if notes else str(lesson["id"])
     entry = next((p for p in idx["packs"] if p.get("lesson") == lid), None)
     if entry is None:
         n = 1 + max([int(m.group(1)) for p in idx["packs"] for m in [re.match(r"p(\d+)\.bin$", p["file"])] if m] or [0])
@@ -44,7 +46,8 @@ def main():
         f["keys"] = [k for k in f["keys"] if k["id"] != entry["key"]] + [wrap(bytes.fromhex(d["pub"]), entry["key"], key)]
         json.dump(f, open(path, "w"))
     json.dump(idx, open(idx_path, "w"))
-    print(f"published “{lesson.get('title', lid)}” as {entry['file']} (rev {entry['rev']}) for {len(devices)} devices")
+    what = f"notes on {len(lesson['notes'])} phrases" if notes else f"“{lesson.get('title', lid)}”"
+    print(f"published {what} as {entry['file']} (rev {entry['rev']}) for {len(devices)} devices")
 
 
 if __name__ == "__main__":

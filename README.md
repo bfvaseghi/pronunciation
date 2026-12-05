@@ -6,6 +6,8 @@ The home screen shows the day's plan: how many phrases to practice, about how lo
 
 Practice is scheduled by sound. Each sound returns on its own spaced schedule, and each visit uses phrases that have not been said lately, so a rule is practiced in new words instead of on one repeated card. A teacher's lessons come first, then extra phrases for the same sounds, then other common trouble spots once the lesson sounds are well learned.
 
+After practice, “Send my recordings to Claude” bundles the new recordings into one file. `tools/listen.py` compares each one with the teacher's clip using speech recognition and sound measurements, and the notes written from that evidence are published back into the app (see `REVIEW.md`).
+
 The app's code holds no phrases. Lessons (phrases and their recordings) sit in `packs/` in encrypted form, because this site is public, and each lesson has its own random key. No shared code or password is involved. Each device makes its own key pair and shows a device code, its public key. Registering it (`tools/add_device.py`) and publishing (`tools/publish_lesson.py`) puts a copy of each lesson key in `keys/<device id>.json` that only that device can open. The app checks `packs/index.json` each time it opens and loads anything new. Progress and the learner's own recordings stay on the device and are never uploaded.
 
 How lessons are made from italki classes is in [LESSONS.md](LESSONS.md).
