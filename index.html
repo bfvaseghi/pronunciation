@@ -14,117 +14,137 @@
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Pronunciation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F5F1;--card:#fff;--line:#E6E4DC;--ink:#14171F;--muted:#5A5F6B;--blue:#2457D6;--on-blue:#fff;--blue-soft:#EAF0FF;--blue-ink:#1A3F9E;--rec:#D9480F;--rec-soft:#FBE3D6;--chip:#F0EEE7;--dark:#14171F;--dark-ink:#fff;--dark-muted:#C9CFDB;--bad:#A3261A;--bad-soft:#FCE9E6;--bar-model:#8EA7EE;--bar-mine:#EBA27F}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1115;--card:#1A1D24;--line:#2B2F3A;--ink:#F1F2F4;--muted:#A3A9B6;--blue:#7C9DF7;--on-blue:#0F1115;--blue-soft:#1C2540;--blue-ink:#B4C6FF;--rec:#F26B34;--rec-soft:#3B2317;--chip:#262A33;--dark:#232733;--dark-ink:#fff;--dark-muted:#B9C0CE;--bad:#FF8A7A;--bad-soft:#3A1E1B;--bar-model:#5F7FD9;--bar-mine:#C7744C}}
+/* Plan: your voice against the lesson's. Bleu is always the lesson, rose is always you; the mirrored waveform is the one bold element. IPA glyphs name the sounds. */
+:root{--paper:#F4F5FA;--sheet:#FFFFFF;--ink:#161A33;--soft:#565B75;--rule:#E0E3EE;--bleu:#2F43CF;--bleu-wash:#E9ECFF;--bleu-ink:#1D2C9E;--rose:#D52F66;--rose-wash:#FDE7EF;--miss:#B8322A;--miss-wash:#FBE6E3;--on-bleu:#fff;--bar-off:#C9CDE0}
+@media (prefers-color-scheme:dark){:root{--paper:#0E1022;--sheet:#181B33;--ink:#EEF0FA;--soft:#A6ABC6;--rule:#2B2F4E;--bleu:#8E9CFF;--bleu-wash:#22285A;--bleu-ink:#C3CBFF;--rose:#FF7DA8;--rose-wash:#3E1A2C;--miss:#FF8E80;--miss-wash:#3B1D1C;--on-bleu:#0E1022;--bar-off:#3A3F63}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;height:100dvh;max-width:540px;margin:0 auto;overscroll-behavior:none}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 #app{flex:1;min-height:0;display:flex;flex-direction:column}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column}
-.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 20px) 20px 24px;display:flex;flex-direction:column;gap:20px}
-.sub{font-size:13px;color:var(--muted);font-weight:500}
-h1{font-size:30px;letter-spacing:-.02em}
-h2{font-size:17px}
-.muted{color:var(--muted)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.hero{background:var(--dark);color:var(--dark-ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
-.hero .lab{font-size:13px;font-weight:600;color:var(--dark-muted);text-transform:uppercase;letter-spacing:.06em}
-.nums{display:flex;gap:28px}
-.nums b{display:block;font-size:34px;line-height:1.1}
-.nums span{font-size:13px;color:var(--dark-muted)}
-.hero .small{font-size:13px;color:var(--dark-muted);line-height:1.4}
-.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
-.btn.white{background:#fff;color:#14171F;border:none;font-size:16px;min-height:52px}
-.btn.blue{background:var(--blue);color:var(--on-blue);border:none;font-size:16px;min-height:54px}
-.btn.dark{background:var(--ink);color:var(--bg);border:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 22px) 20px 28px;display:flex;flex-direction:column;gap:22px}
+.sub{font-size:14px;color:var(--soft);font-weight:500}
+h1{font-size:40px;line-height:1.02;font-weight:750;letter-spacing:-.025em}
+h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--soft)}
+.note{font-size:15px;line-height:1.5;color:var(--soft)}
+.box{background:var(--sheet);border-radius:18px}
+.first{background:var(--bleu);color:var(--on-bleu);border-radius:28px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.first .k{font-size:14px;font-weight:600;opacity:.82}
+.first .lead{font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.first .meta{font-size:15px;opacity:.85;line-height:1.4}
+.first .btn{background:var(--on-bleu);color:var(--bleu);border:none;min-height:56px;font-size:17px;margin-top:4px}
+.rest{background:var(--sheet);border-radius:28px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.rest .lead{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.btn{min-height:52px;border-radius:999px;border:1.5px solid var(--rule);background:var(--sheet);padding:0 20px;font-weight:650;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.white{background:var(--sheet);color:var(--ink);border:none}
+.btn.blue{background:var(--bleu);color:var(--on-bleu);border:none;min-height:56px;font-size:17px}
+.btn.dark{background:var(--ink);color:var(--paper);border:none}
 .btn:disabled{opacity:.4}
-.btn.playing{outline:2px solid var(--blue);outline-offset:1px}
-.link{background:none;border:none;color:var(--blue);font-weight:600;font-size:14px;padding:10px 6px;min-height:44px}
-.list{display:flex;flex-direction:column}
-.item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:none;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;min-height:64px}
-.item:last-child{border-bottom:none}
+.btn.playing{box-shadow:0 0 0 3px var(--bleu)}
+.link{background:none;border:none;color:var(--bleu);font-weight:650;font-size:15px;padding:10px 4px;min-height:44px}
+.list{display:flex;flex-direction:column;padding:4px 0}
+.item{display:flex;align-items:center;gap:14px;padding:12px 16px;border:none;background:none;width:100%;text-align:left;min-height:66px;position:relative}
+.item+.item::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--rule)}
 .item .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.item .t b{font-size:15px}
-.item .t span{font-size:13px;color:var(--muted)}
-.badge{flex:none;min-width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;padding:0 8px}
-.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:10px;background:var(--chip);white-space:nowrap}
-.pill.bad{background:var(--bad-soft);color:var(--bad)}
-.pill.fr{background:var(--blue-soft);color:var(--blue-ink)}
-.rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.empty{padding:22px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5}
-.empty ol{margin:0;padding-left:20px;color:var(--muted)}
-#tabs{flex:none;display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.item .t b{font-size:16px;font-weight:650;line-height:1.25}
+.item .t span{font-size:14px;color:var(--soft)}
+.glyph{flex:none;width:52px;height:52px;border-radius:16px;background:var(--bleu-wash);color:var(--bleu-ink);display:flex;align-items:center;justify-content:center;font:500 23px/1 -apple-system,"Segoe UI","Noto Sans",sans-serif}
+.badge{flex:none;min-width:44px;height:44px;border-radius:14px;background:var(--bleu-wash);color:var(--bleu-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;padding:0 8px}
+.pill{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--sheet);color:var(--soft);white-space:nowrap}
+.pill.bad{background:var(--miss-wash);color:var(--miss)}
+.pill.fr{background:var(--bleu-wash);color:var(--bleu-ink)}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:-12px}
+.empty{padding:22px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5}
+.empty b{font-size:19px}
+#tabs{flex:none;display:flex;background:var(--sheet);padding:4px 6px env(safe-area-inset-bottom);border-top:1px solid var(--rule)}
 #tabs[hidden]{display:none}
-#tabs button{flex:1;border:none;background:none;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
-#tabs button.on{color:var(--blue)}
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:86%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#tabs button{flex:1;border:none;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--soft);border-radius:14px}
+#tabs button.on{color:var(--bleu)}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;font-weight:550;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.show{opacity:1}
-/* card */
-.sbar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px}
-.icon{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
-.prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--blue);border-radius:3px}
-.count{font-size:13px;font-weight:600;color:var(--muted)}
-.cscroll{padding:6px 16px 16px;gap:12px}
-.pcard{padding:18px;display:flex;flex-direction:column;gap:9px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.cat{font-size:13px;font-weight:600;color:var(--muted)}
-.prompt{font-size:25px;font-weight:700;line-height:1.22;letter-spacing:-.01em}
-.examples{font-size:18px;font-weight:500;line-height:1.35}
-.focus{color:var(--blue)}
-.resp{font-size:16px;font-weight:500;line-height:1.4}
-.resp b{color:var(--blue)}
-.ipa,.hint{font-size:14px;color:var(--muted);line-height:1.4}
-.cue{background:var(--blue-soft);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
-.cue h3{font-size:13px;color:var(--blue-ink)}
-.cue p{font-size:14px;line-height:1.5}
+.sbar{flex:none;display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px}
+.icon{width:44px;height:44px;border-radius:22px;border:none;background:var(--sheet);display:flex;align-items:center;justify-content:center;flex:none;font-size:20px}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--bleu);border-radius:3px;transition:width .3s}
+.count{font-size:14px;font-weight:650;color:var(--soft);font-variant-numeric:tabular-nums}
+.cscroll{padding:8px 18px 18px;gap:16px}
+.pcard{padding:4px 2px 2px;display:flex;flex-direction:column;gap:10px;background:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.cat{font-size:15px;font-weight:600;color:var(--soft)}
+.prompt{font-size:32px;font-weight:720;line-height:1.12;letter-spacing:-.02em}
+.examples{font-size:21px;font-weight:550;line-height:1.35}
+.focus{color:var(--bleu)}
+.resp{font-size:18px;font-weight:550;line-height:1.4;padding-top:2px}
+.resp b{color:var(--bleu)}
+.ipa{font:400 15px/1.45 -apple-system,"Segoe UI","Noto Sans",sans-serif;color:var(--soft)}
+.hint{font-size:15px;color:var(--soft);line-height:1.45}
+.cue{background:var(--sheet);border-radius:20px;padding:16px 18px 8px;display:flex;flex-direction:column;gap:6px}
+.cue h3{font-size:15px;font-weight:700;color:var(--bleu-ink)}
+.cue p{font-size:15px;line-height:1.55}
 .cue .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cue .link{align-self:flex-start;padding:4px 0;min-height:36px;color:var(--blue-ink)}
-.panel{flex:none;border-top:1px solid var(--line);background:var(--card);padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:10px}
-.src{font-size:12px;color:var(--muted);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cue .link{align-self:flex-start;padding:6px 0;min-height:40px}
+.panel{flex:none;background:var(--sheet);border-radius:28px 28px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:12px}
+.src{font-size:13px;color:var(--soft);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .row{display:flex;gap:10px}
-.row>.btn{flex:1;min-width:0;padding:0 8px}
-.recrow{display:flex;align-items:center;gap:16px;padding:4px 4px 0}
-.recbtn{flex:none;width:72px;height:72px;border-radius:36px;border:none;background:var(--rec);box-shadow:0 0 0 7px var(--rec-soft);display:flex;align-items:center;justify-content:center;margin:7px}
+.row>.btn{flex:1;min-width:0;padding:0 10px}
+.recrow{display:flex;align-items:center;gap:18px;padding:2px 4px}
+.recbtn{flex:none;width:76px;height:76px;border-radius:38px;border:none;background:var(--rose);box-shadow:0 0 0 8px var(--rose-wash);display:flex;align-items:center;justify-content:center;margin:8px}
 .recbtn.on{animation:pulse 1.1s ease-in-out infinite}
 .recbtn.on svg{display:none}
-.recbtn.on::after{content:"";width:24px;height:24px;border-radius:6px;background:#fff}
-@keyframes pulse{50%{box-shadow:0 0 0 13px var(--rec-soft)}}
-.recrow .hl{font-size:14px;color:var(--muted);line-height:1.4}
-.recrow .hl b{color:var(--ink);font-size:16px;display:block}
-.waves{display:flex;flex-direction:column;gap:6px}
-.wave{display:flex;align-items:center;gap:10px}
-.wave .wl{flex:none;width:52px;font-size:12px;font-weight:600;color:var(--muted)}
-.bars{flex:1;height:30px;display:flex;align-items:center;gap:2px}
-.bars i{flex:1;border-radius:2px;min-height:3px;background:var(--bar-model)}
-.bars.mine i{background:var(--bar-mine)}
-.bars.none{font-size:12px;color:var(--muted)}
-.label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.recbtn.on::after{content:"";width:24px;height:24px;border-radius:7px;background:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 15px var(--rose-wash)}}
+.recrow .hl{font-size:15px;color:var(--soft);line-height:1.4}
+.recrow .hl b{color:var(--ink);font-size:19px;display:block;font-weight:700}
+.waves{display:flex;flex-direction:column;gap:8px}
+.legend{display:flex;gap:16px;font-size:13px;font-weight:650;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--bleu)}
+.legend .y i{background:var(--rose)}
+.mirror{height:76px;display:flex;align-items:stretch;gap:2px;position:relative}
+.mirror::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule)}
+.mirror span{flex:1;display:flex;flex-direction:column}
+.mirror span>b,.mirror span>u{flex:1;display:flex}
+.mirror span>b{align-items:flex-end}
+.mirror span>u{align-items:flex-start}
+.mirror i{width:100%;border-radius:2px;min-height:2px}
+.mirror b i{background:var(--bleu)}
+.mirror u i{background:var(--rose)}
+.mirror .off i{background:var(--bar-off)}
+.label{font-size:15px;font-weight:650;color:var(--ink)}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.grades button{min-height:58px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:15px}
-.grades button small{font-size:11px;font-weight:500;color:var(--muted)}
-.grades .again{border-color:var(--bad);color:var(--bad)}
-.grades .good{background:var(--blue);color:var(--on-blue);border:none}
-.grades .good small{color:var(--on-blue);opacity:.8}
-.meter{display:flex;align-items:center;gap:12px;font-size:14px}
-.meter .mt{width:118px;font-weight:600;flex:none}
-.meter .mb{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.meter .mb i{display:block;height:100%;background:var(--blue)}
-.meter .mv{width:74px;text-align:right;font-size:13px;color:var(--muted);flex:none}
+.grades button{min-height:60px;border-radius:18px;border:1.5px solid var(--rule);background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:650;font-size:16px}
+.grades button small{font-size:12px;font-weight:500;color:var(--soft)}
+.grades .again{border-color:var(--miss);color:var(--miss)}
+.grades .good{background:var(--bleu);color:var(--on-bleu);border-color:var(--bleu)}
+.grades .good small{color:var(--on-bleu);opacity:.85}
+.meter{display:flex;align-items:center;gap:12px;font-size:15px}
+.meter .mt{width:124px;font-weight:650;flex:none}
+.meter .mb{flex:1;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.meter .mb i{display:block;height:100%;background:var(--bleu)}
+.meter .mv{width:84px;text-align:right;font-size:14px;color:var(--soft);flex:none}
 .hardrow{flex-wrap:wrap;gap:10px}
 .hardrow .t{flex-basis:100%}
-.hardrow .btn{min-height:44px;font-size:14px;padding:0 14px}
-.devcode{font:600 18px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center;color:var(--ink);-webkit-user-select:all;user-select:all}
-.pad{padding:16px;display:flex;flex-direction:column;gap:14px}
+.hardrow .btn{min-height:44px;font-size:15px;padding:0 16px}
+.hardrow .btn.y{color:var(--rose);border-color:var(--rose-wash);background:var(--rose-wash)}
+.hardrow .btn.m{color:var(--bleu-ink);border-color:var(--bleu-wash);background:var(--bleu-wash)}
+.pad{padding:18px;display:flex;flex-direction:column;gap:14px}
 .step{display:flex;align-items:center;gap:12px}
-.step .v{min-width:28px;text-align:center;font-weight:700;font-size:17px}
-.check{width:52px;height:52px;border-radius:26px;background:var(--ink);display:flex;align-items:center;justify-content:center}
-.back{display:flex;align-items:center;gap:12px}
+.step .icon{background:var(--paper)}
+.step .v{min-width:28px;text-align:center;font-weight:750;font-size:20px}
+.check{width:56px;height:56px;border-radius:28px;background:var(--bleu);display:flex;align-items:center;justify-content:center}
+.back{display:flex;align-items:center;gap:14px}
+.devcode{font:600 17px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;background:var(--paper);border-radius:14px;padding:12px 14px;text-align:center;color:var(--ink);-webkit-user-select:all;user-select:all}
 </style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -461,7 +481,7 @@ async function exportBackup() {
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.2', DEVICE = null;
+var APP_V = '1.3', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -558,7 +578,7 @@ function codeBlock() {
   return '<p class="devcode" id="devcode">' + rows.join('<br>') + '</p>';
 }
 function deviceBox() {
-  return '<div class="box empty"><b>This device isn’t connected yet</b><p>Claude connects each device for you. Show Claude this device code, or send it in a chat. It identifies this device and isn’t a secret.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
+  return '<div class="box empty"><b>This device isn’t connected yet</b><p>Show Claude this screen and it will connect the device for you. The code isn’t a secret.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
 }
 
 // ---------- views ----------
@@ -592,34 +612,41 @@ function tagStats() {
   });
   return Array.from(m.values()).sort(function (a, b) { return b.again - a.again || b.seen - a.seen || b.n - a.n || a.tag.localeCompare(b.tag); });
 }
+var GLYPH = { 'nasals': 'ɑ̃', 'voiced-r': 'ʁ', 'voiceless-r': 'χ', 'silent-letters': '∅', 'liaison': 'z‿', 'linking': '‿', 'u-ou-ui': 'y', 'e-contrasts': 'e ɛ', 'oral-nasal-contrast': 'ɔ̃', 'clusters': 'bʁ', 'forbidden-liaison': '|', 'zh-sh-dj': 'ʒ', 'ille-exception': 'ij', 'silent-e': 'ə', 'oral-a': 'a', 'mute-h': 'h', 'closed-e': 'e', 'hard-g': 'ɡ', 'eu-contrasts': 'ø', 'au-o': 'o', 'ien': 'jɛ̃', 'careful-consonants': 'k#', 'gn': 'ɲ', 'fait-t': 't', 'rhythm': '◡◡', 'o-contrasts': 'ɔ', 'intonation': '↗' };
+function glyph(t) { return GLYPH[t] || tagLabel(t).charAt(0); }
 function tagRow(o) {
-  return '<button class="item" data-act="open-tag" data-tag="' + esc(o.tag) + '"><span class="badge">' + o.n + '</span><span class="t"><b>' + esc(tagLabel(o.tag)) + '</b><span>' + o.seen + ' of ' + o.n + ' practiced' + (o.again ? ' · missed ' + o.again + (o.again === 1 ? ' time' : ' times') : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
+  return '<button class="item" data-act="open-tag" data-tag="' + esc(o.tag) + '"><span class="glyph" aria-hidden="true">' + esc(glyph(o.tag)) + '</span><span class="t"><b>' + esc(tagLabel(o.tag)) + '</b><span>' + o.seen + ' of ' + o.n + ' practiced' + (o.again ? ', missed ' + o.again + (o.again === 1 ? ' time' : ' times') : '') + '</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>';
 }
 function vHome() {
-  var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-  var head = '<div><p class="sub">' + esc(today) + '</p><h1>Pronunciation</h1></div>';
+  var now = new Date(), today = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  var hello = now.getHours() < 5 || now.getHours() >= 18 ? 'Bonsoir.' : 'Bonjour.';
+  var head = '<div style="display:flex;flex-direction:column;gap:6px;padding-top:6px"><p class="sub">' + esc(today) + '</p><h1 lang="fr">' + hello + '</h1></div>';
   if (!CARDS.size) {
     var body = syncState === 'waiting' || (syncState === 'idle' && !SYNC.connected) ? deviceBox()
-      : syncState === 'error' ? '<div class="box empty"><b>Couldn’t reach your lessons</b><p>Check your connection, then try again.</p><button class="btn blue" data-act="sync-now">Try again</button></div>'
+      : syncState === 'error' ? '<div class="box empty"><b>Your lessons didn’t load</b><p>The app needs a connection the first time. Check it, then try again.</p><button class="btn blue" data-act="sync-now">Try again</button></div>'
       : '<div class="box empty"><b>Getting your lessons…</b><p>This takes a few seconds the first time.</p></div>';
     return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
   }
   var q = buildQueue(), n = q.reviews.length + q.fresh.length, mins = Math.max(1, Math.round(n * 40 / 60));
   var hero;
   if (n) {
-    hero = '<div class="hero"><span class="lab">Today’s session</span><div class="nums"><div><b>' + q.fresh.length + '</b><span>new</span></div><div><b>' + q.reviews.length + '</b><span>to review</span></div><div><b>~' + mins + '</b><span>' + (mins === 1 ? 'minute' : 'minutes') + '</span></div></div><button class="btn white" data-act="start">' + ic('mic', 18, '#14171F') + 'Start speaking</button><p class="small">Listen, record yourself, compare, then grade it. Your grade sets when the phrase comes back.</p></div>';
+    var fc = (q.reviews[0] || q.fresh[0]), line = fc.kind === 'rule' ? (plain(fc.examples) || cardTitle(fc)) : plain(fc.prompt);
+    var parts = [];
+    if (q.reviews.length) parts.push(q.reviews.length + (q.reviews.length === 1 ? ' review' : ' reviews'));
+    if (q.fresh.length) parts.push(q.fresh.length + ' new');
+    hero = '<section class="first"><p class="k">Today starts with</p><p class="lead" lang="fr">« ' + esc(line) + ' »</p><p class="meta">' + (n === 1 ? 'One phrase today' : n + ' phrases in all, ' + parts.join(' and ')) + '. About ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p><button class="btn" data-act="start">' + ic('mic', 19) + 'Start speaking</button></section>';
   } else {
     var did = LOG.grades.length;
-    hero = '<div class="hero"><span class="lab">Today’s session</span><div class="nums"><div><b>' + (did ? 'Done' : '0') + '</b><span>' + (did ? 'for today' : 'due today') + '</span></div></div>' + (q.freshLeft ? '<button class="btn white" data-act="more-new">Add 5 more new phrases</button>' : '') + '<p class="small">' + (q.freshLeft ? q.freshLeft + ' phrases are still waiting in your lessons.' : 'You have seen every phrase in your lessons. Reviews will come back on their own.') + '</p></div>';
+    hero = '<section class="rest"><p class="lead">' + (did ? 'Done for today.' : 'Nothing due today.') + '</p><p class="note">' + (q.freshLeft ? q.freshLeft + ' new phrases are waiting. Add a few if you want more practice.' : 'You’ve seen every phrase in your lessons. Reviews come back on their own.') + '</p>' + (q.freshLeft ? '<button class="btn blue" data-act="more-new">Add 5 new phrases</button>' : '') + '</section>';
   }
   var top = tagStats().filter(function (o) { return o.seen; }).slice(0, 3);
   if (!top.length) top = tagStats().slice(0, 3);
-  var sounds = '<div class="rowhead"><h2>Sounds you’re working on</h2><button class="link" data-act="tab" data-go="sounds">All sounds</button></div><div class="box list">' + top.map(tagRow).join('') + '</div>';
+  var sounds = '<div class="rowhead"><h2>Your sounds</h2><button class="link" data-act="tab" data-go="sounds">See all</button></div><div class="box list">' + top.map(tagRow).join('') + '</div>';
   return '<div class="screen"><main class="scroll">' + head + hero + sounds + '</main></div>';
 }
 function vSounds() {
   var rows = tagStats();
-  return '<div class="screen"><main class="scroll"><div><p class="sub">Drill one sound at a time</p><h1>Sounds</h1></div>' + (rows.length ? '<div class="box list">' + rows.map(tagRow).join('') + '</div>' : '<div class="box empty"><p>Sounds appear here once your lessons have loaded.</p></div>') + '</main></div>';
+  return '<div class="screen"><main class="scroll"><div style="display:flex;flex-direction:column;gap:8px"><h1>Sounds</h1><p class="note">Practice one sound at a time. This doesn’t change your daily schedule.</p></div>' + (rows.length ? '<div class="box list">' + rows.map(tagRow).join('') + '</div>' : '<div class="box empty"><p>Sounds appear here once your lessons have loaded.</p></div>') + '</main></div>';
 }
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
@@ -629,25 +656,25 @@ function vTag() {
   var list = cardsForTag(view.tag);
   var rows = list.map(function (c) {
     var s = ST.get(c.id);
-    return '<button class="item" data-act="drill-card" data-id="' + esc(c.id) + '"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + (c.audio ? ' · lesson recording' : ' · phone voice') + (s && s.again ? ' · missed ' + s.again : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
+    return '<button class="item" data-act="drill-card" data-id="' + esc(c.id) + '"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + (c.audio ? ', from the lesson recording' : ', phone voice') + (s && s.again ? ', missed ' + s.again : '') + '</span></span>' + ic('chev', 18, 'var(--muted)') + '</button>';
   }).join('');
-  return '<div class="screen"><main class="scroll"><div class="back"><button class="icon" data-act="tab" data-go="sounds" aria-label="Back to sounds">' + ic('back') + '</button><div><p class="sub">' + list.length + ' phrases</p><h1 style="font-size:24px">' + esc(tagLabel(view.tag)) + '</h1></div></div><button class="btn blue" data-act="drill-tag">Drill this sound</button><p class="muted" style="font-size:14px;line-height:1.45">A drill is free practice. It doesn’t change when a phrase comes back in your daily session.</p><div class="box list">' + rows + '</div></main></div>';
+  return '<div class="screen"><main class="scroll"><div class="back"><button class="icon" data-act="tab" data-go="sounds" aria-label="Back to sounds">' + ic('back') + '</button><span class="glyph" aria-hidden="true">' + esc(glyph(view.tag)) + '</span><div><h1 style="font-size:28px">' + esc(tagLabel(view.tag)) + '</h1><p class="sub">' + list.length + ' phrases</p></div></div><button class="btn blue" data-act="drill-tag">Practice this sound</button><div class="box list">' + rows + '</div></main></div>';
 }
 function vHard() {
   var list = Array.from(ST.values()).filter(function (s) { return CARDS.has(s.id) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
   var body = list.length ? '<div class="box list">' + list.map(function (s) {
     var c = CARDS.get(s.id);
-    return '<div class="item hardrow"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Graded hard') + (s.lastDate ? ' · last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the model">' + ic('play', 14) + 'Model</button><button class="btn" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
-  }).join('') + '</div>' : '<div class="box empty"><p>Phrases you grade “Again” or “Hard” collect here, with your latest recording of each, so you can play them for your teacher.</p></div>';
-  return '<div class="screen"><main class="scroll"><div><p class="sub">The phrases that give you the most trouble</p><h1>For my lesson</h1></div>' + body + '</main></div>';
+    return '<div class="item hardrow"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Graded hard') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
+  }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases you grade Again or Hard land here with your latest recording, so you can play them for your teacher.</p></div>';
+  return '<div class="screen"><main class="scroll"><div style="display:flex;flex-direction:column;gap:8px"><h1>For my lesson</h1><p class="note">The phrases giving you the most trouble. Play them for your teacher.</p></div>' + body + '</main></div>';
 }
 function vMore() {
-  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="t"><b>' + esc(p.title) + '</b><span>' + p.count + ' phrases · ' + p.audio + ' with a lesson recording · added ' + esc(niceDate(p.date)) + '</span></span></div>'; }).join('') + '</div>' : '';
+  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="glyph" aria-hidden="true">' + ic('mic', 22) + '</span><span class="t"><b lang="fr">' + esc(p.title) + '</b><span>' + p.count + ' phrases, ' + p.audio + ' from the recording. Added ' + esc(niceDate(p.date)) + '.</span></span></div>'; }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
-  var top = SYNC.connected ? packs + '<div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">New lessons arrive on their own each time you open the app.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
-  return '<div class="screen"><main class="scroll"><div><p class="sub">Your lessons, settings and backup</p><h1>Lessons</h1></div>' + top +
-    '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="muted" style="font-size:13px">Reviews are added on top</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
-    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. </p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">This code identifies the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version 1.2</p></main></div>';
+  var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear here by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
+  return '<div class="screen"><main class="scroll"><h1>Lessons</h1>' + top +
+    '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="note" style="font-size:14px">Reviews come on top of these</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
+    '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version 1.3</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -659,48 +686,52 @@ function vDone() {
   ids.forEach(function (id) { CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var tl = Array.from(tags.values()).sort(function (a, b) { return b.n - a.n || (a.ok / a.n) - (b.ok / b.n); }).slice(0, 4);
   var worst = tl.slice().sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
-  var h = '<div style="display:flex;flex-direction:column;gap:12px;padding-top:20px"><span class="check">' + ic('check', 26, 'var(--bg)') + '</span><h1>Done for today</h1><p class="muted">' + ids.length + (ids.length === 1 ? ' phrase' : ' phrases') + ' in about ' + mins + (mins === 1 ? ' minute' : ' minutes') + '</p></div>';
+  var h = '<div style="display:flex;flex-direction:column;gap:12px;padding-top:20px"><span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span><h1 lang="fr">C’est fait.</h1><p class="note">' + ids.length + (ids.length === 1 ? ' phrase' : ' phrases') + ' in about ' + mins + (mins === 1 ? ' minute' : ' minutes') + '</p></div>';
   if (back.length) h += '<h2>Coming back soon</h2><div class="box list">' + back.map(function (id) { var c = CARDS.get(id), s = ST.get(id); return '<div class="item"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s && s.due ? 'Back ' + (s.due <= dayStr() ? 'today' : 'on ' + esc(niceDate(s.due))) : '') + '</span></span><span class="pill ' + (missed.has(id) ? 'bad' : '') + '">' + (missed.has(id) ? 'Missed' : 'Hard') + '</span></div>'; }).join('') + '</div>';
   if (tl.length) h += '<h2>How each sound went</h2><div class="box pad">' + tl.map(function (o) { return '<div class="meter"><span class="mt">' + esc(tagLabel(o.tag)) + '</span><span class="mb"><i style="width:' + Math.round(100 * o.ok / o.n) + '%"></i></span><span class="mv">' + o.ok + ' of ' + o.n + ' good</span></div>'; }).join('') + '</div>';
-  h += '<div style="flex:1"></div>' + (worst ? '<button class="btn" data-act="open-tag" data-tag="' + esc(worst.tag) + '">Drill ' + esc(tagLabel(worst.tag)) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Finish</button>';
+  h += '<div style="flex:1"></div>' + (worst ? '<button class="btn" data-act="open-tag" data-tag="' + esc(worst.tag) + '">Practice ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
 function vCard() {
   var c = cv.card, s = ST.get(c.id), pos = session.pos + 1, total = session.ids.length;
-  var chips = '<span class="pill fr">' + (c.lang === 'fr' ? 'French' : esc(c.lang.toUpperCase())) + '</span><span class="pill">' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + '</span>' + (session.mode === 'daily' ? '<span class="pill">' + (!s ? 'New' : s.last === 'again' ? 'Again' : s.ivl ? 'Review' : 'Learning') + '</span>' : '<span class="pill">Drill</span>');
+  var chips = '<span class="pill fr">' + (c.lang === 'fr' ? 'French' : esc(c.lang.toUpperCase())) + '</span><span class="pill">' + (c.kind === 'rule' ? 'Sound rule' : 'Phrase') + '</span>' + (session.mode === 'daily' ? '<span class="pill' + (s && s.last === 'again' ? ' bad' : '') + '">' + (!s ? 'New' : s.last === 'again' ? 'Again' : s.ivl ? 'Review' : 'Learning') + '</span>' : '<span class="pill">Practice</span>');
   var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Close the session">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span></header><main class="scroll cscroll"><section class="box pcard"><div class="chips">' + chips + '</div>' +
     (c.category ? '<p class="cat">' + esc(c.category) + '</p>' : '') + '<p class="prompt" lang="fr">' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') + (c.ipa ? '<p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '') + '</section>';
   if (c.cue || c.note || c.contrast) {
-    h += '<section class="cue"><h3>Mouth cue</h3>' + (c.cue ? '<p id="cuebody" class="' + (cv.open ? '' : 'clamp') + '">' + c.cue + '</p>' : '') + (cv.open ? (c.contrast ? '<h3>Contrast</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From the lesson notes</h3><p>' + c.note + '</p>' : '') : '') + '<button class="link" data-act="cue">' + (cv.open ? 'Show less' : 'Show more') + '</button></section>';
+    h += '<section class="cue"><h3>How to say it</h3>' + (c.cue ? '<p id="cuebody" class="' + (cv.open ? '' : 'clamp') + '">' + c.cue + '</p>' : '') + (cv.open ? (c.contrast ? '<h3>Contrast</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '') : '') + '<button class="link" data-act="cue">' + (cv.open ? 'Show less' : 'Show more') + '</button></section>';
   }
   return h + '</main><footer class="panel" id="panel"></footer></div>';
 }
-function barsHtml(p, cls, emptyText) {
-  if (!p) return '<div class="bars none">' + esc(emptyText) + '</div>';
-  return '<div class="bars ' + cls + '">' + p.map(function (v) { return '<i style="height:' + Math.max(3, Math.round(v * 30)) + 'px"></i>'; }).join('') + '</div>';
+function mirrorHtml(top, bottom) {
+  var n = 44, out = '';
+  for (var i = 0; i < n; i++) {
+    var t = top ? top[Math.floor(i * top.length / n)] : 0, b = bottom ? bottom[Math.floor(i * bottom.length / n)] : 0;
+    out += '<span><b' + (top ? '' : ' class="off"') + '><i style="height:' + Math.max(2, Math.round(t * 36)) + 'px"></i></b><u' + (bottom ? '' : ' class="off"') + '><i style="height:' + Math.max(2, Math.round(b * 36)) + 'px"></i></u></span>';
+  }
+  return '<div class="mirror" role="img" aria-label="Your recording drawn below the lesson’s">' + out + '</div>';
 }
 function drawBars() {
   var w = $('#waves'); if (!w || !cv) return;
   var hasA = !!cv.card.audio;
-  w.innerHTML = '<div class="wave"><span class="wl">' + (hasA ? 'Lesson' : 'Voice') + '</span>' + barsHtml(cv.peaksModel, 'model', hasA ? 'Reading the recording…' : 'The phone’s voice has no picture') + '</div><div class="wave"><span class="wl">You</span>' + barsHtml(cv.peaksMine, 'mine', 'Reading your recording…') + '</div>';
+  w.innerHTML = '<div class="legend"><span><i></i>' + (hasA ? 'Lesson' : 'Phone voice, no picture') + '</span><span class="y"><i></i>You</span></div>' + mirrorHtml(cv.peaksModel, cv.peaksMine);
 }
 function gradeRow() {
   var s = ST.get(cv.card.id);
-  return '<p class="label">How close was it?</p><div class="grades">' + [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + ivlLabel(nextIvl(s, g[0])) + '</small></button>'; }).join('') + '</div>';
+  return '<p class="label">How close were you?</p><div class="grades">' + [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + ivlLabel(nextIvl(s, g[0])) + '</small></button>'; }).join('') + '</div>';
 }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
   var c = cv.card, hasA = !!c.audio, daily = session.mode === 'daily', h = '';
-  var src = hasA ? 'Lesson recording' + (c.kind === 'rule' && c.heard ? ': ' + c.heard : '') : 'No lesson recording for this one, so you’ll hear the phone’s French voice.';
+  var src = hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From the lesson recording') : 'No lesson recording for this one. You’ll hear the phone’s French voice.';
   if (cv.phase === 'recorded') {
-    h = '<div class="waves" id="waves"></div><div class="row"><button class="btn dark" data-act="both" data-play="both">Both</button><button class="btn" data-act="listen" data-play="listen">' + (hasA ? 'Lesson' : 'Voice') + '</button><button class="btn" data-act="mine" data-play="mine">Mine</button><button class="btn" data-act="redo" aria-label="Record again">' + ic('redo', 16) + '</button></div>' +
+    h = '<div class="waves" id="waves"></div><div class="row"><button class="btn dark" data-act="both" data-play="both">' + ic('play', 14) + 'Both</button><button class="btn" data-act="listen" data-play="listen">' + (hasA ? 'Lesson' : 'Voice') + '</button><button class="btn" data-act="mine" data-play="mine">Mine</button><button class="btn" data-act="redo" aria-label="Record again">' + ic('redo', 16) + '</button></div>' +
       (cv.first ? '<button class="link" data-act="firstthen" data-play="firstthen" style="align-self:flex-start">Hear your first try (' + esc(niceDate(cv.first.date)) + '), then today’s</button>' : '') +
       (daily ? gradeRow() : '<button class="btn blue" data-act="next">Next</button>');
   } else {
     var on = cv.phase === 'recording';
     h = '<p class="src">' + esc(src) + '</p><div class="row"><button class="btn" data-act="listen" data-play="listen"' + (on ? ' disabled' : '') + '>' + ic('play', 15) + 'Listen</button><button class="btn" data-act="slow" data-play="slow"' + (on ? ' disabled' : '') + '>' + ic('play', 15) + 'Slow</button></div>' +
-      '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Recording <span id="rectime">0:00</span></b>Tap to stop' : '<b>Say it</b>Tap to record, tap again to stop') + '</span></div>' +
-      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link" data-act="' + (daily ? 'nograde' : 'next') + '" style="align-self:center">' + (daily ? 'Grade without recording' : 'Skip this one') + '</button>'));
+      '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Listening… <span id="rectime">0:00</span></b>Tap to stop' : '<b>Your turn</b>Tap, say it, tap again') + '</span></div>' +
+      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link" data-act="' + (daily ? 'nograde' : 'next') + '" style="align-self:center">' + (daily ? 'Grade without recording' : 'Skip') + '</button>'));
   }
   el.innerHTML = h;
   if (cv.phase === 'recorded') drawBars();
