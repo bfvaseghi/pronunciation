@@ -16,11 +16,11 @@
 <title>Pronunciation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <style>
 /* Plan: your voice against the lesson's. Bleu is always the lesson, rose is always you; the mirrored waveform is the one bold element. IPA glyphs name the sounds. */
-:root{--paper:#F4F5FA;--sheet:#FFFFFF;--ink:#161A33;--soft:#565B75;--rule:#E0E3EE;--bleu:#2F43CF;--bleu-wash:#E9ECFF;--bleu-ink:#1D2C9E;--rose:#D52F66;--rose-wash:#FDE7EF;--miss:#B8322A;--miss-wash:#FBE6E3;--on-bleu:#fff;--bar-off:#C9CDE0}
-@media (prefers-color-scheme:dark){:root{--paper:#0E1022;--sheet:#181B33;--ink:#EEF0FA;--soft:#A6ABC6;--rule:#2B2F4E;--bleu:#8E9CFF;--bleu-wash:#22285A;--bleu-ink:#C3CBFF;--rose:#FF7DA8;--rose-wash:#3E1A2C;--miss:#FF8E80;--miss-wash:#3B1D1C;--on-bleu:#0E1022;--bar-off:#3A3F63}}
+:root{--paper:#F4F5FA;--sheet:#FFFFFF;--ink:#161A33;--soft:#565B75;--rule:#E0E3EE;--bleu:#2F43CF;--bleu-wash:#E9ECFF;--bleu-ink:#1D2C9E;--rose:#D52F66;--rose-wash:#FDE7EF;--miss:#B8322A;--miss-wash:#FBE6E3;--on-bleu:#fff;--bar-off:#C9CDE0;--skin:#CBD2FF;--night:#151936;--night-ink:#F3F4FC;--wave-a:#8E9CFF;--wave-b:#FF7DA8;--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0E1022;--sheet:#181B33;--ink:#EEF0FA;--soft:#A6ABC6;--rule:#2B2F4E;--bleu:#8E9CFF;--bleu-wash:#22285A;--bleu-ink:#C3CBFF;--rose:#FF7DA8;--rose-wash:#3E1A2C;--miss:#FF8E80;--miss-wash:#3B1D1C;--on-bleu:#0E1022;--bar-off:#3A3F63;--skin:#39428C;--night:#1E2356}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-text-size-adjust:100%}
@@ -161,6 +161,84 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .steps .on{color:var(--bleu-ink);border-color:var(--bleu)}
 .steps .was{border-color:var(--bleu)}
 .cat .pill{margin-right:8px}
+.plates{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px}
+.plate{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mouth{width:100%;height:auto;display:block;border-radius:16px;background:var(--paper)}
+.mhead{fill:var(--skin)}
+.mcav{fill:var(--paper)}
+.mair{fill:var(--bleu)}
+.mtooth{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}
+.mtongue{fill:var(--rose)}
+.mvel{fill:none;stroke:var(--skin);stroke-width:6.6;stroke-linecap:round}
+.mflow{fill:none;stroke:var(--bleu);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mvoice{fill:none;stroke:var(--bleu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mrub{fill:none;stroke:var(--bleu);stroke-width:1.8;stroke-linecap:round}
+.plate figcaption{display:flex;flex-direction:column;gap:5px}
+.pt{font-size:20px;font-weight:650;line-height:1.1}
+.pr{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.3;color:var(--ink)}
+.pr b{font-weight:650;color:var(--soft);margin-right:2px}
+.lips{flex:none;width:18px;height:13px;margin-top:2px}
+.lout{fill:var(--rose)}
+.lin{fill:var(--ink)}
+.pdot{flex:none;width:18px;height:13px;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.pdot::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--rose)}
+.pdot.ar::before{background:var(--bleu);height:3px;width:14px;border-radius:2px}
+.pdot.vc::before{background:none;border:2px solid var(--bleu);width:7px;height:7px}
+[lang="fr"]{font-family:var(--serif)}
+h1[lang="fr"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:1}
+.item .t b[lang="fr"]{font-size:18px;font-weight:600;letter-spacing:-.005em}
+.scroll{gap:20px}
+.first{background:var(--night);color:var(--night-ink);border-radius:30px;padding:22px 22px 22px;gap:12px}
+.first .k{font-size:14px;font-weight:600;opacity:.72}
+.first .top{display:flex;align-items:center;gap:18px;margin:2px 0 4px}
+.first .big{flex:none;font-size:88px;line-height:.84;font-weight:740;letter-spacing:-.045em;display:flex;align-items:baseline}
+.first .big small{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-left:9px;opacity:.9}
+.first .meta{font-size:15px;opacity:.78;line-height:1.45}
+.first .btn{background:var(--night-ink);color:#151936;border:none;min-height:58px;font-size:17px;font-weight:700;margin-top:8px}
+.first .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+.first .bar i{display:block;height:100%;background:var(--wave-b);border-radius:3px}
+.first.done{gap:10px}
+.first.done .check{background:var(--wave-a);width:48px;height:48px;margin-bottom:6px}
+.first .lead{font-size:30px;line-height:1.1;font-weight:720;letter-spacing:-.022em}
+.art{flex:1;min-width:0;height:66px;display:flex;align-items:stretch;gap:3px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.art span{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:2px}
+.art b,.art u{display:block;border-radius:2px;width:100%}
+.art b{align-self:end;background:var(--wave-a)}
+.art u{align-self:start;background:var(--wave-b)}
+.how{margin-top:-10px}
+.week i{width:32px;height:32px;border-radius:16px}
+.cscroll{gap:18px}
+.pcard{gap:9px}
+.cat{font-size:14px;font-weight:600;color:var(--soft);display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.prompt{font-size:38px;font-weight:560;line-height:1.06;letter-spacing:-.016em}
+.prompt.rule{font-size:27px;font-weight:720;line-height:1.14;letter-spacing:-.02em}
+.prompt .focus,.examples .focus{color:var(--bleu)}
+.examples{font-size:25px;font-weight:500;line-height:1.25;letter-spacing:-.005em}
+.resp{font-size:16px;font-weight:550;color:var(--soft);line-height:1.45}
+.resp b{color:var(--ink);font-weight:700}
+.hint{font-size:15px}
+.howto{background:var(--sheet);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.howto h3{font-size:14px;font-weight:700;color:var(--soft)}
+.plates{gap:12px}
+.plates.n1{grid-template-columns:1fr}
+.plates.n2,.plates.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plates.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.plates.n1 .plate{flex-direction:row;align-items:center;gap:16px}
+.plates.n1 .mouth{width:46%;flex:none}
+.plates.n1 figcaption{flex:1;gap:7px}
+.plates.n3 .pr{font-size:12.5px;gap:5px}
+.plates.n3 .pt{font-size:19px}
+.plates.n4{row-gap:18px}
+.pt{font-size:23px;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin-bottom:1px}
+.pr{line-height:1.28;font-weight:520}
+.cues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cues li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.32;font-weight:500}
+.cues li::before{content:"";position:absolute;left:3px;top:.48em;width:8px;height:8px;border-radius:4px;background:var(--bleu)}
+.cues b{font-weight:720}
+.cue{border-radius:22px}
+.panel{box-shadow:0 -1px 0 var(--rule)}
+#panel>*{animation:rise .2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 </style>
 
 </head>
@@ -433,7 +511,7 @@ async function importPack(p) {
   p.cards.forEach(function (r, i) {
     if (!r || !r.id || !r.tts) return;
     var id = pid + ':' + String(r.id);
-    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), audio: null };
+    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), audio: null };
     if (!card.prompt) card.prompt = esc(card.tts);
     var a = r.audio ? dataToBuf(r.audio) : null;
     if (a) { card.audio = a; withAudio++; }
@@ -493,7 +571,7 @@ async function exportBackup() {
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.4', DEVICE = null;
+var APP_V = '1.5', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -593,6 +671,82 @@ function deviceBox() {
   return '<div class="box empty"><b>This device isn’t connected yet</b><p>Show Claude this screen and it will connect the device for you. The code isn’t a secret.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
 }
 
+// ---------- mouth diagrams ----------
+// A side view of the head, facing left. j = how far the jaw drops, p = how far the lips push forward,
+// B, P, L = back, peak and blade of the tongue, up = tongue tip raised to the ridge behind the top teeth.
+var POSES = {
+  a:   { j: 16, p: 0, B: [96, 91], P: [76, 82], L: [58, 86], lips: 'wide', say: [['lp', 'Lips wide open'], ['tg', 'Tongue low and flat'], ['ar', 'Air out the mouth only']] },
+  an:  { j: 16, p: 2, B: [101, 90], P: [85, 84], L: [61, 88], rx: 104, nasal: 1, lips: 'open', say: [['lp', 'Jaw dropped, lips loose'], ['tg', 'Tongue low and pulled back'], ['ar', 'Air out the nose too']] },
+  'in': { j: 12, p: -2, B: [95, 87], P: [72, 74], L: [56, 80], nasal: 1, lips: 'spread', say: [['lp', 'Lips flat, not rounded'], ['tg', 'Tongue low, in front'], ['ar', 'Air out the nose too']] },
+  on:  { j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, nasal: 1, lips: 'tight', say: [['lp', 'Lips in a small tight circle'], ['tg', 'Tongue pulled back'], ['ar', 'Air out the nose too']] },
+  un:  { j: 11, p: 3, B: [95, 86], P: [73, 73], L: [56, 79], nasal: 1, lips: 'round', say: [['lp', 'Lips loosely rounded'], ['tg', 'Tongue low, in front'], ['ar', 'Air out the nose too']] },
+  u:   { j: 3, p: 8, lift: 2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'tight', say: [['lp', 'Lips in a tight whistle'], ['tg', 'Tongue high and forward, as for “ee”'], ['ar', 'Air out the mouth only']] },
+  ou:  { j: 4, p: 8, lift: 2, B: [98, 68], P: [84, 60.5], L: [67, 71], rx: 100, back: 1, lips: 'tight', say: [['lp', 'Lips in a tight whistle'], ['tg', 'Tongue high and pulled back'], ['ar', 'Air out the mouth only']] },
+  i:   { j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', say: [['lp', 'Lips flat, like a smile'], ['tg', 'Tongue high and forward'], ['ar', 'Air out the mouth only']] },
+  e:   { j: 6, p: -1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'spread', say: [['lp', 'Lips flat, teeth nearly closed'], ['tg', 'Tongue high, in front'], ['ar', 'Air out the mouth only']] },
+  eh:  { j: 11, p: -1, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'open', say: [['lp', 'Lips flat, jaw a little wider'], ['tg', 'Tongue lower, in front'], ['ar', 'Air out the mouth only']] },
+  le:  { j: 8, p: 5, B: [94, 82], P: [75, 70], L: [56, 77], lips: 'round', say: [['lp', 'Lips forward in a soft circle'], ['tg', 'Tongue relaxed, in the middle'], ['ar', 'Air out the mouth only']] },
+  eu:  { j: 6, p: 7, lift: 1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'tight', say: [['lp', 'Lips in a small circle'], ['tg', 'Tongue high, in front, as for “é”'], ['ar', 'Air out the mouth only']] },
+  eur: { j: 11, p: 5, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'round', say: [['lp', 'Lips in a loose circle, jaw lower'], ['tg', 'Tongue lower, in front'], ['ar', 'Air out the mouth only']] },
+  o:   { j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, back: 1, lips: 'tight', say: [['lp', 'Lips in a tight circle'], ['tg', 'Tongue pulled back'], ['ar', 'Air out the mouth only']] },
+  oh:  { j: 12, p: 4, B: [100, 83], P: [85, 76], L: [66, 83], rx: 102, back: 1, lips: 'round', say: [['lp', 'Lips in a loose circle, jaw lower'], ['tg', 'Tongue back and lower'], ['ar', 'Air out the mouth only']] },
+  r:   { j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, voice: 1, rub: [104, 62], lips: 'open', say: [['tg', 'Tongue tip stays down'], ['tg', 'Back of the tongue rises'], ['vc', 'Voice on: the throat hums']] },
+  rx:  { j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, voice: 0, rub: [104, 62], lips: 'open', say: [['tg', 'Tongue tip stays down'], ['tg', 'Back of the tongue rises'], ['vc', 'Voice off: only breath']] },
+  l:   { j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, voice: 1, lips: 'open', say: [['tg', 'Tongue tip touches behind the top teeth'], ['vc', 'Voice on']] },
+  n:   { j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, nasal: 2, lips: 'open', say: [['tg', 'Tongue tip touches behind the top teeth'], ['ar', 'Air out the nose only']] },
+  d:   { j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 1, lips: 'open', say: [['tg', 'Tongue tip taps behind the top teeth'], ['vc', 'Voice on']] },
+  t:   { j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 0, lips: 'open', say: [['tg', 'Tongue tip taps behind the top teeth'], ['vc', 'Voice off']] },
+  zh:  { j: 4, p: 5, B: [93, 81], P: [70, 66], L: [56, 66], tip: [48, 72], voice: 1, lips: 'round', say: [['lp', 'Lips slightly rounded'], ['tg', 'Tongue tip raised, never touching'], ['vc', 'Voice on: one steady buzz']] },
+  z:   { j: 3, p: 0, B: [92, 81], P: [68, 66], L: [53, 69], voice: 1, lips: 'spread', say: [['tg', 'Tongue tip down, air hisses over it'], ['vc', 'Voice on: it buzzes']] },
+  gn:  { j: 5, p: 0, B: [91, 78], P: [64, 57.5], L: [52, 64], nasal: 2, lips: 'open', say: [['tg', 'Tongue tip down, middle pressed to the roof'], ['ar', 'Air out the nose only']] },
+  g:   { j: 6, p: 0, B: [99, 65], P: [88, 57.8], L: [70, 70], rx: 100, back: 1, voice: 1, lips: 'open', say: [['tg', 'Back of the tongue touches the roof'], ['vc', 'Voice on']] },
+  v:   { j: 3, p: 0, lowp: -7, lift: 1, B: [94, 81], P: [74, 69], L: [56, 75], voice: 1, lips: 'closed', say: [['lp', 'Top teeth rest on the bottom lip'], ['vc', 'Voice on: it buzzes']] },
+  b:   { j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], voice: 1, shut: 1, lips: 'closed', say: [['lp', 'Lips pressed together'], ['vc', 'Voice on']] },
+  m:   { j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], nasal: 2, shut: 1, lips: 'closed', say: [['lp', 'Lips pressed together'], ['ar', 'Air out the nose only']] }
+};
+function smooth(pts) {   // a closed curve through the points
+  var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < n; i++) {
+    var p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n], k = 0.24;
+    d += 'C' + (p1[0] + (p2[0] - p0[0]) * k).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) * k).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) * k).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) * k).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d + 'Z';
+}
+function mouthSvg(id) {
+  var o = POSES[id]; if (!o) return '';
+  var j = o.j, p = o.p, lp = o.lowp == null ? p : o.lowp, lift = o.lift || 0, lt = 78 - lift;
+  var tip = o.tip || (o.up ? [44.5, 71.5] : o.back ? [51, 82 + j] : [48.5, 80.5 + j]);
+  var under = o.up || o.tip ? [53, 84 + j] : [54, 90 + j];
+  var tongue = smooth([[80, 127], [95, 126], [o.rx || 98, 106], o.B, o.P, o.L, tip, under, [64, 100 + j]]);
+  var nasalAir = o.nasal ? '<path class="mair" d="M27 61.6Q38 45 58 43L94 44Q108 45 112 58L104 60Q101 51 92 50L58 49Q43 50 34 62Z"/>' : '';
+  var arrow = function (x1, y1, x2, y2) { var a = Math.atan2(y2 - y1, x2 - x1), h = 5; return '<path class="mflow" d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + (x2 - h * Math.cos(a - 0.6)).toFixed(1) + ' ' + (y2 - h * Math.sin(a - 0.6)).toFixed(1) + 'L' + x2 + ' ' + y2 + 'L' + (x2 - h * Math.cos(a + 0.6)).toFixed(1) + ' ' + (y2 - h * Math.sin(a + 0.6)).toFixed(1) + '"/>'; };
+  var my = 77 + (j - lift) / 2, front = 22 - Math.max(p, 0);
+  var flows = (o.nasal ? arrow(23, 63, 10, 69) : '') + (o.nasal === 2 || o.shut ? '' : arrow(front, my, front - 13, my));
+  var voice = o.voice ? '<path class="mvoice" d="M100.6 124l1.8-3 2.3 6 2.3-6 2.3 6 1.5-3"/>' : '';
+  var rub = o.rub ? '<path class="mrub" d="M' + (o.rub[0] + 3) + ' ' + (o.rub[1] - 4) + 'q2.5 2 0 4t0 4"/>' : '';
+  return '<svg class="mouth" viewBox="-2 14 120 120" role="img" aria-label="Side view of the mouth">' +
+    '<path class="mhead" d="M56 0L48 14Q46 25 36 35L21 52Q17 58 26 59.5L35 61V76H62L74 170H170V0Z"/>' +
+    '<path class="mcav" d="M12 76H37Q38 66 46 61Q58 53 74 53Q84 53 90 56L112 58V170H91V114H12Z"/>' +
+    (o.nasal ? nasalAir : '<path class="mcav" d="M27 61.6Q38 45 58 43L92 44Q100 44.5 100.5 47.2Q100 50 92 50L58 49Q43 50 34 62Z"/>') +
+    '<path class="mhead" d="M35 62Q' + (24 - p) + ' 65 ' + (25 - p) + ' 71Q' + (26 - p) + ' 76.6 36 76Z"/>' +
+    '<rect class="mtooth" x="37.4" y="68" width="4" height="11" rx="1.7"/>' +
+    '<g transform="translate(0 ' + j + ')"><path class="mhead" d="M37 ' + lt + 'Q' + (25 - lp) + ' ' + (lt - 0.5) + ' ' + (25 - lp) + ' ' + (lt + 7) + 'Q' + (26 - lp) + ' 91 34 93Q28 100 32 108Q37 118 54 120L78 126L84 170H91V84H40Z"/><rect class="mtooth" x="41.6" y="77.2" width="3.6" height="9.5" rx="1.6"/></g>' +
+    '<path class="mtongue" d="' + tongue + '"/>' +
+    (o.nasal ? '<path class="mvel" d="M88 54.5Q96 58 98.5 69"/>' : '') + rub + voice + flows + '</svg>';
+}
+var LIPS = { spread: [16, 6.5, 11, 2.2], open: [14, 9, 9, 4.6], wide: [14.5, 11.5, 9.5, 7.5], round: [10.5, 9.5, 5.5, 5], tight: [8, 8, 2.6, 2.6], closed: [13.5, 6, 9, 0.5] };
+function lipsSvg(kind) {
+  var l = LIPS[kind] || LIPS.open;
+  return '<svg class="lips" viewBox="0 0 36 26" aria-hidden="true"><ellipse class="lout" cx="18" cy="13" rx="' + l[0] + '" ry="' + l[1] + '"/><ellipse class="lin" cx="18" cy="13" rx="' + l[2] + '" ry="' + l[3] + '"/></svg>';
+}
+function poseHtml(entry) {   // "u:une" → the pose for French u, titled with the word it comes from
+  var m = /^([a-z]+)(?::(.*))?$/.exec(entry), o = m && POSES[m[1]]; if (!o) return '';
+  var title = m[2] || m[1];
+  return '<figure class="plate">' + mouthSvg(m[1]) + '<figcaption><span class="pt" lang="fr">' + esc(title) + '</span>' + o.say.map(function (r) {
+    return '<span class="pr">' + (r[0] === 'lp' ? lipsSvg(o.lips) : '<i class="pdot ' + r[0] + '"></i>') + '<span>' + esc(r[1]) + '</span></span>';
+  }).join('') + '</figcaption></figure>';
+}
+
 // ---------- views ----------
 var view = { name: 'home' }, session = null, cv = null, toastTimer = null, WEEK = new Set();
 function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600); }
@@ -659,15 +813,15 @@ function vHome() {
     else if (r && f) mix = r + ' you’ve practiced before and ' + f + ' new.';
     else if (r) mix = n === 1 ? 'You’ve practiced it before.' : 'You’ve practiced all of them before.';
     else mix = n === 1 ? 'It’s a new one.' : 'All of them are new.';
-    hero = '<section class="first"><p class="k">' + (did ? 'Left for today' : 'Today’s practice') + '</p><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p><p class="meta">About ' + minutes(n) + '. ' + mix + '</p>' +
+    hero = '<section class="first"><p class="k">' + (did ? 'Left for today' : 'Today’s practice') + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n) + '. ' + mix + '</p>' +
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
       '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
       '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the lesson’s. The app walks you through it.</p>';
   } else {
     var any = LOG.grades.length > 0;
-    hero = '<section class="rest">' + (any ? '<span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span>' : '') + '<p class="lead">' + (any ? 'You’re done for today.' : 'Nothing to practice today.') + '</p><p class="note">' + tomorrowLine() + '</p>' +
-      (q.freshLeft && !any ? '<button class="btn blue" data-act="more-new">Practice 5 new phrases</button>' : '') + '</section>' +
-      (q.freshLeft && any ? '<button class="link center" data-act="more-new">I want more today: add 5 new phrases</button>' : '');
+    hero = '<section class="first done">' + (any ? '<span class="check">' + ic('check', 26, '#151936') + '</span>' : '') + '<p class="lead">' + (any ? 'You’re done for today.' : 'Nothing to practice today.') + '</p><p class="meta">' + tomorrowLine() + '</p>' +
+      (q.freshLeft && !any ? '<button class="btn" data-act="more-new">Practice 5 new phrases</button>' : '') + '</section>' +
+      (q.freshLeft && any ? '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 new phrases</button>' : '');
   }
   var hard = hardList().length;
   var teacher = hard ? '<div class="box list"><button class="item" data-act="tab" data-go="hard"><span class="glyph" aria-hidden="true">' + ic('play', 18) + '</span><span class="t"><b>Play for your teacher</b><span>' + phrases(hard) + ' that gave you trouble, with your recordings</span></span>' + ic('chev', 18, 'var(--soft)') + '</button></div>' : '';
@@ -684,7 +838,7 @@ function vHard() {
   var list = hardList();
   var body = list.length ? '<div class="box list">' + list.map(function (s) {
     var c = CARDS.get(s.id);
-    return '<div class="item hardrow"><span class="t"><b lang="fr">' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
+    return '<div class="item hardrow"><span class="t"><b' + (c.kind === 'rule' ? '' : ' lang="fr"') + '>' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'Missed ' + s.again + (s.again === 1 ? ' time' : ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
   }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases you mark “Not yet” or “Close” land here with your latest recording.</p></div>';
   return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
 }
@@ -706,24 +860,45 @@ function vDone() {
   var tags = new Map();
   ids.forEach(function (id) { CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
-  var h = '<div style="display:flex;flex-direction:column;gap:12px;padding-top:20px"><span class="check">' + ic('check', 28, 'var(--on-bleu)') + '</span><h1>You’re done for today.</h1><p class="note">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></div>';
+  var h = '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><h1 class="lead">You’re done for today.</h1><p class="meta">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></section>';
   h += '<section class="box pad"><p class="note" style="color:var(--ink)">' + tomorrowLine() + (back.length ? ' ' + (back.length === 1 ? 'One of today’s phrases comes' : back.length + ' of today’s phrases come') + ' back sooner because ' + (back.length === 1 ? 'it still needs' : 'they still need') + ' work.' : '') + '</p></section>' + weekRow();
   h += '<div style="flex:1"></div>' + (worst ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
+function meaning(c) { var i = c.hint.indexOf(' — '); return c.kind === 'phrase' && i > 0 ? c.hint.slice(0, i) : ''; }
+function howHtml(c) {
+  var plates = (c.mouth || []).map(poseHtml).filter(Boolean), steps = c.steps || [];
+  return '<section class="howto"><h3>How to say it</h3>' +
+    (plates.length ? '<div class="plates n' + plates.length + '">' + plates.join('') + '</div>' : '') +
+    (steps.length ? '<ul class="cues">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</section>';
+}
 function vCard() {
-  var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id);
+  var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id) && session.mode === 'daily', rule = c.kind === 'rule';
+  var short = (c.steps && c.steps.length) || (c.mouth && c.mouth.length), mean = meaning(c);
   var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span></header><main class="scroll cscroll"><section class="pcard">' +
-    ((isNew && session.mode === 'daily') || c.category ? '<p class="cat">' + (isNew && session.mode === 'daily' ? '<span class="pill fr">New</span>' : '') + esc(c.category) + '</p>' : '') + '<p class="prompt" lang="fr">' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') + (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '') + '</section>';
+    (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">New</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
+    '<p class="prompt' + (rule ? ' rule"' : '" lang="fr"') + '>' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') +
+    (short ? (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') : (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '')) + '</section>';
   var extra = c.ipa || c.contrast || c.note;
-  if (cv.open && (c.cue || extra)) {
-    h += '<section class="cue">' + (c.cue ? '<h3>How to say it</h3><p>' + c.cue + '</p>' : '') +
-      (cv.open > 1 ? (c.ipa ? '<h3>In phonetic symbols</h3><p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.contrast ? '<h3>Compare with</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '') : '') +
-      '<button class="link" data-act="cue">' + (cv.open > 1 || !extra ? 'Hide this' : 'Show more detail') + '</button></section>';
+  var more = (c.ipa ? '<h3>In phonetic symbols</h3><p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.contrast ? '<h3>Compare with</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '');
+  if (short) {
+    h += howHtml(c);
+    if (c.cue || extra) h += cv.open ? '<section class="cue">' + (c.cue ? '<h3>The full explanation</h3><p>' + c.cue + '</p>' : '') + more + '<button class="link" data-act="cue">Hide this</button></section>' : '<button class="link quiet" data-act="cue" style="align-self:flex-start;margin-top:-10px">Read the full explanation</button>';
+  } else if (cv.open && (c.cue || extra)) {
+    h += '<section class="cue">' + (c.cue ? '<h3>How to say it</h3><p>' + c.cue + '</p>' : '') + (cv.open > 1 ? more : '') + '<button class="link" data-act="cue">' + (cv.open > 1 || !extra ? 'Hide this' : 'Show more detail') + '</button></section>';
   } else if (c.cue || extra) {
     h += '<button class="link" data-act="cue" style="align-self:flex-start">Show me how to say it</button>';
   }
   return h + '</main><footer class="panel" id="panel"></footer></div>';
+}
+function artHtml() {   // a small mirrored waveform, different each day
+  var seed = Number(dayStr().replace(/-/g, '')) % 2147483647, phase = seed % 11, out = '';
+  function rnd() { seed = (seed * 48271) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 24; i++) {
+    var env = 0.3 + 0.7 * Math.abs(Math.sin(i * 0.42 + phase)), a = Math.max(3, Math.round(31 * env * (0.5 + 0.5 * rnd()))), b = Math.max(3, Math.min(31, Math.round(a * (0.55 + 0.7 * rnd()))));
+    out += '<span><b style="height:' + a + 'px"></b><u style="height:' + b + 'px"></u></span>';
+  }
+  return '<div class="art" aria-hidden="true">' + out + '</div>';
 }
 function mirrorHtml(top, bottom) {
   var n = 44, out = '';
@@ -774,7 +949,7 @@ function showCard() {
   stopAll(); cleanupCard();
   var c = CARDS.get(session.ids[session.pos]);
   if (!c) { advance(); return; }
-  var me = cv = { card: c, phase: 'idle', started: Date.now(), open: !ST.get(c.id) && session.mode === 'daily' ? 1 : 0, heard: false, compared: false };
+  var me = cv = { card: c, phase: 'idle', started: Date.now(), open: !ST.get(c.id) && session.mode === 'daily' && !(c.steps && c.steps.length) ? 1 : 0, heard: false, compared: false };
   if (c.audio) {
     var blob = bufBlob(c.audio);
     me.modelUrl = URL.createObjectURL(blob);
@@ -882,6 +1057,7 @@ async function init() {
     var st = await get('meta', 'settings'); if (st) SETTINGS = st;
     var sy = await get('meta', 'sync'); if (sy) SYNC = sy;
     if (!Array.isArray(SYNC.done)) SYNC.done = [];
+    if (SYNC.schema !== 2) { SYNC.done = []; SYNC.schema = 2; }   // lessons gained diagrams and short cues: load them again once
     await loadDevice();
   } catch (e) {
     $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronunciation</h1><div class="box empty"><p>This browser is blocking storage, so the app can’t keep your phrases. Private browsing does this. Open the app in a normal Safari or Chrome window.</p></div></main></div>';
@@ -893,7 +1069,7 @@ async function init() {
   await render();
   sync(false);
 }
-window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
