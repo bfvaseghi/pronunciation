@@ -24,6 +24,12 @@
    "pub": "031aca5d4efefe3871761ca2050266e59994ebd9a512c73e50a1a0116c9eab1c91",
    "label": "iPhone home-screen app, flag icon",
    "added": "2026-12-05"
+  },
+  {
+   "id": "a4b2d735d3e84938",
+   "pub": "02d4178b673c18d7d21d6ed0c791d9889843272fd67386b7b7bc4deeebfecfe0d5",
+   "label": "Mac installed app",
+   "added": "2026-12-05"
   }
  ]
 }
