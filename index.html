@@ -118,7 +118,7 @@ h2{font-size:17px}
 .hardrow{flex-wrap:wrap;gap:10px}
 .hardrow .t{flex-basis:100%}
 .hardrow .btn{min-height:44px;font-size:14px;padding:0 14px}
-.field{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:500 16px ui-monospace,SFMono-Regular,Menlo,monospace}
+.devcode{font:600 18px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center;color:var(--ink);-webkit-user-select:all;user-select:all}
 .pad{padding:16px;display:flex;flex-direction:column;gap:14px}
 .step{display:flex;align-items:center;gap:12px}
 .step .v{min-width:28px;text-align:center;font-weight:700;font-size:17px}
@@ -458,8 +458,25 @@ async function exportBackup() {
 }
 
 // ---------- lessons arrive on their own ----------
-// The site is public, so lessons are stored on it only in encrypted form. The setup code unlocks them on this device.
+// The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
+// The private half never leaves the device. Once the device's public code is registered on the site,
+// the site carries a copy of the lesson keys that only this device can open.
+var APP_V = '1.2', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
+function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+async function loadDevice() {
+  var d = await get('meta', 'device');
+  if (!d) {
+    var kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+    var raw = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+    var pub = new Uint8Array(33); pub[0] = 2 + (raw[64] & 1); pub.set(raw.slice(1, 33), 1);
+    var h = new Uint8Array(await crypto.subtle.digest('SHA-256', pub));
+    d = { k: 'device', priv: kp.privateKey, pub: toHex(pub), id: toHex(h.slice(0, 8)), sum: toHex(h.slice(8, 10)) };
+    await put('meta', d);
+  }
+  DEVICE = d;
+}
+function deviceCode() { return ((DEVICE.pub + DEVICE.sum).toUpperCase().match(/.{1,5}/g) || []); }
 async function unlockFile(buf, keyHex) {
   var u = new Uint8Array(buf);
   if (u.length < 32 || String.fromCharCode(u[0], u[1], u[2], u[3]) !== 'PRN1') throw new Error('format');
@@ -467,56 +484,81 @@ async function unlockFile(buf, keyHex) {
   var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(4, 16) }, key, u.slice(16));
   return new TextDecoder().decode(pt);
 }
+async function lessonKeys() {   // null when this device is not registered yet
+  var r = await fetch('keys/' + DEVICE.id + '.json?t=' + Date.now(), { cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('net');
+  var f = await r.json(), out = {}, list = Array.isArray(f.keys) ? f.keys : [];
+  for (var i = 0; i < list.length; i++) {
+    var w = list[i];
+    try {
+      var eph = await crypto.subtle.importKey('raw', hexBytes(String(w.eph)), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+      var bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: eph }, DEVICE.priv, 256);
+      var hk = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+      var aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: new TextEncoder().encode('pron-wrap-1') }, hk, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      var pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: hexBytes(String(w.iv)) }, aes, hexBytes(String(w.ct))));
+      out[String(w.id)] = toHex(pt);
+    } catch (e) {}
+  }
+  return out;
+}
+async function checkVersion() {
+  try {
+    var r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    var v = String((await r.json()).v);
+    var tried = null; try { tried = sessionStorage.getItem('pron-reload'); } catch (e) {}
+    if (v !== APP_V && tried !== v && view.name !== 'card' && view.name !== 'done') { try { sessionStorage.setItem('pron-reload', v); } catch (e) {} location.reload(); }
+  } catch (e) {}
+}
 async function sync(manual) {
-  if (syncState === 'busy' || !SYNC.key) return;
+  if (syncState === 'busy' || !DEVICE) return;
   syncState = 'busy';
-  if (!CARDS.size && view.name === 'home') render();
+  if (view.name === 'more' || (!CARDS.size && view.name === 'home')) render();
   var added = 0, n = 0;
   try {
-    var r = await fetch('packs/index.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('net');
-    var idx = await r.json(), list = Array.isArray(idx.packs) ? idx.packs : [];
-    for (var i = 0; i < list.length; i++) {
-      var p = list[i];
-      if (!p || !/^[a-z0-9][a-z0-9._-]*$/i.test(String(p.file))) continue;
-      var tag = p.file + '@' + Number(p.rev || 1);
-      if (SYNC.done.indexOf(tag) >= 0) continue;
-      var fr = await fetch('packs/' + p.file + '?r=' + Number(p.rev || 1), { cache: 'no-store' });
-      if (!fr.ok) throw new Error('net');
-      var data = JSON.parse(await unlockFile(await fr.arrayBuffer(), SYNC.key));
-      if (!data || data.format !== 'pron-pack-1' || !Array.isArray(data.cards)) continue;
-      var res = await importPack(data);
-      added += res.added; n++;
-      SYNC.done.push(tag);
-      await put('meta', SYNC);
+    await checkVersion();
+    var keys = await lessonKeys();
+    if (!keys) {
+      syncState = 'waiting';
+      if (manual) toast('This device isn’t connected yet.');
+    } else {
+      if (!SYNC.connected) { SYNC.connected = true; await put('meta', SYNC); }
+      var r = await fetch('packs/index.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('net');
+      var idx = await r.json(), list = Array.isArray(idx.packs) ? idx.packs : [];
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        if (!p || !/^[a-z0-9][a-z0-9._-]*$/i.test(String(p.file))) continue;
+        var tag = p.file + '@' + Number(p.rev || 1), kh = keys[String(p.key || 'k1')];
+        if (SYNC.done.indexOf(tag) >= 0 || !kh) continue;
+        var fr = await fetch('packs/' + p.file + '?r=' + Number(p.rev || 1), { cache: 'no-store' });
+        if (!fr.ok) throw new Error('net');
+        var data = JSON.parse(await unlockFile(await fr.arrayBuffer(), kh));
+        if (!data || data.format !== 'pron-pack-1' || !Array.isArray(data.cards)) continue;
+        var res = await importPack(data);
+        added += res.added; n++;
+        SYNC.done.push(tag);
+        await put('meta', SYNC);
+      }
+      SYNC.last = Date.now(); await put('meta', SYNC);
+      syncState = 'idle';
+      if (n) toast(added ? 'New lesson added: ' + added + ' phrases.' : 'Your lessons were updated.');
+      else if (manual) toast('You’re up to date.');
     }
-    SYNC.last = Date.now(); await put('meta', SYNC);
-    syncState = 'idle';
-    if (n) toast(added ? 'New lesson added: ' + added + ' phrases.' : 'Your lessons were updated.');
-    else if (manual) toast('You’re up to date.');
   } catch (e) {
     syncState = 'error';
     if (manual) toast('Couldn’t reach your lessons. Check your connection and try again.');
   }
   if (view.name !== 'card' && view.name !== 'done' && (n || !CARDS.size || view.name === 'more')) render();
 }
-async function connect(code) {
-  var key = String(code || '').toLowerCase().replace(/[^0-9a-f]/g, '');
-  if (key.length !== 32) { toast('That code looks incomplete. Copy the whole code and paste it again.'); return; }
-  var buf;
-  try {
-    var r = await fetch('packs/check.bin?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) throw new Error('net');
-    buf = await r.arrayBuffer();
-  } catch (e) { toast('Couldn’t reach your lessons. Check your connection and try again.'); return; }
-  try { if ((await unlockFile(buf, key)) !== 'ok') throw new Error('bad'); }
-  catch (e) { toast('That code didn’t work. Copy it again and paste it here.'); return; }
-  SYNC.key = key; SYNC.done = []; await put('meta', SYNC);
-  await render();
-  sync(true);
+function codeBlock() {
+  var g = deviceCode(), rows = [];
+  for (var i = 0; i < g.length; i += 4) rows.push(g.slice(i, i + 4).join(' '));
+  return '<p class="devcode" id="devcode">' + rows.join('<br>') + '</p>';
 }
-function connectBox() {
-  return '<div class="box empty"><b>Connect your lessons</b><p>Paste your setup code below. You do this once on this device. After that, new lessons show up here on their own.</p><input id="code" class="field" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Paste the code here" aria-label="Setup code"><button class="btn blue" data-act="connect">Connect</button></div>';
+function deviceBox() {
+  return '<div class="box empty"><b>This device isn’t connected yet</b><p>Claude connects each device for you. Show Claude this device code, or send it in a chat. It identifies this device and isn’t a secret.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
 }
 
 // ---------- views ----------
@@ -557,7 +599,7 @@ function vHome() {
   var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   var head = '<div><p class="sub">' + esc(today) + '</p><h1>Pronunciation</h1></div>';
   if (!CARDS.size) {
-    var body = !SYNC.key ? connectBox()
+    var body = syncState === 'waiting' || (syncState === 'idle' && !SYNC.connected) ? deviceBox()
       : syncState === 'error' ? '<div class="box empty"><b>Couldn’t reach your lessons</b><p>Check your connection, then try again.</p><button class="btn blue" data-act="sync-now">Try again</button></div>'
       : '<div class="box empty"><b>Getting your lessons…</b><p>This takes a few seconds the first time.</p></div>';
     return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
@@ -602,10 +644,10 @@ function vHard() {
 function vMore() {
   var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="t"><b>' + esc(p.title) + '</b><span>' + p.count + ' phrases · ' + p.audio + ' with a lesson recording · added ' + esc(niceDate(p.date)) + '</span></span></div>'; }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
-  var top = SYNC.key ? packs + '<div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">New lessons arrive on their own each time you open the app.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + connectBox();
+  var top = SYNC.connected ? packs + '<div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">New lessons arrive on their own each time you open the app.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
   return '<div class="screen"><main class="scroll"><div><p class="sub">Your lessons, settings and backup</p><h1>Lessons</h1></div>' + top +
     '<h2>Settings</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="muted" style="font-size:13px">Reviews are added on top</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
-    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. </p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div><p class="muted" style="font-size:12px;text-align:center">Version 1.1</p></main></div>';
+    '<h2>Backup</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">Your progress and recordings live only on this device. A backup file saves your progress so you can restore it here or on a new phone. </p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="muted" style="font-size:14px;line-height:1.45">This code identifies the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version 1.2</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -727,8 +769,7 @@ function playStored(id, which, name) {
 }
 var actions = {
   tab: function (el) { go(el.dataset.go); },
-  connect: function () { var i = $('#code'); connect(i ? i.value : ''); },
-  'sync-now': function () { sync(true); if (view.name === 'more') render(); },
+  'sync-now': function () { sync(true); },
   import: function () { var f = $('#file'); f.value = ''; f.click(); },
   export: function () { exportBackup(); },
   np: function (el) { SETTINGS.newPerDay = Math.min(15, Math.max(0, SETTINGS.newPerDay + Number(el.dataset.d))); put('meta', SETTINGS); render(); },
@@ -758,9 +799,8 @@ document.addEventListener('click', function (e) {
   var fn = actions[el.dataset.act];
   if (fn) fn(el);
 });
-document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'code') connect(e.target.value); });
 $('#file').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; if (f) handleFile(f); });
-document.addEventListener('visibilitychange', function () { if (document.hidden) { stopAll(); if (cv && cv.phase === 'recording') stopRec(); } else { var ci = $('#code'); if (view.name !== 'card' && !(ci && ci.value)) render(); sync(false); } });
+document.addEventListener('visibilitychange', function () { if (document.hidden) { stopAll(); if (cv && cv.phase === 'recording') stopRec(); } else { if (view.name !== 'card') render(); sync(false); } });
 
 async function init() {
   try {
@@ -770,6 +810,8 @@ async function init() {
     var m = await get('meta', 'packs'); PACKS = m ? m.list : []; rebuildLabels();
     var st = await get('meta', 'settings'); if (st) SETTINGS = st;
     var sy = await get('meta', 'sync'); if (sy) SYNC = sy;
+    if (!Array.isArray(SYNC.done)) SYNC.done = [];
+    await loadDevice();
   } catch (e) {
     $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronunciation</h1><div class="box empty"><p>This browser is blocking storage, so the app can’t keep your phrases. Private browsing does this. Open the app in a normal Safari or Chrome window.</p></div></main></div>';
     return;
@@ -780,7 +822,7 @@ async function init() {
   await render();
   sync(false);
 }
-window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, connected: !!SYNC.key, sync: syncState, done: SYNC.done.slice() }; } };
+window.__pron = { state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
