@@ -61,8 +61,8 @@ Each card:
 | `respelling` | an English-reader respelling with the stressed or target part in `<b>`: `bRa·vô, <b>sè·tün</b> trè bèl pro·fè·syohⁿ` |
 | `ipa` | IPA between slashes |
 | `hint` | one line: what the sentence means, and the one thing to listen for |
-| `steps` | what the learner reads first: two or three short lines, under ten words each, with the catch (what links, what is silent, the English habit to avoid). No paragraphs. The diagrams already show the mouth, so don't repeat them. |
-| `mouth` | up to four mouth diagrams, each `"pose"` or `"pose:label"`. The label is the word or letters the sound comes from: `["u:une", "un:un"]`. Leave it empty when the point is linking, silent letters, or melody. Poses are listed below. |
+| `steps` | what the learner reads first: two or three plain, full sentences on what to watch for in this phrase (what links, what is silent, the English habit to avoid). Say what to do with the mouth or voice, in everyday words: “nose vowel,” “throat R,” “the tip of your tongue,” “hum.” No phonetic symbols. Show linking with the French spelling split by dots, as in `<b>pou·ren·fants</b>`. |
+| `mouth` | up to four sounds to explain, each `"pose"` or `"pose:label"`. The label is the word or letters the sound comes from: `["u:une", "un:un"]`. For each one the app shows a large side view of the mouth, the lips as seen in a mirror, numbered steps that start from an English sound, and a way to check yourself. Leave it empty when the point is linking, silent letters, or melody. Poses are listed below. |
 | `cue` | the full explanation, in two to four sentences. The app shows it only when asked. |
 | `contrast` | optional: the sound it's easy to confuse it with |
 | `note` | optional: what the teacher marked (“curve over c'est une, red underline under une”) |
@@ -72,7 +72,7 @@ Allowed markup in text fields: `<b> <i> <u> <em> <strong> <br>` and `<span class
 
 Sound tags (the app uses these names when it offers extra practice on a sound): `nasals` Nasal vowels, `oral-nasal-contrast` Mouth or nose vowels, `voiced-r` Voiced R, `voiceless-r` Breathy R, `clusters` Consonant clusters, `u-ou-ui` U, OU and UI, `e-contrasts` É, È and E, `closed-e` Closed É, `eu-contrasts` EU sounds, `o-contrasts` Open and closed O, `au-o` AU and O, `oral-a` Bright A, `liaison` Liaison, `linking` Linking words, `forbidden-liaison` Where not to link, `mute-h` Silent H, `silent-letters` Silent letters, `silent-e` Silent E, `zh-sh-dj` J, CH and DJ, `hard-g` Hard G, `gn` GN, `ien` The -IEN ending, `ille-exception` The -ILLE ending, `careful-consonants` Final consonants, `fait-t` The T in “fait”, `rhythm` Rhythm, `intonation` Intonation. A new tag is fine when none fits: give it a label in `tagLabels`.
 
-Mouth poses (the app draws a side view of the mouth for each, with its own short caption): vowels `a` (bright a), `i`, `e` (é), `eh` (è), `le` (the e of le, je), `eu` (peu), `eur` (peur), `u` (French u), `ou`, `o` (closed ô, au, eau), `oh` (open o, as in sport, comme); nose vowels `an` (an, en), `in` (in, ain, -ien), `on`, `un`; consonants `r` (voiced R), `rx` (breathy r after p, t, f), `l`, `n`, `d`, `t`, `zh` (French j), `z`, `gn`, `g` (hard g), `v`, `b`, `m`. An unknown pose is ignored.
+Mouth poses (the app draws a side view of the mouth for each, with its own short caption): vowels `a` (bright a), `i`, `y` (the quick “y” sound at the end of famille and travail), `e` (é), `eh` (è), `le` (the e of le, je), `eu` (peu), `eur` (peur), `u` (French u), `ou`, `o` (closed ô, au, eau), `oh` (open o, as in sport, comme); nose vowels `an` (an, en), `in` (in, ain, -ien), `on`, `un`; consonants `r` (voiced R), `rx` (breathy r after p, t, f), `l`, `n`, `d`, `t`, `zh` (French j), `z`, `gn`, `g` (hard g), `v`, `b`, `m`. An unknown pose is ignored.
 
 Write English in American spelling with curly quotes. Look at `lesson-fr-julien-et-sophie.json` in the Drive folder for the house style.
 
