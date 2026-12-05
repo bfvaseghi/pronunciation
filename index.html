@@ -277,7 +277,7 @@ function ic(name, size, color) {
 }
 
 // ---------- storage ----------
-var db, CARDS = new Map(), ST = new Map(), PACKS = [], TAGLABELS = {}, SETTINGS = { k: 'settings', newPerDay: 5 }, LOG = null, SYNC = { k: 'sync', key: null, done: [], last: 0 }, syncState = 'idle';
+var db, CARDS = new Map(), ST = new Map(), PACKS = [], TAGLABELS = {}, SETTINGS = { k: 'settings', newPerDay: 5, perDay: 10 }, SOUNDS = { k: 'sounds', tags: {} }, SHIFT = 0, LOG = null, SYNC = { k: 'sync', key: null, done: [], last: 0 }, syncState = 'idle';
 function openDB() {
   return new Promise(function (res, rej) {
     var r = indexedDB.open('pron', 1);
@@ -304,45 +304,118 @@ function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEac
 
 // ---------- dates and schedule ----------
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
-function dayStr() { return fmt(new Date(Date.now() - 4 * 3600e3)); }   // the day turns over at 4 a.m.
+function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
 function niceDate(ds) { var p = ds.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
-function nextIvl(s, g) {
-  var i = s ? (s.ivl || 0) : 0;
-  if (g === 'again') return 0;
-  if (g === 'hard') return Math.max(i + 1, Math.round(i * 1.2));
-  if (g === 'good') return Math.max(i + 2, Math.round(i * 2.5));
-  return Math.max(i + 4, Math.round(i * 3.5));
+// Practice is scheduled by sound. Each sound comes back on its own spaced schedule, and each time it
+// comes back the app picks phrases that have not been said lately, so the rule is met in new words.
+// Lucas's lessons come first (tier 1), then new phrases for the same sounds (tier 2), and other
+// trouble spots (tier 3) open only once the sounds from the lessons are well learned.
+function tagIndex() {
+  var m = new Map();
+  CARDS.forEach(function (c) { c.tags.forEach(function (t) { if (!m.has(t)) m.set(t, []); m.get(t).push(c); }); });
+  m.forEach(function (list) { list.sort(function (a, b) { return a.order - b.order; }); });
+  return m;
 }
-function ivlLabel(n) { if (n <= 0) return 'today'; if (n < 14) return n + 'd'; if (n < 60) return Math.round(n / 7) + 'w'; return Math.round(n / 30) + 'mo'; }
+function tierOf(c) { return c.tier || 1; }
+function seedSounds() {   // sounds practiced before this schedule existed start out as due
+  var t = dayStr(), min = {};
+  CARDS.forEach(function (c) { var s = ST.get(c.id); if (!s) return; c.tags.forEach(function (tag) { var d = s.due || t; if (!min[tag] || d < min[tag]) min[tag] = d; }); });
+  Object.keys(min).forEach(function (tag) { if (!SOUNDS.tags[tag]) SOUNDS.tags[tag] = { ivl: 1, due: min[tag], reps: 0 }; });
+}
+function lessonSounds(idx) { var out = []; idx.forEach(function (list, tag) { if (list.some(function (c) { return tierOf(c) === 1; })) out.push(tag); }); return out; }
+function beyondOpen(idx) {   // every sound from the lessons has been met, and four in five have reached an eight-day gap
+  var tags = lessonSounds(idx || tagIndex()); if (!tags.length) return true;
+  var solid = 0;
+  for (var i = 0; i < tags.length; i++) { var o = SOUNDS.tags[tags[i]]; if (!o) return false; if ((o.ivl || 0) >= 8) solid++; }
+  return solid >= 0.8 * tags.length;
+}
+function pickCards(n, taken) {
+  var t = dayStr(), idx = tagIndex(), picks = [], cover = {}, focus = [], open = beyondOpen(idx);
+  function usable(c) { var s = ST.get(c.id); return !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t); }
+  function oldest(a, b) {   // never said first, then the one said longest ago
+    var x = ST.get(a.id), y = ST.get(b.id);
+    return (x ? 1 : 0) - (y ? 1 : 0) || String(x && x.lastDate || '').localeCompare(String(y && y.lastDate || '')) || (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order;
+  }
+  function take(tag, max) {
+    var list = (idx.get(tag) || []).filter(usable), known = !!SOUNDS.tags[tag], got = 0;
+    var mine = list.filter(function (c) { return tierOf(c) === 1; }).sort(oldest), other = list.filter(function (c) { return tierOf(c) > 1; }).sort(oldest), order = [];
+    if (!known && mine.length) order = mine;   // a new sound is first met in the lesson's own phrases
+    else while (mine.length || other.length) { if (mine.length) order.push(mine.shift()); if (other.length) order.push(other.shift()); }
+    for (var i = 0; i < order.length && picks.length < n && (cover[tag] || 0) < max; i++) {
+      picks.push(order[i]); got++;
+      order[i].tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; });
+    }
+    if (got && focus.indexOf(tag) < 0) focus.push(tag);
+    return got;
+  }
+  var first = function (tag) { return idx.get(tag)[0].order; }, lesson = {}, known = [], fresh = [];
+  lessonSounds(idx).forEach(function (tag) { lesson[tag] = 1; });
+  idx.forEach(function (list, tag) { if (SOUNDS.tags[tag]) known.push(tag); else if (lesson[tag] || open) fresh.push(tag); });
+  known.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due) || first(a) - first(b); });
+  fresh.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || first(a) - first(b); });
+  var due = known.filter(function (tag) { return SOUNDS.tags[tag].due <= t; }), later = known.filter(function (tag) { return SOUNDS.tags[tag].due > t; }).sort(function (a, b) { return SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due); });
+  due.forEach(function (tag) { take(tag, 2); });
+  var added = 0;
+  fresh.forEach(function (tag) { if (added < 2 && picks.length < n && take(tag, 2)) added++; });
+  later.forEach(function (tag) { take(tag, 2); });
+  focus.slice().forEach(function (tag) { take(tag, 4); });   // still short: more on today's sounds before anything else
+  fresh.forEach(function (tag) { take(tag, 2); });
+  known.forEach(function (tag) { take(tag, 9); });
+  return { ids: picks.map(function (c) { return c.id; }), focus: focus };
+}
 async function loadLog() {
   var k = 'log:' + dayStr();
-  if (LOG && LOG.k === k) return;
-  LOG = (await get('meta', k)) || { k: k, grades: [], seconds: 0, extraNew: 0 };
+  if (!LOG || LOG.k !== k) LOG = (await get('meta', k)) || { k: k, grades: [], seconds: 0 };
+  if (!Array.isArray(LOG.fin)) LOG.fin = [];
+  if (CARDS.size && (!Array.isArray(LOG.plan) || (!LOG.plan.length && !LOG.fin.length))) {
+    seedSounds();
+    var p = pickCards(SETTINGS.perDay, new Set());
+    LOG.plan = p.ids; LOG.focus = p.focus; LOG.extra = 0;
+    await put('meta', LOG); await put('meta', SOUNDS);
+  }
 }
-function buildQueue() {
-  var t = dayStr(), reviews = [], fresh = [], introToday = 0;
-  CARDS.forEach(function (c) {
-    var s = ST.get(c.id);
-    if (!s) { fresh.push(c); return; }
-    if (s.introduced === t) introToday++;
-    if (s.due && s.due <= t) reviews.push(c);
+function left() { return (LOG.plan || []).filter(function (id) { return CARDS.has(id) && LOG.fin.indexOf(id) < 0; }); }
+function sibling(c) {   // a different phrase with the same sound, for a second try right away
+  var t = dayStr(), best = null, score = -1;
+  CARDS.forEach(function (x) {
+    if (x.id === c.id || LOG.plan.indexOf(x.id) >= 0) return;
+    var s = ST.get(x.id); if (s && s.lastDate === t) return;
+    var shared = x.tags.filter(function (g) { return c.tags.indexOf(g) >= 0; }).length; if (!shared) return;
+    if (tierOf(x) === 3 && !SOUNDS.tags[x.tags[0]]) return;
+    var sc = shared * 10 + (s ? 0 : 3) + (x.kind === 'phrase' ? 1 : 0);
+    if (sc > score) { score = sc; best = x; }
   });
-  reviews.sort(function (a, b) { return ST.get(a.id).due.localeCompare(ST.get(b.id).due) || a.order - b.order; });
-  fresh.sort(function (a, b) { return a.order - b.order; });
-  var n = Math.max(0, SETTINGS.newPerDay + (LOG.extraNew || 0) - introToday);
-  return { reviews: reviews, fresh: fresh.slice(0, n), freshLeft: fresh.length };
+  return best;
 }
-async function applyGrade(id, g, later) {
+function goodGap(c) {   // days until the card's sounds return if it is marked “Got it” now
+  var t = dayStr(), n = 30;
+  c.tags.forEach(function (tag) {
+    var o = SOUNDS.tags[tag], today = o && o.day === t, base = o ? (today ? o.base : o.ivl) || 0 : 0;
+    n = Math.min(n, today && o.worst !== 'good' ? 1 : Math.min(30, Math.max(2, base * 2)));
+  });
+  return n;
+}
+function soundGrade(c, g) {
   var t = dayStr();
-  var s = ST.get(id) || { id: id, ivl: 0, reps: 0, lapses: 0, again: 0, introduced: t };
-  var n = nextIvl(s, g);
-  if (g === 'again') { if (s.ivl > 0) s.lapses++; s.again = (s.again || 0) + 1; s.ivl = 0; s.due = later ? addDays(t, 1) : t; }
-  else { s.ivl = n; s.due = addDays(t, n); }
-  s.reps++; s.last = g; s.lastDate = t;
+  c.tags.forEach(function (tag) {
+    var o = SOUNDS.tags[tag] || (SOUNDS.tags[tag] = { ivl: 0, due: t, reps: 0 });
+    if (o.day !== t) { o.day = t; o.base = o.ivl || 0; o.worst = 'good'; }
+    if (g === 'again' || (g === 'hard' && o.worst !== 'again')) o.worst = g;   // the weakest try of the day decides
+    o.ivl = o.worst === 'again' ? 1 : o.worst === 'hard' ? Math.max(1, Math.floor(o.base / 2)) : Math.min(30, Math.max(2, o.base * 2));
+    o.due = addDays(t, o.worst === 'good' ? o.ivl : 1);
+    o.reps = (o.reps || 0) + 1; if (g === 'again') o.miss = (o.miss || 0) + 1;
+  });
+}
+async function applyGrade(id, g) {
+  var t = dayStr(), c = CARDS.get(id);
+  var s = ST.get(id) || { id: id, reps: 0, again: 0, introduced: t };
+  if (g === 'again') s.again = (s.again || 0) + 1;
+  s.reps = (s.reps || 0) + 1; s.last = g; s.lastDate = t;
   ST.set(id, s);
+  if (c) soundGrade(c, g);
   LOG.grades.push({ id: id, g: g });
-  await put('state', s); await put('meta', LOG);
+  await put('state', s); await put('meta', SOUNDS); await put('meta', LOG);
 }
 
 // ---------- audio ----------
@@ -511,7 +584,7 @@ async function importPack(p) {
   p.cards.forEach(function (r, i) {
     if (!r || !r.id || !r.tts) return;
     var id = pid + ':' + String(r.id);
-    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), audio: null };
+    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(r.tier || p.tier) || 1))), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), audio: null };
     if (!card.prompt) card.prompt = esc(card.tts);
     var a = r.audio ? dataToBuf(r.audio) : null;
     if (a) { card.audio = a; withAudio++; }
@@ -527,7 +600,7 @@ async function importPack(p) {
   await putMany('cards', cards); await putMany('state', states);
   cards.forEach(function (c) { CARDS.set(c.id, c); });
   states.forEach(function (s) { ST.set(s.id, s); });
-  meta.list[idx] = { id: pid, title: plain(p.title) || 'Lesson pack', count: cards.length, audio: withAudio, date: t, tagLabels: labels };
+  meta.list[idx] = { id: pid, tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', count: cards.length, audio: withAudio, date: t, tagLabels: labels };
   await put('meta', meta); PACKS = meta.list; rebuildLabels();
   return { added: added, total: cards.length, withAudio: withAudio };
 }
@@ -536,7 +609,8 @@ async function importBackup(b) {
   await putMany('state', states); states.forEach(function (s) { ST.set(s.id, s); });
   var logs = (b.logs || []).filter(function (l) { return l && /^log:/.test(l.k); });
   await putMany('meta', logs);
-  if (b.settings && typeof b.settings.newPerDay === 'number') { SETTINGS.newPerDay = Math.min(15, Math.max(0, b.settings.newPerDay)); await put('meta', SETTINGS); }
+  if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
+  if (b.sounds && typeof b.sounds === 'object') { SOUNDS.tags = b.sounds; await put('meta', SOUNDS); }
   LOG = null; await loadLog();
   return states.length;
 }
@@ -557,7 +631,7 @@ async function handleFile(file) {
 }
 async function exportBackup() {
   var all = await getAll('meta');
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { newPerDay: SETTINGS.newPerDay }, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log:/.test(m.k); }) };
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log:/.test(m.k); }) };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -571,7 +645,7 @@ async function exportBackup() {
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.5', DEVICE = null;
+var APP_V = '1.6', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -651,6 +725,7 @@ async function sync(manual) {
         SYNC.done.push(tag);
         await put('meta', SYNC);
       }
+      if (n && LOG && !LOG.fin.length && !LOG.grades.length) LOG.plan = null;   // nothing done yet today: plan again with the new phrases
       SYNC.last = Date.now(); await put('meta', SYNC);
       syncState = 'idle';
       if (n) toast(added ? 'New lesson added: ' + added + ' phrases.' : 'Your lessons were updated.');
@@ -764,26 +839,22 @@ async function loadWeek() {
 async function render() {
   await loadLog();
   if (view.name === 'home' || view.name === 'done') { try { await loadWeek(); } catch (e) {} }
+  if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   var fn = { home: vHome, card: vCard, done: vDone, hard: vHard, more: vMore }[view.name] || vHome;
   $('#app').innerHTML = fn();
   if (view.name === 'card') renderPanel();
 }
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
 function minutes(n) { var m = Math.max(1, Math.round(n * 40 / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
-function doneToday() {   // phrases finished today: graded and not coming back until another day
-  var s = new Set(), t = dayStr();
-  LOG.grades.forEach(function (x) { var st = ST.get(x.id); if (CARDS.has(x.id) && st && st.due > t) s.add(x.id); });
-  return s.size;
-}
-function tomorrowCount() {
-  var t1 = addDays(dayStr(), 1), rev = 0, fresh = 0;
-  CARDS.forEach(function (c) { var s = ST.get(c.id); if (!s) fresh++; else if (s.due && s.due <= t1) rev++; });
-  return rev + Math.min(SETTINGS.newPerDay, fresh);
-}
 function tomorrowLine() {
-  var n = tomorrowCount();
-  return n ? 'Tomorrow you’ll have about ' + phrases(n) + ', around ' + minutes(n) + '.' : 'Nothing is scheduled for tomorrow yet. New lessons show up here after your classes.';
+  var n = Math.min(SETTINGS.perDay, CARDS.size);
+  return 'Tomorrow you’ll have ' + phrases(n) + ', about ' + minutes(n) + '.';
 }
+function troubleToday() {   // sounds that got a “Not yet” or a “Close” today
+  var t = dayStr();
+  return Object.keys(SOUNDS.tags).filter(function (tag) { var o = SOUNDS.tags[tag]; return o.day === t && o.worst !== 'good'; }).sort(function (a, b) { return (SOUNDS.tags[b].worst === 'again' ? 1 : 0) - (SOUNDS.tags[a].worst === 'again' ? 1 : 0); });
+}
+function nameList(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
 function weekRow() {
   var t = dayStr(), out = '', n = 0;
   for (var i = 6; i >= 0; i--) {
@@ -806,22 +877,18 @@ function vHome() {
       : '<div class="box empty"><b>Getting your lessons…</b><p>This takes a few seconds the first time.</p></div>';
     return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
   }
-  var q = buildQueue(), n = q.reviews.length + q.fresh.length, did = doneToday(), hero;
+  var ids = left(), n = ids.length, did = LOG.fin.length, hero;
   if (n) {
-    var r = q.reviews.length, f = q.fresh.length, mix;
+    var fresh = ids.filter(function (id) { return !ST.has(id); }).length, sounds = (LOG.focus || []).length, mix;
     if (did) mix = 'You’ve already finished ' + did + ' today.';
-    else if (r && f) mix = r + ' you’ve practiced before and ' + f + ' new.';
-    else if (r) mix = n === 1 ? 'You’ve practiced it before.' : 'You’ve practiced all of them before.';
-    else mix = n === 1 ? 'It’s a new one.' : 'All of them are new.';
+    else mix = (sounds > 1 ? 'They cover ' + sounds + ' sounds. ' : '') + (fresh === n ? 'All of them are new to you.' : fresh ? fresh + (fresh === 1 ? ' is' : ' are') + ' new to you.' : 'You’ve said all of them before.');
     hero = '<section class="first"><p class="k">' + (did ? 'Left for today' : 'Today’s practice') + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n) + '. ' + mix + '</p>' +
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
       '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
       '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the lesson’s. The app walks you through it.</p>';
   } else {
-    var any = LOG.grades.length > 0;
-    hero = '<section class="first done">' + (any ? '<span class="check">' + ic('check', 26, '#151936') + '</span>' : '') + '<p class="lead">' + (any ? 'You’re done for today.' : 'Nothing to practice today.') + '</p><p class="meta">' + tomorrowLine() + '</p>' +
-      (q.freshLeft && !any ? '<button class="btn" data-act="more-new">Practice 5 new phrases</button>' : '') + '</section>' +
-      (q.freshLeft && any ? '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 new phrases</button>' : '');
+    hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">You’re done for today.</p><p class="meta">' + tomorrowLine() + '</p></section>' +
+      '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>';
   }
   var hard = hardList().length;
   var teacher = hard ? '<div class="box list"><button class="item" data-act="tab" data-go="hard"><span class="glyph" aria-hidden="true">' + ic('play', 18) + '</span><span class="t"><b>Play for your teacher</b><span>' + phrases(hard) + ' that gave you trouble, with your recordings</span></span>' + ic('chev', 18, 'var(--soft)') + '</button></div>' : '';
@@ -843,11 +910,11 @@ function vHard() {
   return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
 }
 function vMore() {
-  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { return '<div class="item"><span class="glyph" aria-hidden="true">' + ic('mic', 22) + '</span><span class="t"><b lang="fr">' + esc(p.title) + '</b><span>' + p.count + ' phrases, ' + p.audio + ' from the recording. Added ' + esc(niceDate(p.date)) + '.</span></span></div>'; }).join('') + '</div>' : '';
+  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { var mine = (p.tier || 1) === 1; return '<div class="item"><span class="glyph" aria-hidden="true">' + ic(mine ? 'mic' : 'play', mine ? 22 : 18) + '</span><span class="t"><b' + (mine ? ' lang="fr"' : '') + '>' + esc(p.title) + '</b><span>' + p.count + ' phrases' + (mine ? ', ' + p.audio + ' from the recording' : ', read by the phone’s French voice') + '.' + (p.tier === 3 ? (beyondOpen() ? ' Open.' : ' Opens once the sounds from your lessons are solid.') : '') + '</span></span></div>'; }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
   var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
-    '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>New phrases a day</b><br><span class="note small">Phrases you’ve practiced before come back on top of these</span></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.newPerDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div></div>' +
+    '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>Phrases a day</b></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.perDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div><p class="note small">The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid.</p></div>' +
     '<h2>Your lessons</h2>' + top +
     '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
@@ -855,13 +922,13 @@ function vDone() {
   var final = new Map(), missed = new Set();
   LOG.grades.forEach(function (x) { final.set(x.id, x.g); if (x.g === 'again') missed.add(x.id); });
   var ids = Array.from(final.keys()).filter(function (id) { return CARDS.has(id); });
-  var back = ids.filter(function (id) { return missed.has(id) || final.get(id) === 'hard'; });
-  var mins = Math.max(1, Math.round((LOG.seconds || 0) / 60));
+    var mins = Math.max(1, Math.round((LOG.seconds || 0) / 60));
   var tags = new Map();
   ids.forEach(function (id) { CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
   var h = '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><h1 class="lead">You’re done for today.</h1><p class="meta">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></section>';
-  h += '<section class="box pad"><p class="note" style="color:var(--ink)">' + tomorrowLine() + (back.length ? ' ' + (back.length === 1 ? 'One of today’s phrases comes' : back.length + ' of today’s phrases come') + ' back sooner because ' + (back.length === 1 ? 'it still needs' : 'they still need') + ' work.' : '') + '</p></section>' + weekRow();
+  var tr = troubleToday().slice(0, 3).map(function (tag) { return '<b>' + esc(tagLabel(tag)) + '</b>'; });
+  h += '<section class="box pad"><p class="note" style="color:var(--ink)">' + tomorrowLine() + (tr.length ? ' ' + nameList(tr) + (tr.length === 1 ? ' comes' : ' come') + ' back first, on different phrases.' : '') + '</p></section>' + weekRow();
   h += '<div style="flex:1"></div>' + (worst ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
@@ -876,7 +943,7 @@ function vCard() {
   var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id) && session.mode === 'daily', rule = c.kind === 'rule';
   var short = (c.steps && c.steps.length) || (c.mouth && c.mouth.length), mean = meaning(c);
   var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span></header><main class="scroll cscroll"><section class="pcard">' +
-    (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">New</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
+    (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">' + (tierOf(c) === 2 ? 'New phrase, same sound' : tierOf(c) === 3 ? 'Beyond your lessons' : 'New') + '</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
     '<p class="prompt' + (rule ? ' rule"' : '" lang="fr"') + '>' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="fr">' + c.examples + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' : '') +
     (short ? (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') : (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '')) + '</section>';
   var extra = c.ipa || c.contrast || c.note;
@@ -913,10 +980,10 @@ function drawBars() {
   var hasA = !!cv.card.audio;
   w.innerHTML = '<div class="legend"><span><i></i>' + (hasA ? 'Lesson' : 'Phone voice, no picture') + '</span><span class="y"><i></i>You</span></div>' + mirrorHtml(cv.peaksModel, cv.peaksMine);
 }
-function when(n) { return n <= 0 ? 'again today' : n === 1 ? 'back tomorrow' : n < 14 ? 'back in ' + n + ' days' : n < 60 ? 'back in ' + Math.round(n / 7) + ' weeks' : 'back in ' + Math.round(n / 30) + ' months'; }
 function gradeRow() {
-  var id = cv.card.id, s = ST.get(id), last = ((session.again || {})[id] || 0) >= 2;
-  return '<p class="label">How close were you?</p><div class="grades">' + [['again', 'Not yet'], ['hard', 'Close'], ['good', 'Got it']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + (g[0] === 'again' && last ? 'back tomorrow' : when(nextIvl(s, g[0]))) + '</small></button>'; }).join('') + '</div>';
+  var c = cv.card, id = c.id, daily = session.mode === 'daily', tries = (session.again || {})[id] || 0, n = goodGap(c);
+  var sub = { again: tries >= 1 ? 'sound back tomorrow' : daily && sibling(c) && (LOG.extra || 0) < 2 ? 'a new one, then this' : 'again at the end', hard: 'sound back tomorrow', good: n <= 1 ? 'sound back tomorrow' : 'sound back in ' + n + ' days' };
+  return '<p class="label">How close were you?</p><div class="grades">' + [['again', 'Not yet'], ['hard', 'Close'], ['good', 'Got it']].map(function (g) { return '<button class="' + g[0] + '" data-act="grade" data-g="' + g[0] + '">' + g[1] + '<small>' + sub[g[0]] + '</small></button>'; }).join('') + '</div>';
 }
 function stepsHtml(n) {
   return '<div class="steps" role="img" aria-label="Step ' + n + ' of 3">' + ['1. Listen', '2. Say it', '3. Compare'].map(function (t, i) { return '<span class="' + (i + 1 === n ? 'on' : i + 1 < n ? 'was' : '') + '">' + t + '</span>'; }).join('') + '</div>';
@@ -1020,9 +1087,9 @@ var actions = {
   'sync-now': function () { sync(true); },
   import: function () { var f = $('#file'); f.value = ''; f.click(); },
   export: function () { exportBackup(); },
-  np: function (el) { SETTINGS.newPerDay = Math.min(15, Math.max(0, SETTINGS.newPerDay + Number(el.dataset.d))); put('meta', SETTINGS); render(); },
-  start: function () { var q = buildQueue(); startSession('daily', q.reviews.concat(q.fresh).map(function (c) { return c.id; })); },
-  'more-new': function () { LOG.extraNew = (LOG.extraNew || 0) + 5; put('meta', LOG); render(); },
+  np: function (el) { SETTINGS.perDay = Math.min(30, Math.max(4, SETTINGS.perDay + Number(el.dataset.d))); put('meta', SETTINGS); if (!LOG.fin.length && !LOG.grades.length) LOG.plan = null; render(); },
+  start: function () { startSession('daily', left()); },
+  'more-new': function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); return; } LOG.plan = LOG.plan.concat(p.ids); put('meta', LOG); render(); },
   'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
   exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); go('home'); },
   cue: function () { cv.open = cv.open === 2 ? 0 : cv.open === 1 && !(cv.card.ipa || cv.card.contrast || cv.card.note) ? 0 : 2; var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; },
@@ -1034,7 +1101,22 @@ var actions = {
   both: function () { compared(); playPair(null, 'both'); },
   firstthen: function () { playPair(cv.first.url, 'firstthen'); },
   nograde: function () { cv.showGrades = true; cv.heard = true; renderPanel(); },
-  grade: function (el) { var id = cv.card.id, g = el.dataset.g; addTime(); stopAll(); var a = session.again = session.again || {}, n = g === 'again' ? (a[id] = (a[id] || 0) + 1) : 0; applyGrade(id, g, n > 2).then(function () { if (n && n <= 2) session.ids.push(id); advance(); }); },
+  grade: function (el) {
+    var c = cv.card, id = c.id, g = el.dataset.g; addTime(); stopAll();
+    var a = session.again = session.again || {}, n = g === 'again' ? (a[id] = (a[id] || 0) + 1) : 0;
+    applyGrade(id, g).then(function () {
+      if (session.mode !== 'daily') { advance(); return; }
+      if (n === 1) {   // not yet, the first time: a different phrase with the same sound comes next, and this one returns at the end
+        var i = LOG.plan.indexOf(id); if (i >= 0) LOG.plan.splice(i, 1);
+        var sib = (LOG.extra || 0) < 2 ? sibling(c) : null, rest = left();
+        if (sib) { LOG.extra = (LOG.extra || 0) + 1; LOG.plan.splice(rest.length ? LOG.plan.indexOf(rest[0]) : LOG.plan.length, 0, sib.id); }
+        LOG.plan.push(id);
+      } else if (LOG.fin.indexOf(id) < 0) LOG.fin.push(id);
+      session.ids = session.ids.slice(0, session.pos + 1).concat(left());
+      put('meta', LOG).catch(function () {});
+      advance();
+    });
+  },
   next: function () { addTime(); advance(); },
   'hard-model': function (el) { playStored(el.dataset.id, 'model', el.dataset.play); },
   'hard-mine': function (el) { playStored(el.dataset.id, 'mine', el.dataset.play); }
@@ -1055,6 +1137,8 @@ async function init() {
     (await getAll('state')).forEach(function (s) { ST.set(s.id, s); });
     var m = await get('meta', 'packs'); PACKS = m ? m.list : []; rebuildLabels();
     var st = await get('meta', 'settings'); if (st) SETTINGS = st;
+    if (!SETTINGS.perDay) SETTINGS.perDay = 10;
+    var so = await get('meta', 'sounds'); if (so && so.tags) SOUNDS = so;
     var sy = await get('meta', 'sync'); if (sy) SYNC = sy;
     if (!Array.isArray(SYNC.done)) SYNC.done = [];
     if (SYNC.schema !== 2) { SYNC.done = []; SYNC.schema = 2; }   // lessons gained diagrams and short cues: load them again once
@@ -1069,7 +1153,7 @@ async function init() {
   await render();
   sync(false);
 }
-window.__pron = { open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags[0], plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new']; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>

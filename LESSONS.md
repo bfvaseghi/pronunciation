@@ -22,6 +22,16 @@ Lessons already handled are listed, one italki lesson id per line, in `processed
 8. Publish: `python3 tools/publish_lesson.py lesson-with-audio.json`, then commit and push to both `main` and `gh-pages`. Bump nothing else.
 9. Send Bardia one short message: the lesson title, how many phrases, and that they're in the app.
 
+## How the app chooses what to practice
+
+The app schedules by sound (the `tags`), with a fixed number of phrases a day. Each sound comes back on its own spaced schedule, sooner after a miss, and each time the app picks phrases that have not been said lately. So every sound needs several phrases. Lessons have a `tier`, set once at the top of the lesson file:
+
+- `1`, the default: a lesson from a teacher. These come first, and a new sound is always met in the teacher's own phrases.
+- `2`: new phrases for sounds the teacher has already taught. There is one such lesson, `fr-more-practice` (`lesson-fr-more-practice.json` in the Drive folder).
+- `3`: common trouble spots the teacher has not covered, `fr-beyond` (`lesson-fr-beyond.json`). The app opens these only after the sounds from tier 1 are well learned.
+
+When a new teacher lesson introduces a sound tag that `fr-more-practice` does not have yet, add five new phrases for that sound to `fr-more-practice` and publish it again in the same run. Each is an everyday phrase that uses the same rule in different words, with the target letters marked, a one-line English meaning in `hint` (meaning, then “ — ”, then the catch), `steps`, `mouth`, and one tag. These cards have no recording, so the phone's French voice reads `tts`: write `tts` as plain French with normal punctuation. Keep every existing card id. Drive files cannot be overwritten through the connector, so rename the old file to `superseded-…` and upload the new one under the original name.
+
 ## Lesson format
 
 ```json
@@ -30,6 +40,7 @@ Lessons already handled are listed, one italki lesson id per line, in `processed
   "id": "fr-italki-1940530818",
   "title": "Luca et Hugo, un voyage à Paris",
   "lang": "fr",
+  "tier": 1,
   "created": "2026-12-10",
   "tagLabels": { "voiced-r": "Voiced R" },
   "cards": [ … ]
