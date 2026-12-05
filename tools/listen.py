@@ -300,7 +300,10 @@ def compare(me, model):
 
 
 def summary(item, me, model, flags):
-    lines = [f"## {item.get('text', '')}", f"id {item['id']} | learner's own grade: {item.get('grade') or 'none'} | recorded {item.get('date', '')}"]
+    asked = {"again": "asked for more practice on this sound", "good": "moved on without asking for more"}.get(item.get("grade"), item.get("grade") or "none")
+    lines = [f"## {item.get('text', '')}", f"id {item['id']} | learner: {asked} | recorded {item.get('date', '')}"]
+    if item.get("modelVoice") == "computer":
+        lines.append("  (the model clip is a computer voice, not the teacher: use it to calibrate the instrument, and do not compare melody or timing with it)")
     if me.get("problem"):
         return "\n".join(lines + ["  " + me["problem"], ""])
     said = " ".join(f"{w['w']}({w['p']})" for w in me["words"])
@@ -358,6 +361,10 @@ def main():
         text.append(summary(item, me, model, flags))
     json.dump({"format": "pron-listen-1", "made": data.get("made"), "items": report}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("\n".join(text))
+    if data.get("playbackProblems"):
+        print("\n## Playback problems the app recorded on this device")
+        for x in data["playbackProblems"]:
+            print(f"  {x.get('at', '')} | {x.get('id', '')} | {x.get('why', '')}")
 
 
 if __name__ == "__main__":

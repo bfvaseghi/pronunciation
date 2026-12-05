@@ -33,7 +33,9 @@ Be honest with him about what this is. Claude cannot hear. `tools/listen.py` run
 - **F2 for u and ou** is a direct measurement. French u is usually above 1600 Hz and ou below 1100 Hz. A value in between means the tongue was partway.
 - **Melody** is in semitones, with the teacher's value beside it. Compare direction, not size: a question should rise in the last syllable and a statement should fall.
 - **Length and pauses**: a pause where the teacher has none usually means a link was broken.
-- **“no teacher clip”** means the phrase is one of the extra phrases read by the phone's voice. The scores are not calibrated there, so only report clear findings (wrong word, u versus ou by F2, a pause that breaks a link, the wrong melody).
+- **“the model clip is a computer voice”** means the phrase is one the teacher has not recorded. The computer voice calibrates the instrument for individual sounds, but its melody and timing are not a standard, so do not compare those. **“no teacher clip”** (older exports) means there was no model at all: only report clear findings there (wrong word, u versus ou by F2, a pause that breaks a link).
+- **“learner: asked for more practice on this sound”** is the only self-report the app collects now. The learner no longer grades himself, so your notes are what tell him which sounds need work. Say so plainly when a sound he moved past needs more work.
+- **“Playback problems”** at the end of the output lists times the app could not play a clip on his device. Mention them to him in chat, since they point to a bug in the app and not to his pronunciation.
 
 When the evidence is thin or mixed, say the recording sounded right as far as the tools can tell, or say nothing about that sound. A wrong correction costs him more than a missed one.
 
