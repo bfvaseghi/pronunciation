@@ -36,6 +36,12 @@
    "pub": "02da543e501574fbce5bef2d5cb52f8c73a164529de6dada32de3a229140071d10",
    "label": "New device (Dec 6)",
    "added": "2026-12-06"
+  },
+  {
+   "id": "d67362b5b5b1f117",
+   "pub": "02a83d48860b3a858bcc0b5d80d0319192266065d8388d8e97134d499361f2e45d",
+   "label": "New device (Dec 6, second code)",
+   "added": "2026-12-06"
   }
  ]
 }
