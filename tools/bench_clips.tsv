@@ -1,0 +1,78 @@
+# 76 native French recordings from Tatoeba (https://tatoeba.org), used by bench_ears.py.  Sentences: CC BY 2.0 FR.
+# Columns: audio id, sentence id, speaker, audio licence, sentence.  Audio is fetched from https://tatoeba.org/audio/download/<audio id>.
+474599	3211554	vlecomte	CC BY-SA 4.0	Tom est tout seul.
+473234	6829037	vlecomte	CC BY-SA 4.0	Combien de temps êtes-vous resté à Boston ?
+473729	1554064	vlecomte	CC BY-SA 4.0	Arrivez-vous à voir ?
+472032	4470601	vlecomte	CC BY-SA 4.0	Où étiez-vous dans la nuit du 20 octobre ?
+474896	5490106	vlecomte	CC BY-SA 4.0	Nous avons besoin de Tom.
+472654	532360	vlecomte	CC BY-SA 4.0	Va voir ailleurs si j'y suis !
+473687	1111977	vlecomte	CC BY-SA 4.0	Ne le fais pas !
+473056	6307803	vlecomte	CC BY-SA 4.0	Je vis actuellement à Boston.
+474851	5064938	vlecomte	CC BY-SA 4.0	Je me tenais là.
+474396	1159124	vlecomte	CC BY-SA 4.0	Vous y rendrez-vous ?
+472164	3847125	vlecomte	CC BY-SA 4.0	Tom a déménagé à Boston il y a trois ans.
+472251	5359108	vlecomte	CC BY-SA 4.0	As-tu déjà habité à Boston ?
+474340	829101	vlecomte	CC BY-SA 4.0	Tu es fou !
+473196	6568852	vlecomte	CC BY-SA 4.0	Peut-être que Tom n'ira pas à Boston.
+472037	4962151	vlecomte	CC BY-SA 4.0	Mary attend un bébé pour octobre.
+653690	2168617	Aiji	CC BY-NC 4.0	Je pourrais payer en cas d'extrême besoin.
+334178	129761	Aiji	CC BY-NC 4.0	Comment dit-on « merci » en japonais ?
+334227	519709	Aiji	CC BY-NC 4.0	Aimez-vous la littérature française ?
+351714	5389565	Aiji	CC BY-NC 4.0	Est-ce que vous savez pourquoi ?
+334501	5377476	Aiji	CC BY-NC 4.0	Ce n'est pas à vous que je parle, Tom.
+334211	431620	Aiji	CC BY-NC 4.0	Je n'aime pas beaucoup les mathématiques.
+334351	2730672	Aiji	CC BY-NC 4.0	Il n'est pas étudiant.
+334230	531734	Aiji	CC BY-NC 4.0	Il fait très chaud aujourd'hui.
+334604	5640814	Aiji	CC BY-NC 4.0	Parlons un peu de cela.
+334505	5382873	Aiji	CC BY-NC 4.0	Je m'excuse de mon impolitesse.
+334198	350260	Aiji	CC BY-NC 4.0	J'ai dormi toute la journée hier, parce que c'était dimanche.
+334617	5688363	Aiji	CC BY-NC 4.0	Nous devons nous occuper de cela d'abord.
+334263	971948	Aiji	CC BY-NC 4.0	Quel genre de film voulez-vous regarder ?
+653696	2334351	Aiji	CC BY-NC 4.0	Je déteste dire cela mais je pense qu'elle a raison.
+334664	5843917	Aiji	CC BY-NC 4.0	Pourquoi avez-vous signé l'aveu ?
+194263	3219574	Phoenix	CC BY-NC 4.0	Êtes-vous toujours effrayées ?
+166963	2804479	Phoenix	CC BY-NC 4.0	Je suis un peu occupé.
+2305	8970	Phoenix	CC BY-NC 4.0	Savez-vous taper à la machine ?
+164673	2719922	Phoenix	CC BY-NC 4.0	Nous allons tous bien.
+167043	2808088	Phoenix	CC BY-NC 4.0	Il est trop tôt.
+44403	749723	Phoenix	CC BY-NC 4.0	Nous avons un problème.
+2208	7663	Phoenix	CC BY-NC 4.0	Peux-tu deviner mon âge ?
+12773	237252	Phoenix	CC BY-NC 4.0	Je me suis levé vers cinq heures.
+2193	7362	Phoenix	CC BY-NC 4.0	Je suis toujours occupé.
+138290	2445370	Phoenix	CC BY-NC 4.0	Je me suis corrigé moi-même.
+12282	128035	Phoenix	CC BY-NC 4.0	La viande est dure.
+33762	428235	Phoenix	CC BY-NC 4.0	Le printemps est arrivé.
+45973	851423	Phoenix	CC BY-NC 4.0	Je ne peux pas t'attendre.
+12329	130087	Phoenix	CC BY-NC 4.0	Il est incapable de le faire.
+104174	2172235	Phoenix	CC BY-NC 4.0	J'attends un coup de fil.
+46389	876867	sacredceltic	CC BY-NC 4.0	T'es vraiment coincée comme nana !
+87835	1924385	sacredceltic	CC BY-NC 4.0	Vous pouvez y aller.
+69413	1314488	sacredceltic	CC BY-NC 4.0	Où se situe la douleur ?
+81723	1849920	sacredceltic	CC BY-NC 4.0	Attends un peu !
+268444	4678652	sacredceltic	CC BY-NC 4.0	Je suis devenu malade.
+102301	2109584	sacredceltic	CC BY-NC 4.0	Nous avons été battus.
+63485	1099341	sacredceltic	CC BY-NC 4.0	Elle l'appelle toutes les nuits.
+45793	833288	sacredceltic	CC BY-NC 4.0	J'ai eu une bonne idée.
+89398	1951895	sacredceltic	CC BY-NC 4.0	Je ne peux pas partir.
+91709	2005254	sacredceltic	CC BY-NC 4.0	Qui a gagné ?
+64200	1114397	sacredceltic	CC BY-NC 4.0	C'est vous qui l'avez fait !
+69638	1316452	sacredceltic	CC BY-NC 4.0	Elle débarrassa le jardin des mauvaises herbes.
+40178	579927	sacredceltic	CC BY-NC 4.0	Qui l'a fait ?
+81482	1846388	sacredceltic	CC BY-NC 4.0	Serrez-moi dans vos bras !
+123132	2285499	sacredceltic	CC BY-NC 4.0	Je ferai ma valise.
+1093519	7412136	Adrien_FR	CC BY-NC 4.0	Va aider Tom !
+1093640	7412055	Adrien_FR	CC BY-NC 4.0	Tom a à faire.
+1102827	10138469	Adrien_FR	CC BY-NC 4.0	Les zèbres ont des rayures.
+1092204	11593971	Adrien_FR	CC BY-NC 4.0	Ça te dirait d'aller te balader en voiture maintenant ?
+1092408	11594311	Adrien_FR	CC BY-NC 4.0	Tom, tu as le même âge que moi, non ?
+1097906	11190208	Adrien_FR	CC BY-NC 4.0	Notre but est de gagner.
+1097914	10768438	Adrien_FR	CC BY-NC 4.0	Comment vont-ils s'en sortir ?
+1097872	11247853	Adrien_FR	CC BY-NC 4.0	Je mange rarement du poisson.
+1098055	11234630	Adrien_FR	CC BY-NC 4.0	Le navire a quitté le port.
+1095543	11034556	Adrien_FR	CC BY-NC 4.0	N'en mets pas partout.
+1097948	10718010	Adrien_FR	CC BY-NC 4.0	Je vous connais à peine.
+1103034	10504629	Adrien_FR	CC BY-NC 4.0	J'ai entendu un chien aboyer.
+1102972	9917132	Adrien_FR	CC BY-NC 4.0	Je t'en remets un autre ?
+1097938	10498768	Adrien_FR	CC BY-NC 4.0	La nourriture est insipide.
+1102998	7414882	Adrien_FR	CC BY-NC 4.0	Taisez-vous, tous les deux !
+1283939	13710555	PaulP	CC BY-NC 4.0	Sejrara est une commune ayant 8549 habitants.

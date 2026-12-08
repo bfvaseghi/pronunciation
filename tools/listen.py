@@ -11,14 +11,17 @@ Claude then decides what to tell the learner (see REVIEW.md):
 
   1. French speech recognition (faster-whisper): the words a French listener would probably write down,
      with a confidence for each word.
-  2. A sound-by-sound recognizer (wav2vec2 trained on phonetic labels): the string of sounds it hears,
-     and, for each sound the phrase should contain, how strongly the audio supports that sound and
-     which other sound fits better. The same test is run on the teacher's clip, so a weak score that
+  2. A sound-by-sound recognizer trained on French alone (Cnam-LMSSC/wav2vec2-french-phonemizer, MIT
+     licence): the string of sounds it hears, and, for each sound the phrase should contain, how
+     strongly the audio supports that sound and which other sound fits better.  On 76 native recordings
+     from Tatoeba it wrongly flagged 5.4% of sounds, against 26.9% for the multilingual model used before
+     (facebook/wav2vec2-lv-60-espeak-cv-ft), and it caught 96.8% of deliberately swapped sounds, u for ou,
+     a missing nose vowel, an English r and the like (tools/bench_ears.py repeats the test). The same test is run on the teacher's clip, so a weak score that
      the teacher gets too is the instrument's fault and not the learner's.
   3. Pitch (Praat): whether the voice rises or falls at the end.
   4. Timing: length against the teacher's, and pauses inside the phrase.
 
-Setup (a few minutes, about 3 GB of downloads):
+Setup (a few minutes, about 2 GB of downloads):
     pip install --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
     pip install --break-system-packages transformers faster-whisper praat-parselmouth phonemizer espeakng-loader
 ffmpeg must be on the path.
@@ -27,8 +30,22 @@ import base64, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 
 SR = 16000
-PHONE_MODEL = "facebook/wav2vec2-lv-60-espeak-cv-ft"
-SKIP = {"<pad>", "<s>", "</s>", "<unk>", "|"}
+PHONE_MODEL = "Cnam-LMSSC/wav2vec2-french-phonemizer"
+BLANK = "[PAD]"
+SKIP = {"[PAD]", "[UNK]", "<s>", "</s>", "<pad>", "<unk>", "|", "1"}
+MARKS = "\u0303\u02d0\u02b2"   # nose tilde, length mark, palatal mark: each belongs to the letter before it
+
+
+def units(phones):
+    """Split a phone string into sounds the way this recognizer writes them: a letter plus any marks after it.
+    “ɑ̃” stays one sound; “dʒ” becomes two."""
+    out = []
+    for ch in phones.replace(" ", ""):
+        if ch in MARKS and out:
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
 # sounds worth naming to a learner when the recognizer prefers them over the expected one
 PLAIN = {"y": "French u", "u": "ou", "ɑ̃": "nose vowel an", "ɛ̃": "nose vowel in", "ɔ̃": "nose vowel on", "œ̃": "nose vowel un",
          "ʁ": "throat R", "ɹ": "English r", "ø": "eu (peu)", "œ": "eu (peur)", "ə": "short e (le)", "e": "é", "ɛ": "è",
@@ -66,19 +83,19 @@ def trim(wav, top_db=35):
 
 
 class Ears:
-    def __init__(self, whisper_size="medium"):
+    def __init__(self, whisper_size="medium", phone_model=PHONE_MODEL, blank=BLANK):
         import torch
         from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
         from huggingface_hub import hf_hub_download
         from faster_whisper import WhisperModel
         self.torch = torch
-        self.fe = Wav2Vec2FeatureExtractor.from_pretrained(PHONE_MODEL)
-        self.model = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL).eval()
-        vocab = json.load(open(hf_hub_download(PHONE_MODEL, "vocab.json"), encoding="utf-8"))
+        self.fe = Wav2Vec2FeatureExtractor.from_pretrained(phone_model)
+        self.model = Wav2Vec2ForCTC.from_pretrained(phone_model).eval()
+        vocab = json.load(open(hf_hub_download(phone_model, "vocab.json"), encoding="utf-8"))
         self.vocab = vocab
         self.inv = {v: k for k, v in vocab.items()}
-        self.blank = vocab["<pad>"]
-        self.whisper = WhisperModel(whisper_size, device="cpu", compute_type="int8")
+        self.blank = vocab[blank]
+        self.whisper = WhisperModel(whisper_size, device="cpu", compute_type="int8") if whisper_size else None
         import espeakng_loader
         from phonemizer.backend.espeak.wrapper import EspeakWrapper
         EspeakWrapper.set_library(espeakng_loader.get_library_path())
@@ -94,14 +111,20 @@ class Ears:
         text = re.sub(r"[‿|]", " ", text)
         out = phonemize(text, language="fr-fr", backend="espeak", separator=Separator(phone=" ", word=" | "), strip=True,
                         preserve_punctuation=False, with_stress=False, language_switch="remove-flags")
-        words = [w.split() for w in out.split("|")]
+        words = [units("".join(w.split())) for w in out.split("|")]
         src = re.findall(r"[^\s,.;:!?«»“”\"()]+", text)
         seq = []
         for wi, ph in enumerate(words):
             for p in ph:
-                if p in self.vocab:
+                if self.toks(p):
                     seq.append({"p": p, "word": src[wi] if wi < len(src) and len(src) == len(words) else ""})
         return seq
+
+    def toks(self, p):
+        """The recognizer's symbols for one sound: its letter, then each mark it knows."""
+        if p in self.vocab and p not in SKIP:   # a model that writes whole sounds
+            return [p]
+        return [c for c in p if c in self.vocab and c not in SKIP]
 
     # ---- frame-by-frame evidence
     def posteriors(self, wav):
@@ -112,12 +135,12 @@ class Ears:
 
     def heard(self, lp):
         ids = lp.argmax(-1)
-        out, prev = [], None
+        chars, prev = [], None
         for t, i in enumerate(ids):
             if i != prev and self.inv[int(i)] not in SKIP:
-                out.append(self.inv[int(i)])
+                chars.append(self.inv[int(i)])
             prev = i
-        return out
+        return units("".join(chars))
 
     def align(self, lp, seq):
         """Viterbi alignment of the expected sounds to the audio (CTC with blanks). Returns frame spans."""
@@ -150,27 +173,57 @@ class Ears:
         return spans
 
     def score(self, lp, seq):
-        """For each expected sound: support for it, and the sound that fits its stretch of audio best."""
-        spans = self.align(lp, seq)
+        """For each expected sound: support for it, and the sound that fits its stretch of audio best.
+        A sound may take more than one symbol (a nose vowel is a vowel plus a tilde).  Its letter is measured
+        against everything else in its stretch; a mark is measured against the strength of its own letter, so a
+        faint tilde after a strong plain vowel counts as missing."""
+        flat, owner = [], []
+        for j, s in enumerate(seq):
+            for t in self.toks(s["p"]):
+                flat.append({"p": t}); owner.append(j)
+        spans = self.align(lp, flat) if flat else None
         if spans is None:
             return None
+        groups = {}
+        for k, j in enumerate(owner):
+            groups.setdefault(j, []).append(k)
+        order = sorted(groups)
         prob = np.exp(lp)
+        hide = [self.blank] + [self.vocab[t] for t in SKIP if t in self.vocab]
+        tilde = self.vocab.get("\u0303")
         out = []
-        for j, s in enumerate(seq):
-            if spans[j] is None:
+        for gi, j in enumerate(order):
+            s, ks = seq[j], groups[j]
+            sp = [spans[k] for k in ks if spans[k]]
+            if not sp:
                 out.append({**s, "support": 0.0, "best": None, "t": None}); continue
-            a, b = spans[j]
-            # widen to the neighbouring blanks: CTC puts each sound on very few frames
-            lo = spans[j - 1][1] if j > 0 and spans[j - 1] else max(0, a - 3)
-            hi = spans[j + 1][0] if j + 1 < len(seq) and spans[j + 1] else min(len(lp), b + 3)
+            a, b = sp[0][0], sp[-1][1]
+            prev = [spans[k] for k in groups[order[gi - 1]] if spans[k]] if gi else []
+            nxt = [spans[k] for k in groups[order[gi + 1]] if spans[k]] if gi + 1 < len(order) else []
+            # widen to the neighbouring blanks: CTC puts each symbol on very few frames
+            lo = prev[-1][1] if prev else max(0, a - 3)
+            hi = nxt[0][0] if nxt else min(len(lp), b + 3)
             seg = prob[max(lo, a - 3): min(hi, b + 3)].copy()
-            seg[:, self.blank] = 0
+            seg[:, hide] = 0
             mass = seg.sum(0)
             total = mass.sum() + 1e-9
-            want = mass[self.vocab[s["p"]]] / total
-            order = np.argsort(-mass)[:3]
-            best = [(self.inv[int(i)], round(float(mass[i] / total), 2)) for i in order if self.inv[int(i)] not in SKIP]
-            out.append({**s, "support": round(float(want), 2), "best": best, "t": [round(a * 0.02, 2), round(b * 0.02, 2)]})
+            mine = [self.vocab[flat[k]["p"]] for k in ks]
+            head, marks = mine[0], mine[1:]
+            sup = [mass[head] / max(total - sum(mass[m] for m in marks), 1e-9)]
+            sup += [min(1.0, mass[m] / max(mass[head], 1e-9)) for m in marks]
+            # the sounds that fit this stretch best, with a strong tilde joined to its vowel
+            best, seen = [], set()
+            for i in np.argsort(-mass)[:4]:
+                i = int(i)
+                if i == tilde or mass[i] <= 0:
+                    continue
+                name = self.inv[i]
+                if tilde is not None and mass[tilde] > 0.5 * mass[i] and mass[tilde] / total > 0.15 and name in "aɑɛeœɔo":
+                    name += "\u0303"
+                if name not in seen:
+                    seen.add(name); best.append((name, round(float(mass[i] / total), 2)))
+            out.append({**s, "support": round(float(min(sup)), 2), "best": best[:3],
+                        "t": [round(a * 0.02, 2), round(b * 0.02, 2)]})
         return out
 
     def words(self, wav):
