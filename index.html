@@ -398,9 +398,10 @@ function beyondOpen(idx) {   // every sound from the lessons has been met, and f
 function pickCards(n, taken) {
   var t = dayStr(), idx = tagIndex(), picks = [], cover = {}, focus = [], open = beyondOpen(idx);
   function usable(c) { var s = ST.get(c.id); return !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t); }
-  function oldest(a, b) {   // never said first, then the one said longest ago
+  function machine(c) { return c.voice === 'computer' ? 1 : 0; }
+  function oldest(a, b) {   // never said first, then the one said longest ago; a real voice before a computer one
     var x = ST.get(a.id), y = ST.get(b.id);
-    return (x ? 1 : 0) - (y ? 1 : 0) || String(x && x.lastDate || '').localeCompare(String(y && y.lastDate || '')) || (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order;
+    return (x ? 1 : 0) - (y ? 1 : 0) || (!x && !y ? machine(a) - machine(b) : 0) || String(x && x.lastDate || '').localeCompare(String(y && y.lastDate || '')) || machine(a) - machine(b) || (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order;
   }
   function take(tag, max) {
     var list = (idx.get(tag) || []).filter(usable), known = !!SOUNDS.tags[tag], got = 0;
@@ -448,7 +449,7 @@ function sibling(c) {   // a different phrase with the same sound, for a second 
     var s = ST.get(x.id); if (s && s.lastDate === t) return;
     var shared = x.tags.filter(function (g) { return c.tags.indexOf(g) >= 0; }).length; if (!shared) return;
     if (tierOf(x) === 3 && !SOUNDS.tags[x.tags[0]]) return;
-    var sc = shared * 10 + (s ? 0 : 3) + (x.kind === 'phrase' ? 1 : 0);
+    var sc = shared * 10 + (s ? 0 : 3) + (x.kind === 'phrase' ? 1 : 0) + (x.voice === 'computer' ? 0 : 2);
     if (sc > score) { score = sc; best = x; }
   });
   return best;
@@ -658,14 +659,14 @@ async function importPack(p) {
   var meta = (await get('meta', 'packs')) || { k: 'packs', list: [] };
   var pid = String(p.id || 'pack'), idx = meta.list.findIndex(function (x) { return x.id === pid; });
   if (idx < 0) { idx = meta.list.length; meta.list.push({ id: pid }); }
-  var t = dayStr(), cards = [], states = [], added = 0, withAudio = 0, labels = {};
+  var t = dayStr(), cards = [], states = [], added = 0, withAudio = 0, withReal = 0, labels = {};
   p.cards.forEach(function (r, i) {
     if (!r || !r.id || !r.tts) return;
     var id = pid + ':' + String(r.id);
-    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(r.tier || p.tier) || 1))), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), voice: r.voice === 'computer' ? 'computer' : '', audio: null };
+    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(r.tier || p.tier) || 1))), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), voice: r.voice === 'computer' || r.voice === 'real' ? r.voice : '', credit: plain(r.credit).slice(0, 200), audio: null };
     if (!card.prompt) card.prompt = esc(card.tts);
     var a = r.audio ? dataToBuf(r.audio) : null;
-    if (a) { card.audio = a; if (card.voice !== 'computer') withAudio++; }
+    if (a) { card.audio = a; if (card.voice === 'real') withReal++; else if (card.voice !== 'computer') withAudio++; }
     if (!CARDS.has(id)) added++;
     cards.push(card);
     if (r.sched && !ST.has(id)) {
@@ -678,7 +679,7 @@ async function importPack(p) {
   await putMany('cards', cards); await putMany('state', states);
   cards.forEach(function (c) { CARDS.set(c.id, c); });
   states.forEach(function (s) { ST.set(s.id, s); });
-  meta.list[idx] = { id: pid, tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', count: cards.length, audio: withAudio, date: t, tagLabels: labels };
+  meta.list[idx] = { id: pid, tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', count: cards.length, audio: withAudio, real: withReal, date: t, tagLabels: labels };
   await put('meta', meta); PACKS = meta.list; rebuildLabels();
   return { added: added, total: cards.length, withAudio: withAudio };
 }
@@ -753,7 +754,7 @@ async function sendRecordings() {
     var mine = 'me-' + (i + 1) + (type === 'audio/webm' ? '.webm' : type === 'audio/ogg' ? '.ogg' : type === 'audio/mp4' ? '.m4a' : '.bin'), teacher = c.audio ? 'teacher-' + (i + 1) + '.mp3' : null;
     files.push({ name: mine, bytes: new Uint8Array(r.buf) });
     if (teacher) files.push({ name: teacher, bytes: dataBytes(c.audio) });
-    return { id: id, text: c.tts || plain(c.prompt), tags: c.tags, tier: tierOf(c), date: r.date, grade: st.last || null, audio: mine, model: teacher, modelVoice: teacher ? (c.voice === 'computer' ? 'computer' : 'teacher') : null };
+    return { id: id, text: c.tts || plain(c.prompt), tags: c.tags, tier: tierOf(c), date: r.date, grade: st.last || null, audio: mine, model: teacher, modelVoice: teacher ? (c.voice === 'computer' ? 'computer' : c.voice === 'real' ? 'speaker' : 'teacher') : null };
   });
   files.unshift({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pron-recordings-1', made: new Date().toISOString(), app: APP_V, recordings: items, playbackProblems: DIAG })) });
   var name = 'pronounce-recordings-' + dayStr() + '.zip', file = new File([zip(files)], name, { type: 'application/zip' }), shared = false;
@@ -788,7 +789,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.4', DEVICE = null;
+var APP_V = '1.9.5', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1197,7 +1198,7 @@ function vNotes() {
     (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send ' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + ' to Claude</button>' : '') + body + '</main></div>';
 }
 function vMore() {
-  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { var mine = (p.tier || 1) === 1; return '<div class="item"><span class="glyph" aria-hidden="true">' + ic(mine ? 'mic' : 'play', mine ? 22 : 18) + '</span><span class="t"><b' + (mine ? ' lang="fr"' : '') + '>' + esc(p.title) + '</b><span>' + p.count + ' phrases' + (mine ? ', ' + p.audio + ' from your teacher’s recording' + (p.audio < p.count ? ', the rest read by a computer voice' : '') : ', read by a computer voice') + '.' + (p.tier === 3 ? (beyondOpen() ? ' Open.' : ' Opens once the sounds from your lessons are solid.') : '') + '</span></span></div>'; }).join('') + '</div>' : '';
+  var packs = PACKS.length ? '<div class="box list">' + PACKS.map(function (p) { var mine = (p.tier || 1) === 1; return '<div class="item"><span class="glyph" aria-hidden="true">' + ic(mine ? 'mic' : 'play', mine ? 22 : 18) + '</span><span class="t"><b' + (mine ? ' lang="fr"' : '') + '>' + esc(p.title) + '</b><span>' + p.count + ' phrases' + (mine ? ', ' + p.audio + ' from your teacher’s recording' + (p.real ? ', ' + p.real + ' read by French speakers' : '') + (p.audio + (p.real || 0) < p.count ? ', the rest read by a computer voice' : '') : p.real ? ', ' + p.real + ' read by French speakers, the rest by a computer voice' : ', read by a computer voice') + '.' + (p.tier === 3 ? (beyondOpen() ? ' Open.' : ' Opens once the sounds from your lessons are solid.') : '') + '</span></span></div>'; }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
   var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
@@ -1277,14 +1278,14 @@ function stepsHtml(n) {
 }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
-  var c = cv.card, hasA = !!c.audio, computer = hasA && c.voice === 'computer', daily = session.mode === 'daily', h = '', modelName = hasA && !computer ? 'Lesson' : 'Model';
+  var c = cv.card, hasA = !!c.audio, computer = hasA && c.voice === 'computer', daily = session.mode === 'daily', h = '', modelName = hasA && !computer && c.voice !== 'real' ? 'Lesson' : 'Model';
   if (cv.phase === 'recorded') {
     h = stepsHtml(3) + '<p class="src">Play one, then the other. You don’t need to grade yourself.</p>' +
       '<div class="row pair"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button></div>' +
       '<div class="row links"><button class="link" data-act="redo">' + ic('redo', 15) + ' Record again</button>' + (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + '</div>' +
       (daily ? gradeRow() : '<button class="btn blue" data-act="next">Next phrase</button>');
   } else if (!cv.heard && cv.phase === 'idle' && !cv.showGrades) {
-    var src = computer ? 'A computer voice reads this one. Your teacher hasn’t recorded it.' : hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From your lesson’s recording') : 'There’s no recording of this one yet, so you’ll hear the phone’s French voice.';
+    var src = computer ? 'A computer voice reads this one. Your teacher hasn’t recorded it.' : hasA && c.voice === 'real' ? 'A French speaker reads this one' + (c.credit ? ' (' + c.credit + ')' : '') + '.' : hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From your lesson’s recording') : 'There’s no recording of this one yet, so you’ll hear the phone’s French voice.';
     h = stepsHtml(1) + '<p class="src">' + esc(src) + '</p><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button><button class="link center" data-act="slow" data-play="slow">Play it slower</button>';
   } else {
     var on = cv.phase === 'recording';

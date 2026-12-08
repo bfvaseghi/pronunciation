@@ -355,6 +355,8 @@ def compare(me, model):
 def summary(item, me, model, flags):
     asked = {"again": "asked for more practice on this sound", "good": "moved on without asking for more"}.get(item.get("grade"), item.get("grade") or "none")
     lines = [f"## {item.get('text', '')}", f"id {item['id']} | learner: {asked} | recorded {item.get('date', '')}"]
+    if item.get("modelVoice") == "speaker":
+        lines.append("  (the model clip is a native speaker from Tatoeba or Lingua Libre, not the teacher: a fair standard for sounds, melody and timing, but the teacher's own phrases come first)")
     if item.get("modelVoice") == "computer":
         lines.append("  (the model clip is a computer voice, not the teacher: use it to calibrate the instrument, and do not compare melody or timing with it)")
     if me.get("problem"):

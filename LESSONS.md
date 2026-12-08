@@ -32,6 +32,12 @@ The app schedules by sound (the `tags`), with a fixed number of phrases a day. E
 
 When a new teacher lesson introduces a sound tag that `fr-more-practice` does not have yet, add five new phrases for that sound to `fr-more-practice` and publish it again in the same run. Each is an everyday phrase that uses the same rule in different words, with the target letters marked, a one-line English meaning in `hint` (meaning, then “ — ”, then the catch), `steps`, `mouth`, and one tag. These cards have no recording, so the phone's French voice reads `tts`: write `tts` as plain French with normal punctuation. Keep every existing card id. Drive files cannot be overwritten through the connector, so rename the old file to `superseded-…` and upload the new one under the original name.
 
+## Real voices for the extra phrases
+
+Since Dec 8, 2026, the extra lessons (`fr-more-practice`, `fr-beyond`) also hold phrases read by native speakers, marked `"voice": "real"` with a `credit` line that the app shows on the card (speaker, site, licence) and a `source` link. They come from Tatoeba sentences with openly licensed audio (CC BY, CC BY-SA or CC BY-NC; never audio with no licence), limited to short sentences whose every word is common in film subtitles (Lexique 4, at least 5 per million). Each one was checked with the French sound recognizer from `tools/listen.py`: a clip was kept only if no sound in it was flagged against the written sentence. When the app picks extra phrases for a sound, a real voice comes before a computer voice. The teacher's phrases still come first.
+
+Lingua Libre (France-based speakers only) also has single-word recordings that would replace the computer voice on nine rule cards in `fr-beyond`. Wikimedia's file server refused downloads from the build machine on Dec 8, so those cards still use the computer voice.
+
 ## Lesson format
 
 ```json
