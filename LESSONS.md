@@ -36,6 +36,8 @@ When a new teacher lesson introduces a sound tag that `fr-more-practice` does no
 
 Since Dec 8, 2026, the extra lessons (`fr-more-practice`, `fr-beyond`) also hold phrases read by native speakers, marked `"voice": "real"` with a `credit` line that the app shows on the card (speaker, site, licence) and a `source` link. They come from Tatoeba sentences with openly licensed audio (CC BY, CC BY-SA or CC BY-NC; never audio with no licence), limited to short sentences whose every word is common in film subtitles (Lexique 4, at least 5 per million). Each one was checked with the French sound recognizer from `tools/listen.py`: a clip was kept only if no sound in it was flagged against the written sentence. When the app picks extra phrases for a sound, a real voice comes before a computer voice. The teacher's phrases still come first.
 
+Since Dec 8, 2026, at Bardia’s request, every day’s plan has the French R: one phrase tagged both `voiced-r` and `voiceless-r` that sets a humming R beside a breathy one, and one more R phrase that shows the `r` or `rx` mouth diagram. Each is the one said longest ago, so they rotate. New R phrases need those tags and a diagram for the planner to find them. The `real-r-contrast-*` phrases in `fr-more-practice` are real recordings from Tatoeba made for this.
+
 Lingua Libre (France-based speakers only) also has single-word recordings that would replace the computer voice on nine rule cards in `fr-beyond`. Wikimedia's file server refused downloads from the build machine on Dec 8, so those cards still use the computer voice.
 
 ## Lesson format

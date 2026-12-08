@@ -368,6 +368,7 @@ function put(s, v) { return tx(s, 'readwrite', function (o) { return o.put(v); }
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
+var PLAN_V = 2;   // raised whenever the planner changes, so a day not yet begun is planned again
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
@@ -421,6 +422,21 @@ function pickCards(n, taken) {
   known.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due) || first(a) - first(b); });
   fresh.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || first(a) - first(b); });
   var due = known.filter(function (tag) { return SOUNDS.tags[tag].due <= t; }), later = known.filter(function (tag) { return SOUNDS.tags[tag].due > t; }).sort(function (a, b) { return SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due); });
+  // Bardia asked for the French R every day: one phrase that sets a humming R beside a breathy one,
+  // and one more phrase built around the R.  Each is the R phrase said longest ago, so they rotate.
+  function one(test) {
+    var list = [];
+    CARDS.forEach(function (c) { if (test(c) && usable(c) && (tierOf(c) < 3 || open)) list.push(c); });
+    if (!list.length || picks.length >= n) return;
+    var c = list.sort(oldest)[0];
+    picks.push(c);
+    c.tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; if (/^voice(d|less)-r$/.test(x) && focus.indexOf(x) < 0) focus.push(x); });
+  }
+  if (!taken.size) {
+    var has = function (c, x) { return c.tags.indexOf(x) >= 0; }, showsR = function (c) { return c.mouth.some(function (m) { return /^rx?(:|$)/.test(m); }); };
+    one(function (c) { return has(c, 'voiced-r') && has(c, 'voiceless-r'); });
+    one(function (c) { return (has(c, 'voiced-r') || has(c, 'voiceless-r')) && showsR(c); });
+  }
   due.forEach(function (tag) { take(tag, 2); });
   var added = 0;
   fresh.forEach(function (tag) { if (added < 2 && picks.length < n && take(tag, 2)) added++; });
@@ -434,10 +450,11 @@ async function loadLog() {
   var k = 'log:' + dayStr();
   if (!LOG || LOG.k !== k) LOG = (await get('meta', k)) || { k: k, grades: [], seconds: 0 };
   if (!Array.isArray(LOG.fin)) LOG.fin = [];
-  if (CARDS.size && (!Array.isArray(LOG.plan) || (!LOG.plan.length && !LOG.fin.length))) {
+  var untouched = !LOG.fin.length && !(LOG.grades || []).length;   // a day not yet begun gets the current planner's choice
+  if (CARDS.size && (!Array.isArray(LOG.plan) || (!LOG.plan.length && !LOG.fin.length) || (LOG.pv !== PLAN_V && untouched))) {
     seedSounds();
     var p = pickCards(SETTINGS.perDay, new Set());
-    LOG.plan = p.ids; LOG.focus = p.focus; LOG.extra = 0;
+    LOG.plan = p.ids; LOG.focus = p.focus; LOG.extra = 0; LOG.pv = PLAN_V;
     await put('meta', LOG); await put('meta', SOUNDS);
   }
 }
@@ -789,7 +806,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.5', DEVICE = null;
+var APP_V = '1.9.6', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1202,7 +1219,7 @@ function vMore() {
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
   var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
-    '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>Phrases a day</b></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.perDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div><p class="note small">The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid.</p></div>' +
+    '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>Phrases a day</b></span><span class="step"><button class="icon" data-act="np" data-d="-1" aria-label="Fewer">−</button><span class="v">' + SETTINGS.perDay + '</span><button class="icon" data-act="np" data-d="1" aria-label="More">+</button></span></div><p class="note small">The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. Every day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R.</p></div>' +
     '<h2>Your lessons</h2>' + top +
     '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
@@ -1430,7 +1447,7 @@ async function init() {
   await render();
   sync(false);
 }
-window.__pron = { playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags[0], plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new']; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
