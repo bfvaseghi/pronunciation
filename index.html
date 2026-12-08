@@ -573,6 +573,32 @@ function pickType() {
   for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) return types[i];
   return '';
 }
+// The browser's default microphone is tuned for calls: echo cancellation, noise suppression and automatic gain
+// gate the voice so it cuts in and out, and duck other sound. Pronunciation needs the plain signal.
+var MIC = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
+var BT = /airpods|bluetooth|beats|buds|headset|hands-?free|bose|jabra|sony wh|sony wf/i;
+function savedMic() { try { return localStorage.getItem('pron-mic') || ''; } catch (e) { return ''; } }
+function openMic() {
+  var gum = function (c) { return navigator.mediaDevices.getUserMedia({ audio: c }); };
+  var id = savedMic();
+  var first = id ? gum(Object.assign({ deviceId: { exact: id } }, MIC)).catch(function () { return gum(MIC); }) : gum(MIC);
+  return first.catch(function (e) {
+    if (e && (e.name === 'OverconstrainedError' || e.name === 'TypeError')) return gum(true);
+    throw e;
+  }).then(function (s) {
+    // Bluetooth headphones switch to low-quality call audio while their microphone is open, which makes both
+    // playback and the recording cut in and out. Use the phone's or computer's own microphone instead, and remember it.
+    var t = s.getAudioTracks()[0];
+    if (!t || !BT.test(t.label || '') || !navigator.mediaDevices.enumerateDevices) return s;
+    return navigator.mediaDevices.enumerateDevices().then(function (ds) {
+      var b = ds.filter(function (d) { return d.kind === 'audioinput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications' && d.label && !BT.test(d.label); })[0];
+      if (!b) return s;
+      s.getTracks().forEach(function (x) { x.stop(); });
+      try { localStorage.setItem('pron-mic', b.deviceId); } catch (e) {}
+      return gum(Object.assign({ deviceId: { exact: b.deviceId } }, MIC)).catch(function () { return gum(MIC); });
+    }, function () { return s; });
+  });
+}
 function releaseMic() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; clearInterval(recTimer); recTimer = null; audioMode('playback'); }
 function abortRec() { if (rec) { rec.onstop = null; try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} } rec = null; releaseMic(); }
 function startRec() {
@@ -580,7 +606,7 @@ function startRec() {
   stopAll();
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('This browser can’t record. Open the app in Safari or Chrome.'); return; }
   audioMode('play-and-record');
-  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+  openMic().then(function (s) {
     if (cv !== c) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
     stream = s;
     var type = pickType();
@@ -762,7 +788,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.3', DEVICE = null;
+var APP_V = '1.9.4', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
