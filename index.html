@@ -943,7 +943,7 @@ async function sendRecordings() {
     var id = r.k.slice(0, -5), c = CARDS.get(id), st = ST.get(id) || {}, type = String(r.type || 'audio/mp4').split(';')[0];
     var mine = 'me-' + (i + 1) + (type === 'audio/webm' ? '.webm' : type === 'audio/ogg' ? '.ogg' : type === 'audio/mp4' ? '.m4a' : '.bin'), teacher = c.audio ? 'teacher-' + (i + 1) + '.mp3' : null;
     files.push({ name: mine, bytes: new Uint8Array(r.buf) });
-    if (teacher) files.push({ name: teacher, bytes: dataBytes(c.audio) });
+    if (teacher) files.push({ name: teacher, bytes: c.audio && c.audio.buf ? new Uint8Array(c.audio.buf) : dataBytes(c.audio) });   // the model clip as stored (a buffer); before Dec 9, 2026 this sent an empty file
     return { id: id, lang: langOf(c), text: c.tts || plain(c.prompt), tags: c.tags, tier: tierOf(c), date: r.date, grade: st.last || null, audio: mine, model: teacher, modelVoice: teacher ? (c.voice === 'computer' ? 'computer' : c.voice === 'real' ? 'speaker' : 'teacher') : null };
   });
   files.unshift({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pron-recordings-1', made: new Date().toISOString(), app: APP_V, recordings: items, playbackProblems: DIAG })) });
@@ -979,7 +979,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.11.0', DEVICE = null;
+var APP_V = '1.11.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1647,7 +1647,7 @@ function vHard() {
   var list = hardList();
   var body = list.length ? '<div class="box list">' + list.map(function (s) {
     var c = CARDS.get(s.id);
-    return '<div class="item hardrow"><span class="t"><b' + (c.kind === 'rule' ? '' : ' lang="' + langOf(c) + '"') + '>' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'You asked for more practice ' + (s.again === 1 ? 'once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the lesson version">' + ic('play', 14) + 'Lesson</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
+    return '<div class="item hardrow"><span class="t"><b' + (c.kind === 'rule' ? '' : ' lang="' + langOf(c) + '"') + '>' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'You asked for more practice ' + (s.again === 1 ? 'once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the model">' + ic('play', 14) + (langOf(c) === 'es' || c.voice ? 'Model' : 'Lesson') + '</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
   }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases where you ask for more practice land here with your latest recording.</p></div>';
   return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
 }
@@ -1660,7 +1660,7 @@ function vNotes() {
   var ids = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b], rank = { work: 0, close: 1, good: 2 }; return y.date.localeCompare(x.date) || rank[x.verdict] - rank[y.verdict]; });
   var body = ids.length ? ids.map(function (id) {
     var c = CARDS.get(id), n = NOTES.by[id];
-    return '<section class="box pad nrow"><p class="ntitle"' + (c.kind === 'rule' ? '' : ' lang="' + langOf(c) + '"') + '>' + esc(cardTitle(c)) + '</p><p class="nverdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</p><p class="ntext">' + n.text + '</p><div class="row">' + (c.audio ? '<button class="btn sm" data-act="hard-model" data-play="hm' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Lesson</button>' : '') + '<button class="btn sm" data-act="hard-mine" data-play="hy' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Me</button></div></section>';
+    return '<section class="box pad nrow"><p class="ntitle"' + (c.kind === 'rule' ? '' : ' lang="' + langOf(c) + '"') + '>' + esc(cardTitle(c)) + '</p><p class="nverdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</p><p class="ntext">' + n.text + '</p><div class="row">' + (c.audio ? '<button class="btn sm" data-act="hard-model" data-play="hm' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + (langOf(c) === 'es' || c.voice ? 'Model' : 'Lesson') + '</button>' : '') + '<button class="btn sm" data-act="hard-mine" data-play="hy' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Me</button></div></section>';
   }).join('') : '<div class="box empty"><b>No notes yet</b><p>After you practice, send your recordings. Claude’s notes land here and on each phrase.</p></div>';
   return '<div class="screen"><main class="scroll">' + backHead('Claude’s notes', LANG === 'es' ? 'Claude can’t hear the way a teacher does. It runs your recordings through Spanish speech recognition and sound measurements, next to the model clip. If a Spanish teacher tells you something different, follow your teacher.' : 'Claude can’t hear the way a teacher does. It runs your recordings through French speech recognition and sound measurements, next to your teacher’s clip. If your teacher says something different, follow him.') +
     (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send ' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + ' to Claude</button>' : '') + body + '</main></div>';
