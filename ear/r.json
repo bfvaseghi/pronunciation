@@ -1,0 +1,2712 @@
+{
+"format": "pron-ear-1",
+"made": "2026-12-09",
+"title": "Humming or breathy R?",
+"credit": "Recordings and sentences from Tatoeba (tatoeba.org) under the licence shown on each item; trimmed and loudness-matched.",
+"items": [
+{
+"id": "12612",
+"k": "hum",
+"fr": "Ça ira.",
+"r": [
+4,
+5
+],
+"en": "you’ll be OK",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "ira",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/181433",
+"audio": "ear/r/12612.mp3"
+},
+{
+"id": "472876",
+"k": "hum",
+"fr": "J’irai.",
+"r": [
+3,
+4
+],
+"en": "I’ll go",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "irai",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/3640827",
+"audio": "ear/r/472876.mp3"
+},
+{
+"id": "1098052",
+"k": "hum",
+"fr": "Courage.",
+"r": [
+3,
+4
+],
+"en": "keep your chin up",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "courage",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/9945171",
+"audio": "ear/r/1098052.mp3"
+},
+{
+"id": "474394",
+"k": "hum",
+"fr": "Iras-tu ?",
+"r": [
+1,
+2
+],
+"en": "will you go?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "iras-tu",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/1159122",
+"audio": "ear/r/474394.mp3"
+},
+{
+"id": "474834",
+"k": "hum",
+"fr": "Je reste.",
+"r": [
+3,
+4
+],
+"en": "I’m staying",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "reste",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/5058663",
+"audio": "ear/r/474834.mp3"
+},
+{
+"id": "472595",
+"k": "hum",
+"fr": "Courage !",
+"r": [
+3,
+4
+],
+"en": "cheer up!",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "courage",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/8745",
+"audio": "ear/r/472595.mp3"
+},
+{
+"id": "472999",
+"k": "air",
+"fr": "Prenez ça.",
+"r": [
+0,
+2
+],
+"en": "take this",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prenez",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/5298161",
+"audio": "ear/r/472999.mp3"
+},
+{
+"id": "1092631",
+"k": "hum",
+"fr": "En route !",
+"r": [
+3,
+4
+],
+"en": "let’s go!",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "route",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8267435",
+"audio": "ear/r/1092631.mp3"
+},
+{
+"id": "472998",
+"k": "air",
+"fr": "Prends ça.",
+"r": [
+0,
+2
+],
+"en": "take this",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prends",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/5298158",
+"audio": "ear/r/472998.mp3"
+},
+{
+"id": "351700",
+"k": "hum",
+"fr": "Tom reste.",
+"r": [
+4,
+5
+],
+"en": "Tom is staying",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "reste",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5381091",
+"audio": "ear/r/351700.mp3"
+},
+{
+"id": "1093577",
+"k": "hum",
+"fr": "Qui reste ?",
+"r": [
+4,
+5
+],
+"en": "who’s staying?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "reste",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7414795",
+"audio": "ear/r/1093577.mp3"
+},
+{
+"id": "1093497",
+"k": "hum",
+"fr": "Branche ça.",
+"r": [
+0,
+2
+],
+"en": "plug this in",
+"why": "It comes right after b, which you say with your voice on, so it keeps humming.",
+"w": "branche",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10270824",
+"audio": "ear/r/1093497.mp3"
+},
+{
+"id": "69302",
+"k": "hum",
+"fr": "Disparais !",
+"r": [
+5,
+6
+],
+"en": "go away",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "disparais",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1312667",
+"audio": "ear/r/69302.mp3"
+},
+{
+"id": "104504",
+"k": "air",
+"fr": "C’est prêt.",
+"r": [
+6,
+8
+],
+"en": "it’s ready",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prêt",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2190250",
+"audio": "ear/r/104504.mp3"
+},
+{
+"id": "473743",
+"k": "hum",
+"fr": "Ne ris pas.",
+"r": [
+3,
+4
+],
+"en": "don’t laugh",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "ris",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/1776457",
+"audio": "ear/r/473743.mp3"
+},
+{
+"id": "139353",
+"k": "hum",
+"fr": "Nous irons.",
+"r": [
+6,
+7
+],
+"en": "we’ll go",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "irons",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2460119",
+"audio": "ear/r/139353.mp3"
+},
+{
+"id": "473008",
+"k": "hum",
+"fr": "Je nagerai.",
+"r": [
+7,
+8
+],
+"en": "I’ll swim",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "nagerai",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/5576225",
+"audio": "ear/r/473008.mp3"
+},
+{
+"id": "91561",
+"k": "air",
+"fr": "Écris-moi !",
+"r": [
+1,
+3
+],
+"en": "write me",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "écris-moi",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1996210",
+"audio": "ear/r/91561.mp3"
+},
+{
+"id": "472731",
+"k": "hum",
+"fr": "Me revoilà.",
+"r": [
+3,
+4
+],
+"en": "I’m back",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "revoilà",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/1485923",
+"audio": "ear/r/472731.mp3"
+},
+{
+"id": "166010",
+"k": "hum",
+"fr": "J’attendrai.",
+"r": [
+7,
+9
+],
+"en": "I will wait",
+"why": "It comes right after d, which you say with your voice on, so it keeps humming.",
+"w": "attendrai",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2766174",
+"audio": "ear/r/166010.mp3"
+},
+{
+"id": "474912",
+"k": "hum",
+"fr": "Mémorise-la.",
+"r": [
+4,
+5
+],
+"en": "memorize it",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "mémorise-la",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/5803834",
+"audio": "ear/r/474912.mp3"
+},
+{
+"id": "472649",
+"k": "hum",
+"fr": "J’essaierai.",
+"r": [
+8,
+9
+],
+"en": "I will give it a try",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "essaierai",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/488750",
+"audio": "ear/r/472649.mp3"
+},
+{
+"id": "473796",
+"k": "air",
+"fr": "Soyez prêt !",
+"r": [
+6,
+8
+],
+"en": "be prepared",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prêt",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113327",
+"audio": "ear/r/473796.mp3"
+},
+{
+"id": "473795",
+"k": "air",
+"fr": "Sois prête !",
+"r": [
+5,
+7
+],
+"en": "be prepared",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prête",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113326",
+"audio": "ear/r/473795.mp3"
+},
+{
+"id": "1097946",
+"k": "hum",
+"fr": "Tu y seras ?",
+"r": [
+7,
+8
+],
+"en": "will you be there?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "seras",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11171612",
+"audio": "ear/r/1097946.mp3"
+},
+{
+"id": "1092653",
+"k": "hum",
+"fr": "J’ai pleuré.",
+"r": [
+9,
+10
+],
+"en": "I cried",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "pleuré",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7092208",
+"audio": "ear/r/1092653.mp3"
+},
+{
+"id": "1102969",
+"k": "air",
+"fr": "On a trouvé.",
+"r": [
+5,
+7
+],
+"en": "we’ve figured it out",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trouvé",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11146331",
+"audio": "ear/r/1102969.mp3"
+},
+{
+"id": "269866",
+"k": "air",
+"fr": "Improvisons.",
+"r": [
+2,
+4
+],
+"en": "let’s improvise",
+"why": "It comes right after p, so it is only a breath.",
+"w": "improvisons",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4767866",
+"audio": "ear/r/269866.mp3"
+},
+{
+"id": "12621",
+"k": "hum",
+"fr": "C’est vrai ?",
+"r": [
+6,
+8
+],
+"en": "is that true?",
+"why": "It comes right after v, which you say with your voice on, so it keeps humming.",
+"w": "vrai",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/181681",
+"audio": "ear/r/12621.mp3"
+},
+{
+"id": "68851",
+"k": "hum",
+"fr": "Il a réussi.",
+"r": [
+5,
+6
+],
+"en": "he made it",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "réussi",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1291387",
+"audio": "ear/r/68851.mp3"
+},
+{
+"id": "1093586",
+"k": "hum",
+"fr": "Tom le saura.",
+"r": [
+10,
+11
+],
+"en": "Tom’ll know",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "saura",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7412083",
+"audio": "ear/r/1093586.mp3"
+},
+{
+"id": "473798",
+"k": "air",
+"fr": "Soyez prêts !",
+"r": [
+6,
+8
+],
+"en": "be prepared",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prêts",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113329",
+"audio": "ear/r/473798.mp3"
+},
+{
+"id": "1098071",
+"k": "hum",
+"fr": "Bonne soirée.",
+"r": [
+9,
+10
+],
+"en": "have a nice evening",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "soirée",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10968777",
+"audio": "ear/r/1098071.mp3"
+},
+{
+"id": "67875",
+"k": "hum",
+"fr": "Elle a souri.",
+"r": [
+10,
+11
+],
+"en": "she smiled",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "souri",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1228658",
+"audio": "ear/r/67875.mp3"
+},
+{
+"id": "1092984",
+"k": "hum",
+"fr": "Tom ira loin.",
+"r": [
+5,
+6
+],
+"en": "Tom will go far",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "ira",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/6553689",
+"audio": "ear/r/1092984.mp3"
+},
+{
+"id": "351729",
+"k": "air",
+"fr": "Tu es précis.",
+"r": [
+6,
+8
+],
+"en": "you’re precise",
+"why": "It comes right after p, so it is only a breath.",
+"w": "précis",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5405971",
+"audio": "ear/r/351729.mp3"
+},
+{
+"id": "12502",
+"k": "hum",
+"fr": "Il sera puni.",
+"r": [
+5,
+6
+],
+"en": "he will be punished",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "sera",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/136017",
+"audio": "ear/r/12502.mp3"
+},
+{
+"id": "474959",
+"k": "air",
+"fr": "Tom l’a pris.",
+"r": [
+8,
+10
+],
+"en": "Tom took it",
+"why": "It comes right after p, so it is only a breath.",
+"w": "pris",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/6471970",
+"audio": "ear/r/474959.mp3"
+},
+{
+"id": "473797",
+"k": "air",
+"fr": "Soyez prête !",
+"r": [
+6,
+8
+],
+"en": "be prepared",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prête",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113328",
+"audio": "ear/r/473797.mp3"
+},
+{
+"id": "263774",
+"k": "air",
+"fr": "Tu es triste.",
+"r": [
+6,
+8
+],
+"en": "you’re sad",
+"why": "It comes right after t, so it is only a breath.",
+"w": "triste",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4655485",
+"audio": "ear/r/263774.mp3"
+},
+{
+"id": "139455",
+"k": "hum",
+"fr": "Remplace-moi.",
+"r": [
+0,
+1
+],
+"en": "cover for me",
+"why": "It starts the sentence and leads into a vowel, so it hums.",
+"w": "remplace-moi",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2464960",
+"audio": "ear/r/139455.mp3"
+},
+{
+"id": "473746",
+"k": "air",
+"fr": "Prends place.",
+"r": [
+0,
+2
+],
+"en": "have a seat",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prends",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/1803452",
+"audio": "ear/r/473746.mp3"
+},
+{
+"id": "269280",
+"k": "air",
+"fr": "Ils trichent.",
+"r": [
+4,
+6
+],
+"en": "they cheat",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trichent",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4729383",
+"audio": "ear/r/269280.mp3"
+},
+{
+"id": "1095621",
+"k": "hum",
+"fr": "Je l’ai relu.",
+"r": [
+8,
+9
+],
+"en": "I read it again",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "relu",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10713319",
+"audio": "ear/r/1095621.mp3"
+},
+{
+"id": "1093626",
+"k": "hum",
+"fr": "Grouille-toi.",
+"r": [
+0,
+2
+],
+"en": "shake a leg",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grouille-toi",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11153411",
+"audio": "ear/r/1093626.mp3"
+},
+{
+"id": "1095532",
+"k": "hum",
+"fr": "Ralentissons.",
+"r": [
+0,
+1
+],
+"en": "let’s slow down",
+"why": "It starts the sentence and leads into a vowel, so it hums.",
+"w": "ralentissons",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10943588",
+"audio": "ear/r/1095532.mp3"
+},
+{
+"id": "1092998",
+"k": "hum",
+"fr": "Bonne route !",
+"r": [
+6,
+7
+],
+"en": "have a nice trip!",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "route",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/6154217",
+"audio": "ear/r/1092998.mp3"
+},
+{
+"id": "334196",
+"k": "air",
+"fr": "Je travaille.",
+"r": [
+3,
+5
+],
+"en": "I am working",
+"why": "It comes right after t, so it is only a breath.",
+"w": "travaille",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/333598",
+"audio": "ear/r/334196.mp3"
+},
+{
+"id": "1651",
+"k": "hum",
+"fr": "C’est grave ?",
+"r": [
+6,
+8
+],
+"en": "is it bad?",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grave",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3484",
+"audio": "ear/r/1651.mp3"
+},
+{
+"id": "249684",
+"k": "hum",
+"fr": "C’est grisant.",
+"r": [
+6,
+8
+],
+"en": "it’s exciting",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grisant",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4210247",
+"audio": "ear/r/249684.mp3"
+},
+{
+"id": "334118",
+"k": "air",
+"fr": "Écrivez à Tom.",
+"r": [
+1,
+3
+],
+"en": "write to Tom",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "écrivez",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5441347",
+"audio": "ear/r/334118.mp3"
+},
+{
+"id": "262691",
+"k": "hum",
+"fr": "Je suis resté.",
+"r": [
+8,
+9
+],
+"en": "I stayed",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "resté",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4563841",
+"audio": "ear/r/262691.mp3"
+},
+{
+"id": "351730",
+"k": "air",
+"fr": "Tu es précise.",
+"r": [
+6,
+8
+],
+"en": "you’re precise",
+"why": "It comes right after p, so it is only a breath.",
+"w": "précise",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5405973",
+"audio": "ear/r/351730.mp3"
+},
+{
+"id": "473770",
+"k": "air",
+"fr": "Sois créatif !",
+"r": [
+5,
+7
+],
+"en": "be creative",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "créatif",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113291",
+"audio": "ear/r/473770.mp3"
+},
+{
+"id": "473771",
+"k": "air",
+"fr": "Sois discret !",
+"r": [
+8,
+10
+],
+"en": "be discreet",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "discret",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113292",
+"audio": "ear/r/473771.mp3"
+},
+{
+"id": "1102912",
+"k": "hum",
+"fr": "Lisse ta robe.",
+"r": [
+9,
+10
+],
+"en": "smooth out your dress",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "robe",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10984397",
+"audio": "ear/r/1102912.mp3"
+},
+{
+"id": "66029",
+"k": "air",
+"fr": "Pressez-vous !",
+"r": [
+0,
+2
+],
+"en": "hurry up",
+"why": "It comes right after p, so it is only a breath.",
+"w": "pressez-vous",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1158419",
+"audio": "ear/r/66029.mp3"
+},
+{
+"id": "262973",
+"k": "air",
+"fr": "Je suis prêt !",
+"r": [
+8,
+10
+],
+"en": "I’m ready!",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prêt",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4591917",
+"audio": "ear/r/262973.mp3"
+},
+{
+"id": "351707",
+"k": "hum",
+"fr": "Tu restes ici.",
+"r": [
+3,
+4
+],
+"en": "you stay here",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "restes",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5386550",
+"audio": "ear/r/351707.mp3"
+},
+{
+"id": "69336",
+"k": "air",
+"fr": "Prenez un bus.",
+"r": [
+0,
+2
+],
+"en": "take a bus",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prenez",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1313549",
+"audio": "ear/r/69336.mp3"
+},
+{
+"id": "1092520",
+"k": "hum",
+"fr": "C’était grand.",
+"r": [
+8,
+10
+],
+"en": "it was big",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grand",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8124332",
+"audio": "ear/r/1092520.mp3"
+},
+{
+"id": "1097763",
+"k": "air",
+"fr": "Ça me déprime.",
+"r": [
+8,
+10
+],
+"en": "that depresses me",
+"why": "It comes right after p, so it is only a breath.",
+"w": "déprime",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11218020",
+"audio": "ear/r/1097763.mp3"
+},
+{
+"id": "104515",
+"k": "air",
+"fr": "C’est affreux.",
+"r": [
+8,
+10
+],
+"en": "it’s awful",
+"why": "It comes right after f, so it is only a breath.",
+"w": "affreux",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2190360",
+"audio": "ear/r/104515.mp3"
+},
+{
+"id": "12628",
+"k": "hum",
+"fr": "C’est gratuit.",
+"r": [
+6,
+8
+],
+"en": "it’s free of charge",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "gratuit",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/181983",
+"audio": "ear/r/12628.mp3"
+},
+{
+"id": "152091",
+"k": "air",
+"fr": "Contrôlons-le.",
+"r": [
+3,
+5
+],
+"en": "let’s check it out",
+"why": "It comes right after t, so it is only a breath.",
+"w": "contrôlons-le",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2572825",
+"audio": "ear/r/152091.mp3"
+},
+{
+"id": "472931",
+"k": "air",
+"fr": "Je l’ai écrit.",
+"r": [
+9,
+11
+],
+"en": "I wrote it",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "écrit",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/4682001",
+"audio": "ear/r/472931.mp3"
+},
+{
+"id": "81726",
+"k": "air",
+"fr": "Sois prudent !",
+"r": [
+5,
+7
+],
+"en": "be careful",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prudent",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1850037",
+"audio": "ear/r/81726.mp3"
+},
+{
+"id": "1093499",
+"k": "hum",
+"fr": "Tom va rester.",
+"r": [
+7,
+8
+],
+"en": "Tom will remain",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "rester",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7412080",
+"audio": "ear/r/1093499.mp3"
+},
+{
+"id": "2655",
+"k": "hum",
+"fr": "Le bus arrive.",
+"r": [
+8,
+10
+],
+"en": "here comes the bus",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "arrive",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/13083",
+"audio": "ear/r/2655.mp3"
+},
+{
+"id": "220658",
+"k": "hum",
+"fr": "Où irez-vous ?",
+"r": [
+4,
+5
+],
+"en": "where will you go?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "irez-vous",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3627911",
+"audio": "ear/r/220658.mp3"
+},
+{
+"id": "473799",
+"k": "air",
+"fr": "Soyez prêtes !",
+"r": [
+6,
+8
+],
+"en": "be prepared",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prêtes",
+"speaker": "vlecomte",
+"license": "CC BY-SA 4.0",
+"src": "https://tatoeba.org/sentences/show/2113330",
+"audio": "ear/r/473799.mp3"
+},
+{
+"id": "1092963",
+"k": "hum",
+"fr": "Restez calme !",
+"r": [
+0,
+1
+],
+"en": "stay calm!",
+"why": "It starts the sentence and leads into a vowel, so it hums.",
+"w": "restez",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/6152356",
+"audio": "ear/r/1092963.mp3"
+},
+{
+"id": "123130",
+"k": "hum",
+"fr": "Je suis guéri.",
+"r": [
+11,
+12
+],
+"en": "I’m cured",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "guéri",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2285488",
+"audio": "ear/r/123130.mp3"
+},
+{
+"id": "269986",
+"k": "hum",
+"fr": "Nous obéirons.",
+"r": [
+9,
+10
+],
+"en": "we’ll obey",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "obéirons",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4777434",
+"audio": "ear/r/269986.mp3"
+},
+{
+"id": "167056",
+"k": "hum",
+"fr": "Je l’ai ramené.",
+"r": [
+8,
+9
+],
+"en": "I’ve brought it back",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "ramené",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2809974",
+"audio": "ear/r/167056.mp3"
+},
+{
+"id": "263751",
+"k": "air",
+"fr": "Tu l’as écrasé.",
+"r": [
+9,
+11
+],
+"en": "you smashed it",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "écrasé",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4653394",
+"audio": "ear/r/263751.mp3"
+},
+{
+"id": "262338",
+"k": "hum",
+"fr": "Elle a disparu.",
+"r": [
+12,
+13
+],
+"en": "she disappeared",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "disparu",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4533898",
+"audio": "ear/r/262338.mp3"
+},
+{
+"id": "66629",
+"k": "hum",
+"fr": "Ne dérange pas.",
+"r": [
+5,
+6
+],
+"en": "don’t bother",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "dérange",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1170471",
+"audio": "ear/r/66629.mp3"
+},
+{
+"id": "73212",
+"k": "hum",
+"fr": "C’est terrible.",
+"r": [
+8,
+10
+],
+"en": "this is terrible",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "terrible",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1489257",
+"audio": "ear/r/73212.mp3"
+},
+{
+"id": "351762",
+"k": "hum",
+"fr": "Tom l’a arrêté.",
+"r": [
+9,
+11
+],
+"en": "Tom stopped it",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "arrêté",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5626904",
+"audio": "ear/r/351762.mp3"
+},
+{
+"id": "1093663",
+"k": "hum",
+"fr": "Ils le sauront.",
+"r": [
+10,
+11
+],
+"en": "they’ll know",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "sauront",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7411478",
+"audio": "ear/r/1093663.mp3"
+},
+{
+"id": "38545",
+"k": "air",
+"fr": "Voilà le train.",
+"r": [
+9,
+11
+],
+"en": "here comes the train",
+"why": "It comes right after t, so it is only a breath.",
+"w": "train",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/511298",
+"audio": "ear/r/38545.mp3"
+},
+{
+"id": "262339",
+"k": "hum",
+"fr": "Maman a pleuré.",
+"r": [
+12,
+13
+],
+"en": "mama cried",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "pleuré",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4533899",
+"audio": "ear/r/262339.mp3"
+},
+{
+"id": "40360",
+"k": "hum",
+"fr": "Ne grossis pas.",
+"r": [
+3,
+5
+],
+"en": "don’t get fat",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grossis",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/587003",
+"audio": "ear/r/40360.mp3"
+},
+{
+"id": "334124",
+"k": "air",
+"fr": "Prenez le mien.",
+"r": [
+0,
+2
+],
+"en": "take mine",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prenez",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5724241",
+"audio": "ear/r/334124.mp3"
+},
+{
+"id": "91563",
+"k": "hum",
+"fr": "Ne mourez pas !",
+"r": [
+6,
+7
+],
+"en": "don’t die",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "mourez",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1996241",
+"audio": "ear/r/91563.mp3"
+},
+{
+"id": "262340",
+"k": "hum",
+"fr": "Maman pleurait.",
+"r": [
+10,
+11
+],
+"en": "mama cried",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "pleurait",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4533902",
+"audio": "ear/r/262340.mp3"
+},
+{
+"id": "334122",
+"k": "air",
+"fr": "Prends le mien.",
+"r": [
+0,
+2
+],
+"en": "take mine",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prends",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5724239",
+"audio": "ear/r/334122.mp3"
+},
+{
+"id": "25332",
+"k": "hum",
+"fr": "C’est gratuit ?",
+"r": [
+6,
+8
+],
+"en": "is it free?",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "gratuit",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/330177",
+"audio": "ear/r/25332.mp3"
+},
+{
+"id": "1092599",
+"k": "hum",
+"fr": "Tom est revenu.",
+"r": [
+8,
+9
+],
+"en": "Tom has come back",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "revenu",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7837086",
+"audio": "ear/r/1092599.mp3"
+},
+{
+"id": "351818",
+"k": "hum",
+"fr": "Tu es amoureux.",
+"r": [
+10,
+11
+],
+"en": "you’re in love",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "amoureux",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5959442",
+"audio": "ear/r/351818.mp3"
+},
+{
+"id": "102288",
+"k": "hum",
+"fr": "Nous gagnerons.",
+"r": [
+10,
+11
+],
+"en": "we’ll win",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "gagnerons",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2109503",
+"audio": "ear/r/102288.mp3"
+},
+{
+"id": "351811",
+"k": "hum",
+"fr": "J’ai la grippe.",
+"r": [
+8,
+10
+],
+"en": "I have the flu",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grippe",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5927018",
+"audio": "ear/r/351811.mp3"
+},
+{
+"id": "44186",
+"k": "hum",
+"fr": "Éteins la radio.",
+"r": [
+10,
+11
+],
+"en": "turn off the radio",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "radio",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/728003",
+"audio": "ear/r/44186.mp3"
+},
+{
+"id": "72404",
+"k": "hum",
+"fr": "J’irai moi-même.",
+"r": [
+3,
+4
+],
+"en": "I’ll go myself",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "irai",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1448115",
+"audio": "ear/r/72404.mp3"
+},
+{
+"id": "102285",
+"k": "hum",
+"fr": "Nous essayerons.",
+"r": [
+11,
+12
+],
+"en": "we’ll try",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "essayerons",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2109497",
+"audio": "ear/r/102285.mp3"
+},
+{
+"id": "1097833",
+"k": "hum",
+"fr": "Je dois répéter.",
+"r": [
+8,
+9
+],
+"en": "I have to rehearse",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "répéter",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7411751",
+"audio": "ear/r/1097833.mp3"
+},
+{
+"id": "268889",
+"k": "hum",
+"fr": "Nous dérangeons.",
+"r": [
+7,
+8
+],
+"en": "we’re interfering",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "dérangeons",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4708672",
+"audio": "ear/r/268889.mp3"
+},
+{
+"id": "1095647",
+"k": "hum",
+"fr": "Tom doit rester.",
+"r": [
+9,
+10
+],
+"en": "Tom has to stay",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "rester",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7411790",
+"audio": "ear/r/1095647.mp3"
+},
+{
+"id": "334394",
+"k": "air",
+"fr": "C’est très beau.",
+"r": [
+6,
+8
+],
+"en": "it’s very beautiful",
+"why": "It comes right after t, so it is only a breath.",
+"w": "très",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4272541",
+"audio": "ear/r/334394.mp3"
+},
+{
+"id": "351819",
+"k": "hum",
+"fr": "Tu es amoureuse.",
+"r": [
+10,
+11
+],
+"en": "you’re in love",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "amoureuse",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5959443",
+"audio": "ear/r/351819.mp3"
+},
+{
+"id": "262330",
+"k": "hum",
+"fr": "Arrête de fumer.",
+"r": [
+1,
+3
+],
+"en": "stop smoking",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "arrête",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4533874",
+"audio": "ear/r/262330.mp3"
+},
+{
+"id": "351698",
+"k": "hum",
+"fr": "Tu aimerais Tom.",
+"r": [
+7,
+8
+],
+"en": "you’d like Tom",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "aimerais",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5377557",
+"audio": "ear/r/351698.mp3"
+},
+{
+"id": "194188",
+"k": "hum",
+"fr": "Ils le méritent.",
+"r": [
+9,
+10
+],
+"en": "they deserve it",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "méritent",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3215564",
+"audio": "ear/r/194188.mp3"
+},
+{
+"id": "351708",
+"k": "hum",
+"fr": "Vous restez ici.",
+"r": [
+5,
+6
+],
+"en": "you stay here",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "restez",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5386551",
+"audio": "ear/r/351708.mp3"
+},
+{
+"id": "12409",
+"k": "hum",
+"fr": "Ne l’arrête pas.",
+"r": [
+6,
+8
+],
+"en": "don’t stop him",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "arrête",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/133600",
+"audio": "ear/r/12409.mp3"
+},
+{
+"id": "12462",
+"k": "hum",
+"fr": "Ouvrez vos yeux.",
+"r": [
+2,
+4
+],
+"en": "open your eyes",
+"why": "It comes right after v, which you say with your voice on, so it keeps humming.",
+"w": "ouvrez",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/135423",
+"audio": "ear/r/12462.mp3"
+},
+{
+"id": "222082",
+"k": "hum",
+"fr": "Nous t’aiderons.",
+"r": [
+11,
+12
+],
+"en": "we’ll help you",
+"why": "It comes right after d, which you say with your voice on, so it keeps humming.",
+"w": "aiderons",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3693582",
+"audio": "ear/r/222082.mp3"
+},
+{
+"id": "1092515",
+"k": "hum",
+"fr": "Elle est grande.",
+"r": [
+9,
+11
+],
+"en": "she is tall",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grande",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8781258",
+"audio": "ear/r/1092515.mp3"
+},
+{
+"id": "269985",
+"k": "hum",
+"fr": "Nous échouerons.",
+"r": [
+11,
+12
+],
+"en": "we’ll fail",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "échouerons",
+"speaker": "sacredceltic",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4777416",
+"audio": "ear/r/269985.mp3"
+},
+{
+"id": "1093671",
+"k": "hum",
+"fr": "T’es un marrant.",
+"r": [
+10,
+12
+],
+"en": "you’re a hoot",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "marrant",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8955950",
+"audio": "ear/r/1093671.mp3"
+},
+{
+"id": "194341",
+"k": "air",
+"fr": "Qu’as-tu écrit ?",
+"r": [
+10,
+12
+],
+"en": "what did you write?",
+"why": "It comes right after c, a k sound, so it is only a breath.",
+"w": "écrit",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3221841",
+"audio": "ear/r/194341.mp3"
+},
+{
+"id": "1093495",
+"k": "hum",
+"fr": "Tom est bruyant.",
+"r": [
+8,
+10
+],
+"en": "Tom is loud",
+"why": "It comes right after b, which you say with your voice on, so it keeps humming.",
+"w": "bruyant",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7412094",
+"audio": "ear/r/1093495.mp3"
+},
+{
+"id": "1092511",
+"k": "air",
+"fr": "Elle est triste.",
+"r": [
+9,
+11
+],
+"en": "she’s sad",
+"why": "It comes right after t, so it is only a breath.",
+"w": "triste",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8361219",
+"audio": "ear/r/1092511.mp3"
+},
+{
+"id": "65366",
+"k": "air",
+"fr": "J’ai trop mangé.",
+"r": [
+5,
+7
+],
+"en": "I ate too much",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trop",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1140750",
+"audio": "ear/r/65366.mp3"
+},
+{
+"id": "351763",
+"k": "hum",
+"fr": "Tom l’a arrêtée.",
+"r": [
+9,
+11
+],
+"en": "Tom stopped it",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "arrêtée",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5626906",
+"audio": "ear/r/351763.mp3"
+},
+{
+"id": "1097901",
+"k": "hum",
+"fr": "J’ai ton numéro.",
+"r": [
+13,
+14
+],
+"en": "I have your number",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "numéro",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10971494",
+"audio": "ear/r/1097901.mp3"
+},
+{
+"id": "1093509",
+"k": "hum",
+"fr": "Soyons réalistes.",
+"r": [
+7,
+8
+],
+"en": "let’s get real",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "réalistes",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/8412095",
+"audio": "ear/r/1093509.mp3"
+},
+{
+"id": "334126",
+"k": "air",
+"fr": "Prends les miens.",
+"r": [
+0,
+2
+],
+"en": "take mine",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prends",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5724244",
+"audio": "ear/r/334126.mp3"
+},
+{
+"id": "351670",
+"k": "hum",
+"fr": "C’était agréable.",
+"r": [
+9,
+11
+],
+"en": "that was sweet",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "agréable",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5326435",
+"audio": "ear/r/351670.mp3"
+},
+{
+"id": "1092569",
+"k": "hum",
+"fr": "Nous adorons Tom.",
+"r": [
+8,
+9
+],
+"en": "we love Tom",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "adorons",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11454628",
+"audio": "ear/r/1092569.mp3"
+},
+{
+"id": "334356",
+"k": "air",
+"fr": "C’est trop chaud.",
+"r": [
+6,
+8
+],
+"en": "it’s too hot",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trop",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2817380",
+"audio": "ear/r/334356.mp3"
+},
+{
+"id": "334362",
+"k": "air",
+"fr": "Je travaille ici.",
+"r": [
+3,
+5
+],
+"en": "I work here",
+"why": "It comes right after t, so it is only a breath.",
+"w": "travaille",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3081621",
+"audio": "ear/r/334362.mp3"
+},
+{
+"id": "1093669",
+"k": "hum",
+"fr": "On s’est séparés.",
+"r": [
+13,
+14
+],
+"en": "we split up",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "séparés",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/9987176",
+"audio": "ear/r/1093669.mp3"
+},
+{
+"id": "334176",
+"k": "air",
+"fr": "C’est trop calme.",
+"r": [
+6,
+8
+],
+"en": "it’s too quiet",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trop",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/128458",
+"audio": "ear/r/334176.mp3"
+},
+{
+"id": "1095523",
+"k": "hum",
+"fr": "C’est ma réponse.",
+"r": [
+9,
+10
+],
+"en": "that’s my answer",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "réponse",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11153882",
+"audio": "ear/r/1095523.mp3"
+},
+{
+"id": "1092433",
+"k": "hum",
+"fr": "Vous serez déçue.",
+"r": [
+7,
+8
+],
+"en": "you’ll be disappointed",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "serez",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/11583326",
+"audio": "ear/r/1092433.mp3"
+},
+{
+"id": "334128",
+"k": "air",
+"fr": "Prenez les miens.",
+"r": [
+0,
+2
+],
+"en": "take mine",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prenez",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5724246",
+"audio": "ear/r/334128.mp3"
+},
+{
+"id": "334187",
+"k": "air",
+"fr": "Je suis français.",
+"r": [
+8,
+10
+],
+"en": "I am French",
+"why": "It comes right after f, so it is only a breath.",
+"w": "français",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/139224",
+"audio": "ear/r/334187.mp3"
+},
+{
+"id": "351789",
+"k": "air",
+"fr": "Tom les apprécie.",
+"r": [
+10,
+12
+],
+"en": "Tom likes them",
+"why": "It comes right after p, so it is only a breath.",
+"w": "apprécie",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5803809",
+"audio": "ear/r/351789.mp3"
+},
+{
+"id": "1102710",
+"k": "hum",
+"fr": "Range ce couteau.",
+"r": [
+0,
+1
+],
+"en": "put that knife away",
+"why": "It starts the sentence and leads into a vowel, so it hums.",
+"w": "range",
+"speaker": "Adrien_FR",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/10074674",
+"audio": "ear/r/1102710.mp3"
+},
+{
+"id": "351794",
+"k": "air",
+"fr": "Tu es mon patron.",
+"r": [
+12,
+14
+],
+"en": "you’re my boss",
+"why": "It comes right after t, so it is only a breath.",
+"w": "patron",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5820607",
+"audio": "ear/r/351794.mp3"
+},
+{
+"id": "351728",
+"k": "air",
+"fr": "Vous êtes précis.",
+"r": [
+10,
+12
+],
+"en": "you’re precise",
+"why": "It comes right after p, so it is only a breath.",
+"w": "précis",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5405969",
+"audio": "ear/r/351728.mp3"
+},
+{
+"id": "334160",
+"k": "air",
+"fr": "Travaillez-vous ?",
+"r": [
+0,
+2
+],
+"en": "are you working?",
+"why": "It comes right after t, so it is only a breath.",
+"w": "travaillez-vous",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/14262",
+"audio": "ear/r/334160.mp3"
+},
+{
+"id": "334312",
+"k": "hum",
+"fr": "C’est assez grand.",
+"r": [
+12,
+14
+],
+"en": "it’s quite large",
+"why": "It comes right after g, which you say with your voice on, so it keeps humming.",
+"w": "grand",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1760067",
+"audio": "ear/r/334312.mp3"
+},
+{
+"id": "334313",
+"k": "air",
+"fr": "Ça prend du temps.",
+"r": [
+3,
+5
+],
+"en": "it’s time-consuming",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prend",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1784052",
+"audio": "ear/r/334313.mp3"
+},
+{
+"id": "218285",
+"k": "air",
+"fr": "Allons-y en train.",
+"r": [
+12,
+14
+],
+"en": "let’s go by train",
+"why": "It comes right after t, so it is only a breath.",
+"w": "train",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/3577613",
+"audio": "ear/r/218285.mp3"
+},
+{
+"id": "334142",
+"k": "hum",
+"fr": "Je suis américain.",
+"r": [
+11,
+12
+],
+"en": "I am an American",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "américain",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/7392",
+"audio": "ear/r/334142.mp3"
+},
+{
+"id": "351782",
+"k": "hum",
+"fr": "Êtes-vous assuré ?",
+"r": [
+14,
+15
+],
+"en": "are you insured?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "assuré",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5752767",
+"audio": "ear/r/351782.mp3"
+},
+{
+"id": "351795",
+"k": "air",
+"fr": "Tu es ma patronne.",
+"r": [
+11,
+13
+],
+"en": "you’re my boss",
+"why": "It comes right after t, so it is only a breath.",
+"w": "patronne",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5820608",
+"audio": "ear/r/351795.mp3"
+},
+{
+"id": "169669",
+"k": "air",
+"fr": "Prenons une photo.",
+"r": [
+0,
+2
+],
+"en": "let’s take a picture",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prenons",
+"speaker": "Phoenix",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2887867",
+"audio": "ear/r/169669.mp3"
+},
+{
+"id": "351697",
+"k": "air",
+"fr": "J’ai promis à Tom.",
+"r": [
+5,
+7
+],
+"en": "I promised Tom",
+"why": "It comes right after p, so it is only a breath.",
+"w": "promis",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5375605",
+"audio": "ear/r/351697.mp3"
+},
+{
+"id": "351754",
+"k": "air",
+"fr": "Je peux le prouver.",
+"r": [
+11,
+13
+],
+"en": "I can prove it",
+"why": "It comes right after p, so it is only a breath.",
+"w": "prouver",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5579294",
+"audio": "ear/r/351754.mp3"
+},
+{
+"id": "351820",
+"k": "hum",
+"fr": "Vous êtes amoureux.",
+"r": [
+14,
+15
+],
+"en": "you’re in love",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "amoureux",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5959444",
+"audio": "ear/r/351820.mp3"
+},
+{
+"id": "351821",
+"k": "hum",
+"fr": "Vous êtes amoureuse.",
+"r": [
+14,
+15
+],
+"en": "you’re in love",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "amoureuse",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5959446",
+"audio": "ear/r/351821.mp3"
+},
+{
+"id": "334353",
+"k": "air",
+"fr": "Où travaillez-vous ?",
+"r": [
+3,
+5
+],
+"en": "where do you work?",
+"why": "It comes right after t, so it is only a breath.",
+"w": "travaillez-vous",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2780604",
+"audio": "ear/r/334353.mp3"
+},
+{
+"id": "334643",
+"k": "hum",
+"fr": "C’était intéressant.",
+"r": [
+12,
+13
+],
+"en": "that was interesting",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "intéressant",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5803674",
+"audio": "ear/r/334643.mp3"
+},
+{
+"id": "351796",
+"k": "air",
+"fr": "Vous êtes mon patron.",
+"r": [
+16,
+18
+],
+"en": "you’re my boss",
+"why": "It comes right after t, so it is only a breath.",
+"w": "patron",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5820609",
+"audio": "ear/r/351796.mp3"
+},
+{
+"id": "334409",
+"k": "air",
+"fr": "J’étudie le français.",
+"r": [
+12,
+14
+],
+"en": "I’m studying French",
+"why": "It comes right after f, so it is only a breath.",
+"w": "français",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4682026",
+"audio": "ear/r/334409.mp3"
+},
+{
+"id": "351669",
+"k": "air",
+"fr": "Mange plus de fruits.",
+"r": [
+14,
+16
+],
+"en": "eat more fruit",
+"why": "It comes right after f, so it is only a breath.",
+"w": "fruits",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5326390",
+"audio": "ear/r/351669.mp3"
+},
+{
+"id": "653727",
+"k": "hum",
+"fr": "Ça ne te réussit pas.",
+"r": [
+9,
+10
+],
+"en": "you’re not good at this",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "réussit",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4862680",
+"audio": "ear/r/653727.mp3"
+},
+{
+"id": "351822",
+"k": "hum",
+"fr": "Vous êtes amoureuses.",
+"r": [
+14,
+15
+],
+"en": "you’re in love",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "amoureuses",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5959447",
+"audio": "ear/r/351822.mp3"
+},
+{
+"id": "334170",
+"k": "air",
+"fr": "J’étudie à l’étranger.",
+"r": [
+14,
+16
+],
+"en": "I study abroad",
+"why": "It comes right after t, so it is only a breath.",
+"w": "étranger",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/15735",
+"audio": "ear/r/334170.mp3"
+},
+{
+"id": "653671",
+"k": "hum",
+"fr": "On est pourris gâtés !",
+"r": [
+10,
+12
+],
+"en": "we’re spoiled rotten!",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "pourris",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1517454",
+"audio": "ear/r/653671.mp3"
+},
+{
+"id": "351758",
+"k": "air",
+"fr": "Tom l’a-t-il trouvée ?",
+"r": [
+13,
+15
+],
+"en": "did Tom find it?",
+"why": "It comes right after t, so it is only a breath.",
+"w": "trouvée",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5579368",
+"audio": "ear/r/351758.mp3"
+},
+{
+"id": "351668",
+"k": "air",
+"fr": "Mangez plus de fruits.",
+"r": [
+15,
+17
+],
+"en": "eat more fruit",
+"why": "It comes right after f, so it is only a breath.",
+"w": "fruits",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5326389",
+"audio": "ear/r/351668.mp3"
+},
+{
+"id": "334290",
+"k": "air",
+"fr": "J’ai déjà pris un café.",
+"r": [
+10,
+12
+],
+"en": "I’ve already had a coffee",
+"why": "It comes right after p, so it is only a breath.",
+"w": "pris",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1216915",
+"audio": "ear/r/334290.mp3"
+},
+{
+"id": "334275",
+"k": "air",
+"fr": "Vous avez un problème ?",
+"r": [
+13,
+15
+],
+"en": "what is wrong with you?",
+"why": "It comes right after p, so it is only a breath.",
+"w": "problème",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1112264",
+"audio": "ear/r/334275.mp3"
+},
+{
+"id": "351676",
+"k": "hum",
+"fr": "Je ne suis pas raciste.",
+"r": [
+15,
+16
+],
+"en": "I’m not racist",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "raciste",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5350936",
+"audio": "ear/r/351676.mp3"
+},
+{
+"id": "653725",
+"k": "air",
+"fr": "Nous vous avons attrapé.",
+"r": [
+18,
+20
+],
+"en": "we caught you",
+"why": "It comes right after t, so it is only a breath.",
+"w": "attrapé",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/4779644",
+"audio": "ear/r/653725.mp3"
+},
+{
+"id": "334495",
+"k": "air",
+"fr": "Je vis assez près d’ici.",
+"r": [
+13,
+15
+],
+"en": "I live pretty close to here",
+"why": "It comes right after p, so it is only a breath.",
+"w": "près",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5375638",
+"audio": "ear/r/334495.mp3"
+},
+{
+"id": "334358",
+"k": "hum",
+"fr": "Je suis resté à la maison.",
+"r": [
+8,
+9
+],
+"en": "I stayed at home",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "resté",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/2920095",
+"audio": "ear/r/334358.mp3"
+},
+{
+"id": "653684",
+"k": "hum",
+"fr": "Je pense que tu as raison.",
+"r": [
+19,
+20
+],
+"en": "I think you’re right",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "raison",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/1991324",
+"audio": "ear/r/653684.mp3"
+},
+{
+"id": "334709",
+"k": "hum",
+"fr": "J’habite avec mes parents.",
+"r": [
+20,
+21
+],
+"en": "I live with my parents",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "parents",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/6219296",
+"audio": "ear/r/334709.mp3"
+},
+{
+"id": "334636",
+"k": "hum",
+"fr": "J’aurais dû changer l’huile.",
+"r": [
+4,
+5
+],
+"en": "I should’ve changed the oil",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "aurais",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5750430",
+"audio": "ear/r/334636.mp3"
+},
+{
+"id": "334159",
+"k": "hum",
+"fr": "Êtes-vous déjà allé à Paris ?",
+"r": [
+24,
+25
+],
+"en": "have you ever gone to Paris?",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "paris",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/13811",
+"audio": "ear/r/334159.mp3"
+},
+{
+"id": "351817",
+"k": "hum",
+"fr": "Les fantômes sont-ils réels ?",
+"r": [
+22,
+23
+],
+"en": "are ghosts real?",
+"why": "It comes after a sound made with the voice on, so it keeps humming.",
+"w": "réels",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5945554",
+"audio": "ear/r/351817.mp3"
+},
+{
+"id": "334666",
+"k": "hum",
+"fr": "Tom est beau et charismatique.",
+"r": [
+19,
+20
+],
+"en": "Tom is handsome and charismatic",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "charismatique",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5865600",
+"audio": "ear/r/334666.mp3"
+},
+{
+"id": "334665",
+"k": "hum",
+"fr": "Tout est différent maintenant.",
+"r": [
+14,
+15
+],
+"en": "everything is different now",
+"why": "It sits between vowels, so the voice keeps humming through it.",
+"w": "différent",
+"speaker": "Aiji",
+"license": "CC BY-NC 4.0",
+"src": "https://tatoeba.org/sentences/show/5857604",
+"audio": "ear/r/334665.mp3"
+}
+]
+}

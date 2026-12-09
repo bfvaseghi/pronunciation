@@ -269,6 +269,42 @@ def formants(wav, t0, t1):
     return (round(float(np.median(f1))) if f1 else None, round(float(np.median(f2))) if f2 else None)
 
 
+R_ENGLISH = 0.80   # an R whose F3 falls below this share of the speaker's usual F3 sounds English
+
+
+def r_check(wav, scored, top=5000):
+    """An English r pulls the third formant (F3) far down; the French R leaves it near the speaker's usual level.
+    For each French R, compare the lowest F3 around it with his median F3 over the rest of the recording.
+    Calibrated in Dec 2026 on 234 R's from five native speakers on Tatoeba (8 fell below 0.80) and on the same French
+    sentences read by two English computer voices, one male and one female (138 of 152 fell below it).  So a single
+    flag can still be a native-sounding R; the same R flagged across several recordings is not."""
+    import parselmouth
+    rs = [s for s in scored if s["p"] == "ʁ" and s.get("t")]
+    if not rs:
+        return []
+    snd = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR)
+    fm = snd.to_formant_burg(time_step=0.005, max_number_of_formants=5, maximum_formant=top)
+    pit = snd.to_pitch_ac(time_step=0.005, pitch_floor=60, pitch_ceiling=400)
+    ts = np.arange(0.01, len(wav) / SR - 0.01, 0.005)
+    f2 = np.array([fm.get_value_at_time(2, t) for t in ts]); f3 = np.array([fm.get_value_at_time(3, t) for t in ts])
+    v = np.array([pit.get_value_at_time(t) for t in ts]); voiced = np.isfinite(v) & (v > 0)
+    near = np.zeros(len(ts), bool)
+    for s in rs:
+        near |= (ts >= s["t"][0] - 0.04) & (ts <= s["t"][1] + 0.04)
+    base = voiced & ~near & np.isfinite(f3)
+    if base.sum() < 10:
+        return []
+    ref = float(np.median(f3[base]))
+    out = []
+    for s in rs:
+        w = (ts >= s["t"][0] - 0.03) & (ts <= s["t"][1] + 0.03) & np.isfinite(f3) & np.isfinite(f2) & voiced
+        if w.sum() < 2:   # a breathy R has no voice to measure, and an English r is never breathy
+            continue
+        low = float(np.percentile(f3[w], 20))
+        out.append({"in": s.get("word", ""), "F3": round(low), "usual_F3": round(ref), "ratio": round(low / ref, 2), "english": low / ref < R_ENGLISH})
+    return out
+
+
 def pauses(wav, min_len=0.18):
     frame = SR // 100
     n = len(wav) // frame
@@ -302,8 +338,12 @@ def analyse(ears, audio, text):
     heard = ears.heard(lp)
     if len(heard) < max(2, 0.3 * len(seq)):   # speech recognition invents words on silence or noise, so stop here
         return {"problem": "little or no speech was found in this recording", "seconds": round(len(wav) / SR, 2), "sounds_heard": " ".join(heard)}
+    try:
+        rr = r_check(wav, scored)
+    except Exception:
+        rr = []
     return {"seconds": round(len(wav) / SR, 2), "words": ears.words(wav), "sounds_heard": " ".join(heard),
-            "sounds_expected": " ".join(s["p"] for s in seq), "sounds": scored, "melody": melody(wav), "pauses": pauses(wav)}
+            "sounds_expected": " ".join(s["p"] for s in seq), "sounds": scored, "melody": melody(wav), "pauses": pauses(wav), "r_check": rr}
 
 
 # pairs this recognizer mixes up even on a native speaker: treat a flag on one of them as a hint only
@@ -379,6 +419,12 @@ def summary(item, me, model, flags):
                      (f" (teacher {f['teacher_support']})" if f["teacher_support"] is not None else "") +
                      f", fits better: {f['fits_better_name']} [{f['fits_better']}]" + (f", F2 {f['F2']} Hz" if f.get("F2") else "") +
                      (" (the recognizer often mixes these two up)" if f["hint_only"] else ""))
+    for r in me.get("r_check") or []:
+        if r["english"]:
+            lines.append(f"  ! English-sounding R" + (f" in “{r['in']}”" if r["in"] else "") + f": F3 fell to {r['F3']} Hz, {round(100 * r['ratio'])}% of his usual {r['usual_F3']} Hz (a French R stays near 100%; English r’s measured about 60–85%)")
+    rs = [r for r in me.get("r_check") or [] if not r["english"]]
+    if rs:
+        lines.append("  French R’s by F3: " + ", ".join(f"“{r['in']}” {round(100 * r['ratio'])}%" for r in rs))
     for s in me["sounds"]:
         if s["p"] in ("y", "u") and s.get("F2"):
             lines.append(f"  {PLAIN[s['p']]} in “{s.get('word', '')}”: F2 {s['F2']} Hz (French u is usually above 1600, ou below 1100)")

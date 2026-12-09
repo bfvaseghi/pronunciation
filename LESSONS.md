@@ -87,3 +87,7 @@ Write English in American spelling with curly quotes. Look at `lesson-fr-julien-
 ## Adding a device
 
 Bardia shows the device's screen; the app prints a device code. Run `python3 tools/add_device.py "<code>" "<label>"`, then re-run `tools/publish_lesson.py` on every `lesson-*.json` from the Drive folder so the new device can open them, and push to `main` and `gh-pages`.
+
+## The R listening warm-up
+
+Each day starts with a short listening round before the phrases: eight clips of French speakers, each with one R, and Bardia taps whether the R hums or is only a breath. A miss brings one more of the same kind in another voice, and missed clips come back first the next day. The clips are in `ear/` (public, from Tatoeba, credited in `ear/CREDITS.md`) and listed in `ear/r.json`. They were chosen in Dec 2026 from five French speakers on Tatoeba whose recordings carry a licence: one-R sentences of six words or fewer, where the R comes before a vowel and either right after p, t, k or f (breathy) or after a vowel or a voiced sound (humming). Each clip passed the French recognizer with no flag, and Praat confirmed the R was clearly voiced (humming) or clearly voiceless (breathy). New clips, for example from Lingua Libre, should pass the same checks.

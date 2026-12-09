@@ -1,0 +1,173 @@
+# Credits for the R listening warm-up
+
+Each clip is a recording from Tatoeba (https://tatoeba.org), trimmed of silence and loudness-matched for the app. The sentence text and English translations also come from Tatoeba (CC BY 2.0 FR). Each recording keeps its own licence:
+
+- `ear/r/12612.mp3`: “Ça ira.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/181433
+- `ear/r/472876.mp3`: “J’irai.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/3640827
+- `ear/r/1098052.mp3`: “Courage.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/9945171
+- `ear/r/474394.mp3`: “Iras-tu ?” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/1159122
+- `ear/r/474834.mp3`: “Je reste.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/5058663
+- `ear/r/472595.mp3`: “Courage !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/8745
+- `ear/r/472999.mp3`: “Prenez ça.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/5298161
+- `ear/r/1092631.mp3`: “En route !” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8267435
+- `ear/r/472998.mp3`: “Prends ça.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/5298158
+- `ear/r/351700.mp3`: “Tom reste.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5381091
+- `ear/r/1093577.mp3`: “Qui reste ?” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7414795
+- `ear/r/1093497.mp3`: “Branche ça.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10270824
+- `ear/r/69302.mp3`: “Disparais !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1312667
+- `ear/r/104504.mp3`: “C’est prêt.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2190250
+- `ear/r/473743.mp3`: “Ne ris pas.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/1776457
+- `ear/r/139353.mp3`: “Nous irons.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2460119
+- `ear/r/473008.mp3`: “Je nagerai.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/5576225
+- `ear/r/91561.mp3`: “Écris-moi !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1996210
+- `ear/r/472731.mp3`: “Me revoilà.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/1485923
+- `ear/r/166010.mp3`: “J’attendrai.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2766174
+- `ear/r/474912.mp3`: “Mémorise-la.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/5803834
+- `ear/r/472649.mp3`: “J’essaierai.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/488750
+- `ear/r/473796.mp3`: “Soyez prêt !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113327
+- `ear/r/473795.mp3`: “Sois prête !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113326
+- `ear/r/1097946.mp3`: “Tu y seras ?” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11171612
+- `ear/r/1092653.mp3`: “J’ai pleuré.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7092208
+- `ear/r/1102969.mp3`: “On a trouvé.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11146331
+- `ear/r/269866.mp3`: “Improvisons.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4767866
+- `ear/r/12621.mp3`: “C’est vrai ?” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/181681
+- `ear/r/68851.mp3`: “Il a réussi.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1291387
+- `ear/r/1093586.mp3`: “Tom le saura.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7412083
+- `ear/r/473798.mp3`: “Soyez prêts !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113329
+- `ear/r/1098071.mp3`: “Bonne soirée.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10968777
+- `ear/r/67875.mp3`: “Elle a souri.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1228658
+- `ear/r/1092984.mp3`: “Tom ira loin.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/6553689
+- `ear/r/351729.mp3`: “Tu es précis.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5405971
+- `ear/r/12502.mp3`: “Il sera puni.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/136017
+- `ear/r/474959.mp3`: “Tom l’a pris.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/6471970
+- `ear/r/473797.mp3`: “Soyez prête !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113328
+- `ear/r/263774.mp3`: “Tu es triste.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4655485
+- `ear/r/139455.mp3`: “Remplace-moi.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2464960
+- `ear/r/473746.mp3`: “Prends place.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/1803452
+- `ear/r/269280.mp3`: “Ils trichent.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4729383
+- `ear/r/1095621.mp3`: “Je l’ai relu.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10713319
+- `ear/r/1093626.mp3`: “Grouille-toi.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11153411
+- `ear/r/1095532.mp3`: “Ralentissons.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10943588
+- `ear/r/1092998.mp3`: “Bonne route !” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/6154217
+- `ear/r/334196.mp3`: “Je travaille.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/333598
+- `ear/r/1651.mp3`: “C’est grave ?” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3484
+- `ear/r/249684.mp3`: “C’est grisant.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4210247
+- `ear/r/334118.mp3`: “Écrivez à Tom.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5441347
+- `ear/r/262691.mp3`: “Je suis resté.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4563841
+- `ear/r/351730.mp3`: “Tu es précise.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5405973
+- `ear/r/473770.mp3`: “Sois créatif !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113291
+- `ear/r/473771.mp3`: “Sois discret !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113292
+- `ear/r/1102912.mp3`: “Lisse ta robe.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10984397
+- `ear/r/66029.mp3`: “Pressez-vous !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1158419
+- `ear/r/262973.mp3`: “Je suis prêt !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4591917
+- `ear/r/351707.mp3`: “Tu restes ici.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5386550
+- `ear/r/69336.mp3`: “Prenez un bus.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1313549
+- `ear/r/1092520.mp3`: “C’était grand.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8124332
+- `ear/r/1097763.mp3`: “Ça me déprime.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11218020
+- `ear/r/104515.mp3`: “C’est affreux.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2190360
+- `ear/r/12628.mp3`: “C’est gratuit.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/181983
+- `ear/r/152091.mp3`: “Contrôlons-le.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2572825
+- `ear/r/472931.mp3`: “Je l’ai écrit.” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/4682001
+- `ear/r/81726.mp3`: “Sois prudent !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1850037
+- `ear/r/1093499.mp3`: “Tom va rester.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7412080
+- `ear/r/2655.mp3`: “Le bus arrive.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/13083
+- `ear/r/220658.mp3`: “Où irez-vous ?” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3627911
+- `ear/r/473799.mp3`: “Soyez prêtes !” recorded by vlecomte (CC BY-SA 4.0), https://tatoeba.org/sentences/show/2113330
+- `ear/r/1092963.mp3`: “Restez calme !” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/6152356
+- `ear/r/123130.mp3`: “Je suis guéri.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2285488
+- `ear/r/269986.mp3`: “Nous obéirons.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4777434
+- `ear/r/167056.mp3`: “Je l’ai ramené.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2809974
+- `ear/r/263751.mp3`: “Tu l’as écrasé.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4653394
+- `ear/r/262338.mp3`: “Elle a disparu.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4533898
+- `ear/r/66629.mp3`: “Ne dérange pas.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1170471
+- `ear/r/73212.mp3`: “C’est terrible.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1489257
+- `ear/r/351762.mp3`: “Tom l’a arrêté.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5626904
+- `ear/r/1093663.mp3`: “Ils le sauront.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7411478
+- `ear/r/38545.mp3`: “Voilà le train.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/511298
+- `ear/r/262339.mp3`: “Maman a pleuré.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4533899
+- `ear/r/40360.mp3`: “Ne grossis pas.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/587003
+- `ear/r/334124.mp3`: “Prenez le mien.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5724241
+- `ear/r/91563.mp3`: “Ne mourez pas !” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1996241
+- `ear/r/262340.mp3`: “Maman pleurait.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4533902
+- `ear/r/334122.mp3`: “Prends le mien.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5724239
+- `ear/r/25332.mp3`: “C’est gratuit ?” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/330177
+- `ear/r/1092599.mp3`: “Tom est revenu.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7837086
+- `ear/r/351818.mp3`: “Tu es amoureux.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5959442
+- `ear/r/102288.mp3`: “Nous gagnerons.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2109503
+- `ear/r/351811.mp3`: “J’ai la grippe.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5927018
+- `ear/r/44186.mp3`: “Éteins la radio.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/728003
+- `ear/r/72404.mp3`: “J’irai moi-même.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1448115
+- `ear/r/102285.mp3`: “Nous essayerons.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2109497
+- `ear/r/1097833.mp3`: “Je dois répéter.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7411751
+- `ear/r/268889.mp3`: “Nous dérangeons.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4708672
+- `ear/r/1095647.mp3`: “Tom doit rester.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7411790
+- `ear/r/334394.mp3`: “C’est très beau.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4272541
+- `ear/r/351819.mp3`: “Tu es amoureuse.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5959443
+- `ear/r/262330.mp3`: “Arrête de fumer.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4533874
+- `ear/r/351698.mp3`: “Tu aimerais Tom.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5377557
+- `ear/r/194188.mp3`: “Ils le méritent.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3215564
+- `ear/r/351708.mp3`: “Vous restez ici.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5386551
+- `ear/r/12409.mp3`: “Ne l’arrête pas.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/133600
+- `ear/r/12462.mp3`: “Ouvrez vos yeux.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/135423
+- `ear/r/222082.mp3`: “Nous t’aiderons.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3693582
+- `ear/r/1092515.mp3`: “Elle est grande.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8781258
+- `ear/r/269985.mp3`: “Nous échouerons.” recorded by sacredceltic (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4777416
+- `ear/r/1093671.mp3`: “T’es un marrant.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8955950
+- `ear/r/194341.mp3`: “Qu’as-tu écrit ?” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3221841
+- `ear/r/1093495.mp3`: “Tom est bruyant.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7412094
+- `ear/r/1092511.mp3`: “Elle est triste.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8361219
+- `ear/r/65366.mp3`: “J’ai trop mangé.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1140750
+- `ear/r/351763.mp3`: “Tom l’a arrêtée.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5626906
+- `ear/r/1097901.mp3`: “J’ai ton numéro.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10971494
+- `ear/r/1093509.mp3`: “Soyons réalistes.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/8412095
+- `ear/r/334126.mp3`: “Prends les miens.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5724244
+- `ear/r/351670.mp3`: “C’était agréable.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5326435
+- `ear/r/1092569.mp3`: “Nous adorons Tom.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11454628
+- `ear/r/334356.mp3`: “C’est trop chaud.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2817380
+- `ear/r/334362.mp3`: “Je travaille ici.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3081621
+- `ear/r/1093669.mp3`: “On s’est séparés.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/9987176
+- `ear/r/334176.mp3`: “C’est trop calme.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/128458
+- `ear/r/1095523.mp3`: “C’est ma réponse.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11153882
+- `ear/r/1092433.mp3`: “Vous serez déçue.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/11583326
+- `ear/r/334128.mp3`: “Prenez les miens.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5724246
+- `ear/r/334187.mp3`: “Je suis français.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/139224
+- `ear/r/351789.mp3`: “Tom les apprécie.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5803809
+- `ear/r/1102710.mp3`: “Range ce couteau.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/sentences/show/10074674
+- `ear/r/351794.mp3`: “Tu es mon patron.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5820607
+- `ear/r/351728.mp3`: “Vous êtes précis.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5405969
+- `ear/r/334160.mp3`: “Travaillez-vous ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/14262
+- `ear/r/334312.mp3`: “C’est assez grand.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1760067
+- `ear/r/334313.mp3`: “Ça prend du temps.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1784052
+- `ear/r/218285.mp3`: “Allons-y en train.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/3577613
+- `ear/r/334142.mp3`: “Je suis américain.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/7392
+- `ear/r/351782.mp3`: “Êtes-vous assuré ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5752767
+- `ear/r/351795.mp3`: “Tu es ma patronne.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5820608
+- `ear/r/169669.mp3`: “Prenons une photo.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2887867
+- `ear/r/351697.mp3`: “J’ai promis à Tom.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5375605
+- `ear/r/351754.mp3`: “Je peux le prouver.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5579294
+- `ear/r/351820.mp3`: “Vous êtes amoureux.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5959444
+- `ear/r/351821.mp3`: “Vous êtes amoureuse.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5959446
+- `ear/r/334353.mp3`: “Où travaillez-vous ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2780604
+- `ear/r/334643.mp3`: “C’était intéressant.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5803674
+- `ear/r/351796.mp3`: “Vous êtes mon patron.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5820609
+- `ear/r/334409.mp3`: “J’étudie le français.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4682026
+- `ear/r/351669.mp3`: “Mange plus de fruits.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5326390
+- `ear/r/653727.mp3`: “Ça ne te réussit pas.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4862680
+- `ear/r/351822.mp3`: “Vous êtes amoureuses.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5959447
+- `ear/r/334170.mp3`: “J’étudie à l’étranger.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/15735
+- `ear/r/653671.mp3`: “On est pourris gâtés !” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1517454
+- `ear/r/351758.mp3`: “Tom l’a-t-il trouvée ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5579368
+- `ear/r/351668.mp3`: “Mangez plus de fruits.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5326389
+- `ear/r/334290.mp3`: “J’ai déjà pris un café.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1216915
+- `ear/r/334275.mp3`: “Vous avez un problème ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1112264
+- `ear/r/351676.mp3`: “Je ne suis pas raciste.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5350936
+- `ear/r/653725.mp3`: “Nous vous avons attrapé.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/4779644
+- `ear/r/334495.mp3`: “Je vis assez près d’ici.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5375638
+- `ear/r/334358.mp3`: “Je suis resté à la maison.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/2920095
+- `ear/r/653684.mp3`: “Je pense que tu as raison.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/1991324
+- `ear/r/334709.mp3`: “J’habite avec mes parents.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/6219296
+- `ear/r/334636.mp3`: “J’aurais dû changer l’huile.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5750430
+- `ear/r/334159.mp3`: “Êtes-vous déjà allé à Paris ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/13811
+- `ear/r/351817.mp3`: “Les fantômes sont-ils réels ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5945554
+- `ear/r/334666.mp3`: “Tom est beau et charismatique.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5865600
+- `ear/r/334665.mp3`: “Tout est différent maintenant.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5857604
