@@ -241,6 +241,15 @@ function footHTML() {
   return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
     : '<div class="foot"><button type="button" class="btn" data-act="next">' + (last ? "Finish" : "Next") + '</button><button type="button" class="btn go" data-act="mic">Try again</button></div>';
 }
+// What goes back to the book: one digit per sentence of the sitting (1 right the first time, 2 right later, 0 not right yet).
+function backHref() {
+  if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || "")) || !/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
+  const n = Math.min(24, full.items.length), o = S.orig || {};
+  let digits = "";
+  for (let k = 0; k < n; k++) digits += o[k] === "1" || o[k] === "2" ? o[k] : "0";
+  const t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
+  return full.back + "#sp~" + full.u + "~" + (+full.s || 0) + "~" + digits + "~" + d;
+}
 function endHTML() {
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
   const list = data.items.map((it, k) => {
@@ -248,11 +257,13 @@ function endHTML() {
     return '<li class="' + (r && r.good ? "good" : "miss") + '"><b>' + (r && r.good ? "✓" : "✗") + '</b><span lang="' + data.book + '">' + esc(answers(it)[0]) + "</span></li>";
   }).join("");
   const missed = n - good;
+  const back = backHref(), where = data.book === "fa" ? "course" : "book";
   return '<section class="card end"><div class="kind">Done</div><h1>' + good + " of " + n + " right</h1><p>" +
     (first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
-    '<p class="note">Your book is where you left it.  Switch back to it to keep going.</p>' +
+    '<p class="note">' + (back ? "Save to the " + where + " takes you back to it and keeps these results there, on all your devices." : "Your book is where you left it.  Switch back to it to keep going.") + "</p>" +
     '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">Say the ' + missed + " again</button>" : "") +
-    '<button type="button" class="btn go" data-act="close">Back to the book</button></div>';
+    (back ? '<a class="btn go" href="' + esc(back) + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Save to the ' + where + "</a>"
+      : '<button type="button" class="btn go" data-act="close">Back to the book</button>') + "</div>";
 }
 function draw() {
   if (!data) return;
@@ -294,6 +305,9 @@ async function toggleMic() {
   if (R.nothing) { R = null; mic = "idle"; hint = "It didn’t catch any words.  Tap and try again."; draw(); return; }
   const prev = S.res[S.i] || { good: false, tries: 0 };
   S.res[S.i] = { good: prev.good || R.good, tries: prev.tries + 1, heard: m.text };
+  const k = Array.isArray(S.keep) ? S.keep[S.i] : S.i;
+  S.orig = S.orig || {};
+  if (R.good && S.orig[k] !== "1") S.orig[k] = prev.tries === 0 && !Array.isArray(S.keep) ? "1" : "2";
   save();
   mic = "idle"; draw();
 }
