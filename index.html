@@ -366,6 +366,7 @@ function tx(store, mode, fn) {
 function getAll(s) { return tx(s, 'readonly', function (o) { return o.getAll(); }); }
 function get(s, k) { return tx(s, 'readonly', function (o) { return o.get(k); }); }
 function put(s, v) { return tx(s, 'readwrite', function (o) { return o.put(v); }); }
+function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k); }); }
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
@@ -666,6 +667,23 @@ async function saveRec(id, blob) {
     await put('recs', { k: id + '|last', buf: buf, type: blob.type, date: t, ts: Date.now() });
   } catch (e) {}
 }
+// A test run through iPhone Mirroring at 1:45 a.m. on Dec 9, 2026 saved one silent recording, because mirroring turns
+// the iPhone's microphone off.  Remove what was saved in those two minutes, once.  Nothing else matches the window.
+async function dropMirrorTest() {
+  try { if (localStorage.getItem('pron-drop-1')) return; } catch (e) { return; }
+  var lo = Date.UTC(2026, 11, 9, 6, 44, 50), hi = Date.UTC(2026, 11, 9, 6, 46, 30);
+  try {
+    var all = await getAll('recs');
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i];
+      if (!/\|last$/.test(r.k) || r.date !== '2026-12-08' || !(r.ts >= lo && r.ts <= hi)) continue;
+      var id = r.k.slice(0, -5), f = await get('recs', id + '|first');
+      await del('recs', r.k);
+      if (f && f.date === r.date && f.buf && r.buf && f.buf.byteLength === r.buf.byteLength) await del('recs', id + '|first');
+    }
+    localStorage.setItem('pron-drop-1', '1');
+  } catch (e) {}
+}
 
 // ---------- lesson packs and backups ----------
 function dataToBuf(s) {
@@ -809,7 +827,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.9', DEVICE = null;
+var APP_V = '1.9.10', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1597,6 +1615,7 @@ async function init() {
   }
   audioMode('playback');
   try { var dg = await get('meta', 'diag'); if (dg && dg.list) DIAG = dg.list; } catch (e) {}
+  await dropMirrorTest();
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); }; }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
