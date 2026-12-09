@@ -513,10 +513,12 @@ function playFail(why) {
   setPlaying(null); toast('That didn’t play. Turn the volume up and tap the button again.');
 }
 [pA, pB].forEach(function (p) { p.preload = 'auto'; p.setAttribute('playsinline', ''); });
-function setPlaying(name) {
+var PLAYING = null;   // the button that started the sound now playing, kept so a redrawn screen still shows it
+function markPlaying() {
   document.querySelectorAll('.playing').forEach(function (b) { b.classList.remove('playing'); });
-  if (name) document.querySelectorAll('[data-play="' + name + '"]').forEach(function (b) { b.classList.add('playing'); });
+  if (PLAYING) document.querySelectorAll('[data-play="' + PLAYING + '"]').forEach(function (b) { b.classList.add('playing'); });
 }
+function setPlaying(name) { PLAYING = name || null; markPlaying(); }
 function stopAll() {
   token++;
   [pA, pB].forEach(function (p) { try { p.pause(); } catch (e) {} });
@@ -807,7 +809,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.8', DEVICE = null;
+var APP_V = '1.9.9', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1133,6 +1135,7 @@ async function render() {
   var fn = { home: vHome, card: vCard, done: vDone, hard: vHard, more: vMore, notes: vNotes, ear: vEar }[view.name] || vHome;
   $('#app').innerHTML = fn();
   if (view.name === 'card') renderPanel();
+  markPlaying();
 }
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
 function minutes(n) { var m = Math.max(1, Math.round(n * 40 / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
@@ -1158,7 +1161,8 @@ function hardList() {
   return Array.from(ST.values()).filter(function (s) { return CARDS.has(s.id) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
 }
 function vHome() {
-  var now = new Date(), today = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  var now = new Date(), d = dayStr().split('-').map(Number);   // the practice day, which turns over at 4 a.m. like the row of days below
+  var today = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   var hello = now.getHours() < 5 || now.getHours() >= 18 ? 'Bonsoir.' : 'Bonjour.';
   var head = '<div class="head"><div style="display:flex;flex-direction:column;gap:6px"><p class="sub">' + esc(today) + '</p><h1 lang="fr">' + hello + '</h1></div>' + (CARDS.size ? '<button class="icon" data-act="tab" data-go="more" aria-label="Settings">' + ic('sliders', 20) + '</button>' : '') + '</div>';
   if (!CARDS.size) {
@@ -1252,7 +1256,7 @@ function earFetch(x) {
 function earDrop() { if (ER) Object.keys(ER.ready).forEach(function (k) { URL.revokeObjectURL(ER.ready[k]); }); }
 function playEar(rate) {
   var x = ER && ER.items[ER.pos]; if (!x) return;
-  stopAll(); setPlaying('ear');
+  stopAll(); setPlaying(rate && rate < 1 ? 'ear-slow' : 'ear');
   function done(ok) { if (ok) setPlaying(null); }
   if (ER.ready[x.id]) { playEl(pA, ER.ready[x.id], rate || 1).then(done); return; }
   var my = token, un = unlock(pA, SILENT);   // still loading: wake the player inside the tap, then play when it arrives
@@ -1291,7 +1295,7 @@ function vEar() {
     h += '<button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 14) + 'Play it again</button>' +
       '<div class="row pair"><button class="btn two m" data-act="ear-ans" data-k="hum">Humming R<small>the voice stays on</small></button><button class="btn two y" data-act="ear-ans" data-k="air">Breathy R<small>only air</small></button></div>';
   } else {
-    h += '<div class="row"><button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 13) + 'Again</button><button class="btn sm" data-act="ear-slow" data-play="ear">' + ic('play', 13) + 'Slower</button></div>' +
+    h += '<div class="row"><button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 13) + 'Again</button><button class="btn sm" data-act="ear-slow" data-play="ear-slow">' + ic('play', 13) + 'Slower</button></div>' +
       '<button class="btn blue" data-act="ear-next">' + (ER.pos + 1 < n ? 'Next' : 'See how you did') + '</button>';
   }
   return h + '</footer></div>';
@@ -1424,6 +1428,7 @@ function renderPanel() {
       (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record right now' : 'Skip this one') + '</button>'));
   }
   el.innerHTML = h;
+  markPlaying();
 }
 function showCard() {
   stopAll(); cleanupCard();
