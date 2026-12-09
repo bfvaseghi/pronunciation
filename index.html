@@ -506,10 +506,24 @@ function perDayFor(l) {
   var budget = minsFor(l) * 60 - (l === 'fr' ? 60 : 0);
   return Math.min(30, Math.max(4, Math.round(budget / pace(l))));
 }
+// Spanish comes every other day, counted from ES_FROM (Dec 10, 2026), at his word: “Maybe every other day for spanish - i
+// don't want to increase the time so much.”  Hobbies counts the same days.  On a day off, Spanish plans nothing unless he
+// asks for it (“Practice anyway”), and the app opens on French.
+var ES_FROM = '2026-12-10';
+function dayNum(ds) { var p = ds.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
+function spanishDay(ds) { ds = ds || dayStr(); return ds >= ES_FROM && (dayNum(ds) - dayNum(ES_FROM)) % 2 === 0; }
+function nextSpanish() { var d = dayStr(); do { d = addDays(d, 1); } while (!spanishDay(d)); return d; }
+function whenSpanish() {   // “tomorrow”, or a weekday
+  var d = nextSpanish(), p = d.split('-').map(Number);
+  return d === addDays(dayStr(), 1) ? 'tomorrow' : 'on ' + new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'long' });
+}
+function offToday(l) { return (l || LANG) === 'es' && !spanishDay(); }
 async function loadLog() {
   var k = logKey();
   if (!LOG || LOG.k !== k) LOG = (await get('meta', k)) || { k: k, grades: [], seconds: 0 };
   if (!Array.isArray(LOG.fin)) LOG.fin = [];
+  if (offToday() && !LOG.anyway && !LOG.fin.length) { if (!Array.isArray(LOG.plan)) LOG.plan = []; LOG.off = true; return; }
+  LOG.off = false;
   var untouched = !LOG.fin.length && !(LOG.grades || []).length;   // a day not yet begun gets the current planner's choice
   if (langCount() && (!Array.isArray(LOG.plan) || (!LOG.plan.length && !LOG.fin.length) || (LOG.pv !== PLAN_V && untouched))) {
     seedSounds();
@@ -965,7 +979,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.10.1', DEVICE = null;
+var APP_V = '1.11.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1395,12 +1409,19 @@ function cleanupCard() {
 }
 function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lang', l); } catch (e) {} }
 async function chooseLang() {   // open on the practice that still has something left today: French first, then Spanish
-  var saved = 'fr'; try { saved = localStorage.getItem('pron-lang') || 'fr'; } catch (e) {}
+  var asked = /^#(fr|es)$/.exec(location.hash || '');
   var order = ['fr', 'es'].filter(function (l) { return langCount(l); });
   if (!order.length) { LANG = 'fr'; return; }
+  if (asked) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }   // read once, so it doesn't stick
+  if (asked && order.indexOf(asked[1]) >= 0) { setLang(asked[1]); return; }   // Hobbies opens Pronounce on the language of its row
   for (var i = 0; i < order.length; i++) { LANG = order[i]; LOG = null; await loadLog(); if (left().length) { setLang(order[i]); return; } }
-  setLang(order.indexOf(saved) >= 0 ? saved : order[0]);
+  setLang(order[0]);
 }
+window.addEventListener('hashchange', function () {
+  var m = /^#(fr|es)$/.exec(location.hash || ''); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (langCount(m[1]) && m[1] !== LANG && view.name !== 'card' && view.name !== 'ear') { setLang(m[1]); go('home'); }
+});
 function go(name, extra) { stopAll(); cleanupCard(); if (name !== 'card') session = null; view = Object.assign({ name: name }, extra || {}); render(); }
 async function loadWeek() {
   var all = await getAll('meta'); WEEK = new Set();
@@ -1409,7 +1430,7 @@ async function loadWeek() {
 }
 var DONE = { fr: false, es: false };
 async function dayDone(l) {   // the language's plan for today is finished (or it has nothing to plan)
-  if (!langCount(l)) return false;
+  if (!langCount(l) || offToday(l)) return false;
   var g = l === LANG ? LOG : await get('meta', logKey(l));
   if (!g || !Array.isArray(g.plan) || !g.plan.length) return false;
   var fin = g.fin || [];
@@ -1420,6 +1441,7 @@ async function render() {
   if (!langCount(LANG) && langCount(other)) setLang(other);   // a device that has only one language's lessons opens on it
   await loadLog();
   if (view.name === 'home' || view.name === 'done') { try { await loadWeek(); DONE.fr = await dayDone('fr'); DONE.es = await dayDone('es'); } catch (e) {} }
+  if (view.name === 'done' && LANG === 'fr') DONE.fr = true;
   if (view.name !== 'card') { try { NEWRECS = (await newRecs()).length; } catch (e) { NEWRECS = 0; } }
   if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   if (view.name === 'ear' && !ER) view = { name: 'home' };
@@ -1432,6 +1454,7 @@ function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
 function minutes(n, ear) { var m = Math.max(1, Math.round((n * pace() + (ear ? 60 : 0)) / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
 function tomorrowLine() {
   var n = Math.min(perDayFor(), langCount());
+  if (LANG === 'es') return 'Your next Spanish practice is ' + whenSpanish() + ': ' + phrases(n) + ', about ' + minutes(n, false) + '.';
   return 'Tomorrow you’ll have ' + phrases(n) + ', about ' + minutes(n, LANG === 'fr' && !!EARSET) + '.';
 }
 function troubleToday() {   // sounds you asked for more practice on today
@@ -1450,6 +1473,10 @@ function weekRow() {
 }
 function hardList() {
   return Array.from(ST.values()).filter(function (s) { return isMine(CARDS.get(s.id)) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
+}
+function nextUp() {   // the other language still has practice today: Spanish on its days after French, or French after Spanish
+  var other = LANG === 'fr' ? 'es' : 'fr';
+  return !!langCount(other) && !DONE[other] && !offToday(other);
 }
 function greeting() {
   var h = new Date().getHours();
@@ -1483,10 +1510,15 @@ function vHome() {
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
       '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
       '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the model’s. The app walks you through it.</p>';
+  } else if (LOG.off) {   // Spanish on a day off
+    var first = dayStr() < ES_FROM;
+    hero = '<section class="first done"><p class="lead">' + (first ? 'Spanish starts tomorrow.' : 'No Spanish today.') + '</p><p class="meta">' + (first ? 'Then it comes every other day, ' + minsFor('es') + ' minutes each time.' : 'Spanish comes every other day. The next one is ' + whenSpanish() + '.') + '</p>' +
+      (langCount('fr') && !DONE.fr ? '<button class="btn" data-act="lang" data-l="fr" style="margin-top:6px">' + ic('mic', 19) + 'French practice</button>' : '') + '</section>' +
+      '<button class="link center" data-act="es-anyway" style="margin:-8px 0">' + (first ? 'Try it now' : 'Practice anyway') + '</button>';
   } else {
-    var other = LANG === 'fr' ? 'es' : 'fr', next = langCount(other) && !DONE[other] ? '<button class="btn" data-act="lang" data-l="' + other + '" style="margin-top:6px">' + LANGS[other].name + ' next</button>' : '';
-    hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">You’re done for today.</p><p class="meta">' + (clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + tomorrowLine() + '</p>' + next + '</section>' +
-      '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>';
+    var other = LANG === 'fr' ? 'es' : 'fr', next = nextUp() ? '<button class="btn" data-act="lang" data-l="' + other + '" style="margin-top:6px">' + ic('mic', 19) + 'Now ' + LANGS[other].name + '</button>' : '';
+    hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + (next ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</p><p class="meta">' + (clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + (next ? LANGS[other].name + ' is next, about ' + minsFor(other) + ' minutes.' : tomorrowLine()) + '</p>' + next + '</section>' +
+      (next ? '' : '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>');
   }
   var hard = hardList().length;
   var noteN = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).length;
@@ -1646,7 +1678,7 @@ function vMore() {
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
     '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>' + LANGS[LANG].name + ' minutes a day</b></span><span class="step"><button class="icon" data-act="mn" data-d="-1" aria-label="Fewer minutes">−</button><span class="v">' + minsFor() + '</span><button class="icon" data-act="mn" data-d="1" aria-label="More minutes">+</button></span></div>' +
     '<p class="note small">' + (LANG === 'fr' && minsFor() === 6 ? 'Six matches Hobbies. ' : '') + 'The app fits ' + phrases(perDayFor()) + ' into that, at your own pace of about ' + Math.round(pace()) + ' seconds a phrase' + (LANG === 'fr' ? ', with a minute kept for the R warm-up' : '') + '. The clock beside the progress bar counts today’s minutes and turns green when they’re in. Tap it twice to reset it.</p>' +
-    '<p class="note small">' + (LANG === 'es' ? 'The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.' : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. Every day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p></div>' +
+    '<p class="note small">' + (LANG === 'es' ? 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (spanishDay() ? 'today' : whenSpanish()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.' : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. Every day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p></div>' +
     '<h2>Your lessons</h2>' + top +
     '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
@@ -1658,11 +1690,15 @@ function vDone() {
   var tags = new Map();
   ids.forEach(function (id) { CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
-  var h = '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><h1 class="lead">You’re done for today.</h1><p class="meta">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></section>';
+  var h = '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><h1 class="lead">' + (nextUp() ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</h1><p class="meta">You practiced ' + phrases(ids.length) + ' in about ' + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</p></section>';
   var tr = troubleToday().slice(0, 3).map(function (tag) { return '<b>' + esc(tagLabel(tag)) + '</b>'; });
   var ear = LOG.ear && LOG.ear.n ? 'In the listening warm-up you heard ' + LOG.ear.right + ' of ' + LOG.ear.n + ' R’s right. ' : '';
   h += '<section class="box pad"><p class="note" style="color:var(--ink)">' + ear + tomorrowLine() + (tr.length ? ' ' + nameList(tr) + (tr.length === 1 ? ' comes' : ' come') + ' back first, on different phrases.' : '') + '</p></section>' + weekRow();
-  h += '<div style="flex:1"></div>' + (worst ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') + (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send today’s recordings to Claude</button>' : '') + '<button class="btn blue" data-act="tab" data-go="home">Done</button>';
+  var then = nextUp() ? (LANG === 'fr' ? 'es' : 'fr') : '';
+  h += '<div style="flex:1"></div>' + (worst && !then ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') +
+    (then ? '<button class="btn blue" data-act="lang-go" data-l="' + then + '">' + ic('mic', 18) + 'Now ' + LANGS[then].name + ', about ' + minsFor(then) + ' minutes</button>' : '') +
+    (NEWRECS && !then ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send today’s recordings to Claude</button>' : '') +
+    (then ? '<button class="link center quiet" data-act="tab" data-go="home">Done for now</button>' : '<button class="btn blue" data-act="tab" data-go="home">Done</button>');
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
 function meaning(c) { var i = c.hint.indexOf(' — '); return c.kind === 'phrase' && i > 0 ? c.hint.slice(0, i) : ''; }
@@ -1812,6 +1848,12 @@ var actions = {
     put('meta', SETTINGS); if (!LOG.fin.length && !LOG.grades.length) LOG.plan = null; render();
   },
   lang: function (el) { var l = el.dataset.l === 'es' ? 'es' : 'fr'; if (l === LANG || !langCount(l)) return; setLang(l); go('home'); },
+  'lang-go': function (el) {   // straight from one language's last phrase into the other's practice
+    var l = el.dataset.l === 'es' ? 'es' : 'fr'; if (!langCount(l)) return;
+    setLang(l); stopAll(); cleanupCard(); session = null;
+    loadLog().then(function () { if (earDue()) { startEar('daily'); return; } var ids = left(); if (ids.length) startSession('daily', ids); else go('home'); });
+  },
+  'es-anyway': function () { LOG.anyway = true; LOG.plan = null; put('meta', LOG).then(function () { LOG = null; render(); }).catch(function () { render(); }); },
   clock: function () {
     if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
     else CLK.ask = Date.now();
@@ -1938,7 +1980,7 @@ async function init() {
   sync(false);
   loadEar();
 }
-window.__pron = { lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { esday: function (d) { return [spanishDay(d), nextSpanish()]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
