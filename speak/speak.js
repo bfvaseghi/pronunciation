@@ -275,7 +275,7 @@ async function toggleMic() {
   const ring = () => document.getElementById("ring");
   let audio;
   try {
-    rec = record((lvl) => { const r = ring(); if (r) r.style.transform = "scale(" + (1 + lvl * 0.55).toFixed(3) + ")"; });
+    rec = record((lvl) => { const r = ring(); if (r) r.style.transform = "scale(" + (1 + lvl * 0.32).toFixed(3) + ")"; });
     audio = await rec.done;
   } catch (e) {
     mic = "idle"; rec = null;
