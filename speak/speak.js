@@ -254,7 +254,10 @@ function backHref() {
   let digits = "";
   for (let k = 0; k < n; k++) digits += o[k] === "1" || o[k] === "2" ? o[k] : "0";
   const t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
-  return full.back + "#sp~" + full.u + "~" + (+full.s || 0) + "~" + digits + "~" + d;
+  // On an iPhone, a claude.ai/artifact address normally opens the Claude app.  When the book was opened in a browser, the
+  // results go back to that browser instead: claude.ai’s list of app links leaves out addresses with a ?step= query, so
+  // Safari keeps the page.  When the book was opened in the Claude app (a: 1), the plain address takes them back to the app.
+  return full.back + (full.a ? "" : "?step=speak") + "#sp~" + full.u + "~" + (+full.s || 0) + "~" + digits + "~" + d;
 }
 function endHTML() {
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
