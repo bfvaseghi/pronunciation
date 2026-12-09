@@ -3,7 +3,7 @@
 // (Dec 9, 2026).  French uses Whisper small, which it needs to hear French well.  Persian uses a Whisper base fine-tuned for
 // Persian (armantee/whisper-base-persian-onnx, Apache 2.0).  Each model downloads once and stays cached.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
-import { grade } from "./grade.js?v=5";
+import { grade } from "./grade.js?v=6";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;

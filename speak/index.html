@@ -124,6 +124,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .end li { display: flex; gap: 10px; align-items: baseline; font-family: var(--read); font-size: 17px; }
 .end li b { font-family: var(--ui); font-size: 14px; width: 18px; flex: none; }
 .end li.good b { color: var(--ok); } .end li.miss b { color: var(--no); }
+.autosave { height: 3px; border-radius: 2px; overflow: hidden; margin-top: 12px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.autosave i { display: block; height: 100%; width: 0; background: var(--c); animation: fill 2.5s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .autosave i { animation: none; width: 100%; } }
 .note { margin-top: 18px; font-size: 13.5px; color: var(--muted); }
 .empty { margin-top: 30vh; text-align: center; color: var(--muted); }
 .empty h1 { font-family: var(--display); color: var(--ink); font-weight: 500; }
@@ -131,6 +135,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty"><h1>Speak</h1><p>Open Speak from a sitting in your book.</p></div></div>
-<script type="module" src="speak.js?v=5"></script>
+<script type="module" src="speak.js?v=6"></script>
 </body>
 </html>

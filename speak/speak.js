@@ -1,6 +1,6 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
-import { grade } from "./grade.js?v=5";
+import { grade } from "./grade.js?v=6";
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
@@ -41,7 +41,9 @@ let data = decode(location.hash), key = "", full = null;
 if (data) { key = "speak-" + hashOf(location.hash); store.set("speak-last", location.hash); }
 else { const last = store.get("speak-last", ""); data = decode(last); if (data) key = "speak-" + hashOf(last); }
 full = data;
-const S = data ? store.get(key, null) || { i: 0, res: [] } : null; // res[i]: { good, tries, heard }; keep: the lines kept for another round
+let S = data ? store.get(key, null) || { i: 0, res: [] } : null; // res[i]: { good, tries, heard }; keep: the lines kept for another round
+// A sitting that already went back to the book starts over when the book opens it again (Speak again).
+if (S && S.sent && S.i >= (Array.isArray(S.keep) ? S.keep.length : data.items.length)) S = { i: 0, res: [] };
 if (S && Array.isArray(S.keep)) data = { ...data, items: S.keep.map((k) => data.items[k]).filter(Boolean) };
 const save = () => store.set(key, S);
 
@@ -49,7 +51,7 @@ const save = () => store.set(key, S);
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
 function startWorker() {
-  try { worker = new Worker("asr-worker.js?v=5", { type: "module" }); }
+  try { worker = new Worker("asr-worker.js?v=6", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;
@@ -264,10 +266,26 @@ function endHTML() {
   const back = backHref(), where = data.book === "fa" ? "course" : "book";
   return '<section class="card end"><div class="kind">Done</div><h1>' + good + " of " + n + " right</h1><p>" +
     (first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
-    '<p class="note">' + (back ? "Save to the " + where + " takes you back to it and keeps these results there, on all your devices." : "Your book is where you left it.  Switch back to it to keep going.") + "</p>" +
+    '<p class="note">' + (back ? "Taking these results back to the " + where + "…" : "Your book is where you left it.  Switch back to it to keep going.") + "</p>" +
+    (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
     '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">Say the ' + missed + " again</button>" : "") +
-    (back ? '<a class="btn go" href="' + esc(back) + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Save to the ' + where + "</a>"
+    (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>"
       : '<button type="button" class="btn go" data-act="close">Back to the book</button>') + "</div>";
+}
+// At the end of a sitting opened from a book, Speak goes back to the book on its own after a moment, carrying the results
+// in the address.  location.replace keeps this tab’s history to one page, which lets the book close the tab once the
+// results are stored.  Saying the missed lines again waits, and the results go back after that round.
+let sendTimer = 0;
+function sendSoon() {
+  if (sendTimer || !backHref()) return;
+  sendTimer = setTimeout(send, 2500);
+}
+function send() {
+  const back = backHref();
+  clearTimeout(sendTimer); sendTimer = 0;
+  if (!back) return;
+  S.sent = true; save();
+  location.replace(back);
 }
 function draw() {
   if (!data) return;
@@ -275,6 +293,7 @@ function draw() {
   document.documentElement.lang = "en";
   if (S.i >= data.items.length) view = "end";
   app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(item()) + micHTML() + resultHTML(item()) + footHTML());
+  if (view === "end") sendSoon();
   drawnAt = S.i; drawnR = R;
   paintGetting();
 }
@@ -330,7 +349,9 @@ app.addEventListener("click", (e) => {
   else if (act === "again") { R = null; hint = ""; draw(); toggleMic(); }
   else if (act === "next") next();
   else if (act === "skip") { if (!S.res[S.i]) S.res[S.i] = { good: false, tries: 0 }; next(); }
+  else if (act === "send") send();
   else if (act === "misses") {
+    clearTimeout(sendTimer); sendTimer = 0;
     const base = Array.isArray(S.keep) ? S.keep : data.items.map((_, k) => k);
     const keep = base.filter((_, k) => !(S.res[k] && S.res[k].good));
     data = { ...data, items: keep.map((k) => full.items[k]) }; S.keep = keep; S.i = 0; S.res = []; view = "card"; save(); draw();
