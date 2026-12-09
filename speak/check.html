@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Speak · device check</title>
+<script>
+  // Same set-up as the Speak page, so this check measures what Speak will do on this device.
+  window.coi = { coepCredentialless: () => false, quiet: true };
+</script>
+<script src="coi-serviceworker.js"></script>
+<style>
+  body { font: 16px/1.45 -apple-system, system-ui, sans-serif; margin: 0; padding: 20px; background: #f6f7fa; color: #1d2433; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 6px 0; color: #5b6478; }
+  .row { display: flex; gap: 8px; margin: 16px 0; }
+  button { flex: 1; font: inherit; font-weight: 600; padding: 14px 0; border-radius: 12px; border: 1px solid #ccd2de; background: #fff; }
+  pre { white-space: pre-wrap; background: #fff; border: 1px solid #e1e5ee; border-radius: 12px; padding: 14px; font: 14px/1.5 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<h1>Speak · device check</h1>
+<p>Plays a recorded test sentence into the listener, the way Speak checks a line, and shows how long it takes here.  It uses no microphone.</p>
+<div class="row"><button data-l="es">Spanish</button><button data-l="fr">French</button><button data-l="fa">Persian</button></div>
+<pre id="out">Tap a language.</pre>
+<script type="module">
+import { grade } from "./grade.js?v=6";
+const TEXT = {
+  es: "Mañana vamos a comer con mis padres en el centro.",
+  fr: "Je voudrais un café et un croissant, s’il vous plaît.",
+  fa: "فردا صبح با دوستم میریم کوه."
+};
+const out = document.getElementById("out");
+const log = (s) => { out.textContent += "\n" + s; };
+const gpuBad = (l) => { try { return localStorage.getItem("speak-gpu-bad-" + l) === "1"; } catch (e) { return false; } };
+async function samples(url) {
+  const b = new DataView(await (await fetch(url)).arrayBuffer());
+  for (let p = 12; p + 8 <= b.byteLength; p += 8 + b.getUint32(p + 4, true)) {
+    if (String.fromCharCode(b.getUint8(p), b.getUint8(p + 1), b.getUint8(p + 2), b.getUint8(p + 3)) !== "data") continue;
+    const n = Math.floor(b.getUint32(p + 4, true) / 2), a = new Float32Array(n);
+    for (let i = 0; i < n; i++) a[i] = b.getInt16(p + 8 + 2 * i, true) / 32768;
+    return a;
+  }
+  throw new Error("no samples");
+}
+let busy = false;
+document.querySelector(".row").addEventListener("click", async (e) => {
+  const l = e.target.dataset && e.target.dataset.l;
+  if (!l || busy) return;
+  busy = true;
+  out.textContent = "Language: " + l + "\nIsolated (threads): " + self.crossOriginIsolated + "\nGPU in this browser: " + !!navigator.gpu +
+    "\nThreads available: " + (navigator.hardwareConcurrency || "?") + "\n" + navigator.userAgent;
+  const w = new Worker("asr-worker.js?v=6", { type: "module" });
+  const t0 = performance.now();
+  let pct = -1;
+  try {
+    const dev = await new Promise((ok, no) => {
+      w.onmessage = (m) => {
+        const d = m.data;
+        if (d.type === "progress" && d.total) { const p = Math.floor(d.loaded / d.total * 10) * 10; if (p !== pct) { pct = p; log("download " + p + "%"); } }
+        else if (d.type === "gpu-bad") { try { localStorage.setItem("speak-gpu-bad-" + l, "1"); } catch (x) {} log("GPU failed its self-test; using the processor"); }
+        else if (d.type === "ready") ok(d.device);
+        else if (d.type === "error") no(new Error(d.message));
+      };
+      w.postMessage({ type: "load", lang: l, gpu: !gpuBad(l) });
+    });
+    log("ready in " + ((performance.now() - t0) / 1000).toFixed(1) + " s, on " + dev);
+    const audio = await samples("check-" + l + ".wav?v=1");
+    for (let k = 1; k <= 2; k++) {
+      const a = new Float32Array(audio);
+      const m = await new Promise((ok, no) => {
+        w.onmessage = (x) => { if (x.data.type === "heard") ok(x.data); else if (x.data.type === "error") no(new Error(x.data.message)); };
+        w.postMessage({ type: "hear", id: k, lang: l, audio: a, gpu: !gpuBad(l) }, [a.buffer]);
+      });
+      const g = grade([TEXT[l]], m.text, l);
+      log("check " + k + ": " + (m.ms / 1000).toFixed(1) + " s on " + m.device + " · " + (g.good ? "good" : "missed " + g.missed + " of " + g.total) + "\n  heard: " + m.text);
+    }
+  } catch (err) {
+    log("failed: " + (err && err.message || err));
+  }
+  w.terminate();
+  busy = false;
+});
+</script>
+</body>
+</html>
