@@ -265,7 +265,7 @@ function endHTML() {
   const missed = n - good;
   const back = backHref(), where = data.book === "fa" ? "course" : "book";
   return '<section class="card end"><div class="kind">Done</div><h1>' + good + " of " + n + " right</h1><p>" +
-    (first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
+    (!good ? "" : first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
     '<p class="note">' + (back ? "Taking these results back to the " + where + "…" : "Your book is where you left it.  Switch back to it to keep going.") + "</p>" +
     (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
     '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">Say the ' + missed + " again</button>" : "") +
@@ -285,6 +285,20 @@ function send() {
   clearTimeout(sendTimer); sendTimer = 0;
   if (!back) return;
   S.sent = true; save();
+  // On a phone the address can open the Claude app instead of loading here.  This page then stays behind in the
+  // browser.  When it comes back into view, it closes itself if the browser allows that, or says the results went.
+  let left = false;
+  const back2 = () => {
+    if (document.visibilityState === "hidden") { left = true; return; }
+    if (!left) return;
+    document.removeEventListener("visibilitychange", back2);
+    try { window.close(); } catch (e) {}
+    const n = document.querySelector(".note"), bar = document.querySelector(".autosave"), f = document.querySelector(".foot");
+    if (n) n.textContent = "Your results went to the " + (data.book === "fa" ? "course" : "book") + ".  You can close this tab.";
+    if (bar) bar.remove();
+    if (f) f.remove();
+  };
+  document.addEventListener("visibilitychange", back2);
   location.replace(back);
 }
 function draw() {
