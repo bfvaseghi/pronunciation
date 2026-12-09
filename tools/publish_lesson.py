@@ -2,7 +2,7 @@
 """Publish a finished lesson so every connected device loads it on its own.
 
     python3 tools/publish_lesson.py lesson.json
-    python3 tools/publish_lesson.py notes.json      (Claude's notes on recordings, see REVIEW.md)
+    python3 tools/publish_lesson.py notes.json      (Claude's notes on recordings, see REVIEW.md; Spanish notes use the id "notes-es")
 
 Makes a new random key for this lesson, encrypts the lesson into packs/, wraps the key
 for every device listed in keys/devices.json (using each device's public key, so no secret
@@ -28,7 +28,7 @@ def main():
         raise SystemExit("not a lesson or a notes file in the app's format")
     idx_path = os.path.join(ROOT, "packs", "index.json")
     idx = json.load(open(idx_path))
-    lid = "notes" if notes else str(lesson["id"])
+    lid = str(lesson.get("id") or "notes") if notes else str(lesson["id"])   # French notes go out as "notes", Spanish as "notes-es"
     entry = next((p for p in idx["packs"] if p.get("lesson") == lid), None)
     if entry is None:
         n = 1 + max([int(m.group(1)) for p in idx["packs"] for m in [re.match(r"p(\d+)\.bin$", p["file"])] if m] or [0])

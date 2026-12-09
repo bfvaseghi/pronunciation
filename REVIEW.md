@@ -1,8 +1,8 @@
 # Listening to Bardia's recordings
 
-Bardia practices French pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
+Bardia practices French and Spanish pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
 
-Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through French speech recognition, a sound-by-sound recognizer, pitch tracking, timing and a measurement that tells a French R from an English one, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
+Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through speech recognition in its own language (French or Spanish), a sound-by-sound recognizer, pitch tracking, timing and a measurement that tells a French R from an English one, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Be honest with him about what this is. Claude cannot hear. `tools/listen.py` run
 
 3. Read each block with the lesson card beside it. The cards are in the private Drive folder “Pronunciation app lessons” (id `1pFkxRl_6Rq-jp5F4FlU7VdxRiRUQJ-AG`): `lesson-*.json`. Each card's `steps` and `tags` say what the phrase is practicing, and that is what the note should be about.
 
-4. Write `notes.json` (format below), publish it with `python3 tools/publish_lesson.py notes.json`, commit, and push to both `main` and `gh-pages`. The notes then appear in the app on each phrase and under “Claude's notes.”
+4. Write the notes (format below) and publish them with `python3 tools/publish_lesson.py notes.json`, commit, and push to both `main` and `gh-pages`. French and Spanish notes are separate files: French notes have `"id": "notes"` and Spanish notes `"id": "notes-es"`, so a file of one language never replaces the other's. When one zip holds both, write two files and publish both. The notes then appear in the app on each phrase and under “Claude's notes” in that language.
 
 5. Reply to him in the chat with the short version: how many recordings, the two or three things that matter most, and what sounded right. Plain English, full sentences, curly quotes.
 
@@ -38,6 +38,18 @@ Be honest with him about what this is. Claude cannot hear. `tools/listen.py` run
 - **“the model clip is a computer voice”** means the phrase is one the teacher has not recorded. The computer voice calibrates the instrument for individual sounds, but its melody and timing are not a standard, so do not compare those. **“no teacher clip”** (older exports) means there was no model at all: only report clear findings there (wrong word, u versus ou by F2, a pause that breaks a link).
 - **“learner: asked for more practice on this sound”** is the only self-report the app collects now. The learner no longer grades himself, so your notes are what tell him which sounds need work. Say so plainly when a sound he moved past needs more work.
 - **“Playback problems”** at the end of the output lists times the app could not play a clip on his device. Mention them to him in chat, since they point to a bug in the app and not to his pronunciation.
+
+## Spanish recordings
+
+Each recording in the zip carries `lang`, and the report heads each block with “French” or “Spanish.” Spanish recordings use the Spanish sound recognizer (`Cnam-LMSSC/wav2vec2-spanish-phonemizer`, MIT) and Spanish speech recognition. The expected sounds use the Latin American spelling of sounds, so c and z are expected as s; Spain's “th” is accepted. The model clips are native speakers from Tatoeba (arh, from Spain, and marcelostockle, from Chile) or, on rule cards, a computer voice from Spain.
+
+On Dec 9, 2026, `tools/bench_es.py` tested the Spanish recognizer on 70 native recordings: it wrongly flagged 3.3% of correct sounds and caught 99.5% of swapped sounds, including a tap for a rolled rr (6 of 6) and a rolled rr for a tap (84 of 84), a full d, b or g where Spanish has the soft one (101 of 101), and English short vowels for Spanish ones. What it is good at, then, is the core of the Spanish lesson: the two r’s, the soft d, b and g, and vowels that glide or shrink.
+
+- **Lines starting with `!`** are the main findings, as in French. Typical ones for an English speaker: a single r heard as a rolled one or the reverse, a soft d heard as a full d, an e heard as the open English e of “bet” or the i of “sit,” an o heard as the u of “put.”
+- **Lines starting with `?`** are pairs it confuses even on native speech: s and Spain's th, the y sounds of ll and y, a vowel and its glide (i and y, u and w), and an n that has become m or ng before the next sound (which is correct Spanish).
+- **“English-sounding R”** uses the same F3 measurement as French, with a cut of 75% instead of 80%, because Spanish r’s are shorter and the measurement is noisier: 4 of 89 native r’s fell below 75%, against 133 of 174 read by two American English computer voices. One flag can be noise; a pattern across phrases is not. The fix, in the app's words: a quick flick of the tongue tip on the gum ridge, lips relaxed, the back of the tongue down.
+- **No puff on p, t and k** is not measured. Don't comment on it.
+- **A flag on the c of cinco or the z of azul** says nothing about him: both the s and the th are right.
 
 When the evidence is thin or mixed, say the recording sounded right as far as the tools can tell, or say nothing about that sound. A wrong correction costs him more than a missed one.
 
@@ -61,5 +73,5 @@ When the evidence is thin or mixed, say the recording sounded right as far as th
 - `id` is the recording's `id` from the report, unchanged. One note per recording.
 - `verdict` is `good` (nothing to fix), `close` (one small thing), or `work` (the target sound of the card was off). Use `work` only on clear evidence about the sound the card is practicing.
 - `sounds` lists the sound tags to bring back sooner. Give it only with `work`.
-- `text` is one or two plain sentences: what was heard, then what to do with the mouth or voice, in the app's own words (“nose vowel,” “throat R,” “the tip of your tongue,” “hum”). No phonetic symbols, no scores, no hedging stacked on hedging. `<b>` may mark the letters in question. Name what was right when the verdict is `good`.
+- `text` is one or two plain sentences: what was heard, then what to do with the mouth or voice, in the app's own words (“nose vowel,” “throat R,” “the tip of your tongue,” “hum”; in Spanish “single r,” “rolled rr,” “soft d,” “clean vowel”). No phonetic symbols, no scores, no hedging stacked on hedging. `<b>` may mark the letters in question. Name what was right when the verdict is `good`.
 - Each published notes file replaces the previous one. The app keeps the latest note per phrase, so include only the recordings from this file.

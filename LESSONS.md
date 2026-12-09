@@ -40,6 +40,16 @@ Since Dec 8, 2026, at Bardia’s request, every day’s plan has the French R: o
 
 Lingua Libre (France-based speakers only) also has single-word recordings that would replace the computer voice on nine rule cards in `fr-beyond`. Wikimedia's file server refused downloads from the build machine on Dec 8, so those cards still use the computer voice.
 
+## The Spanish lesson
+
+Spanish has no teacher's lessons yet. Its practice is one lesson, `es-hard-sounds` (“Hard Spanish sounds,” `lesson-es-hard-sounds.json` in the Drive folder), with `"lang": "es"`. It was written on Dec 9, 2026 around the sounds English speakers find hardest. Tier 1, the first wave, covers clean vowels, the single r, the rolled rr, the soft d, b and g, p, t and k without a puff, the Spanish j, stress, linking, two vowels in one beat, and the clear l. Each sound has a rule card and four phrases, and tier 2 adds three more phrases per sound. Tier 3 opens once those are solid and covers the silent h, que, qui, gue and gui, ñ with ll and y, n before b, p and m, question melody, and c, z and s.
+
+Every phrase is a Tatoeba sentence with a native recording: arh, from Spain (CC BY-NC-ND 3.0, so his clips are used exactly as recorded, never trimmed or levelled), and marcelostockle, from Chile (CC BY-NC 4.0, trimmed and loudness-matched). Each card shows its speaker, place, and licence, and links to the sentence. The sentences are short and use only common words (wordfreq Zipf 4 or higher), and each clip was checked with the Spanish sound recognizer and speech recognition; six clips the recognizer doubted on the card's own sound were replaced. Rule cards are read by the Piper voice es_ES-sharvard-medium, which misread the fewest isolated words of the five Spanish Piper voices tested. It is from Spain, like arh, so c and z come out as “th”; the c, z and s card says so and uses the speaker from Chile for its phrases.
+
+Spanish tags start with `es-`. Spanish mouth poses: vowels `sa`, `se`, `si`, `so`, `su`; `tap` (single r), `trill` (rolled rr), `dh` (soft d), `sd` (full d), `bh` (soft b and v), `gh` (soft g), `jota`, `ny` (ñ), `sy` (ll and y), `sl` (clear l), `st`, `sp`, `sk` (t, p and k without a puff); `b`, `g`, `m` and `z` are shared with French. Phrase cards carry a sound-it-out line made of the Spanish spelling split into syllables, with the stressed one in bold.
+
+New Spanish lessons, for example from a Spanish teacher's notes, use the same format with `"lang": "es"` and `es-` tags. To add phrases to `es-hard-sounds`, keep every existing card id and publish it again.
+
 ## Lesson format
 
 ```json

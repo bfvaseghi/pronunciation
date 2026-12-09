@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
-"""Listen to practice recordings and report, sound by sound, how they differ from the lesson.
+"""Listen to practice recordings, French or Spanish, and report, sound by sound, how they differ from the model.
 
     python3 tools/listen.py pronounce-recordings-2026-12-05.zip report.json
 
 The input is the file the app makes with “Send my recordings to Claude.” For every recording it holds the
-phrase, the learner's audio, and the teacher's clip of the same phrase when the lesson has one.
+phrase, its language, the learner's audio, and the model clip of the same phrase when the lesson has one (the
+teacher's, a native speaker's from Tatoeba, or a computer voice).  French and Spanish each get their own
+recognizers; the instruments below are the same for both.
 
 Nothing here can hear. The script gathers evidence from four instruments and prints it; a person or
 Claude then decides what to tell the learner (see REVIEW.md):
 
   1. French speech recognition (faster-whisper): the words a French listener would probably write down,
      with a confidence for each word.
-  2. A sound-by-sound recognizer trained on French alone (Cnam-LMSSC/wav2vec2-french-phonemizer, MIT
-     licence): the string of sounds it hears, and, for each sound the phrase should contain, how
+  2. A sound-by-sound recognizer trained on one language alone (Cnam-LMSSC/wav2vec2-french-phonemizer and
+     Cnam-LMSSC/wav2vec2-spanish-phonemizer, MIT licence): the string of sounds it hears, and, for each sound the phrase should contain, how
      strongly the audio supports that sound and which other sound fits better.  On 76 native recordings
      from Tatoeba it wrongly flagged 5.4% of sounds, against 26.9% for the multilingual model used before
      (facebook/wav2vec2-lv-60-espeak-cv-ft), and it caught 96.8% of deliberately swapped sounds, u for ou,
-     a missing nose vowel, an English r and the like (tools/bench_ears.py repeats the test). The same test is run on the teacher's clip, so a weak score that
-     the teacher gets too is the instrument's fault and not the learner's.
+     a missing nose vowel, an English r and the like (tools/bench_ears.py repeats the test).  The Spanish
+     recognizer, tested the same way on 70 native recordings (tools/bench_es.py), wrongly flagged 3.3% of sounds
+     (5.3% before Spanish audio got a quarter second of silence at each edge, and 15.8% for the multilingual model),
+     and caught 99.5% of swapped sounds: a tap for a rolled rr and the reverse, a full d, b or g for the soft one,
+     and English short vowels for Spanish ones.  The same test is run on the model clip, so a weak
+     score that the model gets too is the instrument's fault and not the learner's.
   3. Pitch (Praat): whether the voice rises or falls at the end.
   4. Timing: length against the teacher's, and pauses inside the phrase.
 
@@ -32,6 +38,10 @@ import numpy as np
 SR = 16000
 PHONE_MODEL = "Cnam-LMSSC/wav2vec2-french-phonemizer"
 BLANK = "[PAD]"
+# Each language: its sound recognizer, how the dictionary tool spells the phrase, and how speech recognition hears it.
+# Spanish uses the Latin American spelling of sounds (c and z as s), with Spain's th accepted as a variant.
+LANG = {"fr": {"model": PHONE_MODEL, "espeak": "fr-fr", "whisper": "fr", "rs": ("ʁ",)},
+        "es": {"model": "Cnam-LMSSC/wav2vec2-spanish-phonemizer", "espeak": "es-419", "whisper": "es", "rs": ("ɾ", "r")}}
 SKIP = {"[PAD]", "[UNK]", "<s>", "</s>", "<pad>", "<unk>", "|", "1"}
 MARKS = "\u0303\u02d0\u02b2"   # nose tilde, length mark, palatal mark: each belongs to the letter before it
 
@@ -47,6 +57,10 @@ def units(phones):
             out.append(ch)
     return out
 # sounds worth naming to a learner when the recognizer prefers them over the expected one
+PLAIN_ES = {"ɾ": "single r", "r": "rolled rr", "ð": "soft d", "d": "full d", "β": "soft b", "b": "full b", "ɣ": "soft g", "ɡ": "full g",
+            "x": "Spanish j", "ʝ": "y sound (ll, y)", "ʎ": "ll", "ɲ": "ñ", "θ": "Spain’s th", "s": "s", "a": "a", "e": "e", "i": "i",
+            "o": "o", "u": "u", "ɛ": "open e (English “bet”)", "ɪ": "English short i (“sit”)", "ʊ": "English short u (“put”)", "j": "y-glide",
+            "w": "w-glide", "l": "l", "n": "n", "m": "m", "ŋ": "ng", "p": "p", "t": "t", "k": "k", "f": "f", "ʃ": "sh", "ʒ": "zh", "ː": "long"}
 PLAIN = {"y": "French u", "u": "ou", "ɑ̃": "nose vowel an", "ɛ̃": "nose vowel in", "ɔ̃": "nose vowel on", "œ̃": "nose vowel un",
          "ʁ": "throat R", "ɹ": "English r", "ø": "eu (peu)", "œ": "eu (peur)", "ə": "short e (le)", "e": "é", "ɛ": "è",
          "o": "closed o", "ɔ": "open o", "ʒ": "French j", "dʒ": "English j", "ɲ": "gn", "ɥ": "u-glide (huit)", "n": "n", "m": "m",
@@ -83,19 +97,22 @@ def trim(wav, top_db=35):
 
 
 class Ears:
-    def __init__(self, whisper_size="medium", phone_model=PHONE_MODEL, blank=BLANK):
+    def __init__(self, whisper_size="medium", phone_model=None, blank=BLANK, lang="fr", whisper=None, espeak=None):
         import torch
         from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
         from huggingface_hub import hf_hub_download
         from faster_whisper import WhisperModel
         self.torch = torch
+        self.lang = lang
+        self.espeak = espeak or LANG[lang]["espeak"]
+        phone_model = phone_model or LANG[lang]["model"]
         self.fe = Wav2Vec2FeatureExtractor.from_pretrained(phone_model)
         self.model = Wav2Vec2ForCTC.from_pretrained(phone_model).eval()
         vocab = json.load(open(hf_hub_download(phone_model, "vocab.json"), encoding="utf-8"))
         self.vocab = vocab
         self.inv = {v: k for k, v in vocab.items()}
         self.blank = vocab[blank]
-        self.whisper = WhisperModel(whisper_size, device="cpu", compute_type="int8") if whisper_size else None
+        self.whisper = whisper or (WhisperModel(whisper_size, device="cpu", compute_type="int8") if whisper_size else None)
         import espeakng_loader
         from phonemizer.backend.espeak.wrapper import EspeakWrapper
         EspeakWrapper.set_library(espeakng_loader.get_library_path())
@@ -109,7 +126,7 @@ class Ears:
         from phonemizer import phonemize
         from phonemizer.separator import Separator
         text = re.sub(r"[‿|]", " ", text)
-        out = phonemize(text, language="fr-fr", backend="espeak", separator=Separator(phone=" ", word=" | "), strip=True,
+        out = phonemize(text, language=self.espeak, backend="espeak", separator=Separator(phone=" ", word=" | "), strip=True,
                         preserve_punctuation=False, with_stress=False, language_switch="remove-flags")
         words = [units("".join(w.split())) for w in out.split("|")]
         src = re.findall(r"[^\s,.;:!?«»“”\"()]+", text)
@@ -227,7 +244,7 @@ class Ears:
         return out
 
     def words(self, wav):
-        segs, _ = self.whisper.transcribe(wav, language="fr", word_timestamps=True, beam_size=5, vad_filter=False,
+        segs, _ = self.whisper.transcribe(wav, language=LANG[self.lang]["whisper"], word_timestamps=True, beam_size=5, vad_filter=False,
                                           condition_on_previous_text=False)
         out = []
         for s in segs:
@@ -270,16 +287,20 @@ def formants(wav, t0, t1):
 
 
 R_ENGLISH = 0.80   # an R whose F3 falls below this share of the speaker's usual F3 sounds English
+# Spanish r's are shorter than the French R, so the measurement is noisier: 8 of 89 native r's fell below 0.80 and 4
+# below 0.75, against 133 of 174 r's read by two American English computer voices (tools/bench_es.py, 9 Dec 2026).
+R_CUT = {"fr": R_ENGLISH, "es": 0.75}
 
 
-def r_check(wav, scored, top=5000):
+def r_check(wav, scored, top=5000, rsyms=("ʁ",), cut=None):
     """An English r pulls the third formant (F3) far down; the French R leaves it near the speaker's usual level.
     For each French R, compare the lowest F3 around it with his median F3 over the rest of the recording.
     Calibrated in Dec 2026 on 234 R's from five native speakers on Tatoeba (8 fell below 0.80) and on the same French
     sentences read by two English computer voices, one male and one female (138 of 152 fell below it).  So a single
     flag can still be a native-sounding R; the same R flagged across several recordings is not."""
     import parselmouth
-    rs = [s for s in scored if s["p"] == "ʁ" and s.get("t")]
+    cut = cut or R_ENGLISH
+    rs = [s for s in scored if s["p"] in rsyms and s.get("t")]
     if not rs:
         return []
     snd = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR)
@@ -301,7 +322,7 @@ def r_check(wav, scored, top=5000):
         if w.sum() < 2:   # a breathy R has no voice to measure, and an English r is never breathy
             continue
         low = float(np.percentile(f3[w], 20))
-        out.append({"in": s.get("word", ""), "F3": round(low), "usual_F3": round(ref), "ratio": round(low / ref, 2), "english": low / ref < R_ENGLISH})
+        out.append({"in": s.get("word", ""), "r": s["p"], "F3": round(low), "usual_F3": round(ref), "ratio": round(low / ref, 2), "english": low / ref < cut})
     return out
 
 
@@ -323,23 +344,32 @@ def pauses(wav, min_len=0.18):
     return out
 
 
+def voiced_seconds(wav):
+    """How much of the recording has a voice in it (Praat's pitch tracker), to tell a strong accent from silence or noise."""
+    import parselmouth
+    f0 = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR).to_pitch(time_step=0.01, pitch_floor=65, pitch_ceiling=400).selected_array["frequency"]
+    return float((f0 > 0).sum()) * 0.01
+
+
 def analyse(ears, audio, text):
     wav = decode(audio)
     if len(wav) < SR * 0.3 or float(np.abs(wav).max()) < 0.01:
         return {"problem": "too short or too quiet to analyse", "seconds": round(len(wav) / SR, 2)}
     wav, _ = trim(wav)
     wav = wav / (np.abs(wav).max() + 1e-9) * 0.9
+    if ears.lang == "es":   # the Spanish recognizer drops a first or last sound that touches the edge of the audio
+        wav = np.concatenate([np.zeros(SR // 4, np.float32), wav, np.zeros(SR // 4, np.float32)])
     lp = ears.posteriors(wav)
     seq = ears.expected(text)
     scored = ears.score(lp, seq) or []
     for s in scored:   # tell French u from ou by the second formant as well
-        if s["p"] in ("y", "u") and s.get("t"):
+        if ears.lang == "fr" and s["p"] in ("y", "u") and s.get("t"):
             f1, f2 = formants(wav, s["t"][0], s["t"][1]); s["F1"], s["F2"] = f1, f2
     heard = ears.heard(lp)
-    if len(heard) < max(2, 0.3 * len(seq)):   # speech recognition invents words on silence or noise, so stop here
+    if len(heard) < max(2, 0.3 * len(seq)) and voiced_seconds(wav) < 0.25:   # speech recognition invents words on silence or noise, so stop here
         return {"problem": "little or no speech was found in this recording", "seconds": round(len(wav) / SR, 2), "sounds_heard": " ".join(heard)}
     try:
-        rr = r_check(wav, scored)
+        rr = r_check(wav, scored, rsyms=LANG[ears.lang]["rs"], cut=R_CUT.get(ears.lang))
     except Exception:
         rr = []
     return {"seconds": round(len(wav) / SR, 2), "words": ears.words(wav), "sounds_heard": " ".join(heard),
@@ -347,6 +377,10 @@ def analyse(ears, audio, text):
 
 
 # pairs this recognizer mixes up even on a native speaker: treat a flag on one of them as a hint only
+# Spanish: Spain's th against Latin America's s, the y sounds of ll and y, a vowel against its glide (i and y, u and w),
+# and an n that has taken the place of the next sound (un poco → um poco).  Set from tools/bench_es.py on 9 Dec 2026.
+SHAKY_ES = {("s", "θ"), ("θ", "s"), ("j", "ʎ"), ("ʎ", "ʝ"), ("ʝ", "ʎ"), ("ʝ", "j"), ("j", "ʝ"), ("j", "e"), ("j", "i"), ("i", "j"), ("u", "w"), ("w", "u"),
+            ("n", "m"), ("m", "n"), ("n", "ŋ"), ("ŋ", "n")}
 SHAKY = {("œ̃", "ɛ̃"), ("ɛ̃", "œ̃"), ("ɛ̃", "ɑ̃"), ("œ̃", "ɑ̃"), ("œ̃", "a"), ("e", "ɛ"), ("ɛ", "e"), ("ɛ", "a"), ("o", "ɔ"), ("ɔ", "o"), ("ø", "œ"), ("œ", "ø"),
          ("ə", "ø"), ("ə", "œ"), ("a", "ɑ"), ("ɑ", "a"), ("ɒ", "o"), ("ɪ", "i"), ("ŋ", "n")}
 
@@ -372,9 +406,10 @@ def extra_sounds(expected, heard):
     return out[::-1]
 
 
-def compare(me, model):
-    """Flag expected sounds the learner's audio supports clearly less than the teacher's does."""
+def compare(me, model, lang="fr"):
+    """Flag expected sounds the learner's audio supports clearly less than the model's does."""
     flags = []
+    PLAIN, SHAKY = (PLAIN_ES, SHAKY_ES) if lang == "es" else (globals()["PLAIN"], globals()["SHAKY"])
     ms = (model or {}).get("sounds") or []
     for j, s in enumerate(me.get("sounds") or []):
         ref = ms[j]["support"] if j < len(ms) and ms[j]["p"] == s["p"] else None
@@ -393,46 +428,49 @@ def compare(me, model):
 
 
 def summary(item, me, model, flags):
+    lang = item.get("lang") or "fr"
     asked = {"again": "asked for more practice on this sound", "good": "moved on without asking for more"}.get(item.get("grade"), item.get("grade") or "none")
-    lines = [f"## {item.get('text', '')}", f"id {item['id']} | learner: {asked} | recorded {item.get('date', '')}"]
+    lines = [f"## {item.get('text', '')}", f"id {item['id']} | {'Spanish' if lang == 'es' else 'French'} | learner: {asked} | recorded {item.get('date', '')}"]
+    who = "teacher" if item.get("modelVoice") == "teacher" or (item.get("model") and not item.get("modelVoice")) else "model"
     if item.get("modelVoice") == "speaker":
-        lines.append("  (the model clip is a native speaker from Tatoeba or Lingua Libre, not the teacher: a fair standard for sounds, melody and timing, but the teacher's own phrases come first)")
+        lines.append("  (the model clip is a native speaker from Tatoeba or Lingua Libre" + (": a fair standard for sounds, melody and timing)" if lang == "es" else ", not the teacher: a fair standard for sounds, melody and timing, but the teacher's own phrases come first)"))
     if item.get("modelVoice") == "computer":
-        lines.append("  (the model clip is a computer voice, not the teacher: use it to calibrate the instrument, and do not compare melody or timing with it)")
+        lines.append("  (the model clip is a computer voice" + ("" if lang == "es" else ", not the teacher") + ": use it to calibrate the instrument, and do not compare melody or timing with it)")
     if me.get("problem"):
         return "\n".join(lines + ["  " + me["problem"], ""])
     said = " ".join(f"{w['w']}({w['p']})" for w in me["words"])
     lines.append(f"  speech recognition heard: {said}")
     if model and not model.get("problem"):
-        lines.append("  on the teacher's clip:   " + " ".join(f"{w['w']}({w['p']})" for w in model["words"]))
+        lines.append(f"  on the {who}'s clip:" + " " * max(1, 9 - len(who)) + " ".join(f"{w['w']}({w['p']})" for w in model["words"]))
     lines.append(f"  sounds expected: {me['sounds_expected']}")
     lines.append(f"  sounds heard:    {me['sounds_heard']}")
     if model and not model.get("problem"):
-        lines.append(f"  teacher heard as: {model['sounds_heard']}")
+        lines.append(f"  {who} heard as: {model['sounds_heard']}")
     if not model:
-        lines.append("  (no teacher clip for this phrase: scores are not calibrated, so read them with care)")
+        lines.append(f"  (no model clip for this phrase: scores are not calibrated, so read them with care)")
     for f in flags:
         if "added" in f:
             lines.append(f"  + extra sound {f['name']} [{f['added']}] after {f['after_name']} [{f['after']}]")
             continue
         lines.append(f"  {'?' if f['hint_only'] else '!'} {f['name']} [{f['sound']}]" + (f" in “{f['in']}”" if f["in"] else "") + f": support {f['support']}" +
-                     (f" (teacher {f['teacher_support']})" if f["teacher_support"] is not None else "") +
+                     (f" ({who} {f['teacher_support']})" if f["teacher_support"] is not None else "") +
                      f", fits better: {f['fits_better_name']} [{f['fits_better']}]" + (f", F2 {f['F2']} Hz" if f.get("F2") else "") +
                      (" (the recognizer often mixes these two up)" if f["hint_only"] else ""))
+    native = "a Spanish r stays near 100%" if lang == "es" else "a French R stays near 100%"
     for r in me.get("r_check") or []:
         if r["english"]:
-            lines.append(f"  ! English-sounding R" + (f" in “{r['in']}”" if r["in"] else "") + f": F3 fell to {r['F3']} Hz, {round(100 * r['ratio'])}% of his usual {r['usual_F3']} Hz (a French R stays near 100%; English r’s measured about 60–85%)")
+            lines.append(f"  ! English-sounding R" + (f" in “{r['in']}”" if r["in"] else "") + f": F3 fell to {r['F3']} Hz, {round(100 * r['ratio'])}% of his usual {r['usual_F3']} Hz ({native}; English r’s measured about 60–85%)")
     rs = [r for r in me.get("r_check") or [] if not r["english"]]
     if rs:
-        lines.append("  French R’s by F3: " + ", ".join(f"“{r['in']}” {round(100 * r['ratio'])}%" for r in rs))
+        lines.append(("  Spanish r’s by F3: " if lang == "es" else "  French R’s by F3: ") + ", ".join(f"“{r['in']}” {round(100 * r['ratio'])}%" for r in rs))
     for s in me["sounds"]:
-        if s["p"] in ("y", "u") and s.get("F2"):
+        if lang == "fr" and s["p"] in ("y", "u") and s.get("F2"):
             lines.append(f"  {PLAIN[s['p']]} in “{s.get('word', '')}”: F2 {s['F2']} Hz (French u is usually above 1600, ou below 1100)")
     mm, tm = me.get("melody"), (model or {}).get("melody")
     if mm:
-        lines.append(f"  melody at the end: {mm['end_move_semitones']:+} semitones" + (f" (teacher {tm['end_move_semitones']:+})" if tm else "") +
-                     (f"; within the last syllable {mm['last_syllable_semitones']:+}" + (f" (teacher {tm['last_syllable_semitones']:+})" if tm and tm.get('last_syllable_semitones') is not None else "") if mm.get('last_syllable_semitones') is not None else ""))
-    lines.append(f"  length {me['seconds']} s" + (f" (teacher {model['seconds']} s)" if model and model.get("seconds") else "") +
+        lines.append(f"  melody at the end: {mm['end_move_semitones']:+} semitones" + (f" ({who} {tm['end_move_semitones']:+})" if tm else "") +
+                     (f"; within the last syllable {mm['last_syllable_semitones']:+}" + (f" ({who} {tm['last_syllable_semitones']:+})" if tm and tm.get('last_syllable_semitones') is not None else "") if mm.get('last_syllable_semitones') is not None else ""))
+    lines.append(f"  length {me['seconds']} s" + (f" ({who} {model['seconds']} s)" if model and model.get("seconds") else "") +
                  (f", pauses inside the phrase at {me['pauses']}" if me["pauses"] else ", no pauses inside the phrase"))
     return "\n".join(lines + [""])
 
@@ -451,13 +489,19 @@ def main():
         data = json.load(open(sys.argv[1], encoding="utf-8"))
     if data.get("format") != "pron-recordings-1":
         raise SystemExit("not a recordings file from the app")
-    ears = Ears()
+    ears, whisper = {}, None
     report, text = [], []
     for item in data["recordings"]:
-        me = analyse(ears, item["audio"], item.get("text", ""))
-        model = analyse(ears, item["model"], item.get("text", "")) if item.get("model") else None
-        flags = [] if me.get("problem") else compare(me, model)
-        report.append({"id": item["id"], "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
+        lang = "es" if str(item.get("lang") or "fr").startswith("es") else "fr"
+        item["lang"] = lang
+        if lang not in ears:   # each language's recognizer loads once, and they share one speech recognizer
+            ears[lang] = Ears(lang=lang, whisper=whisper)
+            whisper = ears[lang].whisper
+        e = ears[lang]
+        me = analyse(e, item["audio"], item.get("text", ""))
+        model = analyse(e, item["model"], item.get("text", "")) if item.get("model") else None
+        flags = [] if me.get("problem") else compare(me, model, lang)
+        report.append({"id": item["id"], "lang": lang, "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
                        "date": item.get("date"), "learner": me, "teacher": model, "flags": flags})
         text.append(summary(item, me, model, flags))
     json.dump({"format": "pron-listen-1", "made": data.get("made"), "items": report}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -466,7 +510,6 @@ def main():
         print("\n## Playback problems the app recorded on this device")
         for x in data["playbackProblems"]:
             print(f"  {x.get('at', '')} | {x.get('id', '')} | {x.get('why', '')}")
-
 
 if __name__ == "__main__":
     main()

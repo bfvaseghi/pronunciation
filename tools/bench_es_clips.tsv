@@ -1,0 +1,72 @@
+# 70 native Spanish recordings from Tatoeba (https://tatoeba.org), used by bench_es.py.  Sentences: CC BY 2.0 FR.
+# arh is from Spain; marcelostockle is from Chile.  Columns: audio id, sentence id, speaker, audio licence, sentence.  Audio: https://tatoeba.org/audio/download/<audio id>.
+594352	2118775	arh	CC BY-NC-ND 3.0	Tengo muchos amigos en Boston.
+526907	329942	arh	CC BY-NC-ND 3.0	El bebé empezó a llorar.
+586572	5020997	arh	CC BY-NC-ND 3.0	¿Te gustaría ver la televisión?
+733630	860223	arh	CC BY-NC-ND 3.0	Esta mesa está hecha de madera dura.
+639636	1551412	arh	CC BY-NC-ND 3.0	La música es un regalo de Dios.
+567519	7634050	arh	CC BY-NC-ND 3.0	No pienso decir más.
+523483	7273276	arh	CC BY-NC-ND 3.0	Pensé que eras profesor.
+557621	2416359	arh	CC BY-NC-ND 3.0	Esta semana he estado ocupado.
+1061842	1590168	arh	CC BY-NC-ND 3.0	Su nombre nos resulta familiar.
+441459	5147757	arh	CC BY-NC-ND 3.0	¿Dudas de mí?
+506689	7135953	arh	CC BY-NC-ND 3.0	Estoy haciendo investigaciones sobre el desarrollo sostenible.
+933583	10503819	arh	CC BY-NC-ND 3.0	Lo que tenga que ser será.
+448295	4329475	arh	CC BY-NC-ND 3.0	Es hora de partir.
+450139	1031895	arh	CC BY-NC-ND 3.0	Él tiene una boca grande.
+587314	1211915	arh	CC BY-NC-ND 3.0	¿Alguien me llamó cuando no estaba?
+769729	9012908	arh	CC BY-NC-ND 3.0	Tienes mucho tiempo libre, ¿a que sí?
+351883	5965233	arh	CC BY-NC-ND 3.0	Tenía otro compromiso.
+693562	1781713	arh	CC BY-NC-ND 3.0	Parece que siempre hay algo que hacer.
+526763	358965	arh	CC BY-NC-ND 3.0	Qué cansado estoy.
+845582	9980799	arh	CC BY-NC-ND 3.0	Ucrania es un país grande.
+641989	1140249	arh	CC BY-NC-ND 3.0	El ordenador está a su izquierda.
+641781	632659	arh	CC BY-NC-ND 3.0	Escribí una carta ayer por la noche.
+1186394	11439368	arh	CC BY-NC-ND 3.0	Es el momento del baño.
+636854	1741704	arh	CC BY-NC-ND 3.0	Soy como mi padre.
+410590	6591732	arh	CC BY-NC-ND 3.0	No teníamos ni idea.
+550271	3700688	arh	CC BY-NC-ND 3.0	Prefiero comer otra cosa.
+831425	9817407	arh	CC BY-NC-ND 3.0	Sois una amenaza.
+937763	727782	arh	CC BY-NC-ND 3.0	Los zapatos están usados.
+459076	3817673	arh	CC BY-NC-ND 3.0	Tienes que empezar ahora mismo.
+427833	6703434	arh	CC BY-NC-ND 3.0	¿Cómo llego a la terminal cuatro?
+424926	6688819	arh	CC BY-NC-ND 3.0	Ven aquí fuera.
+705525	1598155	arh	CC BY-NC-ND 3.0	¿No es eso un libro de inglés?
+427611	6694988	arh	CC BY-NC-ND 3.0	Este plato no está limpio.
+915890	10199218	arh	CC BY-NC-ND 3.0	Estoy sentado en el jardín.
+933539	791035	arh	CC BY-NC-ND 3.0	En febrero, tuvimos unas vacaciones cortas.
+788436	483083	arh	CC BY-NC-ND 3.0	Él estudia más que antes.
+944410	1681002	arh	CC BY-NC-ND 3.0	Le conozco desde hace mucho.
+551468	6206118	arh	CC BY-NC-ND 3.0	¿Cuál es el precio del billete?
+567310	7726680	arh	CC BY-NC-ND 3.0	Me encanta viajar en invierno.
+355190	2171138	arh	CC BY-NC-ND 3.0	Se me da bien tocar el piano.
+352930	5961459	arh	CC BY-NC-ND 3.0	Sí que los tengo.
+409686	6564560	arh	CC BY-NC-ND 3.0	¿Qué tipo de árbol es éste?
+435749	6741077	arh	CC BY-NC-ND 3.0	Lo hago cuando tengo tiempo libre.
+526864	7299898	arh	CC BY-NC-ND 3.0	Se ha cerrado la puerta.
+550296	4136067	arh	CC BY-NC-ND 3.0	Me alegro por vosotros.
+38060	499608	marcelostockle	CC BY-NC 4.0	Ella dice que vendrá.
+36904	486930	marcelostockle	CC BY-NC 4.0	¡Es una buena idea!
+77607	1697760	marcelostockle	CC BY-NC 4.0	¿A qué hora sales de clases?
+37292	488840	marcelostockle	CC BY-NC 4.0	Mi padre vive y trabaja en Tokio.
+78260	1713565	marcelostockle	CC BY-NC 4.0	No puedes hacer esto.
+35424	461121	marcelostockle	CC BY-NC 4.0	Cuidado con la cabeza.
+38139	501691	marcelostockle	CC BY-NC 4.0	¿Esta pelota es tuya o de ella?
+1398	2643	marcelostockle	CC BY-NC 4.0	No quiero esperar tanto tiempo.
+77019	1684271	marcelostockle	CC BY-NC 4.0	No queda más agua en la botella.
+77357	1690742	marcelostockle	CC BY-NC 4.0	Es más peligroso de lo que pensé.
+78084	1706313	marcelostockle	CC BY-NC 4.0	¿De dónde viene esto, hija mía?
+37960	496842	marcelostockle	CC BY-NC 4.0	Hoy tengo muchos deberes.
+65051	1134168	marcelostockle	CC BY-NC 4.0	Cualquier noche puede salir el sol.
+64784	1127599	marcelostockle	CC BY-NC 4.0	Me siento feliz si estoy contigo.
+37869	496192	marcelostockle	CC BY-NC 4.0	No sabía que él hablaba inglés.
+78208	1713334	marcelostockle	CC BY-NC 4.0	Lo dejé sin seguro.
+78009	1705568	marcelostockle	CC BY-NC 4.0	Debería ir contigo.
+1584	2991	marcelostockle	CC BY-NC 4.0	Siento que soy libre.
+77584	1695603	marcelostockle	CC BY-NC 4.0	He visto esta película antes.
+38174	502086	marcelostockle	CC BY-NC 4.0	Enseñar requiere mucha paciencia.
+35214	456936	marcelostockle	CC BY-NC 4.0	Espera aquí hasta que vuelva.
+38373	505646	marcelostockle	CC BY-NC 4.0	En ese momento estaba viendo la tele.
+77982	1705359	marcelostockle	CC BY-NC 4.0	¡Pero qué triste fue la película!
+78212	1713340	marcelostockle	CC BY-NC 4.0	¿Para qué son?
+77257	1689217	marcelostockle	CC BY-NC 4.0	Lo haré a la primera oportunidad.
