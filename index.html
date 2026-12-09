@@ -163,6 +163,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .week .did i{background:var(--bleu);border-color:var(--bleu)}
 .week .now{color:var(--ink)}
 .week .now i{border-color:var(--bleu)}
+.week .off i{border:none;position:relative}.week .off i::after{content:"";width:10px;height:2px;border-radius:1px;background:var(--bar-off)}.week .off{opacity:.75}
 .steps{display:flex;gap:6px}
 .steps span{flex:1;font-size:13px;font-weight:650;color:var(--soft);padding-top:8px;border-top:3px solid var(--rule)}
 .steps .on{color:var(--bleu-ink);border-color:var(--bleu)}
@@ -979,7 +980,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.11.1', DEVICE = null;
+var APP_V = '1.11.2', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1462,14 +1463,16 @@ function troubleToday() {   // sounds you asked for more practice on today
   return Object.keys(SOUNDS.tags).filter(function (tag) { var o = SOUNDS.tags[tag]; return o.day === t && o.worst !== 'good'; }).sort(function (a, b) { return (SOUNDS.tags[b].worst === 'again' ? 1 : 0) - (SOUNDS.tags[a].worst === 'again' ? 1 : 0); });
 }
 function nameList(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
-function weekRow() {
-  var t = dayStr(), out = '', n = 0;
+function weekRow() {   // in Spanish, a day off is shown as a small dash, never as a missed day
+  var t = dayStr(), out = '', n = 0, due = 0, es = LANG === 'es';
   for (var i = 6; i >= 0; i--) {
-    var d = addDays(t, -i), p = d.split('-').map(Number), did = WEEK.has(d) || (i === 0 && LOG.grades.length > 0);
+    var d = addDays(t, -i), p = d.split('-').map(Number), did = WEEK.has(d) || (i === 0 && LOG.grades.length > 0), off = es && !did && !spanishDay(d);
     if (did) n++;
-    out += '<span class="' + (did ? 'did' : '') + (i === 0 ? ' now' : '') + '"><i>' + (did ? ic('check', 15, 'var(--on-bleu)') : '') + '</i>' + (i === 0 ? 'Today' : new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'short' })) + '</span>';
+    if (!off && (!es || d >= ES_FROM)) due++;
+    out += '<span class="' + (did ? 'did' : off ? 'off' : '') + (i === 0 ? ' now' : '') + '"><i>' + (did ? ic('check', 15, 'var(--on-bleu)') : '') + '</i>' + (i === 0 ? 'Today' : new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'short' })) + '</span>';
   }
-  return '<section class="box pad"><div class="week" role="img" aria-label="Practice on ' + n + ' of the last 7 days">' + out + '</div><p class="note small">' + (n ? 'You practiced on ' + n + ' of the last 7 days.' : 'The days you practice will be checked off here.') + '</p></section>';
+  var line = !n ? (es ? 'Spanish days are checked off here. The small dashes are days off.' : 'The days you practice will be checked off here.') : es ? 'You practiced on ' + n + ' of the last ' + Math.max(n, due) + ' Spanish days.' : 'You practiced on ' + n + ' of the last 7 days.';
+  return '<section class="box pad"><div class="week" role="img" aria-label="' + esc(line) + '">' + out + '</div><p class="note small">' + line + '</p></section>';
 }
 function hardList() {
   return Array.from(ST.values()).filter(function (s) { return isMine(CARDS.get(s.id)) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
