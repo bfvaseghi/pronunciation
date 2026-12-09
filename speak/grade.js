@@ -1,0 +1,143 @@
+// Speak: checks what the recognizer heard against the line, word by word.
+// A word counts as said when it sounds the same as the line's word.  Spelling that the ear cannot hear does not count against
+// you: French silent endings (allé, allée, allés), Spanish h, b and v, and Persian letters that share a sound (س ص ث, ز ذ ض ظ).
+
+const MARKS = /[\u0300-\u036f]/g;
+const FA_MARKS = /[\u064b-\u065f\u0670\u0640]/g; // short vowels, shadda, sukun, dagger alef, tatweel
+const FA_LETTERS = { "ي": "ی", "ى": "ی", "ئ": "ی", "ك": "ک", "ة": "ه", "ۀ": "ه", "أ": "ا", "إ": "ا", "ٱ": "ا", "ؤ": "و" };
+const DIGITS = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9",
+  "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+
+// Numbers the recognizer may write as digits.
+const NUM = {
+  es: ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince",
+    "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco",
+    "veintiséis", "veintisiete", "veintiocho", "veintinueve", "treinta"],
+  fr: ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze",
+    "seize", "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt et un", "vingt-deux", "vingt-trois", "vingt-quatre", "vingt-cinq",
+    "vingt-six", "vingt-sept", "vingt-huit", "vingt-neuf", "trente"],
+  fa: ["صفر", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده",
+    "شانزده", "هفده", "هجده", "نوزده", "بیست"]
+};
+const TENS = {
+  es: { 40: "cuarenta", 50: "cincuenta", 60: "sesenta", 70: "setenta", 80: "ochenta", 90: "noventa", 100: "cien", 1000: "mil" },
+  fr: { 40: "quarante", 50: "cinquante", 60: "soixante", 70: "soixante-dix", 80: "quatre-vingts", 90: "quatre-vingt-dix", 100: "cent", 1000: "mille" },
+  fa: { 30: "سی", 40: "چهل", 50: "پنجاه", 60: "شصت", 70: "هفتاد", 80: "هشتاد", 90: "نود", 100: "صد", 1000: "هزار" }
+};
+function numberWords(n, lang) {
+  if (n < NUM[lang].length) return NUM[lang][n];
+  return TENS[lang][n] || String(n);
+}
+
+// The words of a text, as they are written (for showing) and as they sound (for comparing).
+export function words(text, lang) {
+  let s = String(text || "").normalize("NFC");
+  if (lang === "fa") {
+    s = s.replace(/[\u06f0-\u06f9\u0660-\u0669]/g, (d) => DIGITS[d]).replace(/[يىئكةۀأإٱؤ]/g, (c) => FA_LETTERS[c]);
+  }
+  s = s.replace(/(\d+)/g, (m) => " " + numberWords(+m, lang) + " ");
+  const out = [];
+  // A word is a run of letters, with ’ and - inside it; French elisions (j’, l’, qu’) stay with their word.
+  const re = lang === "fa" ? /[\u0621-\u063a\u0641-\u065f\u0670-\u06d3\u06d5\u200c\u200d]+|[A-Za-zÀ-ÿ]+/g : /[\p{L}\p{M}]+(?:[’'][\p{L}\p{M}]+)*(?:-[\p{L}\p{M}]+)*/gu;
+  let m;
+  while ((m = re.exec(s))) {
+    const shown = m[0];
+    const parts = lang === "fa" ? [shown] : shown.split("-");
+    for (const p of parts) if (key(p, lang)) out.push({ shown: parts.length > 1 ? p : shown, key: key(p, lang) });
+  }
+  return out;
+}
+
+// How a word sounds, roughly: enough to tell different words apart, and to forgive spelling the ear cannot hear.
+export function key(w, lang) {
+  let s = String(w).toLowerCase();
+  if (lang === "fa") {
+    s = s.replace(FA_MARKS, "").replace(/[\u200c\u200d\s]/g, "").replace(/آ/g, "ا")
+      .replace(/[ثص]/g, "س").replace(/[ذضظ]/g, "ز").replace(/ط/g, "ت").replace(/ح/g, "ه").replace(/غ/g, "ق").replace(/[عء]/g, "ا");
+    // Spoken and written verb endings: میکنه and میکند, دارن and دارند.
+    if (/^(ن?می|ن?دار|هست|نیست|باش|بود)/.test(s)) s = s.replace(/ند$/, "ن").replace(/د$/, "ه");
+    return s;
+  }
+  s = s.normalize("NFD").replace(MARKS, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’']/g, "");
+  if (lang === "es") {
+    s = s.replace(/^h/, "").replace(/([^c])h/g, "$1").replace(/v/g, "b").replace(/ll/g, "y").replace(/z/g, "s").replace(/c([ei])/g, "s$1");
+  } else if (lang === "fr") {
+    // Silent endings: parle, parles, parlent; allé, allée, allés; était, étaient; -er, -ez, -é all sound alike.
+    if (s.length > 3) s = s.replace(/ent$/, "");
+    s = s.replace(/(ais|ait|aient|ai)$/, "e").replace(/(er|ez|ee|ees|es|e|s|x|t|d|z)$/, "").replace(/e$/, "");
+    s = s.replace(/^h/, "").replace(/ph/g, "f").replace(/qu/g, "k").replace(/c([ei])/g, "s$1").replace(/[cq]/g, "k");
+    if (!s) s = "e"; // le, ne, de, que keep a trace
+  }
+  return s;
+}
+
+function lev(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (!m || !n) return m || n;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    [prev, cur] = [cur, prev];
+  }
+  return prev[n];
+}
+function close(a, b, lang) {
+  if (a === b) return true;
+  if (lang !== "fa") return false; // Spanish and French: a different sound is a different word
+  const L = Math.max(a.length, b.length);
+  return L >= 3 && 1 - lev(a, b) / L >= 0.7; // Persian spelling varies between colloquial and written forms
+}
+
+// Lines up the line's words with what was heard.  One line word may match two heard words run together or split apart.
+// Returns each line word with ok true or false, plus the heard words left over.
+export function align(target, heard, lang) {
+  const T = target, H = heard, n = T.length, m = H.length;
+  const INF = 1e9, cost = [], from = [];
+  for (let i = 0; i <= n; i++) { cost.push(new Array(m + 1).fill(INF)); from.push(new Array(m + 1).fill(null)); }
+  cost[0][0] = 0;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const c = cost[i][j];
+    if (c >= INF) continue;
+    const step = (di, dj, add, how) => { if (i + di <= n && j + dj <= m && c + add < cost[i + di][j + dj]) { cost[i + di][j + dj] = c + add; from[i + di][j + dj] = how; } };
+    if (i < n && j < m) step(1, 1, close(T[i].key, H[j].key, lang) ? 0 : 1, "pair"); // said, or said wrong
+    if (i < n) step(1, 0, 1, "skip"); // a line word not said
+    if (j < m) step(0, 1, 0.4, "extra"); // a word said that is not in the line
+    if (i < n && j + 1 < m && close(T[i].key, H[j].key + H[j + 1].key, lang)) step(1, 2, 0, "split");
+    if (i + 1 < n && j < m && close(T[i].key + T[i + 1].key, H[j].key, lang)) step(2, 1, 0, "joined");
+  }
+  const out = T.map((w) => ({ shown: w.shown, ok: false })), extra = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    const how = from[i][j];
+    if (how === "pair") { i--; j--; out[i].ok = close(T[i].key, H[j].key, lang); if (!out[i].ok) out[i].heard = H[j].shown; }
+    else if (how === "skip") { i--; }
+    else if (how === "extra") { j--; extra.unshift(H[j].shown); }
+    else if (how === "split") { i--; j -= 2; out[i].ok = true; }
+    else if (how === "joined") { i -= 2; j--; out[i].ok = out[i + 1].ok = true; }
+    else break;
+  }
+  return { words: out, extra };
+}
+
+// The verdict for one try.  answers: the accepted ways to say the line; the best match wins.
+export function grade(answers, heardText, lang) {
+  const heard = words(heardText, lang);
+  let best = null;
+  for (const a of [].concat(answers)) {
+    const t = words(a, lang);
+    if (!t.length) continue;
+    const r = align(t, heard, lang);
+    const missed = r.words.filter((w) => !w.ok).length;
+    const res = { answer: a, words: r.words, extra: r.extra, missed, total: t.length };
+    if (!best || missed / t.length < best.missed / best.total) best = res;
+  }
+  if (!best) return { good: false, words: [], missed: 0, total: 0, heard: heardText };
+  // Persian recognition is rougher, so a Persian line may lose one word in eight to it.
+  best.good = best.missed <= (lang === "fa" ? Math.floor(best.total / 8) : 0);
+  best.heard = heardText;
+  best.nothing = !heard.length;
+  return best;
+}

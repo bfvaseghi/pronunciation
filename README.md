@@ -15,3 +15,7 @@ How lessons are made from italki classes is in [LESSONS.md](LESSONS.md).
 The app is a single page, `index.html`, with a small service worker (`sw.js`) so it opens without a connection. It is published with GitHub Pages from the `gh-pages` branch.
 
 Raise the version in `version.json` and `APP_V` in `index.html` together when the app itself changes, so open copies reload.
+
+## Speak
+
+`speak/` is a separate page for the grammar books (Gramática Abierta, Grammaire Ouverte, and Hamzabân).  Each sitting in a book ends with a Speak card that opens `speak/` with that sitting’s sentences in the link’s fragment, so the folder holds no course text.  You tap the microphone, say the sentence, and the page marks every word right or wrong.  It runs Whisper in the browser, so no recording leaves the device.  Credits and licences are in `speak/CREDITS.md`.  It does not touch the pronunciation app, its service worker, or `version.json`.

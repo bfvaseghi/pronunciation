@@ -1,0 +1,328 @@
+// Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
+// The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
+import { grade } from "./grade.js";
+
+const app = document.getElementById("app");
+const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
+const BOOK = { es: "Gramática Abierta", fr: "Grammaire Ouverte", fa: "Hamzabân" };
+const VOICE = { es: "es-ES", fr: "fr-FR", fa: "fa-IR" };
+const SIZE = { es: "250 MB", fr: "250 MB", fa: "105 MB" };
+const I = {
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
+  wait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="m7.5 12.3 3 3 6-6.3"/></svg>',
+  no: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 7v6M12 16.6v.1"/></svg>',
+  ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
+};
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---- the sitting: from the link, or the last one opened on this device ----
+function decode(h) {
+  const m = /^#?j\.([A-Za-z0-9_-]+)$/.exec(h || "");
+  if (!m) return null;
+  try {
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(b, (c) => c.charCodeAt(0));
+    const d = JSON.parse(new TextDecoder().decode(bytes));
+    return d && Array.isArray(d.items) && NAME[d.book] ? d : null;
+  } catch (e) { return null; }
+}
+function hashOf(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let data = decode(location.hash), key = "", full = null;
+if (data) { key = "speak-" + hashOf(location.hash); store.set("speak-last", location.hash); }
+else { const last = store.get("speak-last", ""); data = decode(last); if (data) key = "speak-" + hashOf(last); }
+full = data;
+const S = data ? store.get(key, null) || { i: 0, res: [] } : null; // res[i]: { good, tries, heard }; keep: the lines kept for another round
+if (S && Array.isArray(S.keep)) data = { ...data, items: S.keep.map((k) => data.items[k]).filter(Boolean) };
+const save = () => store.set(key, S);
+
+// ---- the listener (asr-worker.js) ----
+let worker = null, ready = false, progress = 0, failed = "", job = 0;
+const waiting = {};
+function startWorker() {
+  try { worker = new Worker("asr-worker.js", { type: "module" }); }
+  catch (e) { failed = "This browser can’t run the listener."; return; }
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "progress") { progress = m.total ? m.loaded / m.total : 0; paintGetting(); }
+    else if (m.type === "ready") { ready = true; paintGetting(); }
+    else if (m.type === "heard" && waiting[m.id]) { waiting[m.id].ok(m); delete waiting[m.id]; }
+    else if (m.type === "error") {
+      if (m.id && waiting[m.id]) { waiting[m.id].no(m.message); delete waiting[m.id]; }
+      else { failed = "The listener didn’t load.  Check the connection, then reload the page."; paintGetting(); }
+    }
+  };
+  worker.postMessage({ type: "load", lang: data.book });
+}
+function hear(audio) {
+  const id = ++job;
+  return new Promise((ok, no) => { waiting[id] = { ok, no }; worker.postMessage({ type: "hear", id, lang: data.book, audio }, [audio.buffer]); });
+}
+
+// ---- the microphone ----
+let ctx = null;
+function audioCtx() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state !== "running") ctx.resume().catch(() => {});
+  return ctx;
+}
+function session(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {} }
+
+// Records until you tap again, or until you stop talking for a moment.  Resolves with 16 kHz samples, or null if it heard nothing.
+function record(onLevel) {
+  let stopNow = null;
+  const done = (async () => {
+    session("play-and-record");
+    const ac = audioCtx();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const src = ac.createMediaStreamSource(stream), proc = ac.createScriptProcessor(4096, 1, 1), mute = ac.createGain();
+    mute.gain.value = 0;
+    const chunks = [], rate = ac.sampleRate, per = 4096 / rate;
+    let t = 0, floor = 0, nFloor = 0, loud = 0, quiet = 0, started = false;
+    return await new Promise((resolve) => {
+      const finish = () => {
+        proc.onaudioprocess = null;
+        try { src.disconnect(); proc.disconnect(); mute.disconnect(); } catch (e) {}
+        stream.getTracks().forEach((k) => k.stop());
+        session("playback");
+        resolve(started ? toWhisper(chunks, rate) : null);
+      };
+      stopNow = finish;
+      proc.onaudioprocess = (e) => {
+        const d = e.inputBuffer.getChannelData(0);
+        chunks.push(new Float32Array(d));
+        let s = 0;
+        for (let i = 0; i < d.length; i++) s += d[i] * d[i];
+        const rms = Math.sqrt(s / d.length);
+        t += per;
+        if (t < 0.35) { floor += rms; nFloor++; onLevel(0); return; }
+        const base = nFloor ? floor / nFloor : 0.005, on = Math.max(0.012, base * 3);
+        onLevel(Math.min(1, rms / (on * 4)));
+        if (rms > on) { loud++; quiet = 0; if (loud >= 2) started = true; }
+        else { loud = 0; quiet += per; }
+        if ((started && quiet > 1.3) || t > 25 || (!started && t > 8)) finish();
+      };
+      src.connect(proc); proc.connect(mute); mute.connect(ac.destination);
+    });
+  })();
+  return { done, stop: () => stopNow && stopNow() };
+}
+
+// Joins the chunks, trims the silence at both ends, and resamples to the 16 kHz that Whisper expects.
+function toWhisper(chunks, rate) {
+  let n = 0;
+  for (const c of chunks) n += c.length;
+  const all = new Float32Array(n);
+  let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  const f = Math.round(rate * 0.02), frames = Math.floor(n / f), e = new Float32Array(frames);
+  let peak = 0;
+  for (let k = 0; k < frames; k++) { let s = 0; for (let i = k * f; i < (k + 1) * f; i++) s += all[i] * all[i]; e[k] = Math.sqrt(s / f); if (e[k] > peak) peak = e[k]; }
+  let a = 0, b = frames - 1;
+  while (a < frames && e[a] < peak * 0.08) a++;
+  while (b > a && e[b] < peak * 0.08) b--;
+  const from = Math.max(0, (a - 15) * f), to = Math.min(n, (b + 16) * f), clip = all.subarray(from, to);
+  const ratio = rate / 16000, len = Math.floor(clip.length / ratio), out = new Float32Array(len), w = Math.max(1, Math.round(ratio));
+  for (let i = 0; i < len; i++) {
+    const c = Math.floor(i * ratio);
+    let s = 0, k = 0;
+    for (let j = c; j < c + w && j < clip.length; j++) { s += clip[j]; k++; }
+    out[i] = k ? s / k : 0;
+  }
+  let max = 0;
+  for (let i = 0; i < len; i++) max = Math.max(max, Math.abs(out[i]));
+  if (max > 0 && max < 0.5) for (let i = 0; i < len; i++) out[i] *= 0.5 / max; // a quiet phone mic, brought up to a steady level
+  return out;
+}
+
+// ---- listening to the line, with the device’s best voice ----
+function voiceFor(lang) {
+  const ss = window.speechSynthesis;
+  if (!ss) return null;
+  const base = lang.split("-")[0];
+  const pool = (ss.getVoices() || []).filter((v) => String(v.lang).toLowerCase().replace("_", "-").split("-")[0] === base);
+  const score = (v) => { const id = v.name + " " + v.voiceURI; return (/premium/i.test(id) ? 4 : /enhanced/i.test(id) ? 2 : 0) + (v.lang.replace("_", "-") === lang ? 3 : 0) + (v.localService ? 1 : 0); };
+  pool.sort((x, y) => score(y) - score(x));
+  return pool[0] || null;
+}
+function canHear() { return !!voiceFor(VOICE[data.book]); }
+function say(text) {
+  const ss = window.speechSynthesis;
+  if (!ss) return;
+  session("playback");
+  try { if (ss.speaking || ss.pending) ss.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = VOICE[data.book];
+  const v = voiceFor(u.lang);
+  if (v) u.voice = v;
+  u.rate = 0.92;
+  ss.speak(u);
+}
+try { speechSynthesis.onvoiceschanged = () => { if (view === "card" && !R) draw(); }; } catch (e) {}
+
+// ---- drawing ----
+let view = "card", mic = "idle", R = null, rec = null, hint = "", shown = false, drawnAt = -1, drawnR = null;
+const item = () => data.items[S.i];
+const answers = (it) => [].concat(it.t || []);
+
+function top() {
+  const n = data.items.length, at = Math.min(S.i, n);
+  const bars = data.items.map((_, k) => {
+    const r = S.res[k];
+    return '<i class="' + (r ? (r.good ? "good" : "miss") : k === at && view === "card" ? "now" : "") + '"></i>';
+  }).join("");
+  return '<div class="top"><div class="mark" aria-hidden="true">' + I.mic + '</div><div class="where"><b>Speak · ' + NAME[data.book] + "</b><span>" +
+    esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div></div>" +
+    '<div class="bar" aria-hidden="true">' + bars + "</div>" + '<div class="getting" id="getting" hidden></div>';
+}
+function paintGetting() {
+  const g = document.getElementById("getting");
+  if (!g) return;
+  if (failed) { g.hidden = false; g.textContent = failed; return; }
+  if (ready) { g.hidden = true; return; }
+  const pct = Math.round(progress * 100);
+  g.hidden = false;
+  g.innerHTML = "Getting the " + NAME[data.book] + " listener ready.  This happens once on each device (" + SIZE[data.book] + ")." +
+    '<div class="meter"><i style="width:' + pct + '%"></i></div>';
+}
+
+function lineHTML(text, cls) {
+  return '<p class="' + cls + '" lang="' + data.book + '"' + (data.book === "fa" ? ' dir="rtl"' : "") + ">" + esc(text) + "</p>";
+}
+function promptHTML(q) {
+  return '<p class="prompt" lang="' + data.book + '"' + (data.book === "fa" ? ' dir="rtl"' : "") + ">" + esc(q).replace(/_{2,}/g, '<span class="blank"></span>') + "</p>";
+}
+function cardHTML(it) {
+  const lang = NAME[data.book];
+  let h = "";
+  if (it.k === "echo") {
+    h += '<div class="kind">Say this line</div>' + lineHTML(answers(it)[0], "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") +
+      (it.cue ? '<p class="tr">' + esc(it.cue) + "</p>" : "");
+  } else {
+    h += '<div class="kind">' + esc(it.label || (it.q ? "Say the whole sentence" : "Say it in " + lang)) + "</div>";
+    if (it.cue) h += '<p class="cue">' + esc(it.cue) + "</p>";
+    if (it.q) h += promptHTML(it.q);
+    if (shown && !R) h += lineHTML(answers(it)[0], "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "");
+  }
+  if (canHear() && (it.k === "echo" || shown || R)) h += '<button type="button" class="listen" data-act="listen">' + I.ear + "Listen</button>";
+  return '<section class="card' + (drawnAt !== S.i ? " enter" : "") + '">' + h + "</section>";
+}
+function micHTML() {
+  if (R && mic === "idle") return ""; // with a verdict on the card, Try again and Again sit at the bottom
+  const label = mic === "listening" ? "Stop" : mic === "checking" ? "Checking" : "Speak";
+  const icon = mic === "listening" ? I.stop : mic === "checking" ? I.wait : I.mic;
+  const text = hint || (mic === "listening" ? "Listening.  It stops when you do." : mic === "checking" ? (ready ? "Checking what you said…" : "Checking as soon as the listener is ready…") :
+    "Tap and say it out loud.");
+  return '<div class="mic-area"><button type="button" class="mic" data-act="mic" data-state="' + mic + '" aria-label="' + label + '"' + (mic === "checking" ? " disabled" : "") +
+    '><span class="ring" id="ring"></span>' + icon + '</button><div class="hint" role="status">' + esc(text) + "</div>" +
+    (!R && !shown && item().k !== "echo" && mic === "idle" ? '<button type="button" class="btn quiet" data-act="show" style="min-height:40px;margin-top:6px;border:0;background:none">Show the answer</button>' : "") +
+    "</div>";
+}
+function resultHTML(it) {
+  if (!R) return "";
+  const words = R.words.map((w) => '<span class="w ' + (w.ok ? "ok" : "no") + '">' + esc(w.shown) + "</span>").join(" ");
+  const missed = R.words.filter((w) => !w.ok).length;
+  const N = ["no", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"], num = (k) => N[k] || String(k);
+  const head = R.good ? (!missed ? "Good.  Every word was right." : missed === 1 ? "Good.  One word was hard to hear." : "Good.  " + num(missed) + " words were hard to hear.") :
+    missed === 1 ? "Not quite.  One word is off." : "Not quite.  " + num(missed) + " words are off.";
+  return '<div class="result ' + (R.good ? "good" : "miss") + (drawnR !== R ? " enter" : "") + '" role="status"><div class="verdict">' + (R.good ? I.ok : I.no) + esc(head) + "</div>" +
+    '<p class="said" lang="' + data.book + '"' + (data.book === "fa" ? ' dir="rtl"' : "") + ">" + words + "</p>" + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") +
+    '<p class="heard">It heard: <q lang="' + data.book + '">' + esc(R.heard) + "</q></p></div>";
+}
+function footHTML() {
+  if (!R) return '<div class="foot"><button type="button" class="btn quiet" data-act="skip">Skip</button></div>';
+  const last = S.i >= data.items.length - 1;
+  return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
+    : '<div class="foot"><button type="button" class="btn" data-act="next">' + (last ? "Finish" : "Next") + '</button><button type="button" class="btn go" data-act="mic">Try again</button></div>';
+}
+function endHTML() {
+  const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
+  const list = data.items.map((it, k) => {
+    const r = S.res[k];
+    return '<li class="' + (r && r.good ? "good" : "miss") + '"><b>' + (r && r.good ? "✓" : "✗") + '</b><span lang="' + data.book + '">' + esc(answers(it)[0]) + "</span></li>";
+  }).join("");
+  const missed = n - good;
+  return '<section class="card end"><div class="kind">Done</div><h1>' + good + " of " + n + " right</h1><p>" +
+    (first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
+    '<p class="note">Your book is where you left it.  Switch back to it to keep going.</p>' +
+    '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">Say the ' + missed + " again</button>" : "") +
+    '<button type="button" class="btn go" data-act="close">Back to the book</button></div>';
+}
+function draw() {
+  if (!data) return;
+  document.documentElement.dataset.book = data.book;
+  document.documentElement.lang = "en";
+  if (S.i >= data.items.length) view = "end";
+  app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(item()) + micHTML() + resultHTML(item()) + footHTML());
+  drawnAt = S.i; drawnR = R;
+  paintGetting();
+}
+
+// ---- what the buttons do ----
+async function toggleMic() {
+  if (mic === "checking") return;
+  if (mic === "listening") { rec && rec.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { hint = "This browser has no microphone access here.  Open the page in Safari or Chrome."; draw(); return; }
+  try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  audioCtx(); // inside the tap, so the browser lets sound start
+  R = null; hint = ""; mic = "listening"; draw();
+  const ring = () => document.getElementById("ring");
+  let audio;
+  try {
+    rec = record((lvl) => { const r = ring(); if (r) r.style.transform = "scale(" + (1 + lvl * 0.55).toFixed(3) + ")"; });
+    audio = await rec.done;
+  } catch (e) {
+    mic = "idle"; rec = null;
+    hint = /NotAllowed|denied|Permission/i.test(String(e && (e.name || e.message))) ?
+      "The microphone is blocked.  Allow it for this page in the browser’s settings, then tap again." : "The microphone didn’t start here.  Tap to try again, or open the page in Safari.";
+    draw(); return;
+  }
+  rec = null;
+  if (!audio || audio.length < 16000 * 0.25) { mic = "idle"; hint = "It didn’t hear anything.  Tap and speak a little louder."; draw(); return; }
+  mic = "checking"; draw();
+  let m;
+  try { m = await hear(audio); console.debug("speak: heard in " + m.ms + " ms on " + m.device + (self.crossOriginIsolated ? ", threads" : "")); }
+  catch (e) { mic = "idle"; hint = "Checking didn’t work.  Tap to try again."; draw(); return; }
+  const it = item();
+  R = grade(answers(it), m.text, data.book);
+  if (R.nothing) { R = null; mic = "idle"; hint = "It didn’t catch any words.  Tap and try again."; draw(); return; }
+  const prev = S.res[S.i] || { good: false, tries: 0 };
+  S.res[S.i] = { good: prev.good || R.good, tries: prev.tries + 1, heard: m.text };
+  save();
+  mic = "idle"; draw();
+}
+function next() {
+  S.i++; R = null; hint = ""; shown = false; mic = "idle"; save();
+  if (S.i >= data.items.length) view = "end";
+  draw(); window.scrollTo(0, 0);
+}
+app.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act, it = data && item();
+  if (act === "mic") toggleMic();
+  else if (act === "listen") say(answers(it)[0]);
+  else if (act === "show") { shown = true; const p = S.res[S.i] || { good: false, tries: 0 }; S.res[S.i] = p; save(); draw(); }
+  else if (act === "again") { R = null; hint = ""; draw(); toggleMic(); }
+  else if (act === "next") next();
+  else if (act === "skip") { if (!S.res[S.i]) S.res[S.i] = { good: false, tries: 0 }; next(); }
+  else if (act === "misses") {
+    const base = Array.isArray(S.keep) ? S.keep : data.items.map((_, k) => k);
+    const keep = base.filter((_, k) => !(S.res[k] && S.res[k].good));
+    data = { ...data, items: keep.map((k) => full.items[k]) }; S.keep = keep; S.i = 0; S.res = []; view = "card"; save(); draw();
+  } else if (act === "close") { window.close(); setTimeout(() => { hint = ""; const n = document.querySelector(".note"); if (n) n.textContent = "You can close this tab now."; }, 300); }
+});
+document.addEventListener("keydown", (e) => {
+  if (!data || view !== "card" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === " " || (e.key === "Enter" && !R)) { e.preventDefault(); toggleMic(); }
+  else if ((e.key === "Enter" || e.key === "ArrowRight") && R && mic === "idle") { e.preventDefault(); next(); }
+});
+window.addEventListener("hashchange", () => location.reload());
+
+if (data) { startWorker(); draw(); }
