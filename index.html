@@ -434,7 +434,7 @@ function pickCards(n, taken) {
     c.tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; if (/^voice(d|less)-r$/.test(x) && focus.indexOf(x) < 0) focus.push(x); });
   }
   if (!taken.size) {
-    var has = function (c, x) { return c.tags.indexOf(x) >= 0; }, showsR = function (c) { return c.mouth.some(function (m) { return /^rx?(:|$)/.test(m); }); };
+    var has = function (c, x) { return c.tags.indexOf(x) >= 0; }, showsR = function (c) { return (c.mouth || []).some(function (m) { return /^rx?(:|$)/.test(m); }); };
     one(function (c) { return has(c, 'voiced-r') && has(c, 'voiceless-r'); });
     one(function (c) { return (has(c, 'voiced-r') || has(c, 'voiceless-r')) && showsR(c); });
   }
@@ -807,7 +807,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.9.7', DEVICE = null;
+var APP_V = '1.9.8', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -854,7 +854,7 @@ async function checkVersion() {
     if (!r.ok) return;
     var v = String((await r.json()).v);
     var tried = null; try { tried = sessionStorage.getItem('pron-reload'); } catch (e) {}
-    if (v !== APP_V && tried !== v && view.name !== 'card' && view.name !== 'done') { try { sessionStorage.setItem('pron-reload', v); } catch (e) {} location.reload(); }
+    if (v !== APP_V && tried !== v && view.name !== 'card' && view.name !== 'done' && view.name !== 'ear') { try { sessionStorage.setItem('pron-reload', v); } catch (e) {} location.reload(); }
   } catch (e) {}
 }
 async function sync(manual) {
@@ -1200,6 +1200,19 @@ function loadEar() {
     if (!ok.length) return;
     var was = !!EARSET; EARSET = { items: ok };
     if (!was && view.name === 'home') render();
+    // once per set: fetch every clip in the background, slowly, so the service worker has them all for offline days
+    var mark = 'pron-ear-cached', tag = APP_V + '|' + (d.made || '') + '|' + ok.length, had = '';
+    try { had = localStorage.getItem(mark) || ''; } catch (e) {}
+    if (had !== tag && navigator.onLine !== false && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      var pending = ok.length, good = 0;   // marked done only when every clip came back, so an early close tries again
+      ok.forEach(function (x, i) {
+        setTimeout(function () {
+          fetch(x.audio).then(function (r) { if (r.status === 200) good++; }).catch(function () {}).then(function () {
+            if (--pending === 0 && good === ok.length) { try { localStorage.setItem(mark, tag); } catch (e) {} }
+          });
+        }, 2000 + i * 200);
+      });
+    }
   }).catch(function () {});
 }
 function earDue() { return !!EARSET && !(LOG && LOG.ear) && left().length > 0; }
@@ -1224,19 +1237,33 @@ function earRound(then) {
     var s = all.slice().sort(function () { return Math.random() - 0.5; });
     if (!s.some(function (x, i) { return i > 1 && x.k === s[i - 1].k && x.k === s[i - 2].k; })) { best = s; break; }
   }
-  best.forEach(function (x) { fetch(x.audio).catch(function () {}); });   // fetch ahead so the round works offline
-  ER = { items: best, pos: 0, ans: null, right: 0, extra: 0, then: then, used: used, misses: { hum: 0, air: 0 } };
+  ER = { items: best, pos: 0, ans: null, right: 0, extra: 0, then: then, used: used, misses: { hum: 0, air: 0 }, wait: {}, ready: {} };
+  best.forEach(earFetch);   // load the round ahead, so each clip plays at once and the round works offline
 }
+// Each clip is played from a copy in memory.  Played straight from its address, an iPhone asks for it in pieces, and
+// offline the service worker can only answer with the whole file, which Safari refuses to play.
+function earFetch(x) {
+  var r = ER; if (!r) return Promise.resolve(null);
+  if (!r.wait[x.id]) r.wait[x.id] = fetch(x.audio).then(function (resp) { if (!resp.ok || !/audio|mpeg/.test(resp.headers.get('content-type') || '')) throw new Error('status ' + resp.status); return resp.blob(); })
+    .then(function (b) { var u = URL.createObjectURL(b); r.ready[x.id] = u; return u; })
+    .catch(function () { delete r.wait[x.id]; return null; });
+  return r.wait[x.id];
+}
+function earDrop() { if (ER) Object.keys(ER.ready).forEach(function (k) { URL.revokeObjectURL(ER.ready[k]); }); }
 function playEar(rate) {
   var x = ER && ER.items[ER.pos]; if (!x) return;
   stopAll(); setPlaying('ear');
-  playEl(pA, x.audio, rate || 1).then(function (ok) { if (ok) setPlaying(null); });
+  function done(ok) { if (ok) setPlaying(null); }
+  if (ER.ready[x.id]) { playEl(pA, ER.ready[x.id], rate || 1).then(done); return; }
+  var my = token, un = unlock(pA, SILENT);   // still loading: wake the player inside the tap, then play when it arrives
+  earFetch(x).then(function (u) {
+    un.then(function () { return my === token ? playEl(pA, u || x.audio, rate || 1) : false; }).then(done);
+  });
 }
 function earSentence(x) {
   var a = x.r[0], b = x.r[1], s = x.fr;
   return esc(s.slice(0, a)) + '<span class="focus">' + esc(s.slice(a, b)) + '</span>' + esc(s.slice(b));
 }
-var EARNAME = { hum: 'humming R', air: 'breathy R' };
 function vEar() {
   var n = ER.items.length;
   var head = '<div class="screen"><header class="sbar"><button class="icon" data-act="ear-exit" aria-label="Stop the warm-up">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * (ER.done ? 1 : (ER.pos + (ER.ans ? 1 : 0)) / n)) + '%"></i></div><span class="count">' + (ER.done ? n : ER.pos + 1) + ' of ' + n + '</span></header><main class="scroll cscroll">';
@@ -1269,7 +1296,7 @@ function vEar() {
   }
   return h + '</footer></div>';
 }
-function startEar(then) { earRound(then); view = { name: 'ear' }; playEar(); render(); }
+function startEar(then) { earDrop(); earRound(then); view = { name: 'ear' }; playEar(); render(); }
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
@@ -1475,7 +1502,7 @@ var actions = {
       ER.misses[x.k]++;
       if (ER.extra < 2) {   // one more of the same kind, in another voice, at the end of the round
         var more = earPick(x.k, 1, ER.used, (function () { var o = {}; o[x.speaker] = 99; return o; })(), new Set([x.w]));
-        if (more.length) { ER.items.push(more[0]); ER.extra++; fetch(more[0].audio).catch(function () {}); }
+        if (more.length) { ER.items.push(more[0]); ER.extra++; earFetch(more[0]); }
       }
     }
     EAR.items[x.id] = { n: (s.n || 0) + 1, wrong: right ? 0 : (s.wrong || 0) + 1, last: dayStr() };
@@ -1483,7 +1510,7 @@ var actions = {
     render();
   },
   'ear-next': function () {
-    if (!ER) return;
+    if (!ER || ER.done || !ER.ans) return;   // a second tap before the screen redraws does nothing
     stopAll(); ER.pos++; ER.ans = null;
     if (ER.pos >= ER.items.length) {
       ER.done = true; ER.pos = ER.items.length - 1;
@@ -1495,11 +1522,11 @@ var actions = {
   },
   'ear-exit': function () {
     stopAll();
-    if (ER && !ER.done && ER.pos > 0 && !LOG.ear) { LOG.ear = { n: ER.pos + (ER.ans ? 1 : 0), right: ER.right }; put('meta', LOG).catch(function () {}); }
+    if (ER && !ER.done && (ER.pos > 0 || ER.ans) && !LOG.ear) { LOG.ear = { n: ER.pos + (ER.ans ? 1 : 0), right: ER.right }; put('meta', LOG).catch(function () {}); }
     else if (ER && !ER.done && !LOG.ear) { LOG.ear = { n: 0, right: 0, skipped: true }; put('meta', LOG).catch(function () {}); }
-    ER = null; go('home');
+    earDrop(); ER = null; go('home');
   },
-  'ear-go': function () { ER = null; startSession('daily', left()); },
+  'ear-go': function () { earDrop(); ER = null; startSession('daily', left()); },
   'ear-more': function () { var then = ER ? ER.then : 'home'; startEar(left().length ? then : 'home'); },
   'more-new': function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); return; } LOG.plan = LOG.plan.concat(p.ids); put('meta', LOG); render(); },
   'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
@@ -1572,7 +1599,7 @@ async function init() {
   sync(false);
   loadEar();
 }
-window.__pron = { playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
