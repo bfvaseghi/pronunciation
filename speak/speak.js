@@ -1,6 +1,6 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
-import { grade } from "./grade.js";
+import { grade } from "./grade.js?v=4";
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
@@ -46,7 +46,7 @@ const save = () => store.set(key, S);
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
 function startWorker() {
-  try { worker = new Worker("asr-worker.js", { type: "module" }); }
+  try { worker = new Worker("asr-worker.js?v=4", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;

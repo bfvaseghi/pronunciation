@@ -14,29 +14,18 @@ const MODELS = {
 };
 const LANG = { es: "spanish", fr: "french", fa: "persian" };
 const loading = {};
-let device = null;
+// The recognizer runs on the processor (WebAssembly, several threads).  On Dec 9, 2026 the GPU path (WebGPU) heard
+// nonsense on Bardia’s MacBook Air with the int8 decoder, so it is off unless a test asks for it.
+let device = "wasm";
 
-async function pickDevice() {
-  if (device) return device;
-  device = "wasm";
-  try {
-    if (self.navigator && navigator.gpu) {
-      const a = await navigator.gpu.requestAdapter();
-      if (a) device = "webgpu";
-    }
-  } catch (e) {}
-  return device;
-}
-
-function load(lang) {
-  const id = MODELS[lang];
-  if (!loading[id]) {
+function load(lang, test) {
+  const id = MODELS[lang], dev = test && test.device || "wasm", dtype = test && test.dtype || { encoder_model: "q8", decoder_model_merged: "q8" };
+  const key = id + "|" + dev + "|" + JSON.stringify(dtype);
+  if (!loading[key]) {
     const files = {};
-    loading[id] = (async () => {
-      const dev = await pickDevice();
-      const opts = {
-        device: dev,
-        dtype: { encoder_model: dev === "webgpu" ? "fp32" : "q8", decoder_model_merged: "q8" },
+    loading[key] = (async () => {
+      const asr = await pipeline("automatic-speech-recognition", id, {
+        device: dev, dtype,
         progress_callback: (p) => {
           if (p.status !== "progress" || !p.total) return;
           files[p.file] = [p.loaded, p.total];
@@ -44,28 +33,23 @@ function load(lang) {
           for (const k in files) { got += files[k][0]; all += files[k][1]; }
           postMessage({ type: "progress", lang, loaded: got, total: all });
         }
-      };
-      try {
-        return await pipeline("automatic-speech-recognition", id, opts);
-      } catch (e) {
-        if (dev !== "webgpu") throw e;
-        device = "wasm"; // a GPU that cannot run the model: fall back to the processor
-        return await pipeline("automatic-speech-recognition", id, { ...opts, device: "wasm", dtype: { encoder_model: "q8", decoder_model_merged: "q8" } });
-      }
+      });
+      device = dev;
+      return asr;
     })();
-    loading[id].catch(() => { delete loading[id]; });
+    loading[key].catch(() => { delete loading[key]; });
   }
-  return loading[id];
+  return loading[key];
 }
 
 onmessage = async (e) => {
   const m = e.data || {};
   try {
     if (m.type === "load") {
-      await load(m.lang);
+      await load(m.lang, m.test);
       postMessage({ type: "ready", lang: m.lang, device });
     } else if (m.type === "hear") {
-      const asr = await load(m.lang);
+      const asr = await load(m.lang, m.test);
       const t = performance.now();
       const out = await asr(m.audio, { language: LANG[m.lang], task: "transcribe", no_repeat_ngram_size: 6, max_new_tokens: 120 });
       postMessage({ type: "heard", id: m.id, text: String(out && out.text || "").trim(), ms: Math.round(performance.now() - t), device });
