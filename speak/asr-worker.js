@@ -1,13 +1,14 @@
 // Speak: the listener.  It runs Whisper, OpenAI’s open-source speech recognizer, in the browser through Transformers.js
-// (Apache 2.0), so the recording never leaves the device.  Spanish and French use Whisper small.  Persian uses a Whisper
-// base fine-tuned for Persian (armantee/whisper-base-persian-onnx, Apache 2.0).  The model downloads once and stays cached.
+// (Apache 2.0), so the recording never leaves the device.  Spanish uses Whisper base, which checks about three times faster
+// (Dec 9, 2026).  French uses Whisper small, which it needs to hear French well.  Persian uses a Whisper base fine-tuned for
+// Persian (armantee/whisper-base-persian-onnx, Apache 2.0).  Each model downloads once and stays cached.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 
 const MODELS = {
-  es: "onnx-community/whisper-small",
+  es: "onnx-community/whisper-base",
   fr: "onnx-community/whisper-small",
   fa: "armantee/whisper-base-persian-onnx"
 };

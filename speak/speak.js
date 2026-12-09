@@ -6,7 +6,7 @@ const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
 const BOOK = { es: "Gramática Abierta", fr: "Grammaire Ouverte", fa: "Hamzabân" };
 const VOICE = { es: "es-ES", fr: "fr-FR", fa: "fa-IR" };
-const SIZE = { es: "250 MB", fr: "250 MB", fa: "105 MB" };
+const SIZE = { es: "80 MB", fr: "250 MB", fa: "105 MB" };
 const I = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
   stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
