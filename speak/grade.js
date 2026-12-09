@@ -48,12 +48,18 @@ export function words(text, lang) {
   return out;
 }
 
+// Keys (after the letter folding below) of short spoken words that the 70% rule cannot match to their written forms.
+const FA_SPOKEN = { "\u06cc\u0647": "\u06cc\u06a9", "\u0627\u0648\u0646": "\u0627\u0646", "\u0627\u0648\u0646\u0627": "\u0627\u0646\u0647\u0627",
+  "\u0627\u06cc\u0646\u0627": "\u0627\u06cc\u0646\u0647\u0627", "\u0631\u0648": "\u0631\u0627", "\u0686\u06cc": "\u0686\u0647" };
+
 // How a word sounds, roughly: enough to tell different words apart, and to forgive spelling the ear cannot hear.
 export function key(w, lang) {
   let s = String(w).toLowerCase();
   if (lang === "fa") {
     s = s.replace(FA_MARKS, "").replace(/[\u200c\u200d\s]/g, "").replace(/آ/g, "ا")
       .replace(/[ثص]/g, "س").replace(/[ذضظ]/g, "ز").replace(/ط/g, "ت").replace(/ح/g, "ه").replace(/غ/g, "ق").replace(/[عء]/g, "ا");
+    // Short spoken words and their written forms: یه and یک, اون and آن.
+    if (FA_SPOKEN[s]) return FA_SPOKEN[s];
     // Spoken and written verb endings: میکنه and میکند, دارن and دارند.
     if (/^(ن?می|ن?دار|هست|نیست|باش|بود)/.test(s)) s = s.replace(/ند$/, "ن").replace(/د$/, "ه");
     return s;

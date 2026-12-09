@@ -1,12 +1,15 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
-import { grade } from "./grade.js?v=4";
+import { grade } from "./grade.js?v=5";
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
 const BOOK = { es: "Gramática Abierta", fr: "Grammaire Ouverte", fa: "Hamzabân" };
 const VOICE = { es: "es-ES", fr: "fr-FR", fa: "fa-IR" };
-const SIZE = { es: "80 MB", fr: "250 MB", fa: "105 MB" };
+const GPU_KEY = "speak-gpu-bad-";
+const gpuBad = (lang) => { try { return localStorage.getItem(GPU_KEY + lang) === "1"; } catch (e) { return false; } };
+// French downloads a larger encoder when it can run on the graphics chip (see asr-worker.js).
+const SIZE = { es: "80 MB", fr: navigator.gpu && !gpuBad("fr") ? "335 MB" : "250 MB", fa: "105 MB" };
 const I = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
   stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
@@ -46,23 +49,24 @@ const save = () => store.set(key, S);
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
 function startWorker() {
-  try { worker = new Worker("asr-worker.js?v=4", { type: "module" }); }
+  try { worker = new Worker("asr-worker.js?v=5", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;
     if (m.type === "progress") { progress = m.total ? m.loaded / m.total : 0; paintGetting(); }
     else if (m.type === "ready") { ready = true; paintGetting(); }
+    else if (m.type === "gpu-bad") { try { localStorage.setItem(GPU_KEY + m.lang, "1"); } catch (e) {} }
     else if (m.type === "heard" && waiting[m.id]) { waiting[m.id].ok(m); delete waiting[m.id]; }
     else if (m.type === "error") {
       if (m.id && waiting[m.id]) { waiting[m.id].no(m.message); delete waiting[m.id]; }
       else { failed = "The listener didn’t load.  Check the connection, then reload the page."; paintGetting(); }
     }
   };
-  worker.postMessage({ type: "load", lang: data.book });
+  worker.postMessage({ type: "load", lang: data.book, gpu: !gpuBad(data.book) });
 }
 function hear(audio) {
   const id = ++job;
-  return new Promise((ok, no) => { waiting[id] = { ok, no }; worker.postMessage({ type: "hear", id, lang: data.book, audio }, [audio.buffer]); });
+  return new Promise((ok, no) => { waiting[id] = { ok, no }; worker.postMessage({ type: "hear", id, lang: data.book, audio, gpu: !gpuBad(data.book) }, [audio.buffer]); });
 }
 
 // ---- the microphone ----
