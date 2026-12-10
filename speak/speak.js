@@ -1,7 +1,7 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
 import { grade } from "./grade.js?v=6";
-// Dec 9, 2026 (evening): the books send a round of about ten sentences from the Speak button at the top of every page (v: 2).
+// Dec 9, 2026 (evening): in speaking mode the books send each set of exercises in a sitting here (v: 3), and you answer them out loud.
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
@@ -255,7 +255,13 @@ function backHref() {
   if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || ""))) return "";
   const o = S.orig || {}, t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
   let tail = "";
-  if (full.v === 2) {
+  if (full.v === 3) {
+    // A set of exercises from a sitting: the unit, the card’s place, one digit per exercise, the day, the seconds spent here.
+    if (!/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
+    let digits = "";
+    for (let k = 0; k < Math.min(40, full.items.length); k++) digits += o[k] === "1" || o[k] === "2" ? o[k] : "0";
+    tail = "sp~3~" + full.u + "~" + Math.max(0, Math.min(9999, +full.c || 0)) + "~" + digits + "~" + d + "~" + Math.min(3600, Math.round(+S.sec || 0));
+  } else if (full.v === 2) {
     const parts = [];
     full.items.slice(0, 40).forEach((it, k) => { if (/^[0-9a-z]{1,8}$/.test(String(it.id || ""))) parts.push(it.id + "." + (o[k] === "1" || o[k] === "2" ? o[k] : "0")); });
     if (!parts.length) return "";
