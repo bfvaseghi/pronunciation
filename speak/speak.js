@@ -194,7 +194,7 @@ function cleanInto(host, html) {
       if (n.nodeType !== 1 || DROP.has(n.tagName)) return;
       if (n.tagName === "BUTTON") {
         const one = n.getAttribute("data-say"), all = n.getAttribute("data-say-all");
-        if (!one && !all) return;
+        if ((!one && !all) || !canHear()) return; // no voice for this language here, so no listen button
         const b = document.createElement("button");
         b.type = "button"; b.className = all ? "listen" : "spk"; b.setAttribute("aria-label", n.getAttribute("aria-label") || "Listen");
         if (one) b.dataset.say = one.slice(0, 3000); else b.dataset.sayAll = all.slice(0, 20000);
@@ -271,8 +271,9 @@ function cardHTML(it) {
       (solved ? '<p class="fb ok">' + (S.res[S.i].tries === 1 ? "Right." : "Right this time.") + (it.why ? "  " + esc(it.why) : "") + "</p>" : Object.keys(p).length ? '<p class="fb no">Not that one.  Try again.</p>' : "") + "</section>";
   }
   if (it.k === "self") {
-    return '<section class="card' + enter + '">' + (label(it) || "") + '<div class="sub">Say it to yourself, then check</div>' + promptHTML(it.q) +
-      (shown ? lineHTML(it.a, "line") : "") + "</section>";
+    return '<section class="card' + enter + '">' + (label(it) || "") + '<div class="sub">' + esc(it.sub || "Say it out loud, then check") + "</div>" +
+      (it.cue ? '<p class="cue small">' + esc(it.cue) + "</p>" : "") + promptHTML(it.q) +
+      (shown ? '<div class="model"><div class="kind">' + (it.cue ? "How Bardia answered" : "The answer") + "</div>" + lineHTML(it.a, "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") + "</div>" : "") + "</section>";
   }
   if (it.k === "write") {
     return '<section class="card' + enter + '"><div class="kind">Writing, when you have time</div><p class="cue small">' + esc(it.q) + "</p>" +

@@ -155,9 +155,9 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-he
 .rb mark { background: var(--mark); color: #18203a; padding: 0 .12em; border-radius: 3px; }
 .rb .gb { display: flex; flex-direction: column; gap: 12px; }
 .rb .text { display: flex; flex-direction: column; gap: 12px; }
-.rb .text p, .rb .dlg p span, .rb details p[lang] { font-family: var(--read); font-size: 18px; line-height: 1.62; }
+.rb .text p, .rb .dlg > p span, .rb details p[lang] { font-family: var(--read); font-size: 18px; line-height: 1.62; }
 .rb .dlg { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 3px solid var(--c); }
-.rb .dlg p:not(.lead) { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 6px; align-items: start; }
+.rb .dlg > p:not(.lead) { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 6px; align-items: start; }
 .rb .dlg b { font-size: 13px; color: var(--c); padding-top: 5px; }
 .rb .vocab, .rb .ex, .rb .warn, .rb .sum { list-style: none; margin: 0; padding: 0; }
 .rb .vocab { border-top: 1px solid var(--line); }
@@ -191,10 +191,36 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-he
 .rb .spk svg { width: 17px; height: 17px; }
 .rb .listen { align-self: flex-start; margin: 0; }
 .rb .st-title { margin: 0; }
+.model { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* Hamzabân's cards: a Persian line with its transliteration and English, Bardia's lines tinted, frames on a yellow wash. */
+.rb .st-of { float: right; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 600; }
+.rb .tag { display: inline-block; padding: 1px 6px; margin-right: 8px; border-radius: 6px; background: var(--c-wash); }
+.rb .dlg .ln, .rb .words .word, .rb .text .sent { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rb .dlg { border-left: 0; padding-left: 0; gap: 0; }
+.rb .ln.me { background: var(--c-wash); border-radius: 12px; padding: 10px 12px; border-bottom: 0; margin: 4px 0; }
+.rb .who { font-size: 13px; font-weight: 700; color: var(--c); margin: 0 0 2px; }
+.rb .far { display: flex; align-items: center; gap: 10px; }
+.rb .far .fa { flex: 1; }
+.rb p.fa { font-family: var(--fa); font-size: 22px; line-height: 1.75; direction: rtl; text-align: right; margin: 0; }
+.rb p.fa.big { font-size: 25px; }
+.rb p.tr { font-size: 15px; font-style: italic; color: var(--muted); margin: 2px 0 0; }
+.rb p.en { font-size: 15px; margin: 2px 0 0; }
+.rb p.note { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+.rb .pattern { background: #fff5cc; border-radius: 12px; padding: 10px 14px; color: #18203a; }
+.rb .pattern p.tr { color: #5b6480; }
+.rb .sm-pair { display: grid; gap: 10px; }
+.rb .sm-pair .side { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.rb .lab { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 2px; color: var(--muted); }
+.rb .lab.written { color: #3d4a8a; } .rb .lab.spoken { color: var(--c); }
+.rb .words, .rb .sm-words { list-style: none; margin: 0; padding: 0; }
+.rb .ln.ex p.fa { font-size: 19px; }
+.rb .sm-verse .where { font-size: 13.5px; color: var(--muted); }
+@media (prefers-color-scheme: dark) { .rb .pattern { background: #3a3417; color: var(--ink); } .rb .pattern p.tr { color: var(--muted); } }
 </style>
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty"><h1>Speak</h1><p>Open Speak from a Speak card in your book.</p></div></div>
-<script type="module" src="speak.js?v=11"></script>
+<script type="module" src="speak.js?v=12"></script>
 </body>
 </html>
