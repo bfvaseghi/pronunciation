@@ -525,9 +525,22 @@ var ES_FROM = '2026-12-10', SPLIT_FROM = '2026-12-10', FR_DAYS = [0, 1, 3, 5], F
 function dayNum(ds) { var p = ds.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
 function weekday(ds) { return ((dayNum(ds) + 4) % 7 + 7) % 7; }   // 0 is Sunday (Jan 1, 1970 was a Thursday)
 function spanishDay(ds) { ds = ds || dayStr(); return ds >= ES_FROM && (dayNum(ds) - dayNum(ES_FROM)) % 2 === 0; }
+// A day can be swapped between French and Farsi, as in Hobbies.  Dec 9, 2026 was (“Please swap it now”), for every device.
+// Other swaps come from a Hobbies link (#fr-day or #fa-day says which language the day has there) or from the button on
+// a day-off screen, and are kept on the device.
+var SWAPS = { '2026-12-09': 'fa' };
+function swapOf(ds) {
+  try { var m = JSON.parse(localStorage.getItem('pron-swap') || '{}'); if (m[ds] === 'fr' || m[ds] === 'fa') return m[ds]; } catch (e) {}
+  return SWAPS[ds] || '';
+}
+function setSwap(l, ds) {
+  ds = ds || dayStr();
+  try { var m = JSON.parse(localStorage.getItem('pron-swap') || '{}'), from = addDays(ds, -60); Object.keys(m).forEach(function (k) { if (k < from) delete m[k]; }); m[ds] = l; localStorage.setItem('pron-swap', JSON.stringify(m)); } catch (e) {}
+}
 function practiceDay(l, ds) {
   ds = ds || dayStr(); l = l || LANG;
   if (l === 'es') return spanishDay(ds);
+  var sw = swapOf(ds); if (sw) return l === sw;
   if (l === 'fa') return ds >= SPLIT_FROM && FA_DAYS.indexOf(weekday(ds)) >= 0;
   return ds < SPLIT_FROM || FR_DAYS.indexOf(weekday(ds)) >= 0;
 }
@@ -1000,7 +1013,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.12.0', DEVICE = null;
+var APP_V = '1.12.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1464,7 +1477,8 @@ async function loadUsed() {
 }
 function byRest(list) { return list.slice().sort(function (a, b) { return (USED[a] || 0) - (USED[b] || 0) || LIST.indexOf(a) - LIST.indexOf(b); }); }
 async function chooseLang() {   // open on the practice done least recently among those with something left today
-  var asked = /^#(fr|es|fa)$/.exec(location.hash || '');
+  var asked = /^#(fr|es|fa)(-day)?$/.exec(location.hash || '');
+  if (asked && asked[2] && asked[1] !== 'es') setSwap(asked[1]);   // Hobbies says the day is this language's
   var order = LIST.filter(function (l) { return langCount(l); });
   if (!order.length) { LANG = 'fr'; return; }
   if (asked) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }   // read once, so it doesn't stick
@@ -1476,9 +1490,10 @@ async function chooseLang() {   // open on the practice done least recently amon
   setLang((today.length ? today[today.length - 1] : order[0]));
 }
 window.addEventListener('hashchange', function () {
-  var m = /^#(fr|es|fa)$/.exec(location.hash || ''); if (!m) return;
+  var m = /^#(fr|es|fa)(-day)?$/.exec(location.hash || ''); if (!m) return;
+  if (m[2] && m[1] !== 'es') { setSwap(m[1]); LOG = null; }
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  if (langCount(m[1]) && m[1] !== LANG && view.name !== 'card' && view.name !== 'ear') { setLang(m[1]); go('home'); }
+  if (langCount(m[1]) && (m[1] !== LANG || m[2]) && view.name !== 'card' && view.name !== 'ear') { setLang(m[1]); go('home'); }
 });
 function go(name, extra) { stopAll(); cleanupCard(); if (name !== 'card') session = null; view = Object.assign({ name: name }, extra || {}); render(); }
 async function loadWeek() {
@@ -1577,7 +1592,8 @@ function vHome() {
     var name = LANGS[LANG].name, first = startsOn(LANG) && dayStr() < startsOn(LANG), alt = nextUp();
     hero = '<section class="first done"><p class="lead">' + (first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
       (alt ? '<button class="btn" data-act="lang" data-l="' + alt + '" style="margin-top:6px">' + ic('mic', 19) + LANGS[alt].name + ' practice</button>' : '') + '</section>' +
-      '<button class="link center" data-act="anyway" style="margin:-8px 0">' + (first ? 'Try it now' : 'Practice anyway') + '</button>';
+      '<button class="link center" data-act="anyway" style="margin:-8px 0">' + (first ? 'Try it now' : 'Practice anyway') + '</button>' +
+      (LANG !== 'es' && langCount(LANG === 'fr' ? 'fa' : 'fr') ? '<button class="link center quiet" data-act="swap" style="margin:-8px 0">Make today a ' + name + ' day instead of ' + LANGS[LANG === 'fr' ? 'fa' : 'fr'].name + '</button>' : '');
   } else {
     var other = nextUp(), next = other ? '<button class="btn" data-act="lang" data-l="' + other + '" style="margin-top:6px">' + ic('mic', 19) + 'Now ' + LANGS[other].name + '</button>' : '';
     hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + (next ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</p><p class="meta">' + (clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + (next ? LANGS[other].name + ' is next, about ' + minsFor(other) + ' minutes.' : tomorrowLine()) + '</p>' + next + '</section>' +
@@ -1917,6 +1933,7 @@ var actions = {
     setLang(l); stopAll(); cleanupCard(); session = null;
     loadLog().then(function () { if (earDue()) { startEar('daily'); return; } var ids = left(); if (ids.length) startSession('daily', ids); else go('home'); });
   },
+  swap: function () { setSwap(LANG); LOG = null; toast('Today is a ' + LANGS[LANG].name + ' day now.'); render(); },
   anyway: function () { LOG.anyway = true; LOG.plan = null; put('meta', LOG).then(function () { LOG = null; render(); }).catch(function () { render(); }); },
   clock: function () {
     if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
