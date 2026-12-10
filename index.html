@@ -909,7 +909,7 @@ async function importPack(p) {
 async function importBackup(b) {
   var states = (b.state || []).filter(function (s) { return s && s.id; });
   await putMany('state', states); states.forEach(function (s) { ST.set(s.id, s); });
-  var logs = (b.logs || []).filter(function (l) { return l && /^log(-es)?:/.test(l.k); });
+  var logs = (b.logs || []).filter(function (l) { return l && /^log(-es|-fa)?:/.test(l.k); });
   await putMany('meta', logs);
   if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
   if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: Number(b.settings.mins.es) || 6 }; await put('meta', SETTINGS); }
@@ -934,7 +934,7 @@ async function handleFile(file) {
 }
 async function exportBackup() {
   var all = await getAll('meta');
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es)?:/.test(m.k); }) };
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }) };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -1013,7 +1013,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.12.1', DEVICE = null;
+var APP_V = '1.12.2', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
