@@ -1,8 +1,8 @@
 # Listening to Bardia's recordings
 
-Bardia practices French and Spanish pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
+Bardia practices French, Spanish and Farsi pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
 
-Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through speech recognition in its own language (French or Spanish), a sound-by-sound recognizer, pitch tracking, timing and a measurement that tells a French R from an English one, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
+Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through speech recognition in its own language (French, Spanish or Farsi), a sound-by-sound recognizer, pitch tracking, timing and a measurement that tells a French R from an English one, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Be honest with him about what this is. Claude cannot hear. `tools/listen.py` run
 
 3. Read each block with the lesson card beside it. The cards are in the private Drive folder “Pronunciation app lessons” (id `1pFkxRl_6Rq-jp5F4FlU7VdxRiRUQJ-AG`): `lesson-*.json`. Each card's `steps` and `tags` say what the phrase is practicing, and that is what the note should be about.
 
-4. Write the notes (format below) and publish them with `python3 tools/publish_lesson.py notes.json`, commit, and push to both `main` and `gh-pages`. French and Spanish notes are separate files: French notes have `"id": "notes"` and Spanish notes `"id": "notes-es"`, so a file of one language never replaces the other's. When one zip holds both, write two files and publish both. The notes then appear in the app on each phrase and under “Claude's notes” in that language.
+4. Write the notes (format below) and publish them with `python3 tools/publish_lesson.py notes.json`, commit, and push to both `main` and `gh-pages`. Each language's notes are a separate file: French notes have `"id": "notes"`, Spanish notes `"id": "notes-es"` and Farsi notes `"id": "notes-fa"`, so a file of one language never replaces another's. When one zip holds several languages, write one file for each and publish them all. The notes then appear in the app on each phrase and under “Claude's notes” in that language.
 
 5. Reply to him in the chat with the short version: how many recordings, the two or three things that matter most, and what sounded right. Plain English, full sentences, curly quotes.
 
@@ -50,6 +50,18 @@ On Dec 9, 2026, `tools/bench_es.py` tested the Spanish recognizer on 70 native r
 - **“English-sounding R”** uses the same F3 measurement as French, with a cut of 75% instead of 80%, because Spanish r’s are shorter and the measurement is noisier: 4 of 89 native r’s fell below 75%, against 133 of 174 read by two American English computer voices. One flag can be noise; a pattern across phrases is not. The fix, in the app's words: a quick flick of the tongue tip on the gum ridge, lips relaxed, the back of the tongue down.
 - **No puff on p, t and k** is not measured. Don't comment on it.
 - **A flag on the c of cinco or the z of azul** says nothing about him: both the s and the th are right.
+
+## Farsi recordings
+
+Farsi blocks say “Farsi” and show the transliteration beside the script. Bardia understands Farsi and grew up hearing it, so the notes should be about the sounds an English-dominant mouth gets wrong, not about meaning or grammar. The model clips are native speakers from Mozilla Common Voice.
+
+The Farsi instruments are the weakest of the three, and the notes must say less as a result:
+
+- **The sound recognizer** is the multilingual one, because none is trained on Persian alone. On the lesson's 38 native clips (`tools/bench_fa.py`, Dec 9, 2026) it found 16.9% of correct sounds weak, against 3.3% for Spanish. It misses the catch of ع (86% on natives), g (75%), e (57%, mostly heard as a) and l (46%); flags on those come out as `?` hints. It hears gh as gh only about 60% of the time on natives and kh partly as the uvular χ. So a `!` on gh, kh, â or a counts only when the model clip scored the same sound well, and only as a pattern across phrases.
+- **“Persian recognizer wrote”** is the better check for gh, kh and r: a Persian speech recognizer trained on native speakers writes down the letters it hears, beside what it wrote for the model clip and the phrase itself. On the native clips it wrote every ق/غ, خ and ر. If it writes ک or گ where the phrase has ق or غ, or ه where it has خ, his gh or kh probably came out English. It may have been trained on some of the same clips, so treat its perfect native score as flattering.
+- **“English-sounding R”** works as in Spanish, with the same 75% cut; the Farsi r is a tap like the Spanish one. The fix, in the app's words: one quick flick of the tongue tip, lips out of it.
+- **Melody and length** compare with the native clip as in the other languages. Common Voice speakers read sentences aloud, so their melody is a reading melody: compare direction only.
+- **Stress** is not measured. Don't comment on it unless the melody line makes it obvious.
 
 When the evidence is thin or mixed, say the recording sounded right as far as the tools can tell, or say nothing about that sound. A wrong correction costs him more than a missed one.
 

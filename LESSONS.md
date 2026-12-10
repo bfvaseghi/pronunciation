@@ -50,6 +50,16 @@ Spanish tags start with `es-`. Spanish mouth poses: vowels `sa`, `se`, `si`, `so
 
 New Spanish lessons, for example from a Spanish teacher's notes, use the same format with `"lang": "es"` and `es-` tags. To add phrases to `es-hard-sounds`, keep every existing card id and publish it again.
 
+## The Farsi lesson
+
+Bardia grew up hearing Farsi and understands it, but speaks it less easily and can't read the script. The Farsi practice is one lesson, `fa-hard-sounds` (“Hard Farsi sounds,” `lesson-fa-hard-sounds.json` in the Drive folder), with `"lang": "fa"`, written on Dec 9, 2026. Tier 1 covers gh (ق and غ), kh (خ), the tapped r, the deep â against the bright a, still e and o, stress, the linking -e (ezâfe) and everyday Tehrani spoken forms. Tier 3 opens once those are solid and covers the catch of ع and ء and doubled consonants. Each sound has a rule card and three to five phrases.
+
+Every phrase is a native recording from Mozilla Common Voice, Persian, version 13 (CC0), trimmed and loudness-matched. No computer voice reads Farsi well enough: the three Piper Farsi voices were tested first and Whisper understood at most 3 of 13 of their phrases. The phrases were picked from the short, everyday sentences in Common Voice so that each shows its sound, and each clip was kept only if two speech recognizers trained on Persian heard it as written. A rule card plays two of its own phrases.
+
+Farsi cards show the phrase in Latin letters (â, kh, gh, sh, ch, zh, ' for the catch), with the Persian script under it and a sound-it-out line with the stressed syllable in bold. The transliteration follows what the speaker says, so a sentence read in the written style keeps ast and râ. The build scripts and the list of chosen clips are kept outside this public repo, like the lessons themselves.
+
+Farsi tags start with `fa-`. Farsi mouth poses: `fgh` (gh), `fkh` (kh), `faa` (â), `fae` (a); the tap, e and o poses are shared with Spanish. To add phrases, keep every existing card id and publish it again.
+
 ## Lesson format
 
 ```json
