@@ -15,7 +15,11 @@ native recording in bench_clips.tsv (French) and bench_es_clips.tsv (Spanish) is
 Then each copy is compared with the original exactly as listen.py compares the learner with the model.  “same” should
 raise almost no flags and match closely; the other three should be caught.  Needs praat-parselmouth and faster-whisper.
 
-Results on 10 Dec 2026 (whisper small): see the docstring of listen.melody_flags and REVIEW.md.
+Results on 10 Dec 2026 (25 French and 25 Spanish clips, whisper small):
+  same:   shape match median +0.99 (10th percentile +0.95); flags on 5/286 words (1.7%)
+  flat:   shape match median +0.00; moving words caught 106/112 (95%); moving last word caught 21/23
+  mirror: shape match median -0.18; moving words caught 100/112 (89%); moving last word caught 22/23
+  end:    shape match median +0.65; moving last word caught 21/23
 """
 import csv, os, subprocess, sys, tempfile
 import numpy as np
