@@ -1,6 +1,7 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
 import { grade } from "./grade.js?v=6";
+// Dec 9, 2026 (evening): the books send a round of about ten sentences from the Speak button at the top of every page (v: 2).
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
@@ -247,17 +248,28 @@ function footHTML() {
   return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
     : '<div class="foot"><button type="button" class="btn" data-act="next">' + (last ? "Finish" : "Next") + '</button><button type="button" class="btn go" data-act="mic">Try again</button></div>';
 }
-// What goes back to the book: one digit per sentence of the sitting (1 right the first time, 2 right later, 0 not right yet).
+// What goes back to the book: for each sentence, 1 right the first time, 2 right later, 0 not right yet.  A round from the
+// Speak button (v: 2) sends each sentence’s id with its digit and the seconds spent here; a sitting’s Speak card (v: 1, until
+// Dec 9, 2026) sent the unit, the sitting, and one digit per sentence.
 function backHref() {
-  if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || "")) || !/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
-  const n = Math.min(24, full.items.length), o = S.orig || {};
-  let digits = "";
-  for (let k = 0; k < n; k++) digits += o[k] === "1" || o[k] === "2" ? o[k] : "0";
-  const t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
+  if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || ""))) return "";
+  const o = S.orig || {}, t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
+  let tail = "";
+  if (full.v === 2) {
+    const parts = [];
+    full.items.slice(0, 40).forEach((it, k) => { if (/^[0-9a-z]{1,8}$/.test(String(it.id || ""))) parts.push(it.id + "." + (o[k] === "1" || o[k] === "2" ? o[k] : "0")); });
+    if (!parts.length) return "";
+    tail = "sp~2~" + data.book + "~" + d + "~" + Math.min(3600, Math.round(+S.sec || 0)) + "~" + parts.join("_");
+  } else {
+    if (!/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
+    let digits = "";
+    for (let k = 0; k < Math.min(24, full.items.length); k++) digits += o[k] === "1" || o[k] === "2" ? o[k] : "0";
+    tail = "sp~" + full.u + "~" + (+full.s || 0) + "~" + digits + "~" + d;
+  }
   // On an iPhone, a claude.ai/artifact address normally opens the Claude app.  When the book was opened in a browser, the
   // results go back to that browser instead: claude.ai’s list of app links leaves out addresses with a ?step= query, so
   // Safari keeps the page.  When the book was opened in the Claude app (a: 1), the plain address takes them back to the app.
-  return full.back + (full.a ? "" : "?step=speak") + "#sp~" + full.u + "~" + (+full.s || 0) + "~" + digits + "~" + d;
+  return full.back + (full.a ? "" : "?step=speak") + "#" + tail;
 }
 function endHTML() {
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
@@ -271,7 +283,7 @@ function endHTML() {
     (!good ? "" : first === good ? "All on the first try." : first + " on the first try.") + "</p><ol>" + list + "</ol></section>" +
     '<p class="note">' + (back ? "Taking these results back to the " + where + "…" : "Your book is where you left it.  Switch back to it to keep going.") + "</p>" +
     (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
-    '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">Say the ' + missed + " again</button>" : "") +
+    '<div class="foot">' + (missed ? '<button type="button" class="btn" data-act="misses">' + (missed === 1 ? "Try the one you missed" : "Try the " + missed + " you missed") + "</button>" : "") +
     (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>"
       : '<button type="button" class="btn go" data-act="close">Back to the book</button>') + "</div>";
 }
@@ -334,7 +346,7 @@ async function toggleMic() {
       "The microphone is blocked.  Allow it for this page in the browser’s settings, then tap again." : "The microphone didn’t start here.  Tap to try again, or open the page in Safari.";
     draw(); return;
   }
-  rec = null;
+  rec = null; lastAct = Date.now();
   if (!audio || audio.length < 16000 * 0.25) { mic = "idle"; hint = "It didn’t hear anything.  Tap and speak a little louder."; draw(); return; }
   mic = "checking"; draw();
   let m;
@@ -380,5 +392,12 @@ document.addEventListener("keydown", (e) => {
   else if ((e.key === "Enter" || e.key === "ArrowRight") && R && mic === "idle") { e.preventDefault(); next(); }
 });
 window.addEventListener("hashchange", () => location.reload());
+let lastAct = Date.now();
+["pointerdown", "keydown", "touchstart"].forEach((n) => window.addEventListener(n, () => { lastAct = Date.now(); }, { capture: true, passive: true }));
+setInterval(() => {
+  if (!data || !S || view !== "card" || document.visibilityState !== "visible" || (Date.now() - lastAct > 90000 && mic === "idle")) return;
+  S.sec = (+S.sec || 0) + 1;
+  if (S.sec % 10 === 0) save();
+}, 1000);
 
 if (data) { startWorker(); draw(); }
