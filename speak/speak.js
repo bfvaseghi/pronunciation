@@ -29,6 +29,7 @@ function decode(h) {
     const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
     const bytes = Uint8Array.from(b, (c) => c.charCodeAt(0));
     const d = JSON.parse(new TextDecoder().decode(bytes));
+    if (d && d.v === 4 && Array.isArray(d.cards)) d.items = d.cards; // a whole sitting from the book (Dec 9, 2026, night)
     return d && Array.isArray(d.items) && NAME[d.book] ? d : null;
   } catch (e) { return null; }
 }
@@ -177,12 +178,62 @@ try { speechSynthesis.onvoiceschanged = () => { if (view === "card" && !R) draw(
 let view = "card", mic = "idle", R = null, rec = null, hint = "", shown = false, drawnAt = -1, drawnR = null;
 const item = () => data.items[S.i];
 const answers = (it) => [].concat(it.t || []);
+// A whole sitting mixes cards you read (html), spoken ones (say, echo), taps (pick), ones you mark yourself (self), the
+// writing that happens in the book (write), and the end of a unit (end).
+const spokenCard = (it) => !!it && (it.k === "say" || it.k === "echo");
+const askCard = (it) => !!it && (spokenCard(it) || it.k === "pick" || it.k === "self");
+const origOf = (i) => (Array.isArray(S.keep) ? S.keep[i] : i);
+// The book’s own card markup, kept to text, tables, lists and listen buttons.  It arrives in the link, so nothing else of it runs.
+const KEEP = new Set(["DIV", "P", "H2", "H3", "H4", "B", "I", "EM", "STRONG", "SPAN", "SMALL", "MARK", "UL", "OL", "LI", "TABLE", "CAPTION", "THEAD", "TBODY", "TR", "TH", "TD", "DETAILS", "SUMMARY", "Q", "BR"]);
+const DROP = new Set(["SCRIPT", "STYLE", "AUDIO", "VIDEO", "IFRAME", "OBJECT", "EMBED", "INPUT", "TEXTAREA", "SELECT", "SVG", "IMG", "FORM", "LINK", "META", "TEMPLATE", "NOSCRIPT"]);
+function cleanInto(host, html) {
+  const src = new DOMParser().parseFromString("<body>" + String(html || "") + "</body>", "text/html").body;
+  const copy = (node, out) => {
+    node.childNodes.forEach((n) => {
+      if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1 || DROP.has(n.tagName)) return;
+      if (n.tagName === "BUTTON") {
+        const one = n.getAttribute("data-say"), all = n.getAttribute("data-say-all");
+        if (!one && !all) return;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = all ? "listen" : "spk"; b.setAttribute("aria-label", n.getAttribute("aria-label") || "Listen");
+        if (one) b.dataset.say = one.slice(0, 3000); else b.dataset.sayAll = all.slice(0, 20000);
+        b.innerHTML = I.ear + (all ? "<span>" + esc(n.textContent.trim() || "Listen") + "</span>" : "");
+        out.appendChild(b);
+        return;
+      }
+      if (!KEEP.has(n.tagName)) { copy(n, out); return; }
+      const el = document.createElement(n.tagName);
+      const cls = n.getAttribute("class"), lang = n.getAttribute("lang"), dir = n.getAttribute("dir"), span = n.getAttribute("colspan"), scope = n.getAttribute("scope");
+      if (cls && /^[\w -]{1,80}$/.test(cls)) el.className = cls;
+      if (lang && /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lang)) el.lang = lang;
+      if (dir === "rtl" || dir === "ltr" || dir === "auto") el.dir = dir;
+      if (span && /^[0-9]{1,2}$/.test(span)) el.setAttribute("colspan", span);
+      if (scope === "row" || scope === "col") el.setAttribute("scope", scope);
+      copy(n, el);
+      out.appendChild(el);
+    });
+  };
+  host.textContent = "";
+  copy(src, host);
+}
+// Reads a whole conversation, one line after another.
+function sayAll(json) {
+  let lines = [];
+  try { lines = JSON.parse(json).map((x) => String(Array.isArray(x) ? x[1] : x)).filter(Boolean).slice(0, 60); } catch (e) { return; }
+  const ss = window.speechSynthesis;
+  if (!ss || !lines.length) return;
+  session("playback");
+  try { ss.cancel(); } catch (e) {}
+  lines.forEach((t) => { const u = new SpeechSynthesisUtterance(t); u.lang = VOICE[data.book]; const v = voiceFor(u.lang); if (v) u.voice = v; u.rate = 0.92; ss.speak(u); });
+}
 
 function top() {
   const n = data.items.length, at = Math.min(S.i, n);
   const bars = data.items.map((_, k) => {
     const r = S.res[k];
-    return '<i class="' + (r ? (r.good ? "good" : "miss") : k === at && view === "card" ? "now" : "") + '"></i>';
+    const it = data.items[k];
+    return '<i class="' + (r ? (r.good ? "good" : "miss") : k === at && view === "card" ? "now" : k < at && !askCard(it) ? "read" : "") + '"></i>';
   }).join("");
   return '<div class="top"><div class="mark" aria-hidden="true">' + I.mic + '</div><div class="where"><b>Speak · ' + NAME[data.book] + "</b><span>" +
     esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div></div>" +
@@ -191,6 +242,7 @@ function top() {
 function paintGetting() {
   const g = document.getElementById("getting");
   if (!g) return;
+  if (!worker && !failed) { g.hidden = true; return; } // nothing to say on this card set, so no listener to get
   if (failed) { g.hidden = false; g.textContent = failed; return; }
   if (ready) { g.hidden = true; return; }
   const pct = Math.round(progress * 100);
@@ -208,11 +260,32 @@ function promptHTML(q) {
 function cardHTML(it) {
   const lang = NAME[data.book];
   let h = "";
+  const enter = drawnAt !== S.i ? " enter" : "";
+  const label = (x) => x.set ? '<div class="kind">' + esc(x.set) + (x.of ? '<span class="of">' + esc(x.of) + "</span>" : "") + "</div>" : "";
+  if (it.k === "html") return '<section class="card read' + enter + '"><div class="rb" id="rb"></div></section>';
+  if (it.k === "pick") {
+    const p = S.pick || {}, solved = S.res[S.i] && S.res[S.i].good;
+    return '<section class="card' + enter + '">' + (label(it) || '<div class="kind">Pick one</div>') + promptHTML(it.q) +
+      '<div class="opts">' + (it.o || []).map((o, k) => '<button type="button" class="opt' + (solved && k === it.a ? " ok" : p[k] ? " no" : "") + '" data-act="pick" data-o="' + k + '"' +
+        (solved || p[k] ? " disabled" : "") + ' lang="' + data.book + '">' + esc(o) + "</button>").join("") + "</div>" +
+      (solved ? '<p class="fb ok">' + (S.res[S.i].tries === 1 ? "Right." : "Right this time.") + (it.why ? "  " + esc(it.why) : "") + "</p>" : Object.keys(p).length ? '<p class="fb no">Not that one.  Try again.</p>' : "") + "</section>";
+  }
+  if (it.k === "self") {
+    return '<section class="card' + enter + '">' + (label(it) || "") + '<div class="sub">Say it to yourself, then check</div>' + promptHTML(it.q) +
+      (shown ? lineHTML(it.a, "line") : "") + "</section>";
+  }
+  if (it.k === "write") {
+    return '<section class="card' + enter + '"><div class="kind">Writing, when you have time</div><p class="cue small">' + esc(it.q) + "</p>" +
+      '<p class="tr">The writing happens in the book.  Speak saves your place, and when you’re done, Back to speaking brings you back here.</p></section>';
+  }
+  if (it.k === "end") {
+    return '<section class="card' + enter + '"><div class="kind">The end of the unit</div><h2 class="big">That is the whole unit</h2><p class="tr">Tap Finish, and the book marks this unit done.</p></section>';
+  }
   if (it.k === "echo") {
     h += '<div class="kind">Say this line</div>' + lineHTML(answers(it)[0], "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") +
       (it.cue ? '<p class="tr">' + esc(it.cue) + "</p>" : "");
   } else {
-    h += '<div class="kind">' + esc(it.label || (it.q ? "Say the whole sentence" : "Say it in " + lang)) + "</div>";
+    h += label(it) + (it.set ? '<div class="sub">' : '<div class="kind">') + esc(it.label || (it.q ? "Say the whole sentence" : "Say it in " + lang)) + "</div>";
     if (it.cue) h += '<p class="cue">' + esc(it.cue) + "</p>";
     if (it.q) h += promptHTML(it.q);
     if (shown && !R) h += lineHTML(answers(it)[0], "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "");
@@ -243,8 +316,13 @@ function resultHTML(it) {
     '<p class="heard">It heard: <q lang="' + data.book + '">' + esc(R.heard) + "</q></p></div>";
 }
 function footHTML() {
+  const it = item(), last = S.i >= data.items.length - 1, nx = '<button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button>";
+  if (it.k === "html" || it.k === "end") return '<div class="foot">' + nx + "</div>";
+  if (it.k === "pick") return '<div class="foot">' + (S.res[S.i] && S.res[S.i].good ? nx : '<button type="button" class="btn quiet" data-act="skip">Skip</button>') + "</div>";
+  if (it.k === "self") return '<div class="foot">' + (shown ? '<button type="button" class="btn" data-act="self-no">Not quite</button><button type="button" class="btn go" data-act="self-yes">I had it</button>'
+    : '<button type="button" class="btn quiet" data-act="skip">Skip</button><button type="button" class="btn go" data-act="show">Show the answer</button>') + "</div>";
+  if (it.k === "write") return '<div class="foot"><button type="button" class="btn" data-act="next">Skip for today</button><button type="button" class="btn go" data-act="write">Write it in the book</button></div>';
   if (!R) return '<div class="foot"><button type="button" class="btn quiet" data-act="skip">Skip</button></div>';
-  const last = S.i >= data.items.length - 1;
   return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
     : '<div class="foot"><button type="button" class="btn" data-act="next">' + (last ? "Finish" : "Next") + '</button><button type="button" class="btn go" data-act="mic">Try again</button></div>';
 }
@@ -255,7 +333,15 @@ function backHref() {
   if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || ""))) return "";
   const o = S.orig || {}, t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
   let tail = "";
-  if (full.v === 3) {
+  if (full.v === 4) {
+    // A whole sitting: the unit, the sitting, the card it began on, one mark per question (1 right the first time, 2 right later,
+    // 0 missed, - not reached), the day, the seconds spent, and the card it stopped before.
+    if (!/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
+    let marks = "";
+    full.items.forEach((it, k) => { if (askCard(it)) marks += o[k] === "1" || o[k] === "2" || o[k] === "0" ? o[k] : "-"; });
+    const to = S.to != null ? +S.to : +full.to;
+    tail = "sp~4~" + full.u + "~" + (+full.s || 0) + "~" + (+full.from || 0) + "~" + marks.slice(0, 80) + "~" + d + "~" + Math.min(3600, Math.round(+S.sec || 0)) + "~" + (Number.isFinite(to) ? to : 0);
+  } else if (full.v === 3) {
     // A set of exercises from a sitting: the unit, the card’s place, one digit per exercise, the day, the seconds spent here.
     if (!/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
     let digits = "";
@@ -278,6 +364,19 @@ function backHref() {
   return full.back + (full.a ? "" : "?step=speak") + "#" + tail;
 }
 function endHTML() {
+  if (full && full.v === 4) {
+    const o = S.orig || {}, asks = full.items.map((it, k) => [it, k]).filter((x) => askCard(x[0]));
+    const right = asks.filter((x) => o[x[1]] === "1" || o[x[1]] === "2").length, first = asks.filter((x) => o[x[1]] === "1").length;
+    const missedSay = full.items.filter((it, k) => spokenCard(it) && !(o[k] === "1" || o[k] === "2")).length;
+    const list = asks.filter((x) => spokenCard(x[0])).map((x) => { const g = o[x[1]] === "1" || o[x[1]] === "2"; return '<li class="' + (g ? "good" : "miss") + '"><b>' + (g ? "✓" : o[x[1]] === "0" ? "✗" : "–") + '</b><span lang="' + data.book + '"' + (data.book === "fa" ? ' dir="rtl"' : "") + ">" + esc(answers(x[0])[0]) + "</span></li>"; }).join("");
+    const fin = full.last && full.items.some((it) => it.k === "end");
+    const back = backHref(), where = data.book === "fa" ? "course" : "book";
+    return '<section class="card end"><div class="kind">' + esc(fin ? "The unit is done" : (full.title || "").replace(/^.*· /, "") + " is done") + "</div><h1>" + right + " of " + asks.length + " right</h1><p>" +
+      (right ? first + " on the first try." : "") + "</p><ol>" + list + "</ol></section>" +
+      '<p class="note">' + (back ? "Taking your results back to the " + where + "…" : "Switch back to your " + where + " to keep going.") + "</p>" + (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
+      '<div class="foot">' + (missedSay ? '<button type="button" class="btn" data-act="misses">' + (missedSay === 1 ? "Try the one you missed" : "Try the " + missedSay + " you missed") + "</button>" : "") +
+      (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>" : "") + "</div>";
+  }
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
   const list = data.items.map((it, k) => {
     const r = S.res[k];
@@ -327,7 +426,9 @@ function draw() {
   document.documentElement.dataset.book = data.book;
   document.documentElement.lang = "en";
   if (S.i >= data.items.length) view = "end";
-  app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(item()) + micHTML() + resultHTML(item()) + footHTML());
+  const it = view === "end" ? null : item(), talk = it && spokenCard(it);
+  app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(it) + (talk ? micHTML() + resultHTML(it) : "") + footHTML());
+  if (it && it.k === "html") { const rb = document.getElementById("rb"); if (rb) cleanInto(rb, it.h); }
   if (view === "end") sendSoon();
   drawnAt = S.i; drawnR = R;
   paintGetting();
@@ -366,15 +467,18 @@ async function toggleMic() {
   const k = Array.isArray(S.keep) ? S.keep[S.i] : S.i;
   S.orig = S.orig || {};
   if (R.good && S.orig[k] !== "1") S.orig[k] = prev.tries === 0 && !Array.isArray(S.keep) ? "1" : "2";
+  else if (!R.good && S.orig[k] !== "1" && S.orig[k] !== "2") S.orig[k] = "0";
   save();
   mic = "idle"; draw();
 }
 function next() {
-  S.i++; R = null; hint = ""; shown = false; mic = "idle"; save();
+  S.i++; R = null; hint = ""; shown = false; mic = "idle"; S.pick = {}; save();
   if (S.i >= data.items.length) view = "end";
   draw(); window.scrollTo(0, 0);
 }
 app.addEventListener("click", (e) => {
+  const lb = e.target.closest("[data-say], [data-say-all]");
+  if (lb && !lb.closest("[data-act]")) { if (lb.dataset.sayAll) sayAll(lb.dataset.sayAll); else say(lb.dataset.say); return; }
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const act = b.dataset.act, it = data && item();
@@ -385,15 +489,33 @@ app.addEventListener("click", (e) => {
   else if (act === "next") next();
   else if (act === "skip") { if (!S.res[S.i]) S.res[S.i] = { good: false, tries: 0 }; next(); }
   else if (act === "send") send();
+  else if (act === "pick") {
+    const o = +b.dataset.o, it2 = item(), k = origOf(S.i);
+    S.orig = S.orig || {}; S.pick = S.pick || {};
+    const tries = Object.keys(S.pick).length + 1;
+    if (o === it2.a) { S.res[S.i] = { good: true, tries }; if (S.orig[k] !== "1" && S.orig[k] !== "2") S.orig[k] = tries === 1 ? "1" : "2"; }
+    else { S.pick[o] = 1; S.orig[k] = S.orig[k] === "1" || S.orig[k] === "2" ? S.orig[k] : "0"; }
+    save(); draw();
+  } else if (act === "self-yes" || act === "self-no") {
+    const k = origOf(S.i); S.orig = S.orig || {};
+    S.orig[k] = act === "self-yes" ? "1" : "0"; S.res[S.i] = { good: act === "self-yes", tries: 1 };
+    next();
+  } else if (act === "write") { S.to = item().id; send(); }
   else if (act === "misses") {
     clearTimeout(sendTimer); sendTimer = 0;
     const base = Array.isArray(S.keep) ? S.keep : data.items.map((_, k) => k);
-    const keep = base.filter((_, k) => !(S.res[k] && S.res[k].good));
+    const keep = full.v === 4 ? full.items.map((it, k) => k).filter((k) => spokenCard(full.items[k]) && !(S.orig && (S.orig[k] === "1" || S.orig[k] === "2")))
+      : base.filter((_, k) => !(S.res[k] && S.res[k].good));
     data = { ...data, items: keep.map((k) => full.items[k]) }; S.keep = keep; S.i = 0; S.res = []; view = "card"; save(); draw();
   } else if (act === "close") { window.close(); setTimeout(() => { hint = ""; const n = document.querySelector(".note"); if (n) n.textContent = "You can close this tab now."; }, 300); }
 });
 document.addEventListener("keydown", (e) => {
   if (!data || view !== "card" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const cur = item();
+  if (cur && !spokenCard(cur)) {
+    if (e.key === "Enter" && e.target === document.body && (cur.k === "html" || cur.k === "end" || (cur.k === "pick" && S.res[S.i] && S.res[S.i].good))) { e.preventDefault(); next(); }
+    return;
+  }
   if (e.key === " " || (e.key === "Enter" && !R)) { e.preventDefault(); toggleMic(); }
   else if ((e.key === "Enter" || e.key === "ArrowRight") && R && mic === "idle") { e.preventDefault(); next(); }
 });
@@ -406,4 +528,4 @@ setInterval(() => {
   if (S.sec % 10 === 0) save();
 }, 1000);
 
-if (data) { startWorker(); draw(); }
+if (data) { if (data.items.some(spokenCard) || (full && full.items.some(spokenCard))) startWorker(); draw(); }

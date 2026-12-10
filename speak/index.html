@@ -131,10 +131,70 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .note { margin-top: 18px; font-size: 13.5px; color: var(--muted); }
 .empty { margin-top: 30vh; text-align: center; color: var(--muted); }
 .empty h1 { font-family: var(--display); color: var(--ink); font-weight: 500; }
+
+/* A whole sitting from the book (Dec 9, 2026, night): cards you read keep the book's look, taps, and the writing card. */
+.bar i.read { background: color-mix(in srgb, var(--c) 40%, var(--line)); }
+.kind .of { float: right; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 600; }
+.sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.cue.small { font-size: 21px; }
+h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.15; margin: 8px 0 6px; }
+.opts { display: grid; gap: 10px; margin-top: 18px; }
+.opt { min-height: 54px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); text-align: left; padding: 10px 16px; font-family: var(--read); font-size: 18px; }
+.opt.ok { border-color: var(--ok); background: var(--ok-wash); color: var(--ok); }
+.opt.no { border-color: var(--no); background: var(--no-wash); color: var(--no); text-decoration: line-through; }
+.fb { margin: 14px 0 0; font-weight: 650; } .fb.ok { color: var(--ok); } .fb.no { color: var(--no); }
+.card.read { display: flex; flex-direction: column; }
+.rb { display: flex; flex-direction: column; gap: 12px; --mark: #ffe37d; }
+.rb > .st-kind, .rb .st-kind { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); margin: 0; }
+.rb .sid { display: inline-block; min-width: 22px; padding: 1px 6px; margin-right: 8px; border-radius: 6px; background: var(--c-wash); text-align: center; }
+.rb h2 { font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 0; }
+.rb h3 { font-family: var(--display); font-weight: 500; font-size: 21px; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rb p { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.rb .lead { color: var(--muted); font-size: 14.5px; }
+.rb .native { font-family: var(--read); font-style: italic; font-size: 19px; color: var(--c); }
+.rb mark { background: var(--mark); color: #18203a; padding: 0 .12em; border-radius: 3px; }
+.rb .gb { display: flex; flex-direction: column; gap: 12px; }
+.rb .text { display: flex; flex-direction: column; gap: 12px; }
+.rb .text p, .rb .dlg p span, .rb details p[lang] { font-family: var(--read); font-size: 18px; line-height: 1.62; }
+.rb .dlg { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 3px solid var(--c); }
+.rb .dlg p:not(.lead) { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 6px; align-items: start; }
+.rb .dlg b { font-size: 13px; color: var(--c); padding-top: 5px; }
+.rb .vocab, .rb .ex, .rb .warn, .rb .sum { list-style: none; margin: 0; padding: 0; }
+.rb .vocab { border-top: 1px solid var(--line); }
+.rb .vocab li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 1px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rb .vocab .w { grid-column: 1; font-family: var(--read); font-weight: 600; font-size: 19px; }
+.rb .vocab .m { grid-column: 1; display: flex; flex-direction: column; font-size: 15px; }
+.rb .vocab .m small { font-size: 13px; color: var(--muted); }
+.rb .vocab .spk { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.rb .ex { display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 3px solid var(--mark); }
+.rb .ex li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; }
+.rb .ex span { grid-column: 1; font-family: var(--read); font-size: 17.5px; } .rb .ex small { grid-column: 1; font-size: 13.5px; color: var(--muted); }
+.rb .ex .spk { grid-column: 2; grid-row: 1 / span 2; }
+.rb .warn { display: flex; flex-direction: column; gap: 10px; }
+.rb .warn li { display: flex; flex-direction: column; gap: 1px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); }
+.rb .warn span { font-family: var(--read); font-size: 17px; } .rb .warn .bad { color: var(--no); text-decoration: line-through; } .rb .warn .good { color: var(--ok); font-weight: 600; }
+.rb .warn small { font-size: 13.5px; color: var(--muted); }
+.rb .sum { display: flex; flex-direction: column; gap: 6px; }
+.rb .sum li { padding-left: 16px; position: relative; } .rb .sum li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.rb .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.rb table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rb caption { text-align: left; padding: 10px 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.rb th, .rb td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.rb thead th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.rb td { font-family: var(--read); font-size: 16px; }
+.rb .foot { font-size: 13.5px; color: var(--muted); }
+.rb details summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--c); }
+.rb details[open] { display: flex; flex-direction: column; gap: 10px; }
+.rb details.more { border-top: 1px solid var(--line); }
+.rb details p { color: var(--muted); } .rb details p[lang] { color: var(--ink); }
+.rb .spk { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; color: var(--c); background: var(--c-wash); }
+.rb .spk svg { width: 17px; height: 17px; }
+.rb .listen { align-self: flex-start; margin: 0; }
+.rb .st-title { margin: 0; }
 </style>
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty"><h1>Speak</h1><p>Open Speak from a Speak card in your book.</p></div></div>
-<script type="module" src="speak.js?v=10"></script>
+<script type="module" src="speak.js?v=11"></script>
 </body>
 </html>
