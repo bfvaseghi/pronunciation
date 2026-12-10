@@ -191,6 +191,12 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-he
 .rb .spk svg { width: 17px; height: 17px; }
 .rb .listen { align-self: flex-start; margin: 0; }
 .rb .st-title { margin: 0; }
+.typed { margin-top: 16px; }
+.typed input { width: 100%; min-height: 54px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 19px/1.3 var(--read); padding: 10px 14px; }
+.typed input:focus { outline: none; border-color: var(--c); }
+.typed input[lang="fa"] { font-family: var(--fa); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.keys button { min-width: 40px; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font: 17px var(--read); }
 .model { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
 /* Hamzabân's cards: a Persian line with its transliteration and English, Bardia's lines tinted, frames on a yellow wash. */
@@ -221,6 +227,6 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-he
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty"><h1>Speak</h1><p>Open Speak from a Speak card in your book.</p></div></div>
-<script type="module" src="speak.js?v=12"></script>
+<script type="module" src="speak.js?v=13"></script>
 </body>
 </html>

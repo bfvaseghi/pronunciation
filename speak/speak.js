@@ -181,7 +181,23 @@ const answers = (it) => [].concat(it.t || []);
 // A whole sitting mixes cards you read (html), spoken ones (say, echo), taps (pick), ones you mark yourself (self), the
 // writing that happens in the book (write), and the end of a unit (end).
 const spokenCard = (it) => !!it && (it.k === "say" || it.k === "echo");
-const askCard = (it) => !!it && (spokenCard(it) || it.k === "pick" || it.k === "self");
+const askCard = (it) => !!it && (spokenCard(it) || it.k === "pick" || it.k === "self" || it.k === "type");
+// Written answers, checked the way the books check them (their grade.js): case, punctuation and spacing do not count, the other
+// form of you (tú or vos) counts as right, and a miss only in the accents says so.
+const ACCENTS = { es: ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"], fr: ["é", "è", "ê", "à", "â", "ç", "î", "ô", "ù", "û", "œ", "’"] };
+function norm(x) {
+  return String(x).toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[\u00a0\u202f]/g, " ").replace(/[’'`]/g, "").replace(/[-‐‑–—]/g, " ")
+    .replace(/[¿?¡!.,;:"“”«»()]/g, "").replace(/\s+/g, " ").trim();
+}
+function bare(x) { let y = norm(x); try { y = y.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} return y; }
+function gradeTyped(input, it) {
+  const x = norm(input), a = [].concat(it.a || []), alt = [].concat(it.alt || []);
+  if (!x) return "empty";
+  if (a.some((y) => norm(y) === x)) return "ok";
+  if (alt.some((y) => norm(y) === x)) return "other";
+  if (a.concat(alt).some((y) => bare(y) === bare(input))) return "accent";
+  return "no";
+}
 const origOf = (i) => (Array.isArray(S.keep) ? S.keep[i] : i);
 // The book’s own card markup, kept to text, tables, lists and listen buttons.  It arrives in the link, so nothing else of it runs.
 const KEEP = new Set(["DIV", "P", "H2", "H3", "H4", "B", "I", "EM", "STRONG", "SPAN", "SMALL", "MARK", "UL", "OL", "LI", "TABLE", "CAPTION", "THEAD", "TBODY", "TR", "TH", "TD", "DETAILS", "SUMMARY", "Q", "BR"]);
@@ -275,6 +291,16 @@ function cardHTML(it) {
       (it.cue ? '<p class="cue small">' + esc(it.cue) + "</p>" : "") + promptHTML(it.q) +
       (shown ? '<div class="model"><div class="kind">' + (it.cue ? "How Bardia answered" : "The answer") + "</div>" + lineHTML(it.a, "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") + "</div>" : "") + "</section>";
   }
+  if (it.k === "type") {
+    const T = S.typed || {}, done = S.res[S.i] && (S.res[S.i].good || T.shown);
+    const fa = it.lang === "fa", keys = !fa && !done && ACCENTS[it.lang] ? '<div class="keys" aria-label="Accented letters">' + ACCENTS[it.lang].map((ch) => '<button type="button" data-act="key" data-ch="' + ch + '">' + ch + "</button>").join("") + "</div>" : "";
+    const fb = T.fb ? '<p class="fb ' + (T.fb.ok ? "ok" : "no") + '">' + esc(T.fb.text) + "</p>" : "";
+    const answer = (it.self && T.shown) || (!it.self && T.shown) ? '<div class="model"><div class="kind">' + (fa ? "In Persian" : "The answer") + "</div>" + lineHTML(fa ? it.a : [].concat(it.a)[0], "line") + (it.tr ? '<p class="tr">' + esc(it.tr) + "</p>" : "") + "</div>" : "";
+    return '<section class="card' + enter + '">' + (label(it) || "") + '<div class="sub">' + esc(it.intro || (fa ? "Write it in Persian or in Latin letters" : "Write your answer")) + "</div>" +
+      (it.cue ? '<p class="cue small">' + esc(it.cue) + "</p>" : "") + (it.q ? promptHTML(it.q) : "") +
+      '<div class="typed"><input id="typed" type="text" lang="' + esc(it.lang || data.book) + '"' + (fa ? ' dir="auto"' : "") + ' autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' +
+      (fa ? "Type it here" : "Your answer") + '"' + (done ? " disabled" : "") + ' value="' + esc(T.v || "") + '"></div>' + keys + fb + answer + "</section>";
+  }
   if (it.k === "write") {
     return '<section class="card' + enter + '"><div class="kind">Writing, when you have time</div><p class="cue small">' + esc(it.q) + "</p>" +
       '<p class="tr">The writing happens in the book.  Speak saves your place, and when you’re done, Back to speaking brings you back here.</p></section>';
@@ -322,6 +348,14 @@ function footHTML() {
   if (it.k === "pick") return '<div class="foot">' + (S.res[S.i] && S.res[S.i].good ? nx : '<button type="button" class="btn quiet" data-act="skip">Skip</button>') + "</div>";
   if (it.k === "self") return '<div class="foot">' + (shown ? '<button type="button" class="btn" data-act="self-no">Not quite</button><button type="button" class="btn go" data-act="self-yes">I had it</button>'
     : '<button type="button" class="btn quiet" data-act="skip">Skip</button><button type="button" class="btn go" data-act="show">Show the answer</button>') + "</div>";
+  if (it.k === "type") {
+    const T = S.typed || {}, done = S.res[S.i] && S.res[S.i].good;
+    if (it.self) return '<div class="foot">' + (T.shown ? '<button type="button" class="btn" data-act="self-no">Again</button><button type="button" class="btn go" data-act="self-yes">Got it</button>'
+      : '<button type="button" class="btn quiet" data-act="skip">Skip</button><button type="button" class="btn go" data-act="type-show">Show the Persian</button>') + "</div>";
+    if (done || T.shown) return '<div class="foot">' + nx + "</div>";
+    return '<div class="foot">' + ((T.miss || 0) >= 2 ? '<button type="button" class="btn" data-act="type-show">Show the answer</button>' : '<button type="button" class="btn quiet" data-act="skip">Skip</button>') +
+      '<button type="button" class="btn go" data-act="check">Check</button></div>';
+  }
   if (it.k === "write") return '<div class="foot"><button type="button" class="btn" data-act="next">Skip for today</button><button type="button" class="btn go" data-act="write">Write it in the book</button></div>';
   if (!R) return '<div class="foot"><button type="button" class="btn quiet" data-act="skip">Skip</button></div>';
   return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
@@ -430,6 +464,7 @@ function draw() {
   const it = view === "end" ? null : item(), talk = it && spokenCard(it);
   app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(it) + (talk ? micHTML() + resultHTML(it) : "") + footHTML());
   if (it && it.k === "html") { const rb = document.getElementById("rb"); if (rb) cleanInto(rb, it.h); }
+  if (it && it.k === "type" && drawnAt !== S.i && matchMedia("(pointer: fine)").matches) { const f = document.getElementById("typed"); if (f && !f.disabled) setTimeout(() => { try { f.focus(); } catch (e) {} }, 50); }
   if (view === "end") sendSoon();
   drawnAt = S.i; drawnR = R;
   paintGetting();
@@ -472,8 +507,28 @@ async function toggleMic() {
   save();
   mic = "idle"; draw();
 }
+// A written answer: right moves on, the other form of you counts, accents get a second look, two misses offer the answer.
+function checkTyped() {
+  const it = item(), f = document.getElementById("typed"), k = origOf(S.i);
+  if (!f) return;
+  const g = gradeTyped(f.value, it), T = S.typed || {};
+  if (g === "empty") { f.focus(); return; }
+  S.orig = S.orig || {};
+  if (g === "ok" || g === "other") {
+    S.res[S.i] = { good: true, tries: (T.miss || 0) + 1 };
+    if (S.orig[k] !== "1" && S.orig[k] !== "2") S.orig[k] = T.miss ? "2" : "1";
+    const other = data.book === "es" ? "That is the other form of you, and it counts." : "";
+    S.typed = { v: f.value, fb: { ok: true, text: g === "other" && other ? "Right.  " + other : "Right." } };
+  } else {
+    S.typed = { v: f.value, miss: (T.miss || 0) + 1, fb: { ok: false, text: g === "accent" ? "Almost.  Check the accents." : "Not yet.  Look again and try once more." } };
+    if (S.orig[k] !== "1" && S.orig[k] !== "2") S.orig[k] = "0";
+  }
+  save(); draw();
+  const f2 = document.getElementById("typed");
+  if (f2 && !f2.disabled) { try { f2.focus(); f2.select(); } catch (e) {} }
+}
 function next() {
-  S.i++; R = null; hint = ""; shown = false; mic = "idle"; S.pick = {}; save();
+  S.i++; R = null; hint = ""; shown = false; mic = "idle"; S.pick = {}; S.typed = null; save();
   if (S.i >= data.items.length) view = "end";
   draw(); window.scrollTo(0, 0);
 }
@@ -502,6 +557,14 @@ app.addEventListener("click", (e) => {
     S.orig[k] = act === "self-yes" ? "1" : "0"; S.res[S.i] = { good: act === "self-yes", tries: 1 };
     next();
   } else if (act === "write") { S.to = item().id; send(); }
+  else if (act === "key") { const f = document.getElementById("typed"); if (f) { const a = f.selectionStart ?? f.value.length, z = f.selectionEnd ?? a; f.value = f.value.slice(0, a) + b.dataset.ch + f.value.slice(z); f.focus(); f.setSelectionRange(a + 1, a + 1); } }
+  else if (act === "check") checkTyped();
+  else if (act === "type-show") {
+    const f = document.getElementById("typed"), k = origOf(S.i);
+    S.typed = { ...(S.typed || {}), v: f ? f.value : "", shown: true };
+    if (!item().self) { S.orig = S.orig || {}; if (S.orig[k] !== "1" && S.orig[k] !== "2") S.orig[k] = "0"; S.res[S.i] = S.res[S.i] || { good: false, tries: S.typed.miss || 0 }; }
+    save(); draw();
+  }
   else if (act === "misses") {
     clearTimeout(sendTimer); sendTimer = 0;
     const base = Array.isArray(S.keep) ? S.keep : data.items.map((_, k) => k);
@@ -513,6 +576,12 @@ app.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (!data || view !== "card" || e.metaKey || e.ctrlKey || e.altKey) return;
   const cur = item();
+  if (cur && cur.k === "type" && e.key === "Enter") {
+    e.preventDefault();
+    if (cur.self) return;
+    if ((S.res[S.i] && S.res[S.i].good) || (S.typed && S.typed.shown)) next(); else checkTyped();
+    return;
+  }
   if (cur && !spokenCard(cur)) {
     if (e.key === "Enter" && e.target === document.body && (cur.k === "html" || cur.k === "end" || (cur.k === "pick" && S.res[S.i] && S.res[S.i].good))) { e.preventDefault(); next(); }
     return;
