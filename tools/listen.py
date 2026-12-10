@@ -32,7 +32,7 @@ Claude then decides what to tell the learner (see REVIEW.md):
      and caught 99.5% of swapped sounds: a tap for a rolled rr and the reverse, a full d, b or g for the soft one,
      and English short vowels for Spanish ones.  The same test is run on the model clip, so a weak
      score that the model gets too is the instrument's fault and not the learner's.
-  3. Pitch (Praat): whether the voice rises or falls at the end.
+  3. Pitch (Praat): the whole melody, word by word, against the model's, and whether the voice rises or falls at the end.
   4. Timing: length against the teacher's, and pauses inside the phrase.
 
 Setup (a few minutes, about 2 GB of downloads):
@@ -330,6 +330,115 @@ def melody(wav):
     return {"end_move_semitones": round(float(12 * math.log2(end / before)), 1), "last_syllable_semitones": last, "median_hz": round(float(np.median(v)))}
 
 
+def pitch_st(wav):
+    """Praat's pitch every 10 ms as semitones from the speaker's own middle pitch (nan where there is no voice).
+
+    A creaky stretch often measures an octave low.  A stretch sitting a whole octave under the speaker's middle pitch is
+    that, not melody, so it moves up an octave, as in the app's melody line (stretches end at pauses and at jumps of more
+    than seven semitones)."""
+    import parselmouth
+    pit = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR).to_pitch_ac(time_step=0.01, pitch_floor=60, pitch_ceiling=500)
+    f0, ts = pit.selected_array["frequency"].copy(), pit.xs()
+    v = f0[f0 > 0]
+    if len(v) < 12:
+        return None
+    med = float(np.median(v))
+    i, n = 0, len(f0)
+    while i < n:
+        if f0[i] <= 0:
+            i += 1; continue
+        j = i + 1
+        while j < n and f0[j] > 0 and abs(12 * math.log2(f0[j] / f0[j - 1])) < 7:
+            j += 1
+        pm = float(np.median(f0[i:j]))
+        if pm < med / 1.75 and abs(12 * math.log2(2 * pm / med)) < 5:
+            f0[i:j] *= 2
+        i = j
+    med = float(np.median(f0[f0 > 0]))
+    st = np.where(f0 > 0, 12 * np.log2(np.maximum(f0, 1e-9) / med), np.nan)
+    return {"t": ts, "st": st, "median_hz": round(med)}
+
+
+def word_key(w):
+    return re.sub(r"[^\w]", "", str(w).lower())
+
+
+def word_melody(track, words):
+    """For each word speech recognition found: how high it sits against the speaker's middle pitch, and how far the
+    voice moves inside it (last third against first third), both in semitones."""
+    out = []
+    if not track:
+        return out
+    t, st = track["t"], track["st"]
+    merged = []   # speech recognition gives “?” or “!” its own stretch of time, which belongs to the word before it
+    for w in words or []:
+        if word_key(w["w"]):
+            merged.append({"w": w["w"], "t": list(w["t"])})
+        elif merged:
+            merged[-1]["t"][1] = max(merged[-1]["t"][1], w["t"][1])
+    for w in merged:
+        k = word_key(w["w"])
+        sel = st[(t >= w["t"][0]) & (t <= w["t"][1])]
+        sel = sel[~np.isnan(sel)]
+        if len(sel) < 3:
+            out.append({"w": w["w"].strip(), "k": k, "level": None, "move": None}); continue
+        move = None
+        if len(sel) >= 6:
+            third = max(2, len(sel) // 3)
+            move = round(float(np.median(sel[-third:]) - np.median(sel[:third])), 1)
+        out.append({"w": w["w"].strip(), "k": k, "level": round(float(np.median(sel)), 1), "move": move})
+    return out
+
+
+def shape_match(a, b):
+    """How alike two melodies are in shape, after lining them up in time (dynamic time warping): the correlation of the
+    lined-up pitches, from 1 (same shape) through 0 (unrelated) to −1 (mirror image).  Register does not count, because
+    each melody is measured from its own speaker's middle pitch."""
+    if not a or not b:
+        return None
+    x, y = a["st"][~np.isnan(a["st"])][::2], b["st"][~np.isnan(b["st"])][::2]   # every 20 ms of voice
+    if len(x) < 8 or len(y) < 8:
+        return None
+    n, m = len(x), len(y)
+    D = np.full((n + 1, m + 1), np.inf); D[0, 0] = 0
+    band = max(abs(n - m) + 5, int(0.25 * max(n, m)))
+    for i in range(1, n + 1):
+        lo, hi = max(1, int(i * m / n) - band), min(m, int(i * m / n) + band)
+        for j in range(lo, hi + 1):
+            D[i, j] = abs(x[i - 1] - y[j - 1]) + min(D[i - 1, j], D[i, j - 1], D[i - 1, j - 1])
+    i, j, px, py = n, m, [], []
+    while i > 0 and j > 0:
+        px.append(x[i - 1]); py.append(y[j - 1])
+        k = int(np.argmin([D[i - 1, j - 1], D[i - 1, j], D[i, j - 1]]))
+        i, j = (i - 1, j - 1) if k == 0 else (i - 1, j) if k == 1 else (i, j - 1)
+    px, py = np.array(px), np.array(py)
+    if px.std() < 0.3 or py.std() < 0.3:   # a flat line has no shape to correlate
+        return 0.0
+    return round(float(np.corrcoef(px, py)[0, 1]), 2)
+
+
+MOVE = 2.0    # semitones inside a word that count as a rise or a fall
+LEVEL = 4.0   # semitones between his level and the model's (each from its own speaker's middle) that count as a different height
+
+
+def melody_flags(me, model):
+    """Words whose melody goes the other way from the model's, or sits at a clearly different height."""
+    import difflib
+    a, b = me.get("word_melody") or [], (model or {}).get("word_melody") or []
+    out = []
+    sm = difflib.SequenceMatcher(a=[w["k"] for w in a], b=[w["k"] for w in b], autojunk=False)
+    for blk in sm.get_matching_blocks():
+        for d in range(blk.size):
+            x, y = a[blk.a + d], b[blk.b + d]
+            # the model moves 2+ semitones inside the word, and he goes less than a third of the way with it (or the other way)
+            if x["move"] is not None and y["move"] is not None and abs(y["move"]) >= MOVE and abs(x["move"] - y["move"]) >= MOVE and \
+                    x["move"] * np.sign(y["move"]) < abs(y["move"]) / 3:
+                out.append({"in": x["w"], "kind": "move", "you": x["move"], "model": y["move"], "last": blk.a + d == len(a) - 1})
+            elif x["level"] is not None and y["level"] is not None and abs(x["level"] - y["level"]) >= LEVEL:
+                out.append({"in": x["w"], "kind": "level", "you": x["level"], "model": y["level"], "last": blk.a + d == len(a) - 1})
+    return out
+
+
 def formants(wav, t0, t1):
     import parselmouth
     snd = parselmouth.Sound(wav.astype(np.float64), sampling_frequency=SR)
@@ -427,8 +536,10 @@ def analyse(ears, audio, text):
     except Exception:
         rr = []
     extra = {"persian_heard": ears.persian(wav)} if ears.lang == "fa" else {}
-    return {**extra, "seconds": round(len(wav) / SR, 2), "words": ears.words(wav), "sounds_heard": " ".join(heard),
-            "sounds_expected": " ".join(s["p"] for s in seq), "sounds": scored, "melody": melody(wav), "pauses": pauses(wav), "r_check": rr}
+    words, track = ears.words(wav), pitch_st(wav)
+    return {**extra, "seconds": round(len(wav) / SR, 2), "words": words, "sounds_heard": " ".join(heard),
+            "sounds_expected": " ".join(s["p"] for s in seq), "sounds": scored, "melody": melody(wav), "word_melody": word_melody(track, words),
+            "pitch": track, "pauses": pauses(wav), "r_check": rr}
 
 
 # pairs this recognizer mixes up even on a native speaker: treat a flag on one of them as a hint only
@@ -532,6 +643,30 @@ def summary(item, me, model, flags):
     for s in me["sounds"]:
         if lang == "fr" and s["p"] in ("y", "u") and s.get("F2"):
             lines.append(f"  {PLAIN[s['p']]} in “{s.get('word', '')}”: F2 {s['F2']} Hz (French u is usually above 1600, ou below 1100)")
+    def wm_line(ws):
+        def one(w):
+            if w["level"] is None:
+                return f"{w['w']} ·"
+            arrow = "↗" if (w["move"] or 0) >= MOVE else "↘" if (w["move"] or 0) <= -MOVE else ""
+            lv = round(w["level"])
+            return f"{w['w']} {lv:+d}{arrow}" if lv else f"{w['w']} 0{arrow}"
+        return "  ".join(one(w) for w in ws)
+    if me.get("word_melody"):
+        lines.append("  melody word by word (semitones from the speaker's own middle pitch; ↗ ↘ = a rise or fall of 2+ inside the word; · = too little voice to measure):")
+        lines.append(f"    you:{' ' * max(1, len(who) - 2)}  {wm_line(me['word_melody'])}")
+        if model and model.get("word_melody") and item.get("modelVoice") != "computer":
+            lines.append(f"    {who}:  {wm_line(model['word_melody'])}")
+    if model and item.get("modelVoice") != "computer" and not model.get("problem"):
+        m = shape_match(me.get("pitch"), model.get("pitch"))
+        if m is not None:
+            lines.append(f"  melody shape against the {who}'s: {m:+.2f} (1 = same shape, 0 = unrelated, below 0 = mirror image)")
+        for f in me.get("melody_flags") or []:
+            if f["kind"] == "move":
+                lines.append(f"  ! melody inside “{f['in']}”{' (the last word)' if f['last'] else ''}: the {who} " +
+                             ("rises" if f["model"] > 0 else "falls") + f" ({f['model']:+}), you " + ("rise" if f["you"] >= MOVE else "fall" if f["you"] <= -MOVE else "stay level") + f" ({f['you']:+})")
+            else:
+                lines.append(f"  ! “{f['in']}”{' (the last word)' if f['last'] else ''} sits " + ("higher" if f["you"] > f["model"] else "lower") +
+                             f" in your voice than in the {who}'s ({f['you']:+} against {f['model']:+} semitones from each speaker's middle)")
     mm, tm = me.get("melody"), (model or {}).get("melody")
     if mm:
         lines.append(f"  melody at the end: {mm['end_move_semitones']:+} semitones" + (f" ({who} {tm['end_move_semitones']:+})" if tm else "") +
@@ -568,9 +703,15 @@ def main():
         me = analyse(e, item["audio"], said)
         model = analyse(e, item["model"], said) if item.get("model") else None
         flags = [] if me.get("problem") else compare(me, model, lang)
+        if not me.get("problem") and model and not model.get("problem") and item.get("modelVoice") != "computer":
+            me["melody_flags"] = melody_flags(me, model)
         report.append({"id": item["id"], "lang": lang, "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
                        "date": item.get("date"), "learner": me, "teacher": model, "flags": flags})
         text.append(summary(item, me, model, flags))
+    for r in report:   # the 10 ms pitch tracks served the comparison; the report keeps the word-by-word numbers
+        for side in ("learner", "teacher"):
+            if r[side]:
+                r[side].pop("pitch", None)
     json.dump({"format": "pron-listen-1", "made": data.get("made"), "items": report}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("\n".join(text))
     if data.get("playbackProblems"):
