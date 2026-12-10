@@ -42,6 +42,12 @@
    "pub": "02a83d48860b3a858bcc0b5d80d0319192266065d8388d8e97134d499361f2e45d",
    "label": "New device (Dec 6, second code)",
    "added": "2026-12-06"
+  },
+  {
+   "id": "99520b306cc04703",
+   "pub": "03e49183e614f731f96fa87ddc74078a22179c4ede89e1c76894ea12e666ac72e8",
+   "label": "iPhone home-screen app, three-flag icon (Dec 9)",
+   "added": "2026-12-09"
   }
  ]
 }
