@@ -2,6 +2,8 @@
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
 import { grade } from "./grade.js?v=6";
 // Dec 9, 2026 (evening): in speaking mode the books send each set of exercises in a sitting here (v: 3), and you answer them out loud.
+// Dec 9, 2026 (late): the book’s one button sends a run (v: 5), the sitting you are on and the ones after it.  At the end of each
+// sitting, Keep going starts the next one here.  Stop, or the end of the run, takes every result back to the book at once.
 
 const app = document.getElementById("app");
 const NAME = { es: "Spanish", fr: "French", fa: "Persian" };
@@ -22,13 +24,17 @@ const I = {
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---- the sitting: from the link, or the last one opened on this device ----
-function decode(h) {
-  const m = /^#?j\.([A-Za-z0-9_-]+)$/.exec(h || "");
+// #j. carries the JSON itself.  #z. carries it deflated (Dec 9, 2026), so a run of several sittings fits in one link.
+async function decode(h) {
+  const m = /^#?([jz])\.([A-Za-z0-9_-]+)$/.exec(h || "");
   if (!m) return null;
   try {
-    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
-    const bytes = Uint8Array.from(b, (c) => c.charCodeAt(0));
+    const b = atob(m[2].replace(/-/g, "+").replace(/_/g, "/"));
+    let bytes = Uint8Array.from(b, (c) => c.charCodeAt(0));
+    if (m[1] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
     const d = JSON.parse(new TextDecoder().decode(bytes));
+    // A run (v: 5): the sitting you are on and the ones after it, so you can keep going without going back to the book.
+    if (d && d.v === 5 && Array.isArray(d.sits) && d.sits.length && NAME[d.book]) return d;
     if (d && d.v === 4 && Array.isArray(d.cards)) d.items = d.cards; // a whole sitting from the book (Dec 9, 2026, night)
     return d && Array.isArray(d.items) && NAME[d.book] ? d : null;
   } catch (e) { return null; }
@@ -36,18 +42,62 @@ function decode(h) {
 function hashOf(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
-let data = decode(location.hash), key = "", full = null;
-if (data) { key = "speak-" + hashOf(location.hash); store.set("speak-last", location.hash); }
-else { const last = store.get("speak-last", ""); data = decode(last); if (data) key = "speak-" + hashOf(last); }
-full = data;
-let S = data ? store.get(key, null) || { i: 0, res: [] } : null; // res[i]: { good, tries, heard }; keep: the lines kept for another round
-// A sitting that already went back to the book starts over when the book opens it again (Speak again).
-if (S && S.sent && S.i >= (Array.isArray(S.keep) ? S.keep.length : data.items.length)) S = { i: 0, res: [] };
-if (S && Array.isArray(S.keep)) data = { ...data, items: S.keep.map((k) => data.items[k]).filter(Boolean) };
-const save = () => store.set(key, S);
+// One sitting of the run, in the form a single sitting (v: 4) has, with its own saved place.
+function loadSit() {
+  const sit = RUN.sits[RS.k];
+  full = { ...sit, v: 4, book: RUN.book, back: RUN.back, a: RUN.a, items: sit.cards };
+  key = RK + ":" + RS.k;
+  S = store.get(key, null) || { i: 0, res: [] };
+  data = Array.isArray(S.keep) ? { ...full, items: S.keep.map((k) => full.items[k]).filter(Boolean) } : full;
+}
+// Results not yet back in the book wait here, one per sitting, and go with the next return: speak-pend-<book>.
+const PEND = () => "speak-pend-" + (RUN ? RUN.book : "");
+const sitKey = (f) => f.u + "." + (+f.s || 0) + "." + (+f.from || 0);
+function pend() {
+  if (!RUN || !full || !S) return;
+  const o = S.orig || {}, cur = !Array.isArray(S.keep) && S.i < data.items.length ? data.items[S.i] : null;
+  const to = S.to != null ? S.to : cur ? cur.id : full.to;
+  let marks = "";
+  full.items.forEach((it, k) => { if (askCard(it)) marks += o[k] === "1" || o[k] === "2" || o[k] === "0" ? o[k] : "-"; });
+  const p = store.get(PEND(), {}), at = +to, was = p[sitKey(full)];
+  p[sitKey(full)] = { seg: sitKey(full) + "." + marks.slice(0, 80) + "." + (Number.isFinite(at) ? at : 0), sec: Math.round(+S.sec || 0), t: was ? was.t : Date.now() };
+  store.set(PEND(), p);
+}
+// A sitting this device finished but never sent is skipped when the same sittings come again.
+function skipSent() {
+  const p = store.get(PEND(), {});
+  while (RS.k < RUN.sits.length - 1) {
+    const sit = RUN.sits[RS.k], x = p[sitKey(sit)];
+    if (!x || +String(x.seg).split(".").pop() < +sit.to) break;
+    RS.k++;
+  }
+}
+const save = () => { store.set(key, S); if (RUN) { store.set(RK, RS); pend(); } };
+let data = null, key = "", full = null, S = null;
+let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this device is in them ({ k: the sitting }), and its storage key
+{
+  let h = location.hash, d = await decode(h);
+  if (d) store.set("speak-last", h);
+  else { h = store.get("speak-last", ""); d = await decode(h); }
+  if (d && d.v === 5) {
+    RUN = d; RK = "speak-" + hashOf(h);
+    RS = store.get(RK, null);
+    // A run that already went back to the book starts over when the book opens it again.
+    if (!RS || RS.sent || !(RS.k >= 0 && RS.k < RUN.sits.length)) { RS = { k: 0 }; RUN.sits.forEach((_, k) => store.del(RK + ":" + k)); skipSent(); }
+    store.set(RK, RS);
+    loadSit();
+  } else if (d) {
+    key = "speak-" + hashOf(h); full = data = d;
+    S = store.get(key, null) || { i: 0, res: [] }; // res[i]: { good, tries, heard }; keep: the lines kept for another round
+    // A sitting that already went back to the book starts over when the book opens it again (Speak again).
+    if (S.sent && S.i >= (Array.isArray(S.keep) ? S.keep.length : data.items.length)) S = { i: 0, res: [] };
+    if (Array.isArray(S.keep)) data = { ...data, items: S.keep.map((k) => data.items[k]).filter(Boolean) };
+  }
+}
 
 // ---- the listener (asr-worker.js) ----
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
@@ -251,8 +301,9 @@ function top() {
     const it = data.items[k];
     return '<i class="' + (r ? (r.good ? "good" : "miss") : k === at && view === "card" ? "now" : k < at && !askCard(it) ? "read" : "") + '"></i>';
   }).join("");
+  const stop = RUN && view === "card" && backHref() ? '<button type="button" class="stop" data-act="send">Stop</button>' : "";
   return '<div class="top"><div class="mark" aria-hidden="true">' + I.mic + '</div><div class="where"><b>Speak · ' + NAME[data.book] + "</b><span>" +
-    esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div></div>" +
+    esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div>" + stop + "</div>" +
     '<div class="bar" aria-hidden="true">' + bars + "</div>" + '<div class="getting" id="getting" hidden></div>';
 }
 function paintGetting() {
@@ -368,7 +419,14 @@ function backHref() {
   if (!full || !/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(full.back || ""))) return "";
   const o = S.orig || {}, t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
   let tail = "";
-  if (full.v === 4) {
+  if (RUN) {
+    // A run: the day, the seconds spent, then for each sitting done here the unit, the sitting, the card it began on, one mark
+    // per question, and the card it stopped before, as in sp~5~20261209~1210~es-a1-03.1.10.1121-.25_es-a1-03.2.25.11110.41.
+    const p = store.get(PEND(), {}), rows = Object.keys(p).map((k) => p[k]).filter((x) => x && /^[a-z]{2}-[a-z0-9-]{1,12}\.[0-9]{1,2}\.[0-9]{1,4}\.[-012]{0,80}\.[0-9]{1,4}$/.test(String(x.seg)));
+    rows.sort((a, b) => (+a.t || 0) - (+b.t || 0));
+    const secs = rows.reduce((n, x) => n + Math.max(0, +x.sec || 0), 0);
+    tail = "sp~5~" + d + "~" + Math.min(14400, secs) + "~" + rows.slice(-30).map((x) => x.seg).join("_");
+  } else if (full.v === 4) {
     // A whole sitting: the unit, the sitting, the card it began on, one mark per question (1 right the first time, 2 right later,
     // 0 missed, - not reached), the day, the seconds spent, and the card it stopped before.
     if (!/^[a-z]{2}-[a-z0-9-]{1,12}$/.test(String(full.u || ""))) return "";
@@ -405,12 +463,15 @@ function endHTML() {
     const missedSay = full.items.filter((it, k) => spokenCard(it) && !(o[k] === "1" || o[k] === "2")).length;
     const list = asks.filter((x) => spokenCard(x[0])).map((x) => { const g = o[x[1]] === "1" || o[x[1]] === "2"; return '<li class="' + (g ? "good" : "miss") + '"><b>' + (g ? "✓" : o[x[1]] === "0" ? "✗" : "–") + '</b><span lang="' + data.book + '"' + (data.book === "fa" ? ' dir="rtl"' : "") + ">" + esc(answers(x[0])[0]) + "</span></li>"; }).join("");
     const fin = full.last && full.items.some((it) => it.k === "end");
-    const back = backHref(), where = data.book === "fa" ? "course" : "book";
+    const back = backHref(), where = data.book === "fa" ? "course" : "book", nx = moreTo();
+    const missBtn = missedSay ? '<button type="button" class="btn" data-act="misses">' + (missedSay === 1 ? "Try the one you missed" : "Try the " + missedSay + " you missed") + "</button>" : "";
     return '<section class="card end"><div class="kind">' + esc(fin ? "The unit is done" : (full.title || "").replace(/^.*· /, "") + " is done") + "</div><h1>" + right + " of " + asks.length + " right</h1><p>" +
       (right ? first + " on the first try." : "") + "</p><ol>" + list + "</ol></section>" +
-      '<p class="note">' + (back ? "Taking your results back to the " + where + "…" : "Switch back to your " + where + " to keep going.") + "</p>" + (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
-      '<div class="foot">' + (missedSay ? '<button type="button" class="btn" data-act="misses">' + (missedSay === 1 ? "Try the one you missed" : "Try the " + missedSay + " you missed") + "</button>" : "") +
-      (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>" : "") + "</div>";
+      (nx ? '<p class="note">Next: ' + esc(nx.title) + ".  Your results are saved, and they go to the " + where + " when you stop." +
+        (missedSay ? '  <button type="button" class="linkish" data-act="misses">' + (missedSay === 1 ? "Try the one you missed" : "Try the " + missedSay + " you missed") + "</button>" : "") + "</p>" +
+        '<div class="foot">' + (back ? '<button type="button" class="btn" data-act="send">Stop here</button>' : "") + '<button type="button" class="btn go" data-act="more">Keep going</button></div>'
+      : '<p class="note">' + (back ? "Taking your results back to the " + where + "…" : "Switch back to your " + where + " to keep going.") + "</p>" + (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
+        '<div class="foot">' + missBtn + (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>" : "") + "</div>");
   }
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
   const list = data.items.map((it, k) => {
@@ -431,15 +492,20 @@ function endHTML() {
 // in the address.  location.replace keeps this tab’s history to one page, which lets the book close the tab once the
 // results are stored.  Saying the missed lines again waits, and the results go back after that round.
 let sendTimer = 0;
+// The next sitting in a run, if there is one.
+const moreTo = () => (RUN && RS.k < RUN.sits.length - 1 ? RUN.sits[RS.k + 1] : null);
 function sendSoon() {
-  if (sendTimer || !backHref()) return;
+  if (sendTimer || moreTo() || !backHref()) return;
   sendTimer = setTimeout(send, 2500);
 }
 function send() {
+  if (RUN) pend();
   const back = backHref();
   clearTimeout(sendTimer); sendTimer = 0;
   if (!back) return;
-  S.sent = true; save();
+  S.sent = true; store.set(key, S);
+  // A run’s results are in the address now, so this device stops holding them, and the run starts over if it comes again.
+  if (RUN) { store.del(PEND()); RS.sent = true; store.set(RK, RS); }
   // On a phone the address can open the Claude app instead of loading here.  This page then stays behind in the
   // browser.  When it comes back into view, it closes itself if the browser allows that, or says the results went.
   let left = false;
@@ -545,6 +611,13 @@ app.addEventListener("click", (e) => {
   else if (act === "next") next();
   else if (act === "skip") { if (!S.res[S.i]) S.res[S.i] = { good: false, tries: 0 }; next(); }
   else if (act === "send") send();
+  else if (act === "more" && moreTo()) {
+    clearTimeout(sendTimer); sendTimer = 0;
+    pend(); RS.k++; store.set(RK, RS); loadSit();
+    view = "card"; R = null; hint = ""; shown = false; mic = "idle"; drawnAt = -1; drawnR = null;
+    if (!worker && full.items.some(spokenCard)) startWorker();
+    draw(); window.scrollTo(0, 0);
+  }
   else if (act === "pick") {
     const o = +b.dataset.o, it2 = item(), k = origOf(S.i);
     S.orig = S.orig || {}; S.pick = S.pick || {};
@@ -598,4 +671,4 @@ setInterval(() => {
   if (S.sec % 10 === 0) save();
 }, 1000);
 
-if (data) { if (data.items.some(spokenCard) || (full && full.items.some(spokenCard))) startWorker(); draw(); }
+if (data) { if (data.items.some(spokenCard) || (full && full.items.some(spokenCard)) || (RUN && RUN.sits.some((x) => x.cards.some(spokenCard)))) startWorker(); draw(); }
