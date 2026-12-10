@@ -912,8 +912,12 @@ async function importBackup(b) {
   var logs = (b.logs || []).filter(function (l) { return l && /^log(-es|-fa)?:/.test(l.k); });
   await putMany('meta', logs);
   if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
-  if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: Number(b.settings.mins.es) || 6 }; await put('meta', SETTINGS); }
+  if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: Number(b.settings.mins.es) || 6, fa: Number(b.settings.mins.fa) || 6 }; await put('meta', SETTINGS); }
   if (b.sounds && typeof b.sounds === 'object') { SOUNDS.tags = b.sounds; await put('meta', SOUNDS); }
+  var recs = (Array.isArray(b.recs) ? b.recs : []).filter(function (r) { return r && /\|(first|last)$/.test(String(r.k)) && typeof r.b64 === 'string'; });
+  for (var i = 0; i < recs.length; i++) { var u = b64Bytes(recs[i].b64); await put('recs', { k: String(recs[i].k), buf: u.buffer, type: String(recs[i].type || 'audio/mp4'), date: String(recs[i].date || ''), ts: Number(recs[i].ts) || undefined }); }
+  if (b.notes && typeof b.notes === 'object') { Object.keys(b.notes).forEach(function (id) { if (!NOTES.by[id]) NOTES.by[id] = b.notes[id]; }); await put('meta', NOTES); }
+  if (b.sent && typeof b.sent === 'object') { var se = (await get('meta', 'sent')) || { k: 'sent', at: {} }; Object.keys(b.sent).forEach(function (id) { se.at[id] = b.sent[id]; }); await put('meta', se); }
   LOG = null; await loadLog();
   return states.length;
 }
@@ -927,14 +931,20 @@ async function handleFile(file) {
       go('home');
     } else if (data && data.format === 'pron-backup-1') {
       var n = await importBackup(data);
-      toast('Restored your progress on ' + n + ' phrases.');
+      toast('Restored your progress on ' + n + ' phrases' + (Array.isArray(data.recs) && data.recs.length ? ', with your recordings.' : '.'));
       go('home');
     } else toast('That file isn’t one this app can read.');
   } catch (e) { toast('That file couldn’t be added.'); }
 }
+function bytesB64(u) { var s = ''; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
+function b64Bytes(t) { var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 async function exportBackup() {
   var all = await getAll('meta');
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }) };
+  // From Dec 9, 2026 a backup also carries the recordings, Claude's notes and which recordings were sent, so moving to a
+  // new copy of the app (re-adding it to the home screen for a new icon) loses nothing.
+  var recs = (await getAll('recs')).filter(function (r) { return r && r.buf; }).map(function (r) { return { k: r.k, type: r.type, date: r.date, ts: r.ts, b64: bytesB64(new Uint8Array(r.buf)) }; });
+  var sent = all.filter(function (m) { return m.k === 'sent'; })[0];
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {} };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -1013,7 +1023,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.12.2', DEVICE = null;
+var APP_V = '1.12.3', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
