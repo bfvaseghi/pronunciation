@@ -606,6 +606,8 @@ def summary(item, me, model, flags):
     lang = item.get("lang") or "fr"
     asked = {"again": "asked for more practice on this sound", "good": "moved on without asking for more"}.get(item.get("grade"), item.get("grade") or "none")
     lines = [f"## {item.get('text', '')}" + (f"  ({item['say']})" if item.get("say") else ""), f"id {item['id']} | {NAME.get(lang, 'French')} | learner: {asked} | recorded {item.get('date', '')}"]
+    if item.get("version"):
+        lines.append("Recording version " + str(item["version"]))
     who = "teacher" if item.get("modelVoice") == "teacher" or (item.get("model") and not item.get("modelVoice")) else "model"
     if item.get("modelVoice") == "speaker":
         lines.append("  (the model clip is a native speaker from Tatoeba, Lingua Libre or Common Voice" + (": a fair standard for sounds, melody and timing)" if lang != "fr" else ", not the teacher: a fair standard for sounds, melody and timing, but the teacher's own phrases come first)"))
@@ -705,7 +707,7 @@ def main():
         flags = [] if me.get("problem") else compare(me, model, lang)
         if not me.get("problem") and model and not model.get("problem") and item.get("modelVoice") != "computer":
             me["melody_flags"] = melody_flags(me, model)
-        report.append({"id": item["id"], "lang": lang, "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
+        report.append({"id": item["id"], "version": item.get("version"), "lang": lang, "text": item.get("text"), "tags": item.get("tags"), "grade": item.get("grade"),
                        "date": item.get("date"), "learner": me, "teacher": model, "flags": flags})
         text.append(summary(item, me, model, flags))
     for r in report:   # the 10 ms pitch tracks served the comparison; the report keeps the word-by-word numbers

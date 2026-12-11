@@ -1,6 +1,6 @@
 # Listening to Bardia's recordings
 
-Bardia practices French, Spanish and Farsi pronunciation in this app. When he taps “Send my recordings to Claude,” the app makes a file named `pronounce-recordings-YYYY-MM-DD.zip` and he shares or attaches it to a chat. This is how to listen to it and send notes back into the app. He asked for this, so do the whole job without asking him to approve each step.
+Bardia practices French, Spanish and Farsi pronunciation in this app. He can select Recordings and download a ZIP for one language or all languages, then attach it to a chat. Each file contains up to 30 takes. Copy each recording’s exact version string from the report into its feedback entry. Leave out the version when an older archive has none. Keep all audio, transcripts, and reports out of the public repository.
 
 Be honest with him about what this is. Claude cannot hear. `tools/listen.py` runs each recording through speech recognition in its own language (French, Spanish or Farsi), a sound-by-sound recognizer, pitch tracking, timing and a measurement that tells a French R from an English one, next to his teacher's clip of the same phrase when there is one. You read that evidence and judge. His teacher's ear comes first: never contradict something the teacher marked, and say so when you are unsure.
 
@@ -81,7 +81,7 @@ When the evidence is thin or mixed, say the recording sounded right as far as th
   "id": "notes",
   "made": "2026-12-06",
   "notes": [
-    { "id": "fr-julien-et-sophie:drill-pour-enfants", "date": "2026-12-06", "verdict": "work",
+    { "id": "fr-julien-et-sophie:drill-pour-enfants", "date": "2026-12-06", "version": "1796598300000", "verdict": "work",
       "sounds": ["nasals"],
       "text": "You closed <b>en</b> with an “n.” Keep the tip of your tongue down and let the vowel end in your nose." }
   ]
