@@ -303,7 +303,7 @@ function top() {
   }).join("");
   const stop = RUN && view === "card" && backHref() ? '<button type="button" class="stop" data-act="send">Stop</button>' : "";
   return '<div class="top"><div class="mark" aria-hidden="true">' + I.mic + '</div><div class="where"><b>Speak · ' + NAME[data.book] + "</b><span>" +
-    esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div>" + stop + "</div>" +
+    esc(data.title || BOOK[data.book]) + '</span></div><div class="count">' + (view === "end" ? n : at + 1) + " of " + n + "</div>" + clockHTML() + stop + "</div>" +
     '<div class="bar" aria-hidden="true">' + bars + "</div>" + '<div class="getting" id="getting" hidden></div>';
 }
 function paintGetting() {
@@ -672,12 +672,36 @@ document.addEventListener("keydown", (e) => {
   else if ((e.key === "Enter" || e.key === "ArrowRight") && R && mic === "idle") { e.preventDefault(); next(); }
 });
 window.addEventListener("hashchange", () => location.reload());
+// ---- the day's clock (Dec 10, 2026) ----
+// The book sends today's time with the link (ck, for the day ckd, and the day's minutes in min).  Speak adds the seconds spent
+// on this link, which the book adds to its own clock when the results come back, so nothing is counted twice.  The clock turns
+// green once the day's minutes are in.  Resetting it stays in the book.
+const SRC = () => RUN || full || {};
+const CKK = () => "speak-ck-" + (RUN ? RK : key);
+let CKS = null;
+function ckSecs() { if (!CKS) CKS = store.get(CKK(), { s: 0 }); return +CKS.s || 0; }
+function dayStr() { const t = new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+function clockNow() { const src = SRC(); return (src.ckd === dayStr() ? Math.max(0, +src.ck || 0) : 0) + ckSecs(); }
+function clockText(x) { const m = Math.floor(x / 60), r = x % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+function clockHTML() {
+  const x = clockNow(), min = +SRC().min || 0, met = min > 0 && x >= min * 60;
+  return '<div class="clock' + (met ? " met" : "") + '" role="timer" aria-live="off" title="' + (min ? (met ? "Today’s " + min + " minutes are in" : "Time today, of " + min + " minutes") : "Time today") + '">' +
+    (met ? "✓ " : "") + clockText(x) + "</div>";
+}
+function paintClock() {
+  const el = document.querySelector(".top .clock");
+  if (!el) return;
+  const fresh = document.createElement("div"); fresh.innerHTML = clockHTML();
+  el.replaceWith(fresh.firstChild);
+}
 let lastAct = Date.now();
 ["pointerdown", "keydown", "touchstart"].forEach((n) => window.addEventListener(n, () => { lastAct = Date.now(); }, { capture: true, passive: true }));
 setInterval(() => {
   if (!data || !S || view !== "card" || document.visibilityState !== "visible" || (Date.now() - lastAct > 90000 && mic === "idle")) return;
   S.sec = (+S.sec || 0) + 1;
-  if (S.sec % 10 === 0) save();
+  ckSecs(); CKS.s = (+CKS.s || 0) + 1;
+  if (S.sec % 10 === 0) { save(); store.set(CKK(), CKS); }
+  paintClock();
 }, 1000);
 
 if (data) { if (data.items.some(spokenCard) || (full && full.items.some(spokenCard)) || (RUN && RUN.sits.some((x) => x.cards.some(spokenCard)))) startWorker(); draw(); }

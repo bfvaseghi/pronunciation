@@ -53,6 +53,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .where { flex: 1; min-width: 0; }
 .where b { display: block; font-weight: 700; font-size: 15px; }
 .where span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 12%, transparent); }
+.clock.met { color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent); }
 .count { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .top .stop { border: 1px solid var(--line, rgba(127,127,127,.35)); background: none; color: inherit; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
 .bar { display: flex; gap: 4px; margin: 14px 0 0; }
@@ -229,6 +231,6 @@ h2.big { font-family: var(--display); font-weight: 500; font-size: 30px; line-he
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty"><h1>Speak</h1><p>Open Speak from a Speak card in your book.</p></div></div>
-<script type="module" src="speak.js?v=15"></script>
+<script type="module" src="speak.js?v=16"></script>
 </body>
 </html>
