@@ -305,7 +305,7 @@ h1[lang="fr"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:
 .nverdict{font-size:13.5px;font-weight:750;color:var(--rose)}
 .nverdict.good{color:var(--bleu-ink)}
 .ntext{font-size:16px;line-height:1.42}
-.earfb{gap:8px;border:1.5px solid var(--rule)}.earfb.ok{border-color:var(--bleu-wash)}.earfb.bad{border-color:var(--miss-wash);background:var(--miss-wash)}.earfb b{font-size:17px}.earfb.bad b{color:var(--miss)}.earsent{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.eg{display:flex;flex-direction:column;gap:10px}.eg h1{font-size:28px;line-height:1.15;margin:4px 0 0}.eg .lead2{font-size:17px;line-height:1.4;color:var(--ink);margin:0}.egk{display:flex;flex-direction:column;gap:7px;border-radius:18px;padding:13px 14px}.egk.hum{background:var(--bleu-wash)}.egk.air{background:var(--rose-wash)}.egk h2{font-size:20px;margin:0}.egk p{margin:0;font-size:15.5px;line-height:1.42;color:var(--ink)}.egk p b{font-weight:750}.egk .row{gap:8px;flex-wrap:wrap}.eg .btn.m,.egpair .btn.m{color:var(--bleu-ink);border-color:var(--bleu-wash);background:#fff}.eg .btn.y,.egpair .btn.y{color:var(--rose);border-color:var(--rose-wash);background:#fff}.egpair .btn.y{background:var(--rose-wash)}.egpair .btn.m{background:var(--bleu-wash)}.egpair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.egpair .who{font-size:12.5px;color:var(--soft);flex-basis:100%}.eg .tip{font-size:15.5px;line-height:1.42;margin:0}.earfb{gap:8px;border:1.5px solid var(--rule)}.earfb.ok{border-color:var(--bleu-wash)}.earfb.bad{border-color:var(--miss-wash);background:var(--miss-wash)}.earfb b{font-size:17px}.earfb.bad b{color:var(--miss)}.earsent{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
 [lang="es"],[lang="fa-Latn"]{font-family:var(--serif)}
 h1[lang="es"],h1[lang="fa-Latn"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:1}
 .item .t b[lang="es"],.item .t b[lang="fa-Latn"]{font-size:18px;font-weight:600;letter-spacing:-.005em}
@@ -1068,7 +1068,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.13.0', DEVICE = null;
+var APP_V = '1.14.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1738,6 +1738,7 @@ function earSentence(x) {
   return esc(s.slice(0, a)) + '<span class="focus">' + esc(s.slice(a, b)) + '</span>' + esc(s.slice(b));
 }
 function vEar() {
+  if (ER.guide) return vEarGuide();
   var n = ER.items.length;
   var head = '<div class="screen"><header class="sbar"><button class="icon" data-act="ear-exit" aria-label="Stop the warm-up">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * (ER.done ? 1 : (ER.pos + (ER.ans ? 1 : 0)) / n)) + '%"></i></div><span class="count">' + (ER.done ? n : ER.pos + 1) + ' of ' + n + '</span>' + clockHtml() + '</header><main class="scroll cscroll">';
   if (ER.done) {
@@ -1752,24 +1753,74 @@ function vEar() {
     return head + '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + ER.right + ' of ' + n + ' right.</p><p class="meta">' + lines.join(' ') + '</p></section><div style="flex:1"></div></main><footer class="panel">' +
       (toPhrases ? '<button class="btn blue" data-act="ear-go">Now your phrases</button>' : '<button class="btn blue" data-act="ear-exit">Done</button>') + '<button class="link center" data-act="ear-more">Listen to 8 more</button></footer></div>';
   }
-  var x = ER.items[ER.pos], h = head + '<section class="pcard"><p class="cat"><span class="pill fr">Ear warm-up</span></p><p class="prompt">Humming or breathy?</p><p class="hint">Listen for the R. Does the voice keep humming through it, or is it only a breath?</p></section>';
+  var x = ER.items[ER.pos], h = head + '<section class="pcard"><p class="cat"><span class="pill fr">Ear warm-up</span></p><p class="prompt">Humming or breathy?</p><p class="hint">Listen to the R. If it has a note in it, like a soft gargle, it hums. If it is only a scratchy hiss, like a whisper, it is breathy.</p></section>';
   if (ER.ans) {
     var right = ER.ans === x.k;
     h += '<section class="box pad earfb ' + (right ? 'ok' : 'bad') + '"><b>' + (right ? 'Right. ' : 'Not this time. ') + (x.k === 'hum' ? 'That R hums.' : 'That R is only a breath.') + '</b>' +
-      '<p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="hint">' + esc(x.en) + '</p>' : '') + (x.why ? '<p class="note">' + esc(x.why) + '</p>' : '') +
+      '<p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="hint">' + esc(x.en) + '</p>' : '') + (x.why ? '<p class="note">' + esc(x.why) + '</p>' : '') + (function () { var y = earContrast(x); return y ? '<div class="egpair"><button class="btn sm ' + (y.k === 'hum' ? 'm' : 'y') + '" data-act="ear-cmp" data-play="eg' + esc(y.id) + '">' + ic('play', 13) + 'Now hear ' + (y.k === 'hum' ? 'a humming' : 'a breathy') + ' R</button><span class="muted" lang="fr">' + earSentence(y) + '</span></div>' : ''; })() +
       '<p class="src">' + esc(x.speaker + ' on Tatoeba, ' + x.license) + '</p></section>';
   }
   h += '</main><footer class="panel">';
   if (!ER.ans) {
     h += '<button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 14) + 'Play it again</button>' +
-      '<div class="row pair"><button class="btn two m" data-act="ear-ans" data-k="hum">Humming R<small>the voice stays on</small></button><button class="btn two y" data-act="ear-ans" data-k="air">Breathy R<small>only air</small></button></div>';
+      '<div class="row pair"><button class="btn two m" data-act="ear-ans" data-k="hum">Humming R<small>a gargle with a note</small></button><button class="btn two y" data-act="ear-ans" data-k="air">Breathy R<small>a hiss, no note</small></button></div>' +
+      '<button class="link center" data-act="ear-guide">How do I tell them apart?</button>';
   } else {
     h += '<div class="row"><button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 13) + 'Again</button><button class="btn sm" data-act="ear-slow" data-play="ear-slow">' + ic('play', 13) + 'Slower</button></div>' +
       '<button class="btn blue" data-act="ear-next">' + (ER.pos + 1 < n ? 'Next' : 'See how you did') + '</button>';
   }
   return h + '</footer></div>';
 }
-function startEar(then) { earDrop(); earRound(then); view = { name: 'ear' }; playEar(); render(); }
+
+// ---------- how to tell the two R's apart (Dec 10, 2026, at Bardia’s request) ----------
+// He kept mixing the two up, so a round now opens with a short guide: what each R sounds like, how to make it, and
+// the two played side by side by the same speaker.  Each feedback card can also play the other kind in the same voice.
+var EAR_PAIRS = [['351700', '334394'], ['262691', '104504'], ['472731', '472998']];   // hum, air — same speaker each time
+function earItem(id) { return EARSET && EARSET.items.find(function (x) { return x.id === id; }); }
+function playEarItem(x, rate, tag) {
+  if (!x || !ER) return;
+  stopAll(); setPlaying(tag);
+  function done(ok) { if (ok) setPlaying(null); }
+  if (ER.ready[x.id]) { playEl(pA, ER.ready[x.id], rate || 1).then(done); return; }
+  var my = token, un = unlock(pA, SILENT);
+  earFetch(x).then(function (u) { un.then(function () { return my === token ? playEl(pA, u || x.audio, rate || 1) : false; }).then(done); });
+}
+function earWord(x) { var a = x.r[0], s = x.fr, i = a, j = a; while (i > 0 && /[\wÀ-ÿ]/.test(s[i - 1])) i--; while (j < s.length && /[\wÀ-ÿ]/.test(s[j])) j++; return s.slice(i, j); }
+function egBtn(x, cls) { return x ? '<button class="btn sm ' + cls + '" data-act="ear-demo" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '" lang="fr">' + ic('play', 13) + esc(earWord(x)) + '</button>' : ''; }
+function vEarGuide() {
+  var pairs = EAR_PAIRS.map(function (p) { return [earItem(p[0]), earItem(p[1])]; }).filter(function (p) { return p[0] && p[1]; });
+  var hums = pairs.map(function (p) { return egBtn(p[0], 'm'); }).join(''), airs = pairs.map(function (p) { return egBtn(p[1], 'y'); }).join('');
+  var side = pairs.map(function (p) { return '<div class="egpair">' + egBtn(p[0], 'm') + '<span class="muted">then</span>' + egBtn(p[1], 'y') + '<span class="who">' + esc(p[0].speaker) + ' says both</span></div>'; }).join('');
+  return '<div class="screen"><header class="sbar"><button class="icon" data-act="ear-exit" aria-label="Stop the warm-up">' + ic('x') + '</button><div class="prog"><i style="width:0%"></i></div><span class="count">Before you listen</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="eg">' +
+    '<h1>Two French R’s</h1>' +
+    '<p class="lead2">Your mouth does exactly the same thing for both. The back of your tongue rises and rubs near the back of the roof of your mouth. The one difference is whether your voice is on.</p>' +
+    '<div class="egk hum"><h2>Humming R</h2>' +
+      '<p><b>Sounds like</b> a soft, low gargle with a note in it. You could hum a tune through it. The voice runs straight through, so the R melts into the vowels around it.</p>' +
+      '<p><b>To make it</b> say “ahh.” Keep your voice going and lift the back of your tongue until it rattles softly at the back of your mouth. Your throat buzzes under your fingers.</p>' +
+      '<p><b>In Persian</b> it is close to a soft <span lang="fa">غ</span> (gh).</p>' +
+      '<div class="row">' + hums + '</div></div>' +
+    '<div class="egk air"><h2>Breathy R</h2>' +
+      '<p><b>Sounds like</b> a short, scratchy hiss with no note, the way a whisper has no note. It sounds a little sharper, as if a whispered bit sits inside the word.</p>' +
+      '<p><b>To make it</b> do the same thing as a whisper. It comes right after p, t, k or f, where your voice is already off, so “pr” in <span lang="fr">prêt</span> is one quick puff of air. Your throat stays still.</p>' +
+      '<p><b>In Persian</b> it is close to a soft <span lang="fa">خ</span> (kh).</p>' +
+      '<div class="row">' + airs + '</div></div>' +
+    '<h2>Hear them side by side</h2><div class="box pad">' + side + '</div>' +
+    '<p class="tip"><b>The question to ask:</b> could you hum along with the R? If there is a note, it hums. If there is only hiss, it is breathy.</p>' +
+    '<p class="tip"><b>Try it on yourself:</b> whisper “<span lang="fr">Je reste</span>” and the R turns breathy. Say it out loud and it hums again. Nothing in your mouth moved.</p>' +
+    '</section></main><footer class="panel"><button class="btn blue" data-act="ear-guide-done">Start listening</button>' +
+    (ER.mid ? '' : '<button class="link center" data-act="ear-guide-off">' + (EAR.guideOff ? 'Show this before each warm-up again' : 'Skip this guide next time') + '</button>') + '</footer></div>';
+}
+function earContrast(x) {   // one clip of the other kind, the same speaker when there is one
+  if (!ER.cmp) ER.cmp = {};
+  if (ER.cmp[x.id] !== undefined) return ER.cmp[x.id] ? earItem(ER.cmp[x.id]) : null;
+  var other = x.k === 'hum' ? 'air' : 'hum', pool = EARSET.items.filter(function (y) { return y.k === other && y.speaker === x.speaker; });
+  if (!pool.length) pool = EARSET.items.filter(function (y) { return y.k === other; });
+  var y = pool[Math.floor(Math.random() * pool.length)];
+  ER.cmp[x.id] = y ? y.id : '';
+  if (y) earFetch(y);
+  return y || null;
+}
+function startEar(then, more) { earDrop(); earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return isMine(c) && c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
@@ -1998,6 +2049,11 @@ var actions = {
   },
   start: function () { if (earDue()) { startEar('daily'); return; } startSession('daily', left()); },
   'ear-play': function () { playEar(1); },
+  'ear-demo': function (el) { playEarItem(earItem(el.dataset.id), 1, 'eg' + el.dataset.id); },
+  'ear-cmp': function () { var x = ER && ER.items[ER.pos], y = x && earContrast(x); if (y) playEarItem(y, 1, 'eg' + y.id); },
+  'ear-guide': function () { if (!ER) return; stopAll(); ER.guide = true; ER.mid = true; render(); },
+  'ear-guide-done': function () { if (!ER) return; stopAll(); ER.guide = false; ER.mid = false; render(); if (!ER.ans) playEar(); },
+  'ear-guide-off': function () { EAR.guideOff = !EAR.guideOff; put('meta', EAR).catch(function () {}); render(); },
   'ear-slow': function () { playEar(0.75); },
   'ear-ans': function (el) {
     if (!ER || ER.ans) return;
@@ -2033,7 +2089,7 @@ var actions = {
     earDrop(); ER = null; go('home');
   },
   'ear-go': function () { earDrop(); ER = null; startSession('daily', left()); },
-  'ear-more': function () { var then = ER ? ER.then : 'home'; startEar(left().length ? then : 'home'); },
+  'ear-more': function () { var then = ER ? ER.then : 'home'; startEar(left().length ? then : 'home', true); },
   'more-new': function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); return; } LOG.plan = LOG.plan.concat(p.ids); put('meta', LOG); render(); },
   'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
   exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); go('home'); },
