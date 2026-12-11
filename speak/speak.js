@@ -1,6 +1,6 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
-import { grade } from "./grade.js?v=6";
+import { grade } from "./grade.js?v=7";
 // Dec 9, 2026 (evening): in speaking mode the books send each set of exercises in a sitting here (v: 3), and you answer them out loud.
 // Dec 9, 2026 (late): the book’s one button sends a run (v: 5), the sitting you are on and the ones after it.  At the end of each
 // sitting, Keep going starts the next one here.  Stop, or the end of the run, takes every result back to the book at once.
@@ -103,7 +103,7 @@ let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this 
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
 function startWorker() {
-  try { worker = new Worker("asr-worker.js?v=6", { type: "module" }); }
+  try { worker = new Worker("asr-worker.js?v=7", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;
@@ -410,7 +410,8 @@ function footHTML() {
   if (it.k === "write") return '<div class="foot"><button type="button" class="btn" data-act="next">Skip for today</button><button type="button" class="btn go" data-act="write">Write it in the book</button></div>';
   if (!R) return '<div class="foot"><button type="button" class="btn quiet" data-act="skip">Skip</button></div>';
   return R.good ? '<div class="foot"><button type="button" class="btn" data-act="again">Again</button><button type="button" class="btn go" data-act="next">' + (last ? "Finish" : "Next") + "</button></div>"
-    : '<div class="foot"><button type="button" class="btn" data-act="next">' + (last ? "Finish" : "Next") + '</button><button type="button" class="btn go" data-act="mic">Try again</button></div>';
+    : '<div class="foot"><button type="button" class="btn" data-act="mic">Try again</button><button type="button" class="btn go" data-act="count">I said it right</button></div>' +
+      '<div class="foot" style="margin-top:0"><button type="button" class="btn quiet" data-act="next" style="border:0;background:none;min-height:40px">' + (last ? "Finish" : "Skip it") + "</button></div>";
 }
 // What goes back to the book: for each sentence, 1 right the first time, 2 right later, 0 not right yet.  A round from the
 // Speak button (v: 2) sends each sentence’s id with its digit and the seconds spent here; a sitting’s Speak card (v: 1, until
@@ -609,6 +610,14 @@ app.addEventListener("click", (e) => {
   else if (act === "show") { shown = true; const p = S.res[S.i] || { good: false, tries: 0 }; S.res[S.i] = p; save(); draw(); }
   else if (act === "again") { R = null; hint = ""; draw(); toggleMic(); }
   else if (act === "next") next();
+  // The recognizer misheard: Bardia's word decides (Dec 10, 2026).  It counts the way a right answer on that try would.
+  else if (act === "count") {
+    const k = Array.isArray(S.keep) ? S.keep[S.i] : S.i, prev = S.res[S.i] || { good: false, tries: 1 };
+    S.orig = S.orig || {};
+    S.orig[k] = prev.tries <= 1 && !Array.isArray(S.keep) ? "1" : "2";
+    S.res[S.i] = { good: true, tries: prev.tries || 1, heard: prev.heard, own: true };
+    next();
+  }
   else if (act === "skip") { if (!S.res[S.i]) S.res[S.i] = { good: false, tries: 0 }; next(); }
   else if (act === "send") send();
   else if (act === "more" && moreTo()) {

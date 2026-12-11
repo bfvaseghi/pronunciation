@@ -62,6 +62,8 @@ export function key(w, lang) {
     if (FA_SPOKEN[s]) return FA_SPOKEN[s];
     // Spoken and written verb endings: میکنه and میکند, دارن and دارند.
     if (/^(ن?می|ن?دار|هست|نیست|باش|بود)/.test(s)) s = s.replace(/ند$/, "ن").replace(/د$/, "ه");
+    // Spoken and written forms that differ by a vowel (Dec 10, 2026): خونه and خانه, نون and نان, میخوام and میخواهم.
+    s = s.replace(/خواه/g, "خوا").replace(/خوا/g, "خا").replace(/ون/g, "ان");
     return s;
   }
   s = s.normalize("NFD").replace(MARKS, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’']/g, "");
@@ -90,12 +92,20 @@ function lev(a, b) {
   }
   return prev[n];
 }
+// A Persian word's consonants: the recognizer often writes the long vowels (ا و ی) and a final ه differently from the course.
+const bones = (w) => w.replace(/(.)ه$/, "$1").replace(/[اوی]/g, "");
 function close(a, b, lang) {
   if (a === b) return true;
   if (lang !== "fa") return false; // Spanish and French: a different sound is a different word
-  const L = Math.max(a.length, b.length);
-  return L >= 3 && 1 - lev(a, b) / L >= 0.7; // Persian spelling varies between colloquial and written forms
+  // Persian spelling varies between colloquial and written forms, and the Persian recognizer is rough, so a word counts when
+  // its consonants match, or when it is about two-thirds the same (Dec 10, 2026; it was 70% before).
+  const A = bones(a), B = bones(b), L = Math.max(a.length, b.length), LB = Math.max(A.length, B.length);
+  if (A && A === B) return true;
+  if (L >= 3 && 1 - lev(a, b) / L >= 0.6) return true;
+  return LB >= 3 && 1 - lev(A, B) / LB >= 0.67;
 }
+// Small Persian words that speech swallows or that the recognizer drops: است (often just ـه on the word before), را and رو.
+const FA_LIGHT = new Set(["است", "ast", "را", "ra", "ro"]);
 
 // Lines up the line's words with what was heard.  One line word may match two heard words run together or split apart.
 // Returns each line word with ok true or false, plus the heard words left over.
@@ -109,7 +119,7 @@ export function align(target, heard, lang) {
     if (c >= INF) continue;
     const step = (di, dj, add, how) => { if (i + di <= n && j + dj <= m && c + add < cost[i + di][j + dj]) { cost[i + di][j + dj] = c + add; from[i + di][j + dj] = how; } };
     if (i < n && j < m) step(1, 1, close(T[i].key, H[j].key, lang) ? 0 : 1, "pair"); // said, or said wrong
-    if (i < n) step(1, 0, 1, "skip"); // a line word not said
+    if (i < n) step(1, 0, lang === "fa" && FA_LIGHT.has(T[i].key) ? 0.1 : 1, "skip"); // a line word not said
     if (j < m) step(0, 1, 0.4, "extra"); // a word said that is not in the line
     if (i < n && j + 1 < m && close(T[i].key, H[j].key + H[j + 1].key, lang)) step(1, 2, 0, "split");
     if (i + 1 < n && j < m && close(T[i].key + T[i + 1].key, H[j].key, lang)) step(2, 1, 0, "joined");
@@ -119,7 +129,7 @@ export function align(target, heard, lang) {
   while (i > 0 || j > 0) {
     const how = from[i][j];
     if (how === "pair") { i--; j--; out[i].ok = close(T[i].key, H[j].key, lang); if (!out[i].ok) out[i].heard = H[j].shown; }
-    else if (how === "skip") { i--; }
+    else if (how === "skip") { i--; if (lang === "fa" && FA_LIGHT.has(T[i].key)) out[i].ok = true; }
     else if (how === "extra") { j--; extra.unshift(H[j].shown); }
     else if (how === "split") { i--; j -= 2; out[i].ok = true; }
     else if (how === "joined") { i -= 2; j--; out[i].ok = out[i + 1].ok = true; }
@@ -141,8 +151,9 @@ export function grade(answers, heardText, lang) {
     if (!best || missed / t.length < best.missed / best.total) best = res;
   }
   if (!best) return { good: false, words: [], missed: 0, total: 0, heard: heardText };
-  // Persian recognition is rougher, so a Persian line may lose one word in eight to it.
-  best.good = best.missed <= (lang === "fa" ? Math.floor(best.total / 8) : 0);
+  // Persian recognition is much rougher, so a Persian line passes with about seven words in ten heard right, and a line of
+  // three words or more may always lose one (Dec 10, 2026; it was one word in eight before).
+  best.good = best.missed <= (lang === "fa" ? Math.max(best.total >= 3 ? 1 : 0, Math.floor(best.total * 0.3)) : 0);
   best.heard = heardText;
   best.nothing = !heard.length;
   return best;
