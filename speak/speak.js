@@ -83,15 +83,22 @@ let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this 
   let h = location.hash, d = await decode(h);
   if (d) store.set("speak-last", h);
   else { h = store.get("speak-last", ""); d = await decode(h); }
+  // The place is kept under the sitting's content, without the day's clock that the book adds to the link (ck, ckd, min):
+  // the clock changes every time the book builds the link, and keying on it started a reopened sitting over (Dec 10, 2026).
+  // A place kept under the whole link, as before, is still found and moved over.
+  const content = (x) => { const c = { ...x }; delete c.ck; delete c.ckd; delete c.min; if (Array.isArray(c.sits)) c.sits = c.sits.map(content); return c; };
+  const ckey = d ? "speak-c" + hashOf(JSON.stringify(content(d))) : "", okey = "speak-" + hashOf(h);
+  const move = (n) => { const v = store.get(okey + (n == null ? "" : ":" + n), null); if (v != null && store.get(ckey + (n == null ? "" : ":" + n), null) == null) store.set(ckey + (n == null ? "" : ":" + n), v); };
   if (d && d.v === 5) {
-    RUN = d; RK = "speak-" + hashOf(h);
+    RUN = d; RK = ckey;
+    move(null); RUN.sits.forEach((_, k) => move(k));
     RS = store.get(RK, null);
     // A run that already went back to the book starts over when the book opens it again.
     if (!RS || RS.sent || !(RS.k >= 0 && RS.k < RUN.sits.length)) { RS = { k: 0 }; RUN.sits.forEach((_, k) => store.del(RK + ":" + k)); skipSent(); }
     store.set(RK, RS);
     loadSit();
   } else if (d) {
-    key = "speak-" + hashOf(h); full = data = d;
+    key = ckey; move(null); full = data = d;
     S = store.get(key, null) || { i: 0, res: [] }; // res[i]: { good, tries, heard }; keep: the lines kept for another round
     // A sitting that already went back to the book starts over when the book opens it again (Speak again).
     if (S.sent && S.i >= (Array.isArray(S.keep) ? S.keep.length : data.items.length)) S = { i: 0, res: [] };
