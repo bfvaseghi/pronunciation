@@ -4,6 +4,7 @@
 // Persian (armantee/whisper-base-persian-onnx, Apache 2.0).  Each model downloads once and stays cached.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 import { grade } from "./grade.js?v=8";
+// Spanish and French now listen with the device’s own recognizer when it has one (speak.js); this worker is their fallback.
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
@@ -23,16 +24,23 @@ const GPU = {
   device: { encoder_model: "webgpu", decoder_model_merged: "wasm" },
   dtype: { encoder_model: "fp16", decoder_model_merged: "q8" }
 };
-const SELFTEST = { fr: { file: "selftest-fr.wav", text: "Le train part à huit heures demain matin." } };
+const SELFTEST = { fr: { file: "selftest-fr.wav", text: "Le train part à huit heures demain matin." },
+  fa: { file: "check-fa.wav", text: "فردا صبح با دوستم میریم کوه." } };
+// Persian on a device whose graphics chip can run it (Dec 10, 2026): Whisper large-v3-turbo fine-tuned for Persian
+// (givia/whisper-large-v3-turbo-persian, CC BY 4.0, in mehrshadjavid’s ONNX export), about 560 MB at 4-bit.  It hears Persian far
+// better than the base model.  It has to pass the same self-test, and a device that can’t run it keeps the base model.
+const BIG = { fa: { model: "mehrshadjavid/whisper-large-v3-turbo-persian-ONNX",
+  set: { device: "webgpu", dtype: { encoder_model: "q4f16", decoder_model_merged: "q4f16" } } } };
 
 const loading = {};
 
 function load(lang, how, test) {
-  const set = test || (how === "gpu" ? GPU : CPU);
-  const key = MODELS[lang] + "|" + JSON.stringify(set);
+  const big = how === "gpu" && BIG[lang];
+  const set = test || (big ? big.set : how === "gpu" ? GPU : CPU), model = big ? big.model : MODELS[lang];
+  const key = model + "|" + JSON.stringify(set);
   if (!loading[key]) {
     const files = {};
-    loading[key] = pipeline("automatic-speech-recognition", MODELS[lang], {
+    loading[key] = pipeline("automatic-speech-recognition", model, {
       device: set.device, dtype: set.dtype,
       progress_callback: (p) => {
         if (p.status !== "progress" || !p.total) return;
@@ -77,7 +85,7 @@ async function tryGPU(lang) {
   try {
     const asr = await load(lang, "gpu");
     const out = await run(asr, lang, await wavSamples(st.file + "?v=5"));
-    if (grade([st.text], String(out && out.text || ""), lang).missed <= 1) return asr;
+    if (grade([st.text], String(out && out.text || ""), lang).good) return asr;
     try { await asr.dispose(); } catch (e) {}
     return "bad";
   } catch (e) {
