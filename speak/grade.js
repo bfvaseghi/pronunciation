@@ -52,6 +52,12 @@ export function words(text, lang) {
 const FA_SPOKEN = { "\u06cc\u0647": "\u06cc\u06a9", "\u0627\u0648\u0646": "\u0627\u0646", "\u0627\u0648\u0646\u0627": "\u0627\u0646\u0647\u0627",
   "\u0627\u06cc\u0646\u0627": "\u0627\u06cc\u0646\u0647\u0627", "\u0631\u0648": "\u0631\u0627", "\u0686\u06cc": "\u0686\u0647" };
 
+// French words that sound the same and that the recognizer mixes up: et and est, ces and ses and c’est, son and sont, on and ont.
+// Keys are the word without accents or apostrophes.
+const FR_SAME = { et: "e", est: "e", es: "e", ai: "e", ces: "se", ses: "se", cest: "se", sest: "se", sait: "se", sais: "se",
+  son: "son", sont: "son", on: "on", ont: "on", mes: "me", mais: "me", met: "me", mets: "me", tes: "te", tait: "te", ou: "ou",
+  a: "a", as: "a", la: "la", las: "la", peu: "pe", peut: "pe", peux: "pe", sans: "san", sang: "san", cent: "san", sent: "san" };
+
 // How a word sounds, roughly: enough to tell different words apart, and to forgive spelling the ear cannot hear.
 export function key(w, lang) {
   let s = String(w).toLowerCase();
@@ -69,6 +75,9 @@ export function key(w, lang) {
   s = s.normalize("NFD").replace(MARKS, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’']/g, "");
   if (lang === "es") {
     s = s.replace(/^h/, "").replace(/([^c])h/g, "$1").replace(/v/g, "b").replace(/ll/g, "y").replace(/z/g, "s").replace(/c([ei])/g, "s$1");
+    s = s.replace(/y$/, "i"); // hay and ahí, muy and mui (Dec 10, 2026)
+  } else if (lang === "fr" && FR_SAME[s]) {
+    return FR_SAME[s]; // words that sound alike, which the recognizer writes either way (Dec 10, 2026)
   } else if (lang === "fr") {
     // Silent endings: parle, parles, parlent; allé, allée, allés; était, étaient; -er, -ez, -é all sound alike.
     if (s.length > 3) s = s.replace(/ent$/, "");
@@ -151,9 +160,29 @@ export function grade(answers, heardText, lang) {
     if (!best || missed / t.length < best.missed / best.total) best = res;
   }
   if (!best) return { good: false, words: [], missed: 0, total: 0, heard: heardText };
-  // Persian recognition is much rougher, so a Persian line passes with about seven words in ten heard right, and a line of
-  // three words or more may always lose one (Dec 10, 2026; it was one word in eight before).
-  best.good = best.missed <= (lang === "fa" ? Math.max(best.total >= 3 ? 1 : 0, Math.floor(best.total * 0.3)) : 0);
+  if (lang === "fa") {
+    // Persian recognition is much rougher, so a Persian line passes with about seven words in ten heard right, and a line of
+    // three words or more may always lose one (Dec 10, 2026; it was one word in eight before).
+    best.good = best.missed <= Math.max(best.total >= 3 ? 1 : 0, Math.floor(best.total * 0.3));
+  } else {
+    // Spanish and French (Dec 10, 2026; every word had to be heard before).  The recognizer drops a word now and then, or
+    // hears something unrelated, so a line of four words or more may lose one such word, and a line of ten or more two.  A missed
+    // short word (de, la, le, en, que) counts half, so a short line may lose one of those.  A wrong form of the right word is
+    // never forgiven: hablo for habla, viajaba for viajaría, allons for avons share a beginning or an ending, and that is the
+    // grammar the books teach.
+    let lost = 0, form = false;
+    best.words.forEach((w) => {
+      if (w.ok) return;
+      if (w.heard) {
+        const plainOf = (x) => String(x).toLowerCase().normalize("NFD").replace(MARKS, "").replace(/[^a-z]/g, "");
+        const a = plainOf(w.shown), b = plainOf(w.heard);
+        const L = Math.max(a.length, b.length);
+        if (a.length >= 3 && b.length >= 3 && (a.slice(0, 3) === b.slice(0, 3) || a.slice(-3) === b.slice(-3) || (L >= 4 && 1 - lev(a, b) / L >= 0.5))) { form = true; w.form = true; }
+      }
+      lost += w.shown.replace(/[’'-]/g, "").length <= 3 ? 0.5 : 1;
+    });
+    best.good = !form && lost <= (best.total >= 10 ? 2 : best.total >= 4 ? 1 : 0.5);
+  }
   best.heard = heardText;
   best.nothing = !heard.length;
   return best;

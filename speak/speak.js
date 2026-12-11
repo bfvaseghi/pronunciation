@@ -1,6 +1,6 @@
 // Speak: one line at a time.  Tap the microphone, say the line, and the page marks every word right or wrong.
 // The lines arrive in the link’s fragment (the part after #), which the browser never sends to a server.
-import { grade } from "./grade.js?v=7";
+import { grade } from "./grade.js?v=8";
 // Dec 9, 2026 (evening): in speaking mode the books send each set of exercises in a sitting here (v: 3), and you answer them out loud.
 // Dec 9, 2026 (late): the book’s one button sends a run (v: 5), the sitting you are on and the ones after it.  At the end of each
 // sitting, Keep going starts the next one here.  Stop, or the end of the run, takes every result back to the book at once.
@@ -103,7 +103,7 @@ let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this 
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
 function startWorker() {
-  try { worker = new Worker("asr-worker.js?v=7", { type: "module" }); }
+  try { worker = new Worker("asr-worker.js?v=8", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;
