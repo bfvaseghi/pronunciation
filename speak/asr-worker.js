@@ -48,6 +48,8 @@ function load(lang, how, test) {
         let got = 0, all = 0;
         for (const k in files) { got += files[k][0]; all += files[k][1]; }
         postMessage({ type: "progress", lang, loaded: got, total: all });
+        // Downloaded: setting up the big model is the step a phone short of memory may not survive (speak.js keeps a mark).
+        if (big && !files.init && got >= all && Object.keys(files).length >= 2) { files.init = [0, 0]; postMessage({ type: "big-init", lang }); }
       }
     });
     loading[key].catch(() => { delete loading[key]; });

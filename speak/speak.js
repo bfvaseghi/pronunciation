@@ -12,7 +12,7 @@ const VOICE = { es: "es-ES", fr: "fr-FR", fa: "fa-IR" };
 const GPU_KEY = "speak-gpu-bad-";
 const gpuBad = (lang) => { try { return localStorage.getItem(GPU_KEY + lang) === "1"; } catch (e) { return false; } };
 // French downloads a larger encoder when it can run on the graphics chip (see asr-worker.js).
-const SIZE = { es: "80 MB", fr: navigator.gpu && !gpuBad("fr") ? "335 MB" : "250 MB", fa: "105 MB" };
+const SIZE = { es: "80 MB", fr: navigator.gpu && !gpuBad("fr") ? "335 MB" : "250 MB", fa: navigator.gpu && !gpuBad("fa") ? "about 560 MB" : "105 MB" };
 const I = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
   stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
@@ -106,16 +106,52 @@ let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this 
   }
 }
 
+// ---- the device's own recognizer (Dec 10, 2026) ----
+// Spanish and French listen with the recognizer built into the browser: in Safari on an iPhone or a Mac it is Apple's, the one
+// dictation uses, and it hears far better than the Whisper model the page can carry.  It needs nothing downloaded.  Where it is
+// missing or refuses (Siri and Dictation off, an unsupported language, no connection), the page falls back to Whisper for good on
+// that device and says so once.  Persian keeps Whisper.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const APPLE_OFF = "speak-device-asr-off-";
+const deviceOff = (lang) => { try { return localStorage.getItem(APPLE_OFF + lang) === "1"; } catch (e) { return false; } };
+const useDevice = () => !!SR && (data.book === "es" || data.book === "fr") && !deviceOff(data.book);
+// Listens once and resolves with what it heard: { texts: the recognizer's guesses, best first } or { error }.
+function deviceHear(onPartial) {
+  let r, stopNow = null;
+  const done = new Promise((resolve) => {
+    try { r = new SR(); } catch (e) { resolve({ error: "unavailable" }); return; }
+    r.lang = VOICE[data.book]; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+    let texts = [], error = "";
+    r.onresult = (e) => {
+      const res = [...e.results], last = res[res.length - 1], head = res.slice(0, -1).map((x) => x[0].transcript).join(" ");
+      const alts = last ? [...last].map((a) => (head + " " + a.transcript).trim()) : [];
+      if (alts.length) { texts = alts; onPartial(alts[0]); }
+    };
+    r.onerror = (e) => { error = e && e.error || "error"; };
+    r.onend = () => resolve(texts.length && (!error || error === "aborted" || error === "no-speech") ? { texts } : { error: error || "no-speech" });
+    stopNow = () => { try { r.stop(); } catch (e) {} };
+    try { r.start(); } catch (e) { resolve({ error: "unavailable" }); }
+  });
+  return { done, stop: () => stopNow && stopNow() };
+}
+
 // ---- the listener (asr-worker.js) ----
 let worker = null, ready = false, progress = 0, failed = "", job = 0;
 const waiting = {};
+// The big Persian model is set up only after it has downloaded.  If the page dies while setting it up (a phone short of memory),
+// the mark below is still there next time, and the device keeps the base model from then on.
+const BIG_KEY = "speak-big-setting-up-fa";
+try { if (localStorage.getItem(BIG_KEY) === "1") { localStorage.setItem(GPU_KEY + "fa", "1"); localStorage.removeItem(BIG_KEY); } } catch (e) {}
 function startWorker() {
-  try { worker = new Worker("asr-worker.js?v=8", { type: "module" }); }
+  if (worker) return;
+  if (useDevice()) return; // Spanish and French: the device's recognizer needs no listener download
+  try { worker = new Worker("asr-worker.js?v=9", { type: "module" }); }
   catch (e) { failed = "This browser can’t run the listener."; return; }
   worker.onmessage = (e) => {
     const m = e.data;
     if (m.type === "progress") { progress = m.total ? m.loaded / m.total : 0; paintGetting(); }
-    else if (m.type === "ready") { ready = true; paintGetting(); }
+    else if (m.type === "ready") { ready = true; try { if (BIG_KEY) localStorage.removeItem(BIG_KEY); } catch (e) {} paintGetting(); }
+    else if (m.type === "big-init") { try { localStorage.setItem(BIG_KEY, "1"); } catch (e) {} }
     else if (m.type === "gpu-bad") { try { localStorage.setItem(GPU_KEY + m.lang, "1"); } catch (e) {} }
     else if (m.type === "heard" && waiting[m.id]) { waiting[m.id].ok(m); delete waiting[m.id]; }
     else if (m.type === "error") {
@@ -382,7 +418,7 @@ function micHTML() {
   if (R && mic === "idle") return ""; // with a verdict on the card, Try again and Again sit at the bottom
   const label = mic === "listening" ? "Stop" : mic === "checking" ? "Checking" : "Speak";
   const icon = mic === "listening" ? I.stop : mic === "checking" ? I.wait : I.mic;
-  const text = hint || (mic === "listening" ? "Listening.  It stops when you do." : mic === "checking" ? (ready ? "Checking what you said…" : "Checking as soon as the listener is ready…") :
+  const text = hint || (mic === "listening" ? "Listening.  It stops when you do." : mic === "checking" ? (ready || useDevice() ? "Checking what you said…" : "Checking as soon as the listener is ready…") :
     "Tap and say it out loud.");
   return '<div class="mic-area"><button type="button" class="mic" data-act="mic" data-state="' + mic + '" aria-label="' + label + '"' + (mic === "checking" ? " disabled" : "") +
     '><span class="ring" id="ring"></span>' + icon + '</button><div class="hint" role="status">' + esc(text) + "</div>" +
@@ -550,6 +586,7 @@ async function toggleMic() {
   if (mic === "listening") { rec && rec.stop(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { hint = "This browser has no microphone access here.  Open the page in Safari or Chrome."; draw(); return; }
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  if (useDevice()) return deviceMic();
   audioCtx(); // inside the tap, so the browser lets sound start
   R = null; hint = ""; mic = "listening"; draw();
   const ring = () => document.getElementById("ring");
@@ -569,11 +606,41 @@ async function toggleMic() {
   let m;
   try { m = await hear(audio); console.debug("speak: heard in " + m.ms + " ms on " + m.device + (self.crossOriginIsolated ? ", threads" : "")); }
   catch (e) { mic = "idle"; hint = "Checking didn’t work.  Tap to try again."; draw(); return; }
+  settleHeard([m.text]);
+}
+// The device's recognizer: listen, then check every guess it offers and keep the best.
+async function deviceMic() {
+  R = null; hint = ""; mic = "listening"; draw();
+  rec = deviceHear((t) => { const h = document.querySelector(".mic-area .hint"); if (h) h.textContent = "“" + t + "”"; });
+  const out = await rec.done;
+  rec = null; lastAct = Date.now();
+  if (out.error) {
+    mic = "idle";
+    if (out.error === "not-allowed") hint = "The microphone is blocked.  Allow it for this page in the browser’s settings, then tap again.";
+    else if (out.error === "no-speech" || out.error === "aborted") hint = "It didn’t hear anything.  Tap and speak a little louder.";
+    else {
+      // service-not-allowed (Siri and Dictation off), language-not-supported, network, audio-capture: use Whisper from now on.
+      try { localStorage.setItem(APPLE_OFF + data.book, "1"); } catch (e) {}
+      startWorker();
+      hint = "This device’s recognizer isn’t available here, so Speak will use its own listener.  Tap and say it again.";
+    }
+    draw(); return;
+  }
+  settleHeard(out.texts);
+}
+// A verdict from what was heard: the guess that matches the line best wins.
+function settleHeard(texts) {
   const it = item();
-  R = grade(answers(it), m.text, data.book);
-  if (R.nothing) { R = null; mic = "idle"; hint = "It didn’t catch any words.  Tap and try again."; draw(); return; }
+  let best = null, heardText = "";
+  for (const t of texts) {
+    const g = grade(answers(it), t, data.book);
+    const score = (x) => (x.good ? 0 : 1000) + x.missed;
+    if (!best || score(g) < score(best)) { best = g; heardText = t; }
+  }
+  R = best;
+  if (!R || R.nothing) { R = null; mic = "idle"; hint = "It didn’t catch any words.  Tap and try again."; draw(); return; }
   const prev = S.res[S.i] || { good: false, tries: 0 };
-  S.res[S.i] = { good: prev.good || R.good, tries: prev.tries + 1, heard: m.text };
+  S.res[S.i] = { good: prev.good || R.good, tries: prev.tries + 1, heard: heardText };
   const k = Array.isArray(S.keep) ? S.keep[S.i] : S.i;
   S.orig = S.orig || {};
   if (R.good && S.orig[k] !== "1") S.orig[k] = prev.tries === 0 && !Array.isArray(S.keep) ? "1" : "2";
