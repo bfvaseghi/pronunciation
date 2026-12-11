@@ -89,6 +89,10 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .cue .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cue .link{align-self:flex-start;padding:6px 0;min-height:40px}
 .panel{flex:none;background:var(--sheet);border-radius:28px 28px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:12px}
+.ladder{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 2px}
+.rung{margin:0;font-size:19px;font-weight:550;color:var(--soft);line-height:1.3;text-align:center}
+.rung.on{font-size:30px;color:var(--ink);font-weight:650}
+.rung b{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .src{font-size:13px;color:var(--soft);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .row{display:flex;gap:10px}
 .row>.btn{flex:1;min-width:0;padding:0 10px}
@@ -419,7 +423,7 @@ function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k)
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
-var PLAN_V = 3;   // raised whenever the planner changes, so a day not yet begun is planned again
+var PLAN_V = 4;   // raised whenever the planner changes, so a day not yet begun is planned again
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
@@ -449,7 +453,10 @@ function beyondOpen(idx) {   // every sound from the lessons has been met, and f
 }
 function pickCards(n, taken) {
   var t = dayStr(), idx = tagIndex(), picks = [], cover = {}, focus = [], open = beyondOpen(idx);
-  function usable(c) { var s = ST.get(c.id); return !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t); }
+  // Dec 10, 2026, at his word (“The farsi is very repetitive right now”): in Spanish and Farsi a rule card he has already seen rests for three weeks,
+  // since it replays phrases from the same sound, and in Spanish and Farsi, which have no teacher's lessons to put first,
+  // a sound's phrases come in the order he last said them, the ones never said first, whatever lesson they came from.
+  function usable(c) { var s = ST.get(c.id); return !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t) && !(c.kind === 'rule' && LANG !== 'fr' && s && s.lastDate && dayNum(t) - dayNum(s.lastDate) < 21); }
   function machine(c) { return c.voice === 'computer' ? 1 : 0; }
   function oldest(a, b) {   // never said first, then the one said longest ago; a real voice before a computer one
     var x = ST.get(a.id), y = ST.get(b.id);
@@ -459,6 +466,7 @@ function pickCards(n, taken) {
     var list = (idx.get(tag) || []).filter(usable), known = !!SOUNDS.tags[tag], got = 0;
     var mine = list.filter(function (c) { return tierOf(c) === 1; }).sort(oldest), other = list.filter(function (c) { return tierOf(c) > 1; }).sort(oldest), order = [];
     if (!known && mine.length) order = mine;   // a new sound is first met in the lesson's own phrases
+    else if (LANG !== 'fr') order = mine.concat(other).sort(oldest);
     else while (mine.length || other.length) { if (mine.length) order.push(mine.shift()); if (other.length) order.push(other.shift()); }
     for (var i = 0; i < order.length && picks.length < n && (cover[tag] || 0) < max; i++) {
       picks.push(order[i]); got++;
@@ -931,7 +939,9 @@ async function importPack(p) {
   p.cards.forEach(function (r, i) {
     if (!r || !r.id || !r.tts) return;
     var id = pid + ':' + String(r.id);
-    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(r.tier || p.tier) || 1))), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), voice: r.voice === 'computer' || r.voice === 'real' ? r.voice : '', credit: plain(r.credit).slice(0, 200), script: plain(r.script).slice(0, 300), audio: null };
+    var card = { id: id, pack: pid, order: idx * 100000 + (Number(r.order) || i), lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(r.tier || p.tier) || 1))), kind: r.kind === 'rule' ? 'rule' : 'phrase', category: plain(r.category), prompt: clean(r.prompt), examples: clean(r.examples), hint: plain(r.hint), tts: plain(r.tts), respelling: clean(r.respelling), ipa: plain(r.ipa), note: clean(r.note), cue: clean(r.cue), contrast: clean(r.contrast), heard: plain(r.heard), steps: (Array.isArray(r.steps) ? r.steps : []).map(function (x) { return clean(x); }).filter(Boolean).slice(0, 5), mouth: (Array.isArray(r.mouth) ? r.mouth : []).map(function (x) { return plain(x); }).filter(function (x) { var m = /^([a-z]+)(:.{1,28})?$/.exec(x); return m && POSES[m[1]]; }).slice(0, 4), tags: (Array.isArray(r.tags) ? r.tags : []).map(function (x) { return plain(x); }).filter(Boolean).slice(0, 12), voice: r.voice === 'computer' || r.voice === 'real' ? r.voice : '', credit: plain(r.credit).slice(0, 200), script: plain(r.script).slice(0, 300), audio: null,
+      // Dec 10, 2026: a long word is built up from its end, one piece at a time, before the whole phrase (see LESSONS.md)
+      build: (Array.isArray(r.build) ? r.build : []).slice(0, 8).map(function (b) { return b && { t: plain(b.t), r: clean(b.r) || esc(plain(b.t)), audio: b.audio ? dataToBuf(b.audio) : null }; }).filter(function (b) { return b && b.t && b.audio; }), buildVoice: r.buildVoice === 'computer' ? 'computer' : '' };
     if (!card.prompt) card.prompt = esc(card.tts);
     var a = r.audio ? dataToBuf(r.audio) : null;
     if (a) { card.audio = a; if (card.voice === 'real') withReal++; else if (card.voice !== 'computer') withAudio++; }
@@ -1068,7 +1078,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.15.0', DEVICE = null;
+var APP_V = '1.16.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1510,7 +1520,7 @@ function clockLine() {   // for the home screen: “2:41 of 6:00”, or “✓ 6
 function cleanupCard() {
   if (!cv) return;
   abortRec();
-  [cv.modelUrl, cv.mine && cv.mine.url, cv.first && cv.first.url].forEach(function (u) { if (u) URL.revokeObjectURL(u); });
+  [cv.modelUrl, cv.mine && cv.mine.url, cv.first && cv.first.url].concat(cv.pieces || []).forEach(function (u) { if (u) URL.revokeObjectURL(u); });
   cv = null;
 }
 function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lang', l); } catch (e) {} }
@@ -1943,13 +1953,24 @@ function gradeRow() {
   var sub = tries >= 1 ? 'the sound comes back tomorrow' : sibling(c) && (LOG.extra || 0) < 2 ? 'a different phrase with it next, and again tomorrow' : 'this phrase again at the end, and the sound tomorrow';
   return '<button class="btn blue" data-act="grade" data-g="good">Next phrase</button><button class="btn two" data-act="grade" data-g="again">More practice on this sound<small>' + sub + '</small></button>';
 }
-function stepsHtml(n) {
-  return '<div class="steps" role="img" aria-label="Step ' + n + ' of 3">' + ['1. Listen', '2. Say it', '3. Compare'].map(function (t, i) { return '<span class="' + (i + 1 === n ? 'on' : i + 1 < n ? 'was' : '') + '">' + t + '</span>'; }).join('') + '</div>';
+function stepsHtml(n) {   // a build-up card has one more step in front: n = 0 is the build-up
+  var b = !!(cv && cv.pieces), names = (b ? ['Build it up'] : []).concat(['Listen', 'Say it', 'Compare']), m = b ? n + 1 : n;
+  return '<div class="steps" role="img" aria-label="Step ' + m + ' of ' + names.length + '">' + names.map(function (t, i) { return '<span class="' + (i + 1 === m ? 'on' : i + 1 < m ? 'was' : '') + '">' + (i + 1) + '. ' + t + '</span>'; }).join('') + '</div>';
+}
+function buildHtml() {   // the long word, from its end: hear a piece, say it, add the next
+  var c = cv.card, k = cv.rung, last = k === c.build.length - 1;
+  return stepsHtml(0) + '<div class="ladder" lang="' + langTag(c) + '">' + c.build.slice(0, k + 1).map(function (b, i) { return '<p class="rung' + (i === k ? ' on' : '') + '">' + b.r + '</p>'; }).join('') + '</div>' +
+    '<p class="src">' + (cv.rungHeard ? 'Say it out loud' + (last ? ', then hear the whole phrase.' : ', then add the next piece.') : k ? 'The new piece goes in front.' : 'Start from the end of the word.' + (c.buildVoice === 'computer' ? ' A computer voice reads the pieces; a native speaker reads the phrase.' : '')) + '</p>' +
+    (cv.rungHeard ? '<button class="btn blue" data-act="rung-next">' + (last ? 'Now the whole phrase' : 'Add the next piece') + '</button><button class="link center" data-act="rung-play" data-play="rung">Hear it again</button>'
+      : '<button class="btn blue" data-act="rung-play" data-play="rung">' + ic('play', 16) + 'Hear it</button>') +
+    (k ? '' : '<button class="link center quiet" data-act="rung-skip">Skip the build-up</button>');
 }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
   var c = cv.card, hasA = !!c.audio, computer = hasA && c.voice === 'computer', daily = session.mode === 'daily', h = '', modelName = hasA && !computer && c.voice !== 'real' ? 'Lesson' : 'Model';
-  if (cv.phase === 'recorded') {
+  if (cv.pieces && !cv.built && cv.phase === 'idle') {
+    h = buildHtml();
+  } else if (cv.phase === 'recorded') {
     h = stepsHtml(3) + (melodyHtml() || '<p class="src">Play one, then the other. You don’t need to grade yourself.</p>') +
       '<div class="row pair"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button></div>' +
       '<div class="row links"><button class="link" data-act="redo">' + ic('redo', 15) + ' Record again</button>' + (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + '</div>' +
@@ -1975,6 +1996,7 @@ function showCard() {
     var blob = bufBlob(c.audio);
     me.modelUrl = URL.createObjectURL(blob);
   }
+  if (c.build && c.build.length > 1 && c.audio) { me.pieces = c.build.map(function (b) { return URL.createObjectURL(bufBlob(b.audio)); }); me.rung = 0; me.built = false; }
   view = { name: 'card' };
   render();
   get('recs', c.id + '|first').then(function (f) {
@@ -2099,6 +2121,12 @@ var actions = {
   parts: function () { cv.parts = !cv.parts; var box = $('#howto'); if (box) box.outerHTML = howHtml(cv.card); },
   cue: function () { cv.open = cv.open === 2 ? 0 : cv.open === 1 && !(cv.card.ipa || cv.card.contrast || cv.card.note) ? 0 : 2; var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; },
   listen: function () { heardAfter(false, 'listen'); },
+  'rung-play': function () { var c = cv; stopAll(); c.rungHeard = true; renderPanel(); setPlaying('rung'); playEl(pA, c.pieces[c.rung], 1).then(function (ok) { if (ok && cv === c) setPlaying(null); }); },
+  'rung-next': function () {
+    if (cv.rung < cv.card.build.length - 1) { cv.rung++; actions['rung-play'](); return; }
+    cv.built = true; cv.heard = false; renderPanel(); heardAfter(false, 'listen');   // the whole phrase plays at once
+  },
+  'rung-skip': function () { stopAll(); cv.built = true; renderPanel(); },
   slow: function () { heardAfter(true, 'slow'); },
   rec: function () { if (cv.phase === 'recording') stopRec(); else startRec(); },
   redo: function () { stopAll(); cv.phase = 'idle'; cv.heard = true; renderPanel(); startRec(); },

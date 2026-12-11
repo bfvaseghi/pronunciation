@@ -60,6 +60,17 @@ Farsi cards show the phrase in Latin letters (â, kh, gh, sh, ch, zh, ' for the 
 
 Farsi tags start with `fa-`. Farsi mouth poses: `fgh` (gh), `fkh` (kh), `faa` (â), `fae` (a); the tap, e and o poses are shared with Spanish. To add phrases, keep every existing card id and publish it again.
 
+## Long words (Dec 10, 2026)
+
+Bardia said the hard part in Spanish and Farsi is the long word that has to come out in one go. Two lessons hold build-up cards for those words (see `build` below). Each piece of the word starts at a syllable boundary and runs to the end of the word, and the last piece is the whole word.
+
+- `es-long-words` (“Long Spanish verbs,” `lesson-es-long-words.json` in the Drive folder, tier 1): 25 phrases with conditional -ríamos, imperfect -ábamos and -íamos, -áramos, future -remos, and verbs with pronouns on the end (explicármelo), each with a rule card. The phrases are arh's Tatoeba recordings, used exactly as recorded because their licence (CC BY-NC-ND 3.0) forbids changes. The pieces are read by the Piper voice es_ES-sharvard-medium from the whole word's phonemes, so a piece keeps the sounds it has inside the word: the tapped r of -ríamos, the soft b of -ábamos. The cards say so (`"buildVoice": "computer"`). Each whole word was kept only when faster-whisper (medium) heard it as written.
+- `fa-more-practice` (“More Farsi phrases and long words,” `lesson-fa-more-practice.json`, tier 2 with tier-1 long-word cards): 26 new everyday phrases on the existing Farsi sounds, written because the 38 phrases of `fa-hard-sounds` came around too often, plus 23 long words (maskhare, mota’assefâne, dastshuyi …) under three new sounds, `fa-long-clusters`, `fa-long-catch` and `fa-long`. Everything is Mozilla Common Voice, Persian, version 17 (CC0, from the Hugging Face mirror fsicoli/common_voice_17_0), and each clip was kept only if the Persian letter recognizer and Whisper heard it as written. The pieces of each long word are cut from the same native recording at the letter boundaries that forced alignment with m3hrdadfi/wav2vec2-large-xlsr-persian-v3 finds, and a piece that started almost where the next one did was dropped. The cuts are machine-made and were not checked by ear: if Bardia says a piece sounds clipped, recut that word or drop the piece.
+
+Adverbs in -an (ehtemâlan, ma’mulan, fowran, lotfan) are written with the stress on the first syllable, as Tehrani speakers say them. `fa-hard-sounds` marks lotfan with final stress; fix that card the next time the lesson is published.
+
+The build scripts are outside this repo with the lessons.
+
 ## Lesson format
 
 ```json
@@ -95,6 +106,8 @@ Each card:
 | `contrast` | optional: the sound it's easy to confuse it with |
 | `note` | optional: what the teacher marked (“curve over c'est une, red underline under une”) |
 | `tags` | one or more sound tags from the list below |
+| `build` | optional, phrases only: a long word built up from its end, as a list of pieces `{ "t": plain text, "r": the piece split into syllables with the stressed one in `<b>`, "audio": a data URI }`, shortest first and ending with the whole word. The card then opens with a build-up step before Listen. |
+| `buildVoice` | optional: `"computer"` when the pieces are read by a computer voice and the phrase by a person; the card says so. |
 
 Allowed markup in text fields: `<b> <i> <u> <em> <strong> <br>` and `<span class="focus">`. Anything else is dropped by the app.
 
