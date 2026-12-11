@@ -1068,7 +1068,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.14.0', DEVICE = null;
+var APP_V = '1.15.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1496,7 +1496,7 @@ function clockTick() {
   o.s = was + dt; clockSave(LANG, o);
   if (was < goal && o.s >= goal && !o.told) {
     o.told = 1; clockSave(LANG, o);
-    toast('That’s your ' + minsFor(LANG) + ' minutes of ' + LANGS[LANG].name + ' for today. Finish this phrase, or keep going.');
+    toast('That’s your ' + minsFor(LANG) + ' minutes, so today’s ' + LANGS[LANG].name + ' counts as done. Finish this phrase, or keep going.');
   }
   if (Date.now() - CLK.ask >= 3000) paintClock();
 }
@@ -1559,6 +1559,7 @@ async function loadWeek() {
 var DONE = { fr: false, es: false, fa: false };
 async function dayDone(l) {   // the language's plan for today is finished (or it has nothing to plan)
   if (!langCount(l) || offToday(l)) return false;
+  if (clockDone(l)) return true;   // Dec 10, 2026, at his word: the full minutes count as the whole day, phrases left or not
   var g = l === LANG ? LOG : await get('meta', logKey(l));
   if (!g || !Array.isArray(g.plan) || !g.plan.length) return false;
   var fin = g.fin || [];
@@ -1634,7 +1635,8 @@ function vHome() {
   }
   head += langSwitch();
   var ids = left(), n = ids.length, did = LOG.fin.length, hero, ear = earDue();
-  if (n) {
+  var timeDone = n > 0 && clockDone(LANG);   // the day's minutes are in: the day counts as done, and the rest is optional
+  if (n && !timeDone) {
     var fresh = ids.filter(function (id) { return !ST.has(id); }).length, sounds = (LOG.focus || []).length, mix;
     if (did) mix = 'You’ve already finished ' + did + ' today.';
     else mix = (sounds > 1 ? 'They cover ' + sounds + ' sounds. ' : '') + (fresh === n ? 'All of them are new to you.' : fresh ? fresh + (fresh === 1 ? ' is' : ' are') + ' new to you.' : 'You’ve said all of them before.');
@@ -1651,8 +1653,8 @@ function vHome() {
       (LANG !== 'es' && langCount(LANG === 'fr' ? 'fa' : 'fr') ? '<button class="link center quiet" data-act="swap" style="margin:-8px 0">Make today a ' + name + ' day instead of ' + LANGS[LANG === 'fr' ? 'fa' : 'fr'].name + '</button>' : '');
   } else {
     var other = nextUp(), next = other ? '<button class="btn" data-act="lang" data-l="' + other + '" style="margin-top:6px">' + ic('mic', 19) + 'Now ' + LANGS[other].name + '</button>' : '';
-    hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + (next ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</p><p class="meta">' + (clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + (next ? LANGS[other].name + ' is next, about ' + minsFor(other) + ' minutes.' : tomorrowLine()) + '</p>' + next + '</section>' +
-      (next ? '' : '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>');
+    hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + (next ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</p><p class="meta">' + (timeDone ? 'You put in your ' + minsFor(LANG) + ' minutes, so today counts in full. ' : clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + (next ? LANGS[other].name + ' is next, about ' + minsFor(other) + ' minutes.' : tomorrowLine()) + '</p>' + next + '</section>' +
+      (timeDone ? '<button class="link center" data-act="start" style="margin:-8px 0">Keep going: ' + phrases(n) + ' left, if you want them</button>' : next ? '' : '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>');
   }
   var hard = hardList().length;
   var noteN = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).length;
