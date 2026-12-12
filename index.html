@@ -342,74 +342,6 @@ html[data-lang="fa"]{--night:#0A2C30;--bleu:#0A6E78;--bleu-wash:#DCF2F2;--bleu-i
 .melody .yl{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .melody p{font-size:13px;color:var(--soft);line-height:1.35}
 .melody p b{font-weight:700}.melody .m{color:var(--bleu)}.melody .y{color:var(--rose)}
-
-.lang button.rest:not(.on){opacity:1}
-.lang button{min-height:48px;letter-spacing:.005em}
-.lang{gap:2px;padding:5px}
-.first:not(.done){background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--wave-a) 15%,transparent),transparent 75%),var(--night)}
-.first .meta{opacity:.93;text-wrap:pretty}
-.pair .btn{padding:0 6px;gap:4px;min-height:50px;font-size:16px}
-.row.pair{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:7px}
-.pair .btn.both{background:var(--ink);color:var(--paper)}
-.pair .btn.both.playing{outline-color:var(--wave-b)}
-@media(max-width:394px){.row.pair .btn{font-size:15px;padding:0 4px}.row.pair .btn:not(.both) svg{display:none}.first .big{font-size:68px}.first .big small{font-size:18px}.first .top{gap:9px}}
-@media(max-width:340px){.row.pair .btn.both svg{display:none}}
-@media(max-height:710px){.panel{padding-top:10px;max-height:63dvh;overflow:auto}#panel .pair .btn{min-height:46px}#panel .melody svg{max-height:52px}}
-.filesheet{border:none;color:var(--ink);background:var(--sheet);max-height:86dvh;width:min(462px,93vw);padding:0 22px 20px;border-radius:26px;margin:auto;box-shadow:0 20px 80px #05061938;overscroll-behavior:contain;text-align:left}
-.filesheet::backdrop{background:#080c227f;backdrop-filter:blur(5px)}
-.filesheet header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:17px 0 13px;background:var(--sheet)}
-.filesheet h2{font:600 30px/1.1 "Newsreader",Georgia,serif;letter-spacing:-.03em;color:var(--ink);text-transform:none;padding:6px 0 0;margin:0}
-.filesheet section{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
-.filesheet .qty{font-size:21px;font-weight:650;line-height:1.25;margin-top:9px}
-.filesheet .scope{display:flex;padding:4px;gap:4px;background:var(--paper);border-radius:18px}
-.filesheet .scope button{font:inherit;font-size:14px;line-height:1.2;font-weight:600;flex:1;min-height:46px;padding:4px 7px;border-radius:15px;color:var(--soft);background:none;border:none}
-.filesheet .scope button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.filesheet h3{margin-top:13px;font-size:18px;font-weight:650}
-.filesheet details{border-top:1px solid var(--rule);overflow-wrap:anywhere}
-.filesheet summary{cursor:pointer;font-weight:500;padding-top:15px;font-size:15px}
-.filesheet summary span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
-.filesheet details p{margin:14px 0;font-size:13px}
-.filesheet details button{width:100%}
-.filesheet ol{margin:4px 0;padding-left:22px;line-height:1.5;font-size:14px;color:var(--soft)}
-.filesheet .feed:not(:empty){position:sticky;bottom:0;background:var(--bleu-wash);color:var(--bleu-ink);padding:12px;margin-top:14px;border-radius:12px}
-.filesheet label{padding:12px 0;font-size:15px}
-.filesheet label input{width:18px;height:18px;vertical-align:middle}
-
-/* A searchable list of the installed lessons. Keep the current filters in reach. */
-.phrasebook{background:var(--sheet)}
-.phrasebook header{padding:calc(env(safe-area-inset-top) + 12px) 20px 0;border-bottom:1px solid var(--rule)}
-.phrasebook .icon{background:var(--paper)}
-.phrasebook .back h1{font:600 29px/1.15 var(--serif);letter-spacing:-.03em}
-#phrase-query{background:var(--paper);color:var(--ink);padding:11px 14px;border:1px solid var(--rule);border-radius:10px;appearance:none;display:block;width:100%;font:inherit;font-size:16px;min-height:46px;margin:16px 0 5px}
-#phrase-query::placeholder{color:var(--soft);opacity:1}
-#phrase-query:focus-visible{outline:2px solid var(--bleu)}
-.phrase-tabs,.phrase-count,.phrase-top,.phrase-actions,.listen-options{display:flex;align-items:center;justify-content:space-between}
-.phrase-tabs{border-bottom:1px solid var(--rule);justify-content:flex-start;gap:26px}
-.keep,.phrase-tabs button,.phrase-actions button{border:none;background:none;padding:0;min-height:44px;font-size:15px;font-weight:610;display:inline-flex;align-items:center;gap:4px}
-.phrase-tabs button{color:var(--soft);border-bottom:2px solid transparent;min-width:44px;justify-content:center}
-.phrase-tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--bleu)}
-.phrase-count{min-height:44px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
-#phrase-list{overflow:auto;flex:1;min-height:0;padding:0 20px calc(env(safe-area-inset-bottom) + 20px);overscroll-behavior:contain}
-#phrase-list>.link{width:100%}
-.phrases-list{margin:0;padding:0;list-style:none}
-.phrase-entry{padding:18px 0 6px;border-bottom:1px solid var(--rule)}
-.phrase-top{align-items:flex-start;gap:10px}
-.phrase-top>div{flex:1;min-width:0;overflow-wrap:anywhere}
-.phrase-top h2{font:550 23px/1.2 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
-.phrase-fa{font:500 18px/1.6 Vazirmatn,sans-serif;text-align:left}
-.phrase-top .note{font-size:14px;margin-top:4px}
-.keep{width:44px;flex:none;justify-content:center;color:var(--soft);border-radius:8px}
-.phrase-top .keep{margin:-9px -10px 0 0}
-.keep[aria-pressed=true],.phrase-actions button{color:var(--bleu-ink)}
-.phrase-actions{gap:16px;flex-wrap:wrap;justify-content:flex-start;margin-top:3px}
-.phrase-actions .your-take{color:var(--rose)}
-.phrase-actions .open-phrase{margin-left:auto;gap:1px}
-.phrase-actions .playing{box-shadow:inset 0 -2px currentColor}
-.listen-options{justify-content:space-evenly;gap:6px}
-.listen-options .link{flex:1;display:inline-flex;align-items:center;gap:6px;justify-content:center}
-.listen-options .link.playing{color:var(--ink)}
-@media(max-width:375px){.sbar{gap:7px;padding-inline:12px}.phrasebook header,#phrase-list{padding-inline:15px}.phrase-actions{gap:12px}}
-@media(max-height:525px){.phrasebook header{padding-top:env(safe-area-inset-top)}.phrasebook header .back h1{font-size:22px!important}#phrase-query{margin:3px 0}.phrasebook header{max-height:60dvh;overflow:auto}}
 </style>
 
 </head>
@@ -699,13 +631,11 @@ function playFail(why) {
 [pA, pB].forEach(function (p) { p.preload = 'auto'; p.setAttribute('playsinline', ''); });
 var PLAYING = null;   // the button that started the sound now playing, kept so a redrawn screen still shows it
 function markPlaying() {
-  echoState();
   document.querySelectorAll('.playing').forEach(function (b) { b.classList.remove('playing'); });
   if (PLAYING) document.querySelectorAll('[data-play="' + PLAYING + '"]').forEach(function (b) { b.classList.add('playing'); });
 }
 function setPlaying(name) { PLAYING = name || null; markPlaying(); }
 function stopAll() {
-  if (cv) cv.echo='';
   token++;
   [pA, pB].forEach(function (p) { try { p.pause(); } catch (e) {} });
   if (window.speechSynthesis) speechSynthesis.cancel();
@@ -1038,11 +968,6 @@ async function importBackup(b) {
   await putMany('meta', logs);
   if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
   if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: Number(b.settings.mins.es) || 6, fa: Number(b.settings.mins.fa) || 6 }; await put('meta', SETTINGS); }
-  if (Array.isArray(b.savedPhrases)) {
-    const merged=new Set([...savedPhrases,...b.savedPhrases.filter(id=>typeof id==='string')]);
-    await put('meta',{k:'saved-phrases',ids:Array.from(merged)});
-    savedPhrases=merged;
-  }
   if (b.sounds && typeof b.sounds === 'object') { SOUNDS.tags = b.sounds; await put('meta', SOUNDS); }
   var recs = (Array.isArray(b.recs) ? b.recs : []).filter(function (r) { return r && /\|(first|last)$/.test(String(r.k)) && typeof r.b64 === 'string'; });
   for (var i = 0; i < recs.length; i++) { var u = b64Bytes(recs[i].b64); await put('recs', { k: String(recs[i].k), buf: u.buffer, type: String(recs[i].type || 'audio/mp4'), date: String(recs[i].date || ''), ts: Number(recs[i].ts) || undefined }); }
@@ -1059,12 +984,7 @@ async function handleFile(file) {
       var r = await importPack(data);
       toast(r.added ? 'Added ' + r.added + ' phrases, ' + r.withAudio + ' with a lesson recording.' : 'Updated ' + r.total + ' phrases. Your progress is unchanged.');
       go('home');
-    } else if (data && data.format === 'pron-notes-1') {
-      const notesAdded = await importNotes(data);
-      toast(notesAdded ? notesAdded+' notes added.' : 'No new matching notes.');
-      go('notes');
     } else if (data && data.format === 'pron-backup-1') {
-      data = await reviewRestore(data); if (!data) return;
       var n = await importBackup(data);
       toast('Restored your progress on ' + n + ' phrases' + (Array.isArray(data.recs) && data.recs.length ? ', with your recordings.' : '.'));
       go('home');
@@ -1079,7 +999,7 @@ async function exportBackup() {
   // new copy of the app (re-adding it to the home screen for a new icon) loses nothing.
   var recs = (await getAll('recs')).filter(function (r) { return r && r.buf; }).map(function (r) { return { k: r.k, type: r.type, date: r.date, ts: r.ts, b64: bytesB64(new Uint8Array(r.buf)) }; });
   var sent = all.filter(function (m) { return m.k === 'sent'; })[0];
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), savedPhrases:Array.from(savedPhrases), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {} };
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {} };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -1110,231 +1030,55 @@ function zip(files) {   // a plain, uncompressed zip: [{ name, bytes }]
   return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), { type: 'application/zip' });
 }
 function dataBytes(uri) { var b = atob(String(uri).split(',')[1] || ''), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-// Each saved archive owns its bytes. Recording a new take never changes a download.
-var TAKE_TOTAL = 0, WAITING = 0, ARCHIVES = [], LEGACY = {};
-const takeId = r => r.k.slice(0, -5);
-const takeVersion = r => String(r.ts || r.date);
-const archiveKey = id => "pron-export:" + id;
-const countClips = n => n + (n === 1 ? " recording" : " recordings");
-const stampText = n => new Date(n).toLocaleString(undefined,{month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
-async function batches() {
-  const records = await tx('meta','readonly',o => o.getAll(IDBKeyRange.bound("pron-export:","pron-export:\uffff")));
-  return records.sort((a,b) => b.made-a.made);
+async function newRecs() {   // recordings Claude has not been sent yet, newest first
+  var sent = ((await get('meta', 'sent')) || {}).at || {}, all = await getAll('recs');
+  return all.filter(function (r) { var id = r.k.slice(0, -5); return /\|last$/.test(r.k) && CARDS.has(id) && r.buf && sent[id] !== (r.ts || r.date); })
+    .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || String(b.date).localeCompare(String(a.date)); });
 }
-async function newRecs() {
-  const all = await getAll("recs");
-  LEGACY = ((await get("meta","sent")) || {}).at || {};
-  ARCHIVES = await batches();
-  const submitted = new Set();
-  WAITING=0;
-  for (const b of ARCHIVES) {
-    if (!b.exported) continue;
-    for (const r of b.rows) {
-      submitted.add(JSON.stringify([r.id,r.version]));
-      if (!r.reviewed) WAITING++;
-    }
-  }
-  const takes=all.filter(r => /\|last$/.test(r.k) && CARDS.has(takeId(r)) && r.buf && r.buf.byteLength);
-  TAKE_TOTAL=takes.length;
-  lastTakes=new Set(takes.map(takeId));
-  return takes.filter(r => String(LEGACY[takeId(r)]||"")!==takeVersion(r) && !submitted.has(JSON.stringify([takeId(r),takeVersion(r)])))
-    .sort((a,b) => (+b.ts||0)-(+a.ts||0) || (b.date||"").localeCompare(a.date||""));
-}
-function chooseTakes(all,language) {
-  const pool = all.filter(r => language==="all" || langOf(CARDS.get(takeId(r)))===language);
-  const list=pool.slice(0,30);
-  return { list, total:pool.length, left:pool.length-list.length, other:all.length-pool.length };
-}
-function buildArchive(list,language) {
-  const id=toHex(crypto.getRandomValues(new Uint8Array(12)));
-  const made=Date.now();
+async function sendRecordings() {
+  var list = (await newRecs()).slice(0, 30);
+  if (!list.length) { toast('There are no new recordings to send.'); return; }
   var files = [], items = list.map(function (r, i) {
     var id = r.k.slice(0, -5), c = CARDS.get(id), st = ST.get(id) || {}, type = String(r.type || 'audio/mp4').split(';')[0];
     var mine = 'me-' + (i + 1) + (type === 'audio/webm' ? '.webm' : type === 'audio/ogg' ? '.ogg' : type === 'audio/mp4' ? '.m4a' : '.bin'), teacher = c.audio ? 'teacher-' + (i + 1) + '.mp3' : null;
     files.push({ name: mine, bytes: new Uint8Array(r.buf) });
     if (teacher) files.push({ name: teacher, bytes: c.audio && c.audio.buf ? new Uint8Array(c.audio.buf) : dataBytes(c.audio) });   // the model clip as stored (a buffer); before Dec 9, 2026 this sent an empty file
-    return { id: id, version:takeVersion(r), lang: langOf(c), text: c.tts || plain(c.prompt), say: langOf(c) === 'fa' ? (c.kind === 'rule' ? c.heard.replace(/ · /g, ' ') : plain(c.prompt)) : undefined, tags: c.tags, tier: tierOf(c), date: r.date, grade: st.last || null, audio: mine, model: teacher, modelVoice: teacher ? (c.voice === 'computer' ? 'computer' : c.voice === 'real' ? 'speaker' : 'teacher') : null };
+    return { id: id, lang: langOf(c), text: c.tts || plain(c.prompt), say: langOf(c) === 'fa' ? (c.kind === 'rule' ? c.heard.replace(/ · /g, ' ') : plain(c.prompt)) : undefined, tags: c.tags, tier: tierOf(c), date: r.date, grade: st.last || null, audio: mine, model: teacher, modelVoice: teacher ? (c.voice === 'computer' ? 'computer' : c.voice === 'real' ? 'speaker' : 'teacher') : null };
   });
-  files.unshift({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pron-recordings-1', batchId:id, made: new Date(made).toISOString(), app: APP_V, recordings: items, playbackProblems: DIAG })) });
-
-  const name="pronounce-recordings-"+language+"-"+dayStr()+"-"+id+".zip";
-  return { k:archiveKey(id), id, made, name, language, zip:zip(files), rows:items.map(x=>({id:x.id,lang:x.lang,version:x.version,reviewed:false})) };
-}
-function downloadZip(b) {
-  const link=document.createElement("a"),url=URL.createObjectURL(b.zip);
+  files.unshift({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pron-recordings-1', made: new Date().toISOString(), app: APP_V, recordings: items, playbackProblems: DIAG })) });
+  var name = 'pronounce-recordings-' + dayStr() + '.zip', file = new File([zip(files)], name, { type: 'application/zip' }), shared = false;
   try {
-    link.href=url;link.download=b.name;document.body.appendChild(link);
-    link.click();
-  } finally {link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-}
-async function exportTakes(b,send=downloadZip) {
-  if (!b.rows.length) return false;
-  if (b.exported) { await send(b); return true; }
-  // Write first so a closed window or a blocked download can be retried.
-  await put("meta",b);
-  try { await send(b); }
-  catch (err) {
-    if (err && err.name==="AbortError") { await del("meta",b.k); return false; }
-    throw err;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Recordings for Claude', text: 'Please listen to my pronunciation recordings and tell me what to fix.' }); shared = true; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (!shared) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
-  await put("meta",{...b,exported:Date.now()});
-  return true;
+  var sent = (await get('meta', 'sent')) || { k: 'sent', at: {} };
+  list.forEach(function (r) { sent.at[r.k.slice(0, -5)] = r.ts || r.date; });
+  await put('meta', sent);
+  toast(shared ? phrases(items.length).replace('phrase', 'recording') + ' handed over.' : 'Saved a file with ' + phrases(items.length).replace('phrase', 'recording') + '. Attach it to a chat with Claude.');
+  render();
 }
-function sheet(title) {
-  const d=document.createElement("dialog");
-  d.className="filesheet";d.setAttribute("aria-label",title);
-  d.innerHTML='<header><h2>'+esc(title)+'</h2><button type="button" class="link">Close</button></header><section></section><p class="note feed" role="status"></p>';
-  d.querySelector("button").onclick=()=>d.close();
-  d.addEventListener("close",()=>d.remove(),{once:true});
-  document.body.appendChild(d);d.showModal();return d;
-}
-async function sendRecordings() {
-  if (document.querySelector(".filesheet")) return;
-  const dialog=sheet("Recordings"), body=dialog.querySelector("section"), msg=dialog.querySelector(".feed");
-  let scope=LANG, busy=false;
-  const say=t=>{msg.textContent=t;};
-  function error() {say("Couldn’t finish the export. The recordings are still here. Check free space and retry.");}
-  async function act(fn,success) {
-    if (busy) return;
-    busy=true;
-    dialog.oncancel=e=>e.preventDefault();
-    dialog.querySelector("header button").disabled=true;
-    body.inert=true;
-    try { const ok=await fn(); say(ok===false?"Export canceled.":success); }
-    catch(e) {error();}
-    finally {
-      try {await paint(); await render();}catch(e){error();}
-      busy=false;dialog.oncancel=null;dialog.querySelector("header button").disabled=false;body.inert=false;
-    }
-  }
-  async function paint() {
-    const all=await newRecs(), pick=chooseTakes(all,scope);
-    const options=[LANG,"all"].map(l=>'<button type="button" data-scope="'+l+'" aria-pressed="'+(scope===l)+'">'+esc(l==="all"?"All languages":LANGS[l].name)+' · '+chooseTakes(all,l).total+'</button>').join("");
-    body.innerHTML='<div class="scope" role="group" aria-label="Recordings to include">'+options+'</div>'+
-      '<p class="qty">'+(pick.list.length?countClips(pick.list.length)+" in this ZIP":"No new recordings")+'</p>'+
-      '<p class="note">'+(scope==="all"?pick.left+" left after this ZIP. ":pick.left+" more in "+LANGS[scope].name+" · "+pick.other+" in other languages. ")+"Includes matching models. You choose where to share it.</p>"+
-      (pick.list.length?'<button type="button" class="btn blue" data-make>Download ZIP</button>':"");
-    body.querySelectorAll("[data-scope]").forEach(el=>el.onclick=()=>{scope=el.dataset.scope;say("");paint().catch(error);});
-    const make=body.querySelector("[data-make]");
-    if (make) make.onclick=()=>act(async()=>{
-      const check=chooseTakes(await newRecs(),scope).list;
-      if (JSON.stringify(check.map(r=>[r.k,takeVersion(r)]))!==JSON.stringify(pick.list.map(r=>[r.k,takeVersion(r)]))) {say("The list changed. Review the new count.");return false;}
-      return exportTakes(buildArchive(pick.list,scope));
-    },"ZIP created. If the download didn’t start, choose Download again.");
-    const unlinked=await get("meta","unmatched-notes");
-    if (unlinked && unlinked.notes.length) {
-      const match=document.createElement("button"); match.type="button";match.className="btn sm";
-      match.textContent="Match feedback ("+unlinked.notes.length+")";
-      match.onclick=()=>act(async()=>{
-        const pending=[];
-        for (const note of unlinked.notes) {
-          const current=NOTES.by[note.id];
-          if (current&&current.text===clean(note.text)&&(!note.version||String(note.version)===current.version))continue;
-          if (!await importNotes({notes:[note]}))pending.push(note);
-        }
-        await put("meta",{k:"unmatched-notes",notes:pending});
-      },"Feedback checked.");
-      body.appendChild(match);
-    }
-    if (ARCHIVES.length) {
-      const heading=document.createElement("h3");heading.textContent="Export history";body.appendChild(heading);
-    }
-    for (const b of ARCHIVES) {
-      const section=document.createElement("details"), open=b.rows.filter(r=>!r.reviewed).length;
-      section.innerHTML='<summary><b>'+esc(stampText(b.made))+' · '+b.rows.length+' · '+esc(b.language==="all"?"All languages":LANGS[b.language].name)+'</b><span>'+
-        (!b.exported?"Interrupted · Retry":open?"Exported · Awaiting feedback on "+open:"Reviewed")+'</span></summary><p class="small note">'+esc(b.name)+'</p>'+
-        '<button class="btn sm" type="button" data-again>'+(b.exported?"Download again":"Retry download")+'</button>'+
-        (b.exported && open?'<button type="button" class="link" data-reviewed>Mark batch reviewed</button>':"");
-      const list=document.createElement("ol");
-      b.rows.forEach(r=>{
-        const c=CARDS.get(r.id), li=document.createElement("li");
-        li.textContent=(r.reviewed?"✓ ":"")+(c?plain(c.tts||c.prompt):r.id)+(r.note?" · "+plain(r.note.text):"");
-        list.appendChild(li);
-      });
-      section.appendChild(list);
-      section.querySelector("[data-again]").onclick=()=>act(async()=>exportTakes(await get("meta",b.k)),"Download requested for the original ZIP.");
-      const done=section.querySelector("[data-reviewed]");
-      if (done) done.onclick=()=>{
-        if (confirm("Mark all "+countClips(b.rows.length)+" in this ZIP as reviewed?")) act(async()=>{
-          const current=await get("meta",b.k);
-          current.rows.forEach(r=>{r.reviewed=true;});
-          await put("meta",current);
-        },"Batch marked reviewed.");
-      };
-      body.appendChild(section);
-    }
-  }
-  paint().catch(error);
-}
-async function matchFeedback(x,id,history,legacy) {
-  const candidates=new Map(), current=await get("recs",id+"|last");
-  if (legacy[id]) candidates.set(String(legacy[id]),"Previous export");
-  history.forEach(b=>{if(b.exported)b.rows.forEach(r=>{if(r.id===id)candidates.set(r.version,stampText(b.made));});});
-  let v=String(x.version||x.recordingVersion||"");
-  if (v) return candidates.has(v) || current && v===takeVersion(current) ? v : null;
-  if (!candidates.size) return current ? takeVersion(current) : "";
-  if (candidates.size===1) return candidates.keys().next().value;
-  const versions=[...candidates.keys()];
-  const answer=prompt("Which export does the feedback for “"+plain(CARDS.get(id).tts||CARDS.get(id).prompt).slice(0,75)+"” describe?\n"+
-    versions.map((k,i)=>(i+1)+". "+candidates.get(k)+" · "+k).join("\n")+"\nEnter its number or cancel to leave it unmatched.");
-  return versions[Number(answer)-1]||null;
-}
-async function importNotes(data) {
-  const t=dayStr(), history=await batches(), legacy=((await get("meta","sent"))||{}).at||{};
-  let n=0;
-  const changed=new Set();
-  for (const x of Array.isArray(data.notes)?data.notes:[]) {
-    const id=String(x&&x.id||""), text=clean(x&&x.text||"");
-    if (!CARDS.has(id)||!text) continue;
-    const date=/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:t, old=NOTES.by[id];
-    const known=String(x.version||x.recordingVersion||"");
-    if (old&&old.date===date&&old.text===text&&(!known||known===old.version)) continue;
-    const version=await matchFeedback(x,id,history,legacy);
-    if (version===null) {
-      const waiting=(await get("meta","unmatched-notes"))||{k:"unmatched-notes",notes:[]};
-      if(!waiting.notes.some(v=>v.id===id&&v.text===x.text&&v.date===x.date)) waiting.notes.push(x);
-      await put("meta",waiting);toast("One note needs a match. Open Recordings to review it.");continue;
-    }
-    const verdict=["good","close","work"].includes(x.verdict)?x.verdict:"close";
-    const note={date,verdict,text,version};
-    for (const b of history) {
-      for(const row of b.rows) {
-        if (!b.exported||row.id!==id||row.version!==version) continue;
-        row.reviewed=true;row.note=note;changed.add(b.k);
-      }
-    }
-    if (!old || old.date <= date) NOTES.by[id]=note;
-    n++;
-    if (verdict==="work") (Array.isArray(x.sounds)&&x.sounds.length?x.sounds:CARDS.get(id).tags).forEach(tag=>{const o=SOUNDS.tags[tag];if(o)o.due=t;});
-  }
-  if(n) await putMany("meta",[NOTES,SOUNDS,...history.filter(b=>changed.has(b.k))]);
+async function importNotes(data) {   // what Claude found when it listened
+  var t = dayStr(), n = 0;
+  (Array.isArray(data.notes) ? data.notes : []).forEach(function (x) {
+    var id = String(x && x.id || ''), text = clean(x && x.text || ''); if (!CARDS.has(id) || !text) return;
+    var date = /^\d{4}-\d\d-\d\d$/.test(x.date) ? x.date : t, old = NOTES.by[id];
+    if (old && old.date === date && old.text === text) return;
+    var verdict = ['good', 'close', 'work'].indexOf(x.verdict) >= 0 ? x.verdict : 'close';
+    NOTES.by[id] = { date: date, verdict: verdict, text: text }; n++;
+    if (verdict === 'work') (Array.isArray(x.sounds) && x.sounds.length ? x.sounds : CARDS.get(id).tags).forEach(function (tag) { var o = SOUNDS.tags[tag]; if (o) o.due = t; });   // these sounds come back first
+  });
+  if (n) { await put('meta', NOTES); await put('meta', SOUNDS); }
   return n;
 }
-async function reviewRestore(data) {
-  const incoming=(Array.isArray(data.recs)?data.recs:[]).filter(r=>r&&/\|(first|last)$/.test(String(r.k))&&typeof r.b64==="string");
-  const have=new Set((await getAll("recs")).map(r=>r.k));
-  const states=(Array.isArray(data.state)?data.state:[]).filter(s=>s&&s.id);
-  const overlaps=incoming.filter(r=>have.has(r.k)).length;
-  const d=sheet("Restore preview"), body=d.querySelector("section");
-  body.innerHTML='<p class="note">'+ST.size+' phrases practiced on this device. The backup contains '+states.length+' progress entries and '+countClips(incoming.length)+'.</p>'+
-    '<p class="note">Restoring replaces '+states.filter(s=>ST.has(s.id)).length+' matching progress entries, matching daily logs and any included practice settings.</p>'+
-    (incoming.length?'<label><input type="checkbox" name="takes"> Include recordings ('+overlaps+' would replace local takes)</label>':"")+
-    '<button type="button" class="btn blue" data-restore>Restore progress</button>';
-  return new Promise(resolve=>{
-    const audio=body.querySelector("input"),go=body.querySelector("button");
-    if(audio)audio.onchange=()=>go.textContent=audio.checked?"Restore progress and recordings":"Restore progress";
-    let approved=null;
-    go.onclick=()=>{approved=audio&&audio.checked?data:{...data,recs:[],sent:{}};d.close();};
-    d.addEventListener("close",()=>resolve(approved),{once:true});
-  });
-}
-
 
 // ---------- lessons arrive on their own ----------
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.18.0', DEVICE = null;
+var APP_V = '1.16.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1837,18 +1581,12 @@ async function render() {
   await loadLog();
   if (view.name === 'home' || view.name === 'done') { try { await loadWeek(); for (var i = 0; i < LIST.length; i++) DONE[LIST[i]] = await dayDone(LIST[i]); } catch (e) {} }
   if (view.name === 'done') DONE[LANG] = true;
-  if (view.name === 'hard') {
-    try {
-      const keys = await tx('recs', 'readonly', store=>store.getAllKeys());
-      lastTakes = new Set(keys.filter(k=>typeof k==='string' && k.endsWith('|last')).map(k=>k.slice(0,-5)));
-    } catch (e) { /* The previous snapshot still identifies available takes. */ }
-  } else if (view.name !== 'card') { try { NEWRECS = (await newRecs()).length; } catch (e) { NEWRECS = 0; } }
+  if (view.name !== 'card') { try { NEWRECS = (await newRecs()).length; } catch (e) { NEWRECS = 0; } }
   if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   if (view.name === 'ear' && !ER) view = { name: 'home' };
   var fn = { home: vHome, card: vCard, done: vDone, hard: vHard, more: vMore, notes: vNotes, ear: vEar }[view.name] || vHome;
   $('#app').innerHTML = fn();
   if (view.name === 'card') renderPanel();
-  if (view.name === 'hard' && view.top) $('#phrase-list').scrollTop = view.top;
   markPlaying();
 }
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
@@ -1874,6 +1612,9 @@ function weekRow() {   // a language's day off is shown as a small dash, never a
   }
   var line = !n ? name + ' days are checked off here.' + (rest ? ' The small dashes are days off.' : '') : 'You practiced on ' + n + ' of the last ' + Math.max(n, due) + ' ' + name + ' days.';
   return '<section class="box pad"><div class="week" role="img" aria-label="' + esc(line) + '">' + out + '</div><p class="note small">' + line + '</p></section>';
+}
+function hardList() {
+  return Array.from(ST.values()).filter(function (s) { return isMine(CARDS.get(s.id)) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
 }
 function nextUp() {   // another language that still has practice today, the one done least recently first, or ''
   return byRest(LIST.filter(function (l) { return l !== LANG && langCount(l) && !DONE[l] && !offToday(l); }))[0] || '';
@@ -1909,11 +1650,11 @@ function vHome() {
     var fresh = ids.filter(function (id) { return !ST.has(id); }).length, sounds = (LOG.focus || []).length, mix;
     if (did) mix = 'You’ve already finished ' + did + ' today.';
     else mix = (sounds > 1 ? 'They cover ' + sounds + ' sounds. ' : '') + (fresh === n ? 'All of them are new to you.' : fresh ? fresh + (fresh === 1 ? ' is' : ' are') + ' new to you.' : 'You’ve said all of them before.');
-    mix=did ? did+' finished' : [sounds ? sounds+(sounds===1?' sound':' sounds') : '',fresh ? fresh+' new' : 'Review'].filter(Boolean).join(' · ');
-    if (ear) mix += ' · R warm-up';
-    hero = '<section class="first"><p class="k"><span>' + (did ? 'Left for today' : 'Today’s practice') + '</span>' + clockLine() + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n, ear) + ' · ' + mix + '</p>' +
+    if (ear) mix += ' First, one minute of listening for the R.';
+    hero = '<section class="first"><p class="k"><span>' + (did ? 'Left for today' : 'Today’s practice') + '</span>' + clockLine() + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n, ear) + '. ' + mix + '</p>' +
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
-      '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>';
+      '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
+      '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the model’s. The app walks you through it.</p>';
   } else if (LOG.off) {   // a day off for this language
     var name = LANGS[LANG].name, first = startsOn(LANG) && dayStr() < startsOn(LANG), alt = nextUp();
     hero = '<section class="first done"><p class="lead">' + (first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
@@ -1925,13 +1666,11 @@ function vHome() {
     hero = '<section class="first done"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + (next ? LANGS[LANG].name + ' is done.' : 'You’re done for today.') + '</p><p class="meta">' + (timeDone ? 'You put in your ' + minsFor(LANG) + ' minutes, so today counts in full. ' : clockSecs(LANG) >= 1 ? 'You practiced ' + clockText(clockSecs(LANG)) + ' today. ' : '') + (next ? LANGS[other].name + ' is next, about ' + minsFor(other) + ' minutes.' : tomorrowLine()) + '</p>' + next + '</section>' +
       (timeDone ? '<button class="link center" data-act="start" style="margin:-8px 0">Keep going: ' + phrases(n) + ' left, if you want them</button>' : next ? '' : '<button class="link center" data-act="more-new" style="margin:-8px 0">I want more today: add 5 phrases</button>');
   }
-  let hard=0, saved=0;
-  eachCard(c=>{ if (revisit(c)) hard++; if (savedPhrases.has(c.id)) saved++; });
+  var hard = hardList().length;
   var noteN = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).length;
-  var rows = (NEWRECS || WAITING ? '<button class="item" data-act="send-recs"><span class="glyph" aria-hidden="true">' + ic('mic', 20) + '</span><span class="t"><b>Recordings</b><span>' + [NEWRECS ? NEWRECS+' ready to export' : '', WAITING ? WAITING+' awaiting feedback' : ''].filter(Boolean).join(' · ') + '</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>' : '') +
+  var rows = (NEWRECS ? '<button class="item" data-act="send-recs"><span class="glyph" aria-hidden="true">' + ic('mic', 20) + '</span><span class="t"><b>Send my recordings to Claude</b><span>' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + '. Claude listens and writes a note on each phrase.</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>' : '') +
     (noteN ? '<button class="item" data-act="tab" data-go="notes"><span class="glyph" aria-hidden="true">' + ic('check', 20) + '</span><span class="t"><b>Claude’s notes</b><span>On ' + phrases(noteN) + ' it has listened to</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>' : '');
-  const hint=[hard?hard+' to revisit':'',saved?saved+' saved':''].filter(Boolean).join(' · ');
-  const teacher = '<div class="box list"><button class="item" data-act="tab" data-go="hard"><span class="glyph" aria-hidden="true">'+ic('play',18)+'</span><span class="t"><b>Phrasebook</b><span>'+(hint || 'Find a phrase or practice a sound')+'</span></span>'+ic('chev',18,'var(--soft)')+'</button>'+rows+'</div>';
+  var teacher = hard || rows ? '<div class="box list">' + rows + (!hard ? '' : '<button class="item" data-act="tab" data-go="hard"><span class="glyph" aria-hidden="true">' + ic('play', 18) + '</span><span class="t"><b>Play for your teacher</b><span>' + phrases(hard) + ' that gave you trouble, with your recordings</span></span>' + ic('chev', 18, 'var(--soft)') + '</button>') + '</div>' : '';
   return '<div class="screen"><main class="scroll">' + head + hero + weekRow() + teacher + '</main></div>';
 }
 // ---------- ear warm-up: humming or breathy R? ----------
@@ -2097,134 +1836,31 @@ function startEar(then, more) { earDrop(); earRound(then); ER.guide = !more && !
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return isMine(c) && c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
-function cardTitle(c) { return c.kind === 'rule' ? (String(c.category || '').replace(/^Sound \d+\s*·\s*/, '') || plain(c.prompt)) : plain(c.prompt); }
+function cardTitle(c) { return c.kind === 'rule' ? (c.category.replace(/^Sound \d+\s*·\s*/, '') || plain(c.prompt)) : plain(c.prompt); }
 function backHead(title, sub) {
   return '<div class="back"><button class="icon" data-act="tab" data-go="home" aria-label="Back">' + ic('back') + '</button><h1 style="font-size:30px">' + title + '</h1></div>' + (sub ? '<p class="note">' + sub + '</p>' : '');
 }
-// The phrasebook uses installed lesson cards only. The search index stays in memory.
-const phraseText = new WeakMap();
-let savedPhrases = new Set(), lastTakes = new Set();
-function foldPhrase(value) {
-  return String(value || '').normalize('NFKD').toLowerCase().replace(/\p{M}|[’'\u200c]/gu,'')
-    .replace(/œ/g,'oe').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim();
-}
-function phraseTerms(c) {
-  if (!phraseText.has(c)) {
-    phraseText.set(c, foldPhrase([c.category, c.tts, c.script, c.hint, c.ipa, c.heard,
-      plain([c.prompt, c.examples, c.respelling].join(' ')), (c.tags || []).map(tagLabel).join(' ')].join(' ')));
-  }
-  return phraseText.get(c);
-}
-function revisit(c) {
-  const s = ST.get(c.id), n = NOTES.by[c.id];
-  return !!((s && (s.again || s.last === 'hard' || s.last === 'again')) ||
-    (n && (n.verdict === 'work' || n.verdict === 'close')));
-}
-function phraseResults(v) {
-  const words = foldPhrase(v.search).split(' ').filter(Boolean), result = [];
-  const savedOrder = new Map(Array.from(savedPhrases, (id,i)=>[id,i]));
-  eachCard(c=>{
-    if (v.filter === 'saved' && !savedPhrases.has(c.id)) return;
-    if (v.filter === 'hard' && !revisit(c)) return;
-    if (!words.every(word=>phraseTerms(c).includes(word))) return;
-    result.push(c);
-  });
-  if (v.filter === 'saved') return result.sort((a,b)=>savedOrder.get(b.id)-savedOrder.get(a.id));
-  if (v.filter === 'hard') {
-    const recent = id=>[(ST.get(id)||{}).lastDate, (NOTES.by[id]||{}).date].filter(Boolean).sort().pop() || '';
-    return result.sort((a,b)=>recent(b.id).localeCompare(recent(a.id)) || ((ST.get(b.id)||{}).again||0)-((ST.get(a.id)||{}).again||0));
-  }
-  return result.sort((a,b)=>a.order-b.order);
-}
-function savePhraseButton(id) {
-  const active = savedPhrases.has(id);
-  return '<button class="keep" data-act="save-phrase" data-id="'+esc(id)+'" aria-pressed="'+active+'" aria-label="Save phrase" title="'+(active?'Remove from saved':'Save phrase')+'"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="'+(active?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg></button>';
-}
-async function savePhrase(el) {
-  const id = el.dataset.id;
-  if (!isMine(CARDS.get(id)) || el.disabled) return;
-  const on = !savedPhrases.has(id);
-  el.disabled = true;
-  if (on) savedPhrases.add(id); else savedPhrases.delete(id);
-  try {
-    await put('meta',{k:'saved-phrases', ids:Array.from(savedPhrases)});
-    toast(on?'Saved to your phrasebook.':'Removed from saved.');
-  } catch (err) {
-    if (on) savedPhrases.delete(id); else savedPhrases.add(id);
-    toast('Couldn’t update saved phrases. Please try again.');
-  }
-  if (view.name === 'hard') {
-    if (view.filter==='saved') stopAll();
-    drawPhrases();
-    const next = Array.from(document.querySelectorAll('.keep')).find(b=>b.dataset.id===id);
-    (next || $('.phrase-tabs [aria-pressed=true]'))?.focus({preventScroll:true});
-  } else if (el.isConnected) {
-    el.outerHTML = savePhraseButton(id);
-    $('.keep')?.focus({preventScroll:true});
-  }
-}
-function phraseRows(v, result) {
-  const list = result.slice(0,v.limit||30);
-  if (!list.length) return '<div class="empty"><b>'+(v.search?'No matches':v.filter==='saved'?'No saved phrases yet':'Nothing to revisit yet')+'</b><p class="note">'+
-    (v.search?'Try a shorter word or switch to All.':v.filter==='saved'?'Use the bookmark beside a phrase to keep it here.':'Phrases you mark for more practice and phrases with corrections appear here.')+'</p></div>';
-  const items = list.map((c,i)=>{
-    const id = esc(c.id), s = ST.get(c.id)||{}, note = NOTES.by[c.id];
-    const title = cardTitle(c), sound = (c.tags || []).slice(0,1).map(tagLabel)[0] || '';
-    const dated = v.filter==='hard' && s.lastDate ? niceDate(s.lastDate) : '';
-    const why = note && note.verdict!=='good' ? VERDICT[note.verdict] : s.again ? 'More practice requested'+(s.again>1?' ×'+s.again:'') : s.last==='hard' ? 'Close' : '';
-    return '<li class="phrase-entry"><div class="phrase-top"><div><h2 lang="'+(c.kind==='rule'?'en':langTag(c))+'">'+esc(title)+'</h2>'+
-      (c.script?'<p class="phrase-fa" dir="rtl" lang="fa">'+esc(c.script)+'</p>':'')+
-      '<p class="note">'+esc([sound,why,dated].filter(Boolean).join(' · '))+'</p></div>'+savePhraseButton(c.id)+'</div>'+
-      '<div class="phrase-actions"><button data-act="hard-model" data-play="ref'+i+'" data-id="'+id+'">'+ic('play',16)+(langOf(c)==='fr' && c.audio && !c.voice?'Lesson':'Model')+'</button>'+
-      (lastTakes.has(c.id)?'<button class="your-take" data-act="hard-mine" data-play="take'+i+'" data-id="'+id+'">'+ic('play',16)+'Me</button>':'')+
-      '<button class="open-phrase" data-act="phrase-practice" data-id="'+id+'">Practice'+ic('chev',16)+'</button></div></li>';
-  });
-  return '<ul class="phrases-list">'+items.join('')+'</ul>'+(list.length<result.length?'<button class="link center" data-act="phrases-more">Show more</button>':'');
-}
-function phraseHeader(result) {
-  return '<span role="status">'+phrases(result.length)+'</span>'+(result.length>1?'<button class="link" data-act="phrase-practice">Practice '+(result.length>5?'first 5':'all')+'</button>':'');
-}
-function drawPhrases(reset) {
-  const body = $('#phrase-list');
-  if (!body || view.name!=='hard') return;
-  if (reset) { stopAll(); view.limit=30; body.scrollTop=0; view.top=0; }
-  const result = phraseResults(view);
-  $('.phrase-count').innerHTML = phraseHeader(result);
-  body.innerHTML = phraseRows(view,result);
-  document.querySelectorAll('[data-act="phrases-filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===view.filter)));
-  markPlaying();
-}
 function vHard() {
-  const result = phraseResults(view);
-  return '<div class="screen phrasebook"><header>'+backHead(LANGS[LANG].name+' phrases')+
-    '<input type="search" dir="auto" id="phrase-query" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Search phrases and sounds" placeholder="Search words, sounds or meanings" value="'+esc(view.search)+'">'+
-    '<div class="phrase-tabs">'+[['all','All'],['hard','Revisit'],['saved','Saved']].map(([k,label])=>'<button data-act="phrases-filter" data-filter="'+k+'" aria-pressed="'+(view.filter===k)+'">'+label+'</button>').join('')+'</div>'+
-    '<div class="phrase-count">'+phraseHeader(result)+'</div></header><main id="phrase-list">'+phraseRows(view,result)+'</main></div>';
+  var list = hardList();
+  var body = list.length ? '<div class="box list">' + list.map(function (s) {
+    var c = CARDS.get(s.id);
+    return '<div class="item hardrow"><span class="t"><b' + (c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"') + '>' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'You asked for more practice ' + (s.again === 1 ? 'once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the model">' + ic('play', 14) + (langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
+  }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases where you ask for more practice land here with your latest recording.</p></div>';
+  return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
 }
-function practiceMatches(el) {
-  if (view.name!=='hard') return;
-  const ids = el.dataset.id ? [el.dataset.id] : phraseResults(view).slice(0,5).map(c=>c.id);
-  if (!ids.length || ids.some(id=>!isMine(CARDS.get(id)))) return;
-  startSession('phrasebook',ids,{filter:view.filter,search:view.search,limit:view.limit,top:$('#phrase-list').scrollTop});
-}
-document.addEventListener('input',e=>{
-  if (e.target.id!=='phrase-query'||view.name!=='hard') return;
-  view.search = e.target.value;
-  drawPhrases(true);
-});
 var VERDICT = { good: 'Sounds right', close: 'Close', work: 'Needs work' };
 function noteHtml(id) {
   var n = NOTES.by[id]; if (!n) return '';
-  return '<section class="cnote ' + n.verdict + '"><b>Feedback · ' + esc(niceDate(n.date)) + (n.version && /^\d{13}$/.test(n.version)?' · Take from '+esc(stampText(+n.version)):'') + '. ' + VERDICT[n.verdict] + '.</b><p>' + n.text + '</p></section>';
+  return '<section class="cnote ' + n.verdict + '"><b>Claude listened on ' + esc(niceDate(n.date)) + '. ' + VERDICT[n.verdict] + '.</b><p>' + n.text + '</p></section>';
 }
 function vNotes() {
   var ids = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b], rank = { work: 0, close: 1, good: 2 }; return y.date.localeCompare(x.date) || rank[x.verdict] - rank[y.verdict]; });
   var body = ids.length ? ids.map(function (id) {
     var c = CARDS.get(id), n = NOTES.by[id];
-    return '<section class="box pad nrow"><p class="ntitle"' + (c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"') + '>' + esc(cardTitle(c)) + '</p><p class="nverdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + (n.version&&/^\d{13}$/.test(n.version)?' · Take from '+esc(stampText(+n.version)):'') + '</p><p class="ntext">' + n.text + '</p><div class="row">' + (c.audio ? '<button class="btn sm" data-act="hard-model" data-play="hm' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + (langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button>' : '') + '<button class="btn sm" data-act="hard-mine" data-play="hy' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Latest take</button></div></section>';
-  }).join('') : '<div class="box empty"><b>No notes yet</b><p>Choose Recordings to export a ZIP for review. Feedback appears here and on each phrase.</p></div>';
+    return '<section class="box pad nrow"><p class="ntitle"' + (c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"') + '>' + esc(cardTitle(c)) + '</p><p class="nverdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</p><p class="ntext">' + n.text + '</p><div class="row">' + (c.audio ? '<button class="btn sm" data-act="hard-model" data-play="hm' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + (langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button>' : '') + '<button class="btn sm" data-act="hard-mine" data-play="hy' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Me</button></div></section>';
+  }).join('') : '<div class="box empty"><b>No notes yet</b><p>After you practice, send your recordings. Claude’s notes land here and on each phrase.</p></div>';
   return '<div class="screen"><main class="scroll">' + backHead('Claude’s notes', LANG !== 'fr' ? 'Claude can’t hear the way a teacher does. It runs your recordings through ' + LANGS[LANG].name + ' speech recognition and sound measurements, next to the model clip. If a ' + LANGS[LANG].name + ' teacher tells you something different, follow your teacher.' : 'Claude can’t hear the way a teacher does. It runs your recordings through French speech recognition and sound measurements, next to your teacher’s clip. If your teacher says something different, follow him.') +
-    (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Review recordings</button>' : '') + body + '</main></div>';
+    (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send ' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + ' to Claude</button>' : '') + body + '</main></div>';
 }
 function vMore() {
   var es = LANG !== 'fr', list = PACKS.filter(function (p) { return langOf({ lang: p.lang }) === LANG; });
@@ -2241,7 +1877,7 @@ function vMore() {
     '<p class="note small">' + (minsFor() === 6 ? 'Six matches Hobbies. ' : '') + 'The app fits ' + phrases(perDayFor()) + ' into that, at your own pace of about ' + Math.round(pace()) + ' seconds a phrase' + (LANG === 'fr' ? ', with a minute kept for the R warm-up' : '') + '. The clock beside the progress bar counts today’s minutes and turns green when they’re in. Tap it twice to reset it.</p>' +
     '<p class="note small">' + (LANG === 'fa' ? 'Farsi comes on Tuesday, Thursday and Saturday, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds an English ear hears least come first: gh and kh at the back of the mouth, the tapped r, the deep â against the bright a, still e and o, stress, the linking -e, and everyday spoken forms. The catch of ع and doubled consonants open once those are solid. Every phrase is a native speaker from Mozilla Common Voice. Each card shows the phrase in Latin letters, with the Persian script under it.' : LANG === 'es' ? 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.' : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. French comes on Sunday, Monday, Wednesday and Friday, and Hobbies counts the same days. Every French day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p></div>' +
     '<h2>Your lessons</h2>' + top +
-    '<h2>On this device</h2><div class="box pad"><p class="note">' + ST.size + ' phrases practiced · ' + countClips(TAKE_TOTAL) + '</p><button class="btn" data-act="send-recs">Recordings and exports</button><p class="note small">Backups include progress, bookmarks, first and latest takes, and notes. Your exported ZIPs stay in this copy of the app.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
+    '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -2258,11 +1894,11 @@ function vDone() {
   var then = nextUp();
   h += '<div style="flex:1"></div>' + (worst && !then ? '<button class="link center" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">Optional: a few more minutes on ' + esc(tagLabel(worst.tag).toLowerCase()) + '</button>' : '') +
     (then ? '<button class="btn blue" data-act="lang-go" data-l="' + then + '">' + ic('mic', 18) + 'Now ' + LANGS[then].name + ', about ' + minsFor(then) + ' minutes</button>' : '') +
-    (NEWRECS && !then ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Review recordings</button>' : '') +
+    (NEWRECS && !then ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send today’s recordings to Claude</button>' : '') +
     (then ? '<button class="link center quiet" data-act="tab" data-go="home">Done for now</button>' : '<button class="btn blue" data-act="tab" data-go="home">Done</button>');
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
-function meaning(c) { var hint = String(c.hint || ''), i = hint.indexOf(' — '); return c.kind === 'phrase' && i > 0 ? hint.slice(0, i) : ''; }
+function meaning(c) { var i = c.hint.indexOf(' — '); return c.kind === 'phrase' && i > 0 ? c.hint.slice(0, i) : ''; }
 function symbolKey(text, lang) {   // explains the marks used in a sound-it-out line
   if (lang === 'es') return /·/.test(text) ? 'Dots split the syllables. Say the bold one a little longer and louder.' : '';
   if (lang === 'fa') return /·/.test(text) ? 'Dots split the syllables. The bold one carries the stress.' + (/'/.test(text) ? ' An apostrophe is a quick catch in your throat.' : '') : '';
@@ -2286,7 +1922,7 @@ function howHtml(c) {
 function vCard() {
   var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id) && session.mode === 'daily', rule = c.kind === 'rule';
   var short = (c.steps && c.steps.length) || (c.mouth && c.mouth.length), mean = meaning(c);
-  var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span>' + clockHtml() + savePhraseButton(c.id) + '</header><main class="scroll cscroll"><section class="pcard">' +
+  var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="pcard">' +
     (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">' + (tierOf(c) === 2 ? 'New phrase, same sound' : tierOf(c) === 3 ? (langOf(c) !== 'fr' ? 'Next step' : 'Beyond your lessons') : 'New') + '</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
     '<p class="prompt' + (rule ? ' rule"' : '" lang="' + langTag(c) + '"') + '>' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + c.examples + '</p>' : '') + (c.script ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' + (symbolKey(plain(c.respelling), langOf(c)) ? '<p class="key">' + symbolKey(plain(c.respelling), langOf(c)) + '</p>' : '') : '') +
     (short ? (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') : (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '')) + '</section>';
@@ -2335,18 +1971,18 @@ function renderPanel() {
   if (cv.pieces && !cv.built && cv.phase === 'idle') {
     h = buildHtml();
   } else if (cv.phase === 'recorded') {
-    h = stepsHtml(3) + (melodyHtml() || '<p class="src">Listen for the rhythm of the last word.</p>') +
-      '<div class="row pair"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn both" data-act="compare" data-play="compare" aria-label="Compare, model then you">' + ic('play', 14) + 'Compare</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button></div>' +
-      '<div class="row links"><button class="link" data-act="redo">' + ic('redo', 15) + ' Try again</button>' + (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + '</div>' +
-      (daily ? gradeRow() : '<button class="btn blue" data-act="next">'+(session.pos+1===session.ids.length?'Finish':'Next phrase')+'</button>');
+    h = stepsHtml(3) + (melodyHtml() || '<p class="src">Play one, then the other. You don’t need to grade yourself.</p>') +
+      '<div class="row pair"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button></div>' +
+      '<div class="row links"><button class="link" data-act="redo">' + ic('redo', 15) + ' Record again</button>' + (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + '</div>' +
+      (daily ? gradeRow() : '<button class="btn blue" data-act="next">Next phrase</button>');
   } else if (!cv.heard && cv.phase === 'idle' && !cv.showGrades) {
     var src = computer ? (langOf(c) !== 'fr' ? 'A computer voice reads this one.' : 'A computer voice reads this one. Your teacher hasn’t recorded it.') : hasA && c.voice === 'real' && c.kind === 'rule' && c.heard ? LANGS[langOf(c)].speakers + ' say: ' + c.heard.replace(/ · /g, ' ') : hasA && c.voice === 'real' ? LANGS[langOf(c)].speaker + ' reads this one' + (c.credit ? ' (' + c.credit + ')' : '') + '.' : hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : 'From your lesson’s recording') : 'There’s no recording of this one yet, so you’ll hear the phone’s ' + LANGS[langOf(c)].name + ' voice.';
-    h = stepsHtml(1) + '<p class="src">' + esc(src) + '</p><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button><div class="listen-options"><button class="link" data-act="slow" data-play="slow">Play it slower</button>' + echoButton() + '</div>';
+    h = stepsHtml(1) + '<p class="src">' + esc(src) + '</p><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button><button class="link center" data-act="slow" data-play="slow">Play it slower</button>';
   } else {
     var on = cv.phase === 'recording';
     h = stepsHtml(2) + '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Recording… <span id="rectime">0:00</span></b>Tap again when you’ve said it' : '<b>Now you say it</b>Tap the button, say it out loud, then tap again') + '</span></div>' +
-      (on ? '' : '<div class="listen-options"><button class="link" data-act="listen" data-play="listen">Again</button><button class="link" data-act="slow" data-play="slow">Slower</button>' + echoButton() + '</div>') +
-      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record right now' : (session.mode==='phrasebook' && session.pos+1===session.ids.length?'Back to phrases':'Skip this one')) + '</button>'));
+      (on ? '' : '<div class="row"><button class="btn sm" data-act="listen" data-play="listen">' + ic('play', 13) + 'Listen again</button><button class="btn sm" data-act="slow" data-play="slow">' + ic('play', 13) + 'Slower</button></div>') +
+      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record right now' : 'Skip this one') + '</button>'));
   }
   el.innerHTML = h;
   markPlaying();
@@ -2380,31 +2016,12 @@ function advance() {
   if (session.pos < session.ids.length) { showCard(); return; }
   var s = session;
   put('meta', LOG).catch(function () {});
-  if (s.mode === 'phrasebook') go('hard', s.tag);
-  else if (s.mode === 'daily') go('done'); else { go('home'); toast('Extra practice finished.'); }
+  if (s.mode === 'daily') go('done'); else { go('home'); toast('Extra practice finished.'); }
 }
 function playModel(slow, name) {
   var c = cv.card; stopAll(); setPlaying(name);
   var p = c.audio ? playEl(pA, cv.modelUrl, slow ? 0.72 : 1) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
   return p.then(function (ok) { if (ok) setPlaying(null); return ok; });
-}
-async function compareTakes() {
-  const card=cv;
-  if (!card || !card.mine || card.phase!=='recorded') return;
-  const first=playModel(false,'compare'), t=token;
-  const valid=()=>t===token && cv===card && card.phase==='recorded' && !document.hidden;
-  const ready=unlock(pB,SILENT);
-  try {
-    if (!await first || !valid()) return;
-    setPlaying('compare');
-    await Promise.all([ready,new Promise(r=>setTimeout(r,260))]);
-    if (!valid()) return;
-    await playEl(pB,card.mine.url,1);
-    if (valid()) {
-      const again=document.querySelector('[data-act="redo"]');
-      if (again) again.setAttribute('title','Try the last word again at the model’s pace');
-    }
-  } finally { if (valid()) setPlaying(null); }
 }
 function playStored(id, which, name) {
   stopAll(); setPlaying(name);
@@ -2424,55 +2041,14 @@ function playStored(id, which, name) {
     un.then(function () { return my === token ? playEl(pA, u2, 1) : false; }).then(function () { URL.revokeObjectURL(u2); if (my === token) setPlaying(null); });
   }).catch(function () { setPlaying(null); });
 }
-// Two pauses let the learner echo the model without turning on the mic.
-function echoButton() {
-  return '<button class="link" data-act="repeat" data-play="repeat" title="Slow once, then twice at normal speed, with time to say it back">Repeat ×3</button>';
-}
-function echoState() {
-  const b = $('[data-act="repeat"]');
-  if (b) b.textContent = cv && cv.echo ? 'Stop · '+cv.echo : 'Repeat ×3';
-}
-async function echoModel() {
-  const c=cv;
-  if (!c || c.phase!=='idle') return;
-  if (c.echo) { stopAll(); return; }
-  stopAll();
-  const my=token;
-  const active=()=>token===my && cv===c && c.phase==='idle' && !document.hidden;
-  try {
-    for (let i=0;i<3 && active();i++) {
-      c.echo = i===0?'Slow':(i+1)+'/3'; setPlaying('repeat');
-      const start = Date.now();
-      const ok = c.card.audio ? await playEl(pA,c.modelUrl,i===0 ? 0.72 : 1) : await speak(c.card.tts,i===0 ? 0.6 : 0.95,c.card.lang);
-      if (!active()) return;
-      if (!ok) { if (!c.card.audio) toast('The voice couldn’t play. Try Listen.'); return; }
-      if (i===2) { c.heard=true; break; }
-      c.echo='Say it'; echoState();
-      const pause=Math.max(1250,Math.min(7500,Date.now()-start+500));
-      await new Promise(resolve=>setTimeout(resolve,pause));
-    }
-  } finally {
-    if (my===token && cv===c) { c.echo=''; setPlaying(null); renderPanel(); }
-  }
-}
 function heardAfter(slow, name) {   // step 1 becomes step 2 once the lesson has played through
   var c = cv, first = !c.heard && c.phase === 'idle';
-  const pending=playModel(slow, name), my=token;
-  function adv() { if (my===token && cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } }
+  function adv() { if (cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } }
   if (first) setTimeout(adv, 12000);
-  pending.then(adv);
+  playModel(slow, name).then(adv);
 }
 var actions = {
-  tab: function (el) {
-    if (el.dataset.go==='hard') {
-      go('hard',{filter:'all',search:'',limit:30});
-    } else go(el.dataset.go);
-  },
-  'phrases-filter': function(el) { view.filter=el.dataset.filter; drawPhrases(true); },
-  'phrases-more': function() { view.limit=(view.limit||30)+30; drawPhrases(); },
-  'phrase-practice': practiceMatches,
-  'save-phrase': savePhrase,
-  repeat: echoModel,
+  tab: function (el) { go(el.dataset.go); },
   'sync-now': function () { sync(true); },
   import: function () { var f = $('#file'); f.value = ''; f.click(); },
   export: function () { exportBackup(); },
@@ -2540,7 +2116,7 @@ var actions = {
   'ear-more': function () { var then = ER ? ER.then : 'home'; startEar(left().length ? then : 'home', true); },
   'more-new': function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); return; } LOG.plan = LOG.plan.concat(p.ids); put('meta', LOG); render(); },
   'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
-  exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); if (s.mode==='phrasebook') go('hard',s.tag); else go('home'); },
+  exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); go('home'); },
   pose: function (el) { cv.tab = Number(el.dataset.i) || 0; var box = $('#howto'); if (box) box.outerHTML = howHtml(cv.card); },
   parts: function () { cv.parts = !cv.parts; var box = $('#howto'); if (box) box.outerHTML = howHtml(cv.card); },
   cue: function () { cv.open = cv.open === 2 ? 0 : cv.open === 1 && !(cv.card.ipa || cv.card.contrast || cv.card.note) ? 0 : 2; var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; },
@@ -2554,7 +2130,6 @@ var actions = {
   slow: function () { heardAfter(true, 'slow'); },
   rec: function () { if (cv.phase === 'recording') stopRec(); else startRec(); },
   redo: function () { stopAll(); cv.phase = 'idle'; cv.heard = true; renderPanel(); startRec(); },
-  compare: compareTakes,
   mine: function () { stopAll(); setPlaying('mine'); playEl(pB, cv.mine.url, 1).then(function (ok) { if (ok) setPlaying(null); }); },
   first: function () { stopAll(); setPlaying('first'); playEl(pB, cv.first.url, 1).then(function (ok) { if (ok) setPlaying(null); }); },
   nograde: function () { cv.showGrades = true; cv.heard = true; renderPanel(); },
@@ -2576,7 +2151,7 @@ var actions = {
   },
   next: function () { addTime(); advance(); },
   'hard-model': function (el) { playStored(el.dataset.id, 'model', el.dataset.play); },
-  'send-recs': function () { sendRecordings().catch(function(){toast('Couldn’t open recordings. Please retry.');}); },
+  'send-recs': function () { sendRecordings(); },
   'hard-mine': function (el) { playStored(el.dataset.id, 'mine', el.dataset.play); }
 };
 document.addEventListener('click', function (e) {
@@ -2605,8 +2180,6 @@ async function init() {
     if (!SETTINGS.perDay) SETTINGS.perDay = 10;
     if (!SETTINGS.mins || typeof SETTINGS.mins !== 'object') SETTINGS.mins = { fr: 6, es: 6, fa: 6 };
     var so = await get('meta', 'sounds'); if (so && so.tags) SOUNDS = so;
-    const bookmarks = await get('meta', 'saved-phrases');
-    if (bookmarks && Array.isArray(bookmarks.ids)) savedPhrases = new Set(bookmarks.ids);
     var no = await get('meta', 'notes'); if (no && no.by) NOTES = no;
     var sy = await get('meta', 'sync'); if (sy) SYNC = sy;
     var ea = await get('meta', 'ear'); if (ea && ea.items) EAR = ea;

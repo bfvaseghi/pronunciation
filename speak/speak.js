@@ -52,89 +52,11 @@ function loadSit() {
   full = { ...sit, v: 4, book: RUN.book, back: RUN.back, a: RUN.a, items: sit.cards };
   key = RK + ":" + RS.k;
   S = store.get(key, null) || { i: 0, res: [] };
-  if (!S.day) S.day = dayStr();
   data = Array.isArray(S.keep) ? { ...full, items: S.keep.map((k) => full.items[k]).filter(Boolean) } : full;
 }
 // Results not yet back in the book wait here, one per sitting, and go with the next return: speak-pend-<book>.
 const PEND = () => "speak-pend-" + (RUN ? RUN.book : "");
 const sitKey = (f) => f.u + "." + (+f.s || 0) + "." + (+f.from || 0);
-// A handoff is complete only when a later link from the same book acknowledges it.
-// Keep each URL immutable, so navigating twice cannot create a second receipt.
-function historyKey() { return "speak-returns-v1-" + RUN.book; }
-function returnHistory() {
-  const h = store.get(historyKey(), []);
-  return Array.isArray(h) ? h.filter(b => b && typeof b.url === "string" && Array.isArray(b.rows) &&
-    b.back === RUN.back && /^[a-f0-9]{24}$/.test(b.id) &&
-    /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(?:\?step=speak)?#sp~5~\d{8}~\d{1,5}~[-a-z0-9._]{1,4000}(?:~[a-f0-9]{24})?$/.test(b.url) && b.url.split(/[?#]/)[0] === RUN.back) : [];
-}
-function sameResult(a,b) { return a && b && a.seg === b.seg && a.sec === b.sec && a.t === b.t; }
-function confirmReturns() {
-  if (!Array.isArray(RUN.ack)) return;
-  const p = store.get(PEND(), {}), history = returnHistory();
-  const confirmed = history.filter(b => RUN.ack.includes(b.id));
-  if (!confirmed.length) return;
-  const clocks = new Set();
-  for (const b of confirmed) {
-    for (const row of b.rows) {
-      const k = row.seg.split(".").slice(0,3).join(".");
-      if (sameResult(p[k], row)) delete p[k];
-      if (row.rk) clocks.add(row.rk);
-    }
-    if (b.rk) clocks.add(b.rk);
-  }
-  store.set(PEND(), p);
-  if (JSON.stringify(store.get(PEND(), null)) !== JSON.stringify(p)) return;
-  for (const name of clocks) {
-    if (!/^speak-c[\w-]+$/.test(name) || Object.values(p).some(v => v && v.rk === name)) continue;
-    const run = store.get(name, null);
-    if (run) store.set(name, { ...run, sent:true });
-    store.del("speak-ck-" + name);
-  }
-  store.set(historyKey(), history.filter(b => !confirmed.includes(b)));
-}
-function returnBatch() {
-  const h = returnHistory(), held = h.flatMap(b => b.rows);
-  const pending = Object.values(store.get(PEND(), {})).filter(x => x &&
-    /^[a-z]{2}-[a-z0-9-]{1,12}\.[0-9]{1,2}\.[0-9]{1,4}\.[-012]{0,80}\.[0-9]{1,4}$/.test(x.seg) &&
-    !held.some(v => sameResult(v,x))).sort((a,b) => (+a.t || 0) - (+b.t || 0));
-  if (!pending.length) return h[h.length - 1] || null;
-  const when = row => /^\d{4}-\d\d-\d\d$/.test(row.day) ? row.day :
-    row.t && Number.isFinite(+row.t) ? new Date(+row.t).toLocaleDateString("sv-SE") : dayStr();
-  const day = when(pending[0]);
-  const rows = pending.filter(row => when(row) === day).slice(0,30);
-  // An interrupted return may be followed by more work on the same sitting.
-  // Send only the newly earned seconds for that sitting.
-  const secs = rows.reduce((sum, row) => {
-    const prev = held.filter(x => x.t === row.t && x.seg.split(".").slice(0,3).join(".") === row.seg.split(".").slice(0,3).join("."));
-    return sum + Math.max(0, Math.round(+row.sec || 0) - Math.max(+row.base || 0,...prev.map(x => +x.sec || 0)));
-  },0);
-  const prefix = RUN.back + (full.a ? "" : "?step=speak") + "#sp~5~";
-  return { rows, rk: RK, back: RUN.back, day, secs, url: prefix + day.replace(/-/g,"") + "~" + Math.min(14400,secs) + "~" + rows.map(x => x.seg).join("_") };
-}
-function saveReturn() {
-  if (!/^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+$/.test(String(RUN.back || "")) || !pend()) return "";
-  const batch = returnBatch();
-  if (!batch) return "";
-  if (batch.id) return batch.url;
-  const h = returnHistory();
-  batch.id = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2,"0")).join("");
-  if (RUN.rc === 1) batch.url += "~" + batch.id;
-  else batch.legacy = true;
-  // Keep older links retryable even when their book doesn't support acknowledgments.
-  const legacy = h.filter(b => b.legacy);
-  if (legacy.length >= 12) h.splice(h.indexOf(legacy[0]),1);
-  if (h.length >= 64) return "";
-  store.set(historyKey(), h.concat(batch));
-  return returnHistory().some(b => b.id === batch.id && b.url === batch.url) ? batch.url : "";
-}
-function retries() {
-  if (!RUN) return "";
-  const h=returnHistory().reverse();
-  if (!h.length) return "";
-  return '<details style="color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0 20px"><summary style="padding:10px 0;cursor:pointer">Retry a return to the book</summary>' +
-    h.map(b => '<a style="display:block;padding:10px 0;color:inherit;text-decoration:underline" href="'+esc(b.url)+'">'+esc(b.day)+' · '+b.rows.length+(b.rows.length===1?' sitting':' sittings')+' · '+clockText(+b.secs || 0)+'</a>').join("")+'</details>';
-}
-
 function pend() {
   if (!RUN || !full || !S) return;
   const o = S.orig || {}, cur = !Array.isArray(S.keep) && S.i < data.items.length ? data.items[S.i] : null;
@@ -142,13 +64,8 @@ function pend() {
   let marks = "";
   full.items.forEach((it, k) => { if (askCard(it)) marks += o[k] === "1" || o[k] === "2" || o[k] === "0" ? o[k] : "-"; });
   const p = store.get(PEND(), {}), at = +to, was = p[sitKey(full)];
-  if (!S.day) S.day = (was && was.day) || dayStr();
-  const stamp = was && (!was.rk || was.rk === RK) ? was.t : Date.now();
-  const sent = returnHistory().flatMap(b => b.rows).filter(x => x.t === stamp && x.seg.startsWith(sitKey(full)+"."));
-  const base = Math.max(0, +(was && was.base || 0), ...sent.map(x => +x.sec || 0));
-  p[sitKey(full)] = { seg: sitKey(full) + "." + marks.slice(0, 80) + "." + (Number.isFinite(at) ? at : 0), sec: Math.round(+S.sec || 0), t: stamp, rk: RK, day:S.day, base };
+  p[sitKey(full)] = { seg: sitKey(full) + "." + marks.slice(0, 80) + "." + (Number.isFinite(at) ? at : 0), sec: Math.round(+S.sec || 0), t: was ? was.t : Date.now() };
   store.set(PEND(), p);
-  return sameResult(store.get(PEND(), {})[sitKey(full)],p[sitKey(full)]);
 }
 // A sitting this device finished but never sent is skipped when the same sittings come again.
 function skipSent() {
@@ -169,12 +86,11 @@ let RUN = null, RK = "", RS = null; // a run: the link’s sittings, where this 
   // The place is kept under the sitting's content, without the day's clock that the book adds to the link (ck, ckd, min):
   // the clock changes every time the book builds the link, and keying on it started a reopened sitting over (Dec 10, 2026).
   // A place kept under the whole link, as before, is still found and moved over.
-  const content = (x) => { const c = { ...x }; delete c.ck; delete c.ckd; delete c.min; delete c.ack; delete c.rc; if (Array.isArray(c.sits)) c.sits = c.sits.map(content); return c; };
+  const content = (x) => { const c = { ...x }; delete c.ck; delete c.ckd; delete c.min; if (Array.isArray(c.sits)) c.sits = c.sits.map(content); return c; };
   const ckey = d ? "speak-c" + hashOf(JSON.stringify(content(d))) : "", okey = "speak-" + hashOf(h);
   const move = (n) => { const v = store.get(okey + (n == null ? "" : ":" + n), null); if (v != null && store.get(ckey + (n == null ? "" : ":" + n), null) == null) store.set(ckey + (n == null ? "" : ":" + n), v); };
   if (d && d.v === 5) {
     RUN = d; RK = ckey;
-    confirmReturns();
     move(null); RUN.sits.forEach((_, k) => move(k));
     RS = store.get(RK, null);
     // A run that already went back to the book starts over when the book opens it again.
@@ -548,8 +464,12 @@ function backHref() {
   const o = S.orig || {}, t = new Date(), d = t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0");
   let tail = "";
   if (RUN) {
-    const b = returnBatch();
-    return b ? b.url : full.back;
+    // A run: the day, the seconds spent, then for each sitting done here the unit, the sitting, the card it began on, one mark
+    // per question, and the card it stopped before, as in sp~5~20261209~1210~es-a1-03.1.10.1121-.25_es-a1-03.2.25.11110.41.
+    const p = store.get(PEND(), {}), rows = Object.keys(p).map((k) => p[k]).filter((x) => x && /^[a-z]{2}-[a-z0-9-]{1,12}\.[0-9]{1,2}\.[0-9]{1,4}\.[-012]{0,80}\.[0-9]{1,4}$/.test(String(x.seg)));
+    rows.sort((a, b) => (+a.t || 0) - (+b.t || 0));
+    const secs = rows.reduce((n, x) => n + Math.max(0, +x.sec || 0), 0);
+    tail = "sp~5~" + d + "~" + Math.min(14400, secs) + "~" + rows.slice(-30).map((x) => x.seg).join("_");
   } else if (full.v === 4) {
     // A whole sitting: the unit, the sitting, the card it began on, one mark per question (1 right the first time, 2 right later,
     // 0 missed, - not reached), the day, the seconds spent, and the card it stopped before.
@@ -594,7 +514,7 @@ function endHTML() {
       (nx ? '<p class="note">Next: ' + esc(nx.title) + ".  Your results are saved, and they go to the " + where + " when you stop." +
         (missedSay ? '  <button type="button" class="linkish" data-act="misses">' + (missedSay === 1 ? "Try the one you missed" : "Try the " + missedSay + " you missed") + "</button>" : "") + "</p>" +
         '<div class="foot">' + (back ? '<button type="button" class="btn" data-act="send">Stop here</button>' : "") + '<button type="button" class="btn go" data-act="more">Keep going</button></div>'
-      : '<p class="note">' + (back ? (RUN && returnBatch()?.id ? "Saved here. You can retry the return below." : "Taking your results back to the " + where + "…") : "Switch back to your " + where + " to keep going.") + "</p>" + (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
+      : '<p class="note">' + (back ? "Taking your results back to the " + where + "…" : "Switch back to your " + where + " to keep going.") + "</p>" + (back ? '<div class="autosave" aria-hidden="true"><i></i></div>' : "") +
         '<div class="foot">' + missBtn + (back ? '<button type="button" class="btn go" data-act="send">Back to the ' + where + " now</button>" : "") + "</div>");
   }
   const n = data.items.length, good = S.res.filter((r) => r && r.good).length, first = S.res.filter((r) => r && r.good && r.tries === 1).length;
@@ -619,24 +539,32 @@ let sendTimer = 0;
 // The next sitting in a run, if there is one.
 const moreTo = () => (RUN && RS.k < RUN.sits.length - 1 ? RUN.sits[RS.k + 1] : null);
 function sendSoon() {
-  if (RUN && returnBatch()?.id) return;
   if (sendTimer || moreTo() || !backHref()) return;
   sendTimer = setTimeout(send, 2500);
 }
 function send() {
+  if (RUN) pend();
+  const back = backHref();
   clearTimeout(sendTimer); sendTimer = 0;
-  const back = RUN ? saveReturn() : backHref();
-  if (!back) {
-    window.alert("I couldn’t save this return. Leave this tab open, check storage and try again.");
-    return;
-  }
-  if (RUN) { store.set(key,S); store.set(RK,RS); }
-  else { S.sent = true; store.set(key,S); }
-  const notice = document.querySelector(".note"), bar = document.querySelector(".autosave");
-  if (bar) bar.remove();
-  if (notice && RUN) notice.textContent = "Saved on this device. If the book didn’t open, tap Back to the book again.";
-  try { location.replace(back); }
-  catch (error) { if (RUN) draw(); else { S.sent=false; store.set(key,S); } }
+  if (!back) return;
+  S.sent = true; store.set(key, S);
+  // A run’s results are in the address now, so this device stops holding them, and the run starts over if it comes again.
+  if (RUN) { store.del(PEND()); RS.sent = true; store.set(RK, RS); }
+  // On a phone the address can open the Claude app instead of loading here.  This page then stays behind in the
+  // browser.  When it comes back into view, it closes itself if the browser allows that, or says the results went.
+  let left = false;
+  const back2 = () => {
+    if (document.visibilityState === "hidden") { left = true; return; }
+    if (!left) return;
+    document.removeEventListener("visibilitychange", back2);
+    try { window.close(); } catch (e) {}
+    const n = document.querySelector(".note"), bar = document.querySelector(".autosave"), f = document.querySelector(".foot");
+    if (n) n.textContent = "Your results went to the " + (data.book === "fa" ? "course" : "book") + ".  You can close this tab.";
+    if (bar) bar.remove();
+    if (f) f.remove();
+  };
+  document.addEventListener("visibilitychange", back2);
+  location.replace(back);
 }
 function draw() {
   if (!data) return;
@@ -644,7 +572,7 @@ function draw() {
   document.documentElement.lang = "en";
   if (S.i >= data.items.length) view = "end";
   const it = view === "end" ? null : item(), talk = it && spokenCard(it);
-  app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(it) + (talk ? micHTML() + resultHTML(it) : "") + footHTML()) + retries();
+  app.innerHTML = top() + (view === "end" ? endHTML() : cardHTML(it) + (talk ? micHTML() + resultHTML(it) : "") + footHTML());
   if (it && it.k === "html") { const rb = document.getElementById("rb"); if (rb) cleanInto(rb, it.h); }
   if (it && it.k === "type" && drawnAt !== S.i && matchMedia("(pointer: fine)").matches) { const f = document.getElementById("typed"); if (f && !f.disabled) setTimeout(() => { try { f.focus(); } catch (e) {} }, 50); }
   if (view === "end") sendSoon();
