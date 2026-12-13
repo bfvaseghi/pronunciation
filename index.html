@@ -530,10 +530,15 @@ function perDayFor(l) {
 // “right now it is too much french”: French on Sunday, Monday, Wednesday and Friday, Farsi on Tuesday, Thursday and
 // Saturday, six minutes each.  Before then French came every day.  Hobbies counts the same days.  On a day off a language
 // plans nothing unless he asks for it (“Practice anyway”), and the app opens on a language that has practice today.
+// Spanish is paused from ES_PAUSED, at his word on Dec 12, 2026 (“Take pronounce out of Spanish for now”).  Hobbies no
+// longer asks for it either.  Its phrases and progress are kept, and “Practice anyway” still opens a Spanish practice.
+// To bring Spanish back on its every-other-day schedule, set ES_PAUSED to ''.
+var ES_PAUSED = '2026-12-12';
+function esPaused(ds) { ds = ds || dayStr(); return !!ES_PAUSED && ds >= ES_PAUSED; }
 var ES_FROM = '2026-12-10', SPLIT_FROM = '2026-12-10', FR_DAYS = [0, 1, 3, 5], FA_DAYS = [2, 4, 6];
 function dayNum(ds) { var p = ds.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
 function weekday(ds) { return ((dayNum(ds) + 4) % 7 + 7) % 7; }   // 0 is Sunday (Jan 1, 1970 was a Thursday)
-function spanishDay(ds) { ds = ds || dayStr(); return ds >= ES_FROM && (dayNum(ds) - dayNum(ES_FROM)) % 2 === 0; }
+function spanishDay(ds) { ds = ds || dayStr(); return ds >= ES_FROM && !esPaused(ds) && (dayNum(ds) - dayNum(ES_FROM)) % 2 === 0; }
 // A day can be swapped between French and Farsi, as in Hobbies.  Dec 9, 2026 was (“Please swap it now”), for every device.
 // Other swaps come from a Hobbies link (#fr-day or #fa-day says which language the day has there) or from the button on
 // a day-off screen, and are kept on the device.
@@ -1078,7 +1083,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.16.0', DEVICE = null;
+var APP_V = '1.17.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1592,6 +1597,7 @@ async function render() {
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
 function minutes(n, ear) { var m = Math.max(1, Math.round((n * pace() + (ear ? 60 : 0)) / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
 function tomorrowLine() {
+  if (LANG === 'es' && esPaused()) return 'Spanish is paused for now, so nothing more is planned.';
   var n = Math.min(perDayFor(), langCount());
   var w = whenNext(LANG);
   return (w === 'tomorrow' ? 'Tomorrow’s ' + LANGS[LANG].name + ' practice has ' : 'Your next ' + LANGS[LANG].name + ' practice is ' + w + ': ') + phrases(n) + ', about ' + minutes(n, LANG === 'fr' && !!EARSET) + '.';
@@ -1657,7 +1663,8 @@ function vHome() {
       '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the model’s. The app walks you through it.</p>';
   } else if (LOG.off) {   // a day off for this language
     var name = LANGS[LANG].name, first = startsOn(LANG) && dayStr() < startsOn(LANG), alt = nextUp();
-    hero = '<section class="first done"><p class="lead">' + (first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
+    var paused = LANG === 'es' && esPaused();
+    hero = '<section class="first done"><p class="lead">' + (paused ? 'Spanish is paused for now.' : first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (paused ? 'Neither this app nor Hobbies asks for it. Your phrases and progress are kept, and you can still practice when you like.' : first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
       (alt ? '<button class="btn" data-act="lang" data-l="' + alt + '" style="margin-top:6px">' + ic('mic', 19) + LANGS[alt].name + ' practice</button>' : '') + '</section>' +
       '<button class="link center" data-act="anyway" style="margin:-8px 0">' + (first ? 'Try it now' : 'Practice anyway') + '</button>' +
       (LANG !== 'es' && langCount(LANG === 'fr' ? 'fa' : 'fr') ? '<button class="link center quiet" data-act="swap" style="margin:-8px 0">Make today a ' + name + ' day instead of ' + LANGS[LANG === 'fr' ? 'fa' : 'fr'].name + '</button>' : '');
@@ -1875,7 +1882,7 @@ function vMore() {
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
     '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>' + LANGS[LANG].name + ' minutes a day</b></span><span class="step"><button class="icon" data-act="mn" data-d="-1" aria-label="Fewer minutes">−</button><span class="v">' + minsFor() + '</span><button class="icon" data-act="mn" data-d="1" aria-label="More minutes">+</button></span></div>' +
     '<p class="note small">' + (minsFor() === 6 ? 'Six matches Hobbies. ' : '') + 'The app fits ' + phrases(perDayFor()) + ' into that, at your own pace of about ' + Math.round(pace()) + ' seconds a phrase' + (LANG === 'fr' ? ', with a minute kept for the R warm-up' : '') + '. The clock beside the progress bar counts today’s minutes and turns green when they’re in. Tap it twice to reset it.</p>' +
-    '<p class="note small">' + (LANG === 'fa' ? 'Farsi comes on Tuesday, Thursday and Saturday, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds an English ear hears least come first: gh and kh at the back of the mouth, the tapped r, the deep â against the bright a, still e and o, stress, the linking -e, and everyday spoken forms. The catch of ع and doubled consonants open once those are solid. Every phrase is a native speaker from Mozilla Common Voice. Each card shows the phrase in Latin letters, with the Persian script under it.' : LANG === 'es' ? 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.' : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. French comes on Sunday, Monday, Wednesday and Friday, and Hobbies counts the same days. Every French day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p></div>' +
+    '<p class="note small">' + (LANG === 'fa' ? 'Farsi comes on Tuesday, Thursday and Saturday, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds an English ear hears least come first: gh and kh at the back of the mouth, the tapped r, the deep â against the bright a, still e and o, stress, the linking -e, and everyday spoken forms. The catch of ع and doubled consonants open once those are solid. Every phrase is a native speaker from Mozilla Common Voice. Each card shows the phrase in Latin letters, with the Persian script under it.' : LANG === 'es' ? (esPaused() ? 'Spanish is paused for now, and Hobbies doesn’t ask for it. “Practice anyway” on the home screen still opens a practice.' : 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '.') + ' The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.' : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. French comes on Sunday, Monday, Wednesday and Friday, and Hobbies counts the same days. Every French day also has the French R: one phrase that sets a humming R beside a breathy one, and one more built around the R. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p></div>' +
     '<h2>Your lessons</h2>' + top +
     '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
