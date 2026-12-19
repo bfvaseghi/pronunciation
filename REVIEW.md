@@ -53,7 +53,7 @@ On Dec 9, 2026, `tools/bench_es.py` tested the Spanish recognizer on 70 native r
 
 - **Lines starting with `!`** are the main findings, as in French. Typical ones for an English speaker: a single r heard as a rolled one or the reverse, a soft d heard as a full d, an e heard as the open English e of “bet” or the i of “sit,” an o heard as the u of “put.”
 - **Lines starting with `?`** are pairs it confuses even on native speech: s and Spain's th, the y sounds of ll and y, a vowel and its glide (i and y, u and w), and an n that has become m or ng before the next sound (which is correct Spanish).
-- **“English-sounding R”** uses the same F3 measurement as French, with a cut of 75% instead of 80%, because Spanish r’s are shorter and the measurement is noisier: 4 of 89 native r’s fell below 75%, against 133 of 174 read by two American English computer voices. One flag can be noise; a pattern across phrases is not. The fix, in the app's words: a quick flick of the tongue tip on the gum ridge, lips relaxed, the back of the tongue down.
+- **“English-sounding R”** uses the same F3 measurement as French, with a cut of 75% instead of 80%, because Spanish r’s are shorter and the measurement is noisier: 4 of 89 native r’s fell below 75%, against 133 of 174 read by two American English computer voices. One flag can be noise; a pattern across phrases is not. The fix, in the app's words: a quick tap of the tongue tip on the gum ridge, lips relaxed, the back of the tongue down.
 - **No puff on p, t and k** is not measured. Don't comment on it.
 - **A flag on the c of cinco or the z of azul** says nothing about him: both the s and the th are right.
 
@@ -65,7 +65,7 @@ The Farsi instruments are the weakest of the three, and the notes must say less 
 
 - **The sound recognizer** is the multilingual one, because none is trained on Persian alone. On the lesson's 38 native clips (`tools/bench_fa.py`, Dec 9, 2026) it found 16.9% of correct sounds weak, against 3.3% for Spanish. It misses the catch of ع (86% on natives), g (75%), e (57%, mostly heard as a) and l (46%); flags on those come out as `?` hints. It hears gh as gh only about 60% of the time on natives and kh partly as the uvular χ. So a `!` on gh, kh, â or a counts only when the model clip scored the same sound well, and only as a pattern across phrases.
 - **“Persian recognizer wrote”** is the better check for gh, kh and r: a Persian speech recognizer trained on native speakers writes down the letters it hears, beside what it wrote for the model clip and the phrase itself. On the native clips it wrote every ق/غ, خ and ر. If it writes ک or گ where the phrase has ق or غ, or ه where it has خ, his gh or kh probably came out English. It may have been trained on some of the same clips, so treat its perfect native score as flattering.
-- **“English-sounding R”** works as in Spanish, with the same 75% cut; the Farsi r is a tap like the Spanish one. The fix, in the app's words: one quick flick of the tongue tip, lips out of it.
+- **“English-sounding R”** works as in Spanish, with the same 75% cut; the Farsi r is a tap like the Spanish one. The fix, in the app's words: one quick tap of the tongue tip, lips out of it.
 - **Melody and length** compare with the native clip as in the other languages. Common Voice speakers read sentences aloud, so their melody is a reading melody: compare direction only.
 - **Stress** is not measured. Don't comment on it unless the melody line makes it obvious.
 
