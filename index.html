@@ -396,9 +396,10 @@ function clean(html) {
   return out.join('');
 }
 // Text as it is shown: a word with a hyphen stays on one line, a line never starts with a dot, a slash or French punctuation, a
-// very short last word never sits alone, and an f keeps clear of the hat of the vowel after it (fâ, fê).
+// very short last word never sits alone, and an f keeps clear of the hat of the vowel after it (fâ, fê).  U+FEFF holds a hyphen to the
+// next letter: Safari gives it no width, and it is not certain to do so for U+2060.
 function tidy(html) {
-  var s = String(html == null ? '' : html).replace(/[ \u00a0]+([|·\/→])[ \u00a0]+/g, '\u00a0$1 ').replace(/[ \u00a0]+vs\.[ \u00a0]+/g, ' vs.\u00a0').replace(/ ((?:<[^>]*>)*[?!;:»])/g, '\u00a0$1').replace(/(<[^>]*>)|(f)(?=[âêîôûÂ])|-(?=[^\s.,;:!?)”’]|<)/g, function (m, tag, f) { return tag || (f ? '<span class="fk">f</span>' : '-\u2060'); });
+  var s = String(html == null ? '' : html).replace(/[ \u00a0]+([|·\/→])[ \u00a0]+/g, '\u00a0$1 ').replace(/[ \u00a0]+vs\.[ \u00a0]+/g, ' vs.\u00a0').replace(/ ((?:<[^>]*>)*[?!;:»])/g, '\u00a0$1').replace(/(<[^>]*>)|(f)(?=[âêîôûÂ])|-(?=[^\s.,;:!?)”’]|<)/g, function (m, tag, f) { return tag || (f ? '<span class="fk">f</span>' : '-\ufeff'); });
   var i = s.length, inTag = false, len = 0;
   while (i-- > 0) {
     var ch = s[i];
@@ -1198,7 +1199,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.21.0', DEVICE = null;
+var APP_V = '1.21.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
