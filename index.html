@@ -459,7 +459,7 @@ function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k)
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
-var PLAN_V = 7;   // raised whenever the planner changes, so a day not yet begun is planned again
+var PLAN_V = 8;   // raised whenever the planner changes, so a day not yet begun is planned again
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
@@ -549,8 +549,8 @@ function pickCards(n, taken) {
   // struggle with across all three languages and add them.  Try to make this all tight so I don’t have a billion cards and I’m
   // still incorporating Lucas lessons as well.”  So a day opens with the next hard word on its language's short list, built up
   // from its end when it is long, and has one word that has come round again.  A French day also has the humming and breathy
-  // pair.  Until he has met the four rules for the R (between vowels, at the start, at the end, before a consonant), a day opens
-  // with the next of them instead of a returning word, unless he asked for that word.  Everything else in French comes from the sounds
+  // pair.  Until he has met the four rules for the R (between vowels, at the start, at the end, before a consonant), the next of them
+  // comes on a day when no word is due, or takes turns with the new words, so a word that is due is never put off for one.  Everything else in French comes from the sounds
   // Lucas marked, and his own phrases are at least six in ten of the day: five of eight.  A Farsi day has a second new word when
   // none is due.  A Spanish day has a phrase with the single or the rolled r.  Extra phrases asked for later start with one more word.
   function has(c, x) { return c.tags.indexOf(x) >= 0; }
@@ -580,21 +580,29 @@ function pickCards(n, taken) {
     function like(x) { return w && has(x, 'r-long') === has(w, 'r-long') ? 1 : 0; }
     return put1(list.sort(function (a, b) { var x = ST.get(a.id), y = ST.get(b.id); return (x.wx ? 0 : 1) - (y.wx ? 0 : 1) || ((x.wi || 0) > 6 ? 1 : 0) - ((y.wi || 0) > 6 ? 1 : 0) || like(a) - like(b) || wordDue(x).localeCompare(wordDue(y)) || a.order - b.order; })[0]);
   }
+  function waiting() { return hardWords().filter(function (c) { var s = ST.get(c.id); return !!s && usable(c) && !((s.wi || 0) > 6) && wordDue(s) <= t; }).length; }   // words due for their first return
   function nextWord() {   // a new word, unless three or more are already waiting for their first return: then those come first
-    var waiting = hardWords().filter(function (c) { var s = ST.get(c.id); return !!s && usable(c) && !((s.wi || 0) > 6) && wordDue(s) <= t; }).length;
-    return (waiting > 2 ? oldWord() || newWord() : newWord() || oldWord()) || oldWord(null, true);
+    return (waiting() > 2 ? oldWord() || newWord() : newWord() || oldWord()) || oldWord(null, true);
   }
-  function wordTurn() {   // a day with room for a single word: a word he asked for comes first, and otherwise new and returning words take turns
+  function spotRule(c) { return isSpot(c) && c.kind === 'rule'; }
+  function met(test) {   // the last day he met a card of this kind for the first time
+    var d = '';
+    eachCard(function (c) { var s = ST.get(c.id); if (s && test(c) && /^\d{4}-/.test(s.introduced || '') && s.introduced > d) d = s.introduced; });
+    return d;
+  }
+  function ruleNext() { return met(isHard) > met(spotRule) ? one(function (c) { return spotRule(c) && !said(c); }) : null; }   // a rule for the R, when the last new thing was a word
+  function anyDue() { return hardWords().some(function (c) { return usable(c) && said(c) && wordDue(ST.get(c.id)) <= t; }); }
+  function wordTurn() {   // a day with room for only one: a word he asked for comes first, and otherwise rules, returning words and new words take turns
+    if (askedFor()) return oldWord();
     var past = hardWords().filter(said).sort(function (a, b) { return String(ST.get(b.id).lastDate || '').localeCompare(String(ST.get(a.id).lastDate || '')); }), s = past.length ? ST.get(past[0].id) : null;
-    var back = askedFor() || (!!s && s.introduced === s.lastDate);
-    return back ? oldWord() || newWord() : newWord() || oldWord();
+    return ruleNext() || (waiting() > 1 || (s && s.introduced === s.lastDate) ? oldWord() || newWord() : newWord() || oldWord()) || oldWord(null, true);
   }
   var his = Math.ceil(n * 0.6), free = LANG === 'fr' ? Math.max(2, n - his) : n, word = null, again = null;   // free: places in a French day that are not the teacher’s
   if (taken.size) { newWord() || oldWord(); if (LANG === 'fr') one(isSpot); }
   else if (LANG === 'fr') {
-    word = free > 2 ? nextWord() : wordTurn() || oldWord(null, true);
+    word = free > 2 ? (anyDue() && ruleNext()) || nextWord() : wordTurn();
     one(function (c) { return has(c, 'voiced-r') && has(c, 'voiceless-r'); });
-    if (free > 2) again = (!askedFor() && one(function (c) { return isSpot(c) && c.kind === 'rule' && !said(c); })) || oldWord(word) || one(isSpot);
+    if (free > 2) again = oldWord(word && isHard(word) ? word : null) || one(function (c) { return spotRule(c) && !said(c); }) || one(isSpot);
     if (free > 3) one(isSpot);
   } else {
     word = nextWord();
@@ -1199,7 +1207,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.21.1', DEVICE = null;
+var APP_V = '1.21.2', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
