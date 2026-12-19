@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Vazirmatn:wght@400..600&display=swap" rel="stylesheet">
 <style>
 /* Plan: your voice against the lesson's. Bleu is always the lesson, rose is always you; the mirrored waveform is the one bold element. IPA glyphs name the sounds. */
-:root{--paper:#F4F5FA;--sheet:#FFFFFF;--ink:#161A33;--soft:#565B75;--rule:#E0E3EE;--bleu:#2F43CF;--bleu-wash:#E9ECFF;--bleu-ink:#1D2C9E;--rose:#D52F66;--rose-wash:#FDE7EF;--miss:#B8322A;--miss-wash:#FBE6E3;--on-bleu:#fff;--bar-off:#C9CDE0;--skin:#CBD2FF;--night:#151936;--night-ink:#F3F4FC;--wave-a:#8E9CFF;--wave-b:#FF7DA8;--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif}
-@media (prefers-color-scheme:dark){:root{--paper:#0E1022;--sheet:#181B33;--ink:#EEF0FA;--soft:#A6ABC6;--rule:#2B2F4E;--bleu:#8E9CFF;--bleu-wash:#22285A;--bleu-ink:#C3CBFF;--rose:#FF7DA8;--rose-wash:#3E1A2C;--miss:#FF8E80;--miss-wash:#3B1D1C;--on-bleu:#0E1022;--bar-off:#3A3F63;--skin:#39428C;--night:#1E2356}}
+:root{--paper:#F4F5FA;--sheet:#FFFFFF;--ink:#161A33;--soft:#565B75;--rule:#E0E3EE;--bleu:#2F43CF;--bleu-wash:#E9ECFF;--bleu-ink:#1D2C9E;--rose:#D52F66;--rose-ink:#BC2357;--rose-wash:#FDE7EF;--miss:#B8322A;--miss-wash:#FBE6E3;--on-bleu:#fff;--bar-off:#C9CDE0;--skin:#CBD2FF;--night:#151936;--night-ink:#F3F4FC;--wave-a:#8E9CFF;--wave-b:#FF7DA8;--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0E1022;--sheet:#181B33;--ink:#EEF0FA;--soft:#A6ABC6;--rule:#2B2F4E;--bleu:#8E9CFF;--bleu-wash:#22285A;--bleu-ink:#C3CBFF;--rose:#FF7DA8;--rose-ink:#FF7DA8;--rose-wash:#3E1A2C;--miss:#FF8E80;--miss-wash:#3B1D1C;--on-bleu:#0E1022;--bar-off:#3A3F63;--skin:#39428C;--night:#1E2356}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-text-size-adjust:100%}
@@ -83,12 +83,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .resp b{color:var(--bleu)}
 .ipa{font:400 15px/1.45 -apple-system,"Segoe UI","Noto Sans",sans-serif;color:var(--soft)}
 .hint{font-size:15px;color:var(--soft);line-height:1.45}
-.cue{background:var(--sheet);border-radius:20px;padding:16px 18px 8px;display:flex;flex-direction:column;gap:6px}
-.cue h3{font-size:15px;font-weight:700;color:var(--bleu-ink)}
-.cue p{font-size:15px;line-height:1.55}
-.cue .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cue .link{align-self:flex-start;padding:6px 0;min-height:40px}
-.panel{flex:none;background:var(--sheet);border-radius:28px 28px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:12px}
+.panel{flex:none;background:var(--sheet);border-radius:28px 28px 0 0;padding:14px 18px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .ladder{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 2px}
 .rung{margin:0;font-size:19px;font-weight:550;color:var(--soft);line-height:1.3;text-align:center}
 .rung.on{font-size:30px;color:var(--ink);font-weight:650}
@@ -134,7 +129,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .hardrow{flex-wrap:wrap;gap:10px}
 .hardrow .t{flex-basis:100%}
 .hardrow .btn{min-height:44px;font-size:15px;padding:0 16px}
-.hardrow .btn.y{color:var(--rose);border-color:var(--rose-wash);background:var(--rose-wash)}
+.hardrow .btn.y{color:var(--rose-ink);border-color:var(--rose-wash);background:var(--rose-wash)}
 .hardrow .btn.m{color:var(--bleu-ink);border-color:var(--bleu-wash);background:var(--bleu-wash)}
 .pad{padding:18px;display:flex;flex-direction:column;gap:14px}
 .step{display:flex;align-items:center;gap:12px}
@@ -156,7 +151,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .btn.sm{min-height:44px;font-size:15px}
 .pair .btn{min-height:58px;font-size:17px;border:none}
 .pair .m{background:var(--bleu-wash);color:var(--bleu-ink)}
-.pair .y{background:var(--rose-wash);color:var(--rose)}
+.pair .y{background:var(--rose-wash);color:var(--rose-ink)}
 .pair .playing{outline:3px solid currentColor;outline-offset:-3px}
 .row.links{justify-content:space-between;align-items:center}
 .btn.two{flex-direction:column;gap:1px;min-height:58px;border-radius:22px}
@@ -167,13 +162,12 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .week .did i{background:var(--bleu);border-color:var(--bleu)}
 .week .now{color:var(--ink)}
 .week .now i{border-color:var(--bleu)}
-.week .off i{border:none;position:relative}.week .off i::after{content:"";width:10px;height:2px;border-radius:1px;background:var(--bar-off)}.week .off{opacity:.75}
+.week .off i{border:none;position:relative}.week .off i::after{content:"";width:10px;height:2px;border-radius:1px;background:var(--bar-off)}.week .off{opacity:.9}
 .steps{display:flex;gap:6px}
 .steps span{flex:1;font-size:13px;font-weight:650;color:var(--soft);padding-top:8px;border-top:3px solid var(--rule)}
 .steps .on{color:var(--bleu-ink);border-color:var(--bleu)}
 .steps .was{border-color:var(--bleu)}
 .cat .pill{margin-right:8px}
-.plates{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px}
 .plate{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .mouth{width:100%;height:auto;display:block;border-radius:16px;background:var(--paper)}
 .mhead{fill:var(--skin)}
@@ -185,17 +179,8 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .mflow{fill:none;stroke:var(--bleu);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .mvoice{fill:none;stroke:var(--bleu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mrub{fill:none;stroke:var(--bleu);stroke-width:1.8;stroke-linecap:round}
-.plate figcaption{display:flex;flex-direction:column;gap:5px}
-.pt{font-size:20px;font-weight:650;line-height:1.1}
-.pr{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.3;color:var(--ink)}
-.pr b{font-weight:650;color:var(--soft);margin-right:2px}
-.lips{flex:none;width:18px;height:13px;margin-top:2px}
 .lout{fill:var(--rose)}
 .lin{fill:var(--ink)}
-.pdot{flex:none;width:18px;height:13px;margin-top:2px;display:flex;align-items:center;justify-content:center}
-.pdot::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--rose)}
-.pdot.ar::before{background:var(--bleu);height:3px;width:14px;border-radius:2px}
-.pdot.vc::before{background:none;border:2px solid var(--bleu);width:7px;height:7px}
 [lang="fr"]{font-family:var(--serif)}
 h1[lang="fr"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:1}
 .item .t b[lang="fr"]{font-size:18px;font-weight:600;letter-spacing:-.005em}
@@ -230,35 +215,14 @@ h1[lang="fr"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:
 .resp b{color:var(--ink);font-weight:700}
 .hint{font-size:15px}
 .howto{background:var(--sheet);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:16px}
-.howto h3{font-size:14px;font-weight:700;color:var(--soft)}
-.plates{gap:12px}
-.plates.n1{grid-template-columns:1fr}
-.plates.n2,.plates.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.plates.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.plates.n1 .plate{flex-direction:row;align-items:center;gap:16px}
-.plates.n1 .mouth{width:46%;flex:none}
-.plates.n1 figcaption{flex:1;gap:7px}
-.plates.n3 .pr{font-size:12.5px;gap:5px}
-.plates.n3 .pt{font-size:19px}
-.plates.n4{row-gap:18px}
-.pt{font-size:23px;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin-bottom:1px}
-.pr{line-height:1.28;font-weight:520}
 .cues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .cues li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.32;font-weight:500}
 .cues li::before{content:"";position:absolute;left:3px;top:.48em;width:8px;height:8px;border-radius:4px;background:var(--bleu)}
 .cues b{font-weight:720}
-.cue{border-radius:22px}
 .panel{box-shadow:0 -1px 0 var(--rule)}
 #panel>*{animation:rise .2s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
-.snd{display:flex;flex-direction:column;gap:12px}
-.sname{display:flex;flex-direction:column;gap:3px}
-.pt{font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.012em}
-.psub{font-size:14px;font-weight:600;color:var(--soft)}
-.like{font-size:15px;line-height:1.42;color:var(--soft)}
-.like b{display:block;font-size:13px;font-weight:750;color:var(--ink);margin-bottom:2px}
 .plate{margin:0;display:flex;flex-direction:column;gap:7px;min-width:0}
-.plate figcaption{font-size:12.5px;line-height:1.4;color:var(--soft)}
 .mouth{width:100%;height:auto;display:block;border-radius:18px;background:var(--paper)}
 .mhead{fill:var(--skin)}
 .mcav{fill:var(--paper)}
@@ -270,46 +234,22 @@ h1[lang="fr"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:
 .mflow{fill:none;stroke:var(--bleu);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .mvoice{fill:none;stroke:var(--bleu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mrub{fill:none;stroke:var(--bleu);stroke-width:1.8;stroke-linecap:round}
-.mname{font-family:inherit;font-size:6.2px;font-weight:700;fill:#fff;letter-spacing:.02em}
 .mpanel{fill:var(--sheet)}
-.mcap{font-family:inherit;font-size:5px;font-weight:600;fill:var(--soft)}
 .lout{fill:var(--rose)}
 .lin{fill:#1B1030}
 .lteeth{fill:#fff}
 .ltongue{fill:var(--rose);opacity:.75}
-.mk circle{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
-.mk text{font-family:inherit;font-size:7px;font-weight:750;fill:var(--paper)}
-.recipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
-.recipe li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.38;font-weight:500}
-.recipe i{flex:none;width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--paper);font-style:normal;font-size:13.5px;font-weight:750;display:flex;align-items:center;justify-content:center;margin-top:0}
-.selfcheck{font-size:15px;line-height:1.42;background:var(--bleu-wash);color:var(--bleu-ink);border-radius:14px;padding:11px 13px}
-.selfcheck b{display:block;font-size:13px;font-weight:750;margin-bottom:2px}
-.pick{display:flex;gap:8px;flex-wrap:wrap}
-.pick button{appearance:none;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:inherit;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1;padding:10px 15px;border-radius:999px;cursor:pointer;min-height:44px}
-.pick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.pick button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
-.mlead{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round}
-.recipe li span b{display:block;font-size:13px;font-weight:750;letter-spacing:.01em;color:var(--bleu-ink);margin-bottom:1px}
-.recipe.small{gap:8px}
-.recipe.small li{font-size:14.5px;gap:10px}
-.recipe.small i{width:21px;height:21px;font-size:12px}
-.mk.sm text{font-size:6px}
-.partsbox{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
-.partsbox h3{margin:0}
 .howto{gap:18px}
-.howto h3{font-size:15px;font-weight:750;color:var(--ink);letter-spacing:-.005em}
-.howto h3+.cues{margin-top:-6px}
 .cues li{font-size:16.5px;line-height:1.4}
-.key{font-size:13px;line-height:1.4;color:var(--soft)}
 .cnote{background:var(--rose-wash);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:5px;font-size:16px;line-height:1.42}
-.cnote b{font-size:13.5px;font-weight:750;color:var(--rose)}
+.cnote b{font-size:13.5px;font-weight:750;color:var(--rose-ink)}
 .cnote.good{background:var(--bleu-wash)}.cnote.good b{color:var(--bleu-ink)}
 .nrow{gap:8px}
 .ntitle{font-size:21px;font-weight:600;line-height:1.15}
-.nverdict{font-size:13.5px;font-weight:750;color:var(--rose)}
+.nverdict{font-size:13.5px;font-weight:750;color:var(--rose-ink)}
 .nverdict.good{color:var(--bleu-ink)}
 .ntext{font-size:16px;line-height:1.42}
-.eg{display:flex;flex-direction:column;gap:10px}.eg h1{font-size:28px;line-height:1.15;margin:4px 0 0}.eg .lead2{font-size:17px;line-height:1.4;color:var(--ink);margin:0}.egk{display:flex;flex-direction:column;gap:7px;border-radius:18px;padding:13px 14px}.egk.hum{background:var(--bleu-wash)}.egk.air{background:var(--rose-wash)}.egk h2{font-size:20px;margin:0}.egk p{margin:0;font-size:15.5px;line-height:1.42;color:var(--ink)}.egk p b{font-weight:750}.egk .row{gap:8px;flex-wrap:wrap}.eg .btn.m,.egpair .btn.m{color:var(--bleu-ink);border-color:var(--bleu-wash);background:#fff}.eg .btn.y,.egpair .btn.y{color:var(--rose);border-color:var(--rose-wash);background:#fff}.egpair .btn.y{background:var(--rose-wash)}.egpair .btn.m{background:var(--bleu-wash)}.egpair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.egpair .who{font-size:12.5px;color:var(--soft);flex-basis:100%}.eg .tip{font-size:15.5px;line-height:1.42;margin:0}.earfb{gap:8px;border:1.5px solid var(--rule)}.earfb.ok{border-color:var(--bleu-wash)}.earfb.bad{border-color:var(--miss-wash);background:var(--miss-wash)}.earfb b{font-size:17px}.earfb.bad b{color:var(--miss)}.earsent{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.eg{display:flex;flex-direction:column;gap:10px}.eg h1{font-size:28px;line-height:1.15;margin:4px 0 0}.eg .lead2{font-size:17px;line-height:1.4;color:var(--ink);margin:0}.egk{display:flex;flex-direction:column;gap:7px;border-radius:18px;padding:13px 14px}.egk.hum{background:var(--bleu-wash)}.egk.air{background:var(--rose-wash)}.egk h2{font-size:20px;margin:0}.egk p{margin:0;font-size:15.5px;line-height:1.42;color:var(--ink)}.egk p b{font-weight:750}.egk .row{gap:8px;flex-wrap:wrap}.eg .btn.m,.egpair .btn.m{color:var(--bleu-ink);border-color:var(--bleu-wash);background:var(--sheet)}.eg .btn.y,.egpair .btn.y{color:var(--rose-ink);border-color:var(--rose-wash);background:var(--sheet)}.egpair .btn.y{background:var(--rose-wash)}.egpair .btn.m{background:var(--bleu-wash)}.egpair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.egpair .who{font-size:12.5px;color:var(--soft);flex-basis:100%}.eg .tip{font-size:15.5px;line-height:1.42;margin:0}.earfb{gap:8px;border:1.5px solid var(--rule)}.earfb.ok{border-color:var(--bleu-wash)}.earfb.bad{border-color:var(--miss-wash);background:var(--miss-wash)}.earfb b{font-size:17px}.earfb.bad b{color:var(--miss)}.earsent{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
 [lang="es"],[lang="fa-Latn"]{font-family:var(--serif)}
 h1[lang="es"],h1[lang="fa-Latn"]{font-size:46px;font-weight:600;letter-spacing:-.022em;line-height:1}
 .item .t b[lang="es"],.item .t b[lang="fa-Latn"]{font-size:18px;font-weight:600;letter-spacing:-.005em}
@@ -333,7 +273,7 @@ html[data-lang="fa"]{--night:#0A2C30;--bleu:#0A6E78;--bleu-wash:#DCF2F2;--bleu-i
 .lang button.on{background:var(--ink);color:var(--paper)}
 .lang button svg{color:var(--done)}
 .lang button.on svg{color:#7FE0AE}
-.lang button.rest:not(.on){opacity:.55}
+.lang button.rest:not(.on){opacity:.72}
 /* melody: the lesson's pitch line and yours */
 .melody{display:flex;flex-direction:column;gap:4px}
 .melody svg{width:100%;height:96px;display:block;background:var(--paper);border-radius:14px}
@@ -344,7 +284,7 @@ html[data-lang="fa"]{--night:#0A2C30;--bleu:#0A6E78;--bleu-wash:#DCF2F2;--bleu-i
 .melody p b{font-weight:700}.melody .m{color:var(--bleu)}.melody .y{color:var(--rose)}
 /* where lines break, and the list of hard words */
 .prompt,.examples,.first .lead{text-wrap:balance}
-.hint,.key,.note,.first .meta,.cue p,.item .t span,.cnote p,.ntext{text-wrap:pretty}
+.hint,.note,.first .meta,.item .t span,.cnote p,.ntext{text-wrap:pretty}
 .fk{letter-spacing:.09em}
 .respl{display:flex;align-items:flex-end;gap:8px}.respl .resp{min-width:0}.respl .q{flex:none;margin:0 0 1px}
 h1[lang="es"]{font-size:37px;white-space:nowrap}
@@ -363,6 +303,32 @@ h1[lang="es"]{font-size:37px;white-space:nowrap}
 @media (max-width:350px){.prompt{font-size:31px}}
 .plainlist{gap:8px}.plainlist li{font-size:15px;line-height:1.4;color:var(--soft)}
 .note a{color:var(--bleu);text-underline-offset:2px}
+.tipline{font-size:21px;font-weight:680;line-height:1.28;letter-spacing:-.01em;text-wrap:balance}
+.tipline b{font-family:var(--serif);font-weight:700;font-size:1.06em;color:var(--bleu);letter-spacing:0}
+.tipline.center{text-align:center;margin:4px 0 0}
+.howto{gap:14px}
+.prompt.long{font-size:31px;line-height:1.1}
+.prompt.longer{font-size:27px}
+.recbtn{width:68px;height:68px;border-radius:34px;margin:6px}
+.recrow{padding:0 4px}
+.howto,.pcard,.cnote{flex:none}
+.mwhat{font-family:var(--serif);font-size:11.4px;font-weight:650;fill:var(--bleu)}
+.row.main>.btn{min-height:56px}.row.main>.btn:last-child{flex:0 0 96px;font-size:16px}.row.main.grade>.btn:last-child{flex-basis:136px}.row.pair.three>.btn{padding:0 8px}.row.pair.three>.btn:last-child{flex:0 0 92px;font-size:15px;gap:6px;min-height:0}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plate figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.3;font-weight:600;color:var(--ink);text-wrap:balance}
+.plate figcaption b,.liprow b{font-size:21px;font-weight:650;line-height:1.1;color:var(--bleu)}
+.liprow{display:flex;justify-content:space-between;gap:8px}
+.liprow figure{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;background:var(--paper);border-radius:16px;padding:10px 4px 11px}
+.liprow figcaption{display:flex;flex-direction:column;gap:3px;font-size:13.5px;font-weight:600;line-height:1.2}
+.lipsvg{width:100%;max-width:74px;height:auto;display:block}
+.mword{font-family:inherit;font-size:7.2px;font-weight:720;fill:var(--ink)}
+.mname{font-family:inherit;font-size:7.2px;font-weight:720;fill:#fff}
+.mup{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mlead{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round}
+.mdot{fill:var(--ink);stroke:var(--paper);stroke-width:1}
+.mno{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.mname{fill:#2B0715}.mup{stroke:#2B0715}}
+.key{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.35;color:var(--soft)}
 .row.three .btn{flex:1 1 auto;padding:0 8px;font-size:14.5px;gap:6px;white-space:nowrap}
 </style>
 
@@ -399,7 +365,7 @@ function clean(html) {
 // very short last word never sits alone, and an f keeps clear of the hat of the vowel after it (fâ, fê).  U+FEFF holds a hyphen to the
 // next letter: Safari gives it no width, and it is not certain to do so for U+2060.
 function tidy(html) {
-  var s = String(html == null ? '' : html).replace(/[ \u00a0]+([|·\/→])[ \u00a0]+/g, '\u00a0$1 ').replace(/[ \u00a0]+vs\.[ \u00a0]+/g, ' vs.\u00a0').replace(/ ((?:<[^>]*>)*[?!;:»])/g, '\u00a0$1').replace(/(<[^>]*>)|(f)(?=[âêîôûÂ])|-(?=[^\s.,;:!?)”’]|<)/g, function (m, tag, f) { return tag || (f ? '<span class="fk">f</span>' : '-\ufeff'); });
+  var s = String(html == null ? '' : html).replace(/&#39;|'/g, '’').replace(/[ \u00a0]+([|·\/→])[ \u00a0]+/g, '\u00a0$1 ').replace(/[ \u00a0]+vs\.[ \u00a0]+/g, ' vs.\u00a0').replace(/ ((?:<[^>]*>)*[?!;:»])/g, '\u00a0$1').replace(/(<[^>]*>)|(f)(?=[âêîôûÂ])|-(?=[^\s.,;:!?)”’]|<)/g, function (m, tag, f) { return tag || (f ? '<span class="fk">f</span>' : '-\ufeff'); });
   var i = s.length, inTag = false, len = 0;
   while (i-- > 0) {
     var ch = s[i];
@@ -1032,11 +998,11 @@ function melodyPath(track, span) {   // SVG path pieces across 0..300 × 0..96, 
   return d;
 }
 function melodyHtml() {
-  var m = cv && cv.mel; if (!m || !m.m || !m.y) return '';
+  var m = cv && cv.mel; if (!m || !m.m || !m.y || !cv.card.tags.some(function (x) { return /(^|-)intonation$/.test(x); })) return '';   // only where the tune is the point of the card
   var rm = melodyRange(m.m), ry = melodyRange(m.y); if (!rm || !ry) return '';
   var span = Math.max(4, Math.min(14, Math.max(rm.span, ry.span)));   // both lines on one scale, so a flat line looks flat
   var pm = melodyPath(m.m, span), py = melodyPath(m.y, span); if (!pm || !py) return '';
-  return '<div class="melody"><svg viewBox="0 0 300 96" role="img" aria-label="The model’s melody and yours"><line class="mid" x1="8" y1="48" x2="292" y2="48"/><path class="ml" d="' + pm + '"/><path class="yl" d="' + py + '"/></svg><p>Melody: <b class="m">model</b> and <b class="y">you</b>. Look for the same rises and falls, most of all at the end.</p></div>';
+  return '<div class="melody"><svg viewBox="0 0 300 96" role="img" aria-label="The model’s melody and yours"><line class="mid" x1="8" y1="48" x2="292" y2="48"/><path class="ml" d="' + pm + '"/><path class="yl" d="' + py + '"/></svg><p><b class="m">Model</b> and <b class="y">you</b>. Same shape?</p></div>';
 }
 function findMelody(c) {   // after a recording: the model's line (once per phrase) and the new one
   if (!c || c.card.kind !== 'phrase' || !c.modelUrl || !c.mine) return;
@@ -1207,7 +1173,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.21.2', DEVICE = null;
+var APP_V = '1.22.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1307,221 +1273,72 @@ function codeBlock() {
   return '<p class="devcode" id="devcode">' + rows.join('<br>') + '</p>';
 }
 function deviceBox() {
-  return '<div class="box empty"><b>This device isn’t connected yet</b><p>Show Claude this screen and it will connect the device for you. The code isn’t a secret.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
+  return '<div class="box empty"><b>This device isn’t connected yet</b><p>Show Claude this screen, and it will connect the device.</p>' + codeBlock() + '<button class="btn blue" data-act="sync-now">Check again</button></div>';
 }
 
-// ---------- mouth diagrams ----------
-// Each sound has a side view of the head (facing left), a small front view of the lips, and a short recipe.
-// Shape: j = how far the jaw drops, p = how far the lips push forward, B, P, L = back, peak and blade of
-// the tongue, up = tongue tip raised behind the top teeth. Recipe: name, like (the nearest English sound),
-// steps as [where the numbered marker sits, which part of the mouth, where it goes], and check (a way to test yourself).
+// ---------- mouth pictures ----------
+// Each sound is one picture, with a word or two on each part that matters and nothing to read below it (Dec 19, 2026:
+// “explain it like I’m five. Long explanations will not do”).
+// Shape: j = how far the jaw drops, p = how far the lips push forward, B, P, L = back, peak and blade of the tongue,
+// up = tongue tip raised behind the top teeth, at = where the words fit inside the tongue.
+// say = the whole sound in a few words, for the small side-by-side pictures.  on = the words on the picture: under the
+// lips, inside the tongue (back: 1 adds an arrow at the back), at the tip, at the nose, for the air, and “hum” or “no hum”.
 var POSES = {
-  "a": { tab: 'a', j: 16, p: 0, B: [96, 91], P: [76, 82], L: [58, 86], lips: 'wide', name: "the bright French a",
-    like: "Halfway between the “a” in “cat” and the “a” in “father,” and short.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Tongue body", "Lies low and flat on the floor of your mouth and sits slightly forward. Nothing bunches up at the back."], ["lips", "Lips", "Open and relaxed, with no rounding and no smile."], ["jaw", "Jaw", "Wide open. Your thumb would fit between your teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Pinch your nose while you say it. The sound should stay the same." },
-  "an": { tab: 'an', j: 16, p: 2, B: [101, 90], P: [85, 84], L: [61, 88], rx: 104, nasal: 1, lips: 'open', name: "the nose vowel of an and en",
-    like: "The “a” in “father,” sent partly through the nose.",
-    steps: [["tip", "Tongue tip", "Stays low, a little way behind your bottom front teeth. It never rises."], ["back", "Tongue body", "The whole tongue is low and pulled back, so that its back comes close to the back wall of your throat."], ["lips", "Lips", "Open, with a slight rounding."], ["jaw", "Jaw", "Wide open. Your thumb would fit between your teeth."], ["noseair", "Air", "It leaves through your nose and your mouth together. The soft roof at the back of your mouth hangs down and opens the way to your nose."]],
-    check: "Pinch your nose while you say it. The sound should go muffled. Your tongue never rises to make an “n.”" },
-  "in": { tab: 'in', j: 12, p: -2, B: [95, 87], P: [72, 74], L: [56, 80], nasal: 1, lips: 'spread', name: "the nose vowel of in and ain",
-    like: "Between the “e” in “bet” and the “a” in “cat,” sent partly through the nose.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "Forward and fairly low, a little lower than for the “e” in “bet.”"], ["lips", "Lips", "Spread flat, with the corners pulled slightly back."], ["jaw", "Jaw", "Half open. The tip of your little finger would fit between your teeth."], ["noseair", "Air", "It leaves through your nose and your mouth together. The soft roof at the back of your mouth hangs down and opens the way to your nose."]],
-    check: "Pinch your nose while you say it. The sound should go muffled. Your tongue never rises to make an “n.”" },
-  "on": { tab: 'on', j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, nasal: 1, lips: 'tight', name: "the nose vowel of on",
-    like: "The “o” in “go,” held still and sent partly through the nose.",
-    steps: [["tip", "Tongue tip", "Low, pulled a little way back from your bottom teeth."], ["back", "Back of tongue", "Rises about halfway toward the soft roof of your mouth."], ["lips", "Lips", "Rounded into a small, tight circle and pushed forward."], ["jaw", "Jaw", "Slightly open. A pencil would fit between your top and bottom teeth."], ["noseair", "Air", "It leaves through your nose and your mouth together. The soft roof at the back of your mouth hangs down and opens the way to your nose."]],
-    check: "Pinch your nose while you say it. The sound should go muffled. Your tongue never rises to make an “n.”" },
-  "un": { tab: 'un', j: 11, p: 3, B: [95, 86], P: [73, 73], L: [56, 79], nasal: 1, lips: 'round', name: "the nose vowel of un",
-    like: "The “u” in “fun,” said with rounded lips and sent partly through the nose.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "Forward and fairly low, in the same place as for the nose vowel of in."], ["lips", "Lips", "Loosely rounded. The rounding is all that separates this vowel from the one in in."], ["jaw", "Jaw", "Half open. The tip of your little finger would fit between your teeth."], ["noseair", "Air", "It leaves through your nose and your mouth together. The soft roof at the back of your mouth hangs down and opens the way to your nose."]],
-    check: "Pinch your nose while you say it. The sound should go muffled. Your tongue never rises to make an “n.” Many people in Paris say un exactly like in, so you will be understood if yours come out the same." },
-  "u": { tab: 'u', j: 3, p: 8, lift: 2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'tight', name: "the French u",
-    like: "English has no such sound. It is the tongue of “ee” with the lips of “oo.”",
-    steps: [["tip", "Tongue tip", "Presses lightly against the back of your bottom front teeth."], ["peak", "Front of tongue", "Arches high and forward until it almost touches the hard roof of your mouth, just behind the ridge. The sides of your tongue press against your upper side teeth. This is exactly where your tongue sits for “ee.”"], ["lips", "Lips", "Rounded into a small, tight circle and pushed forward, as if to whistle."], ["jaw", "Jaw", "Nearly closed. The gap between your top and bottom teeth is about as thick as two coins."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "If it sounds like “oo,” your tongue slid back. Say “ee,” freeze your tongue, and round your lips again." },
-  "ou": { tab: 'ou', j: 4, p: 8, lift: 2, B: [98, 68], P: [84, 60.5], L: [67, 71], rx: 100, back: 1, lips: 'tight', name: "the French ou",
-    like: "The “oo” in “food,” held perfectly still.",
-    steps: [["tip", "Tongue tip", "Pulled back from your bottom teeth and resting low."], ["back", "Back of tongue", "Rises high toward the soft roof of your mouth, at the very back. The front of the tongue stays low."], ["lips", "Lips", "Rounded into a small, tight circle and pushed forward, as if to whistle."], ["jaw", "Jaw", "Nearly closed. The gap between your top and bottom teeth is about as thick as two coins."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Hold it steady. If your lips move, it slides into a “w.”" },
-  "i": { tab: 'i', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', name: "the French i",
-    like: "The “ee” in “see,” shorter and tenser.",
-    steps: [["tip", "Tongue tip", "Presses lightly against the back of your bottom front teeth."], ["peak", "Front of tongue", "Arches high and forward until it almost touches the hard roof of your mouth, just behind the ridge. The sides of your tongue press against your upper side teeth."], ["lips", "Lips", "Spread flat, with the corners pulled back as in a slight smile."], ["jaw", "Jaw", "Nearly closed. The gap between your top and bottom teeth is about as thick as two coins."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Hold it for two seconds. Nothing should move." },
-  "y": { tab: 'y', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', name: "the y sound",
-    like: "The “y” in “yes.”",
-    steps: [["tip", "Tongue tip", "Presses against the back of your bottom front teeth."], ["peak", "Front of tongue", "Arches even higher than for “ee,” until it nearly touches the hard roof of your mouth, and then drops away at once toward the next vowel."], ["lips", "Lips", "They take the shape of the vowel next to it."], ["mouthair", "Air", "It leaves through your mouth. The sound is a quick slide and adds no beat of its own."]],
-    check: "At the end of a word, as in famille, it sounds like the end of “boy.” There is no “l.”" },
-  "e": { tab: 'é', j: 6, p: -1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'spread', name: "é",
-    like: "The very start of the “ay” in “say,” frozen before it slides toward “ee.”",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "High and forward, one small step lower than for “ee.” The sides of your tongue still touch your upper side teeth."], ["lips", "Lips", "Spread flat, as in a slight smile."], ["jaw", "Jaw", "Slightly open. A pencil would fit between your top and bottom teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Hold it for two seconds. If your tongue or jaw moves and you hear “ee” at the end, start again." },
-  "eh": { tab: 'è', j: 11, p: -1, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'open', name: "è",
-    like: "The “e” in “bet.”",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "Forward, at middle height. There is clear space between your tongue and the roof of your mouth."], ["lips", "Lips", "Relaxed and slightly spread."], ["jaw", "Jaw", "Half open. The tip of your little finger would fit between your teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Your jaw is clearly lower than for é." },
-  "le": { tab: 'le', j: 8, p: 5, B: [94, 82], P: [75, 70], L: [56, 77], lips: 'round', name: "the e of le, je and de",
-    like: "The “a” in “about,” said with rounded lips.",
-    steps: [["tip", "Tongue tip", "Rests behind your bottom front teeth."], ["peak", "Tongue body", "Relaxed, at middle height and slightly forward."], ["lips", "Lips", "Rounded into a soft circle and pushed slightly forward."], ["jaw", "Jaw", "Slightly open. A pencil would fit between your top and bottom teeth."], ["mouthair", "Air", "All of it leaves through your mouth. Keep the sound short and light."]],
-    check: "It should never turn into é or “ah.” For example, le must not sound like les or la." },
-  "eu": { tab: 'peu', j: 6, p: 7, lift: 1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'tight', name: "eu as in peu",
-    like: "English has no such sound. It is the tongue of é with the rounded lips of “oh.”",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "High and forward, exactly where it sits for é."], ["lips", "Lips", "Rounded into a small circle and pushed forward."], ["jaw", "Jaw", "Slightly open. A pencil would fit between your top and bottom teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "If it sounds like “oo,” your tongue slid back. Say é, freeze your tongue, and round your lips again." },
-  "eur": { tab: 'peur', j: 11, p: 5, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'round', name: "eu as in peur",
-    like: "English has no such sound. It is the tongue of the “e” in “bet” with loosely rounded lips.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "Forward, at middle height, exactly where it sits for è, the “e” in “bet.”"], ["lips", "Lips", "Loosely rounded, in a wider circle than for the eu of peu."], ["jaw", "Jaw", "Half open. The tip of your little finger would fit between your teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Your jaw is lower than for the eu of peu." },
-  "o": { tab: 'ô', j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, back: 1, lips: 'tight', name: "the closed o of au and eau",
-    like: "The “o” in “go,” frozen before your lips close into a “w.”",
-    steps: [["tip", "Tongue tip", "Low, pulled a little way back from your bottom teeth."], ["back", "Back of tongue", "Rises about halfway toward the soft roof of your mouth."], ["lips", "Lips", "Rounded into a small, tight circle and pushed forward."], ["jaw", "Jaw", "Slightly open. A pencil would fit between your top and bottom teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Your lips and jaw should stay still while you say it." },
-  "oh": { tab: 'o', j: 12, p: 4, B: [100, 83], P: [85, 76], L: [66, 83], rx: 102, back: 1, lips: 'round', name: "the open o",
-    like: "Between the “aw” in “law” and the “u” in “fun.”",
-    steps: [["tip", "Tongue tip", "Low, just behind your bottom teeth."], ["back", "Back of tongue", "Low and pulled back a little. It rises only slightly."], ["lips", "Lips", "Loosely rounded, in a wide circle."], ["jaw", "Jaw", "Half open. The tip of your little finger would fit between your teeth."], ["mouthair", "Air", "All of it leaves through your mouth. The soft roof at the back of your mouth is lifted and shuts off your nose."]],
-    check: "Your jaw is clearly lower than for the closed o of eau." },
-  "r": { tab: 'R', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, voice: 1, rub: [104, 62], lips: 'open', name: "the French R, with your voice on",
-    like: "English has no such sound. It is a gentle version of the “ch” in “Bach” with your voice added. The soft غ in the middle of a Persian word comes close.",
-    steps: [["tip", "Tongue tip", "Rests against the back of your bottom front teeth and stays there the whole time."], ["back", "Back of tongue", "Rises toward the very back of the soft roof of your mouth, where the small flap called the uvula hangs, and leaves a narrow gap there. The spot is slightly farther back than where your tongue touches for “g.”"], ["lips", "Lips", "They take the shape of the vowel next to the R."], ["voice", "Voice", "On. Air squeezes through the gap and makes a soft rubbing sound."]],
-    check: "Put a hand on your throat. You should feel it buzz. If the tip of your tongue curls up, it has become an English r." },
-  "rx": { tab: 'tr', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, voice: 0, rub: [104, 62], lips: 'open', name: "the French R, as a breath",
-    like: "A soft version of the “ch” in “Bach,” and a softer Persian خ. You hear it after p, t and f, and after a “k” sound.",
-    steps: [["tip", "Tongue tip", "Rests against the back of your bottom front teeth and stays there the whole time."], ["back", "Back of tongue", "Rises toward the very back of the soft roof of your mouth, where the small flap called the uvula hangs, and leaves a narrow gap there."], ["lips", "Lips", "They take the shape of the vowel next to the R."], ["voice", "Voice", "Off. Only breath rubs through the gap."]],
-    check: "Put a hand on your throat. You should feel no buzz on the R." },
-  "l": { tab: 'l', j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, voice: 1, lips: 'open', name: "the French l",
-    like: "The light “l” at the start of “leaf.”",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, right where they meet the gum."], ["peak", "Tongue body", "Stays low and flat behind the tip. In the English “l” of “full” the back of the tongue rises, and in French it stays down."], ["mouthair", "Air", "It flows out of your mouth around both sides of your tongue."], ["voice", "Voice", "On."]],
-    check: "" },
-  "n": { tab: 'n', j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, nasal: 2, voice: 1, lips: 'open', name: "the French n",
-    like: "The English “n,” with the tip on the teeth instead of on the ridge behind them.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, right where they meet the gum. The sides of your tongue seal against your upper side teeth, so no air leaves your mouth."], ["noseair", "Air", "All of it leaves through your nose."], ["voice", "Voice", "On."]],
-    check: "" },
-  "d": { tab: 'd', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 1, lips: 'open', name: "the French d",
-    like: "The English “d,” with the tip on the teeth instead of on the ridge behind them.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, right where they meet the gum. It seals off the air and then lets go."], ["voice", "Voice", "It starts while your tongue is still pressed, a moment before the tongue lets go."]],
-    check: "" },
-  "t": { tab: 't', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 0, lips: 'open', name: "the French t",
-    like: "The “t” in “stop,” which has no puff, with the tip on the teeth.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, right where they meet the gum. It seals off the air and then lets go."], ["mouthair", "Air", "Almost no puff follows when your tongue lets go."], ["voice", "Voice", "Off until the vowel begins."]],
-    check: "Hold a hand in front of your mouth. You should feel almost nothing." },
-  "zh": { tab: 'j', j: 4, p: 5, B: [93, 81], P: [70, 66], L: [56, 66], tip: [48, 72], voice: 1, lips: 'round', name: "the French j",
-    like: "The “s” in “measure.” It is the same sound as the Persian ژ.",
-    steps: [["tip", "Tongue tip", "Points toward the back edge of the ridge behind your top teeth and stops just short of touching it."], ["peak", "Front of tongue", "Rises close to the front of the hard roof of your mouth and leaves a narrow gap. The sides of your tongue press against your upper side teeth."], ["lips", "Lips", "Rounded and pushed slightly forward."], ["voice", "Voice", "On, while air hisses steadily through the gap."]],
-    check: "If you hear a “d” first, as in “jam,” your tongue touched the roof of your mouth." },
-  "z": { tab: 'z', j: 3, p: 0, B: [92, 81], P: [68, 66], L: [53, 69], voice: 1, lips: 'spread', name: "the z sound",
-    like: "The “z” in “zoo.”",
-    steps: [["tip", "Tongue tip", "Rests behind your bottom front teeth. Some people keep it just behind the top teeth instead, and both work."], ["peak", "Blade of tongue", "The flat part just behind the tip comes very close to the ridge behind your top teeth and leaves a thin groove down the middle for the air."], ["jaw", "Jaw", "Your teeth are nearly together."], ["voice", "Voice", "On. The hiss and the buzz happen together."]],
-    check: "Put a hand on your throat. You should feel it buzz." },
-  "gn": { tab: 'gn', j: 5, p: 0, B: [91, 78], P: [64, 57.5], L: [52, 64], nasal: 2, voice: 1, lips: 'open', name: "gn",
-    like: "The “ny” in “canyon,” made as one sound.",
-    steps: [["tip", "Tongue tip", "Stays down, behind your bottom front teeth."], ["peak", "Middle of tongue", "Presses flat against the hard roof of your mouth, over a wide area."], ["noseair", "Air", "All of it leaves through your nose."], ["voice", "Voice", "On."]],
-    check: "There is never a hard “g” before it." },
-  "g": { tab: 'g', j: 6, p: 0, B: [99, 65], P: [88, 57.8], L: [70, 70], rx: 100, back: 1, voice: 1, lips: 'open', name: "the hard g",
-    like: "The “g” in “go.”",
-    steps: [["tip", "Tongue tip", "Rests low, behind your bottom front teeth."], ["back", "Back of tongue", "Presses against the soft roof of your mouth and seals off the air. Then it lets go."], ["voice", "Voice", "It starts while your tongue is still pressed."]],
-    check: "" },
-  "v": { tab: 'v', j: 3, p: 0, lowp: -7, lift: 1, B: [94, 81], P: [74, 69], L: [56, 75], voice: 1, lips: 'bite', name: "the v sound",
-    like: "The “v” in “very.”",
-    steps: [["lips", "Lips", "Your bottom lip lightly touches the edge of your top front teeth."], ["tip", "Tongue", "Rests low, with the tip behind your bottom front teeth."], ["voice", "Voice", "On, while air pushes out between your lip and your teeth."]],
-    check: "" },
-  "b": { tab: 'b', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], voice: 1, shut: 1, lips: 'closed', name: "the b sound",
-    like: "The “b” in “baby,” with the voice starting a little earlier.",
-    steps: [["lips", "Lips", "Pressed together, then opened."], ["tip", "Tongue", "Rests low, ready for the next vowel."], ["voice", "Voice", "It starts while your lips are still closed, a moment before they open."]],
-    check: "" },
-  "m": { tab: 'm', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], nasal: 2, voice: 1, shut: 1, lips: 'closed', name: "the m sound",
-    like: "The “m” in “me.”",
-    steps: [["lips", "Lips", "Pressed together."], ["tip", "Tongue", "Rests low, ready for the next vowel."], ["noseair", "Air", "All of it leaves through your nose."], ["voice", "Voice", "On."]],
-    check: "" },
-  // ---- Spanish sounds, used by the Spanish lessons ----
-  "sa": { tab: 'a', j: 15, p: 0, B: [97, 91], P: [79, 83], L: [59, 87], lips: 'wide', name: "the Spanish a",
-    like: "The “a” in “father,” short and clipped.",
-    steps: [["tip", "Tongue tip", "Rests behind your bottom front teeth."], ["peak", "Tongue body", "Lies low and flat in the middle of your mouth."], ["lips", "Lips", "Open and relaxed."], ["jaw", "Jaw", "Dropped open."]],
-    check: "It stays a full “ah” even when it isn’t stressed. In casa, both vowels sound the same." },
-  "se": { tab: 'e', j: 8, p: -1, B: [93, 84], P: [69, 66], L: [54, 73], lips: 'spread', name: "the Spanish e",
-    like: "The “e” in “bet,” a little tighter, and held still.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Front of tongue", "Forward, a little above the middle of your mouth."], ["lips", "Lips", "Slightly spread."], ["jaw", "Jaw", "Half open, and it stays still until the sound ends."]],
-    check: "No “ee” at the end. Say “say” and stop before it slides: that start is the Spanish e." },
-  "si": { tab: 'i', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', name: "the Spanish i",
-    like: "The “ee” in “see,” shorter.",
-    steps: [["tip", "Tongue tip", "Presses lightly against the back of your bottom front teeth."], ["peak", "Front of tongue", "Arches high and forward, close to the hard roof of your mouth."], ["lips", "Lips", "Spread."], ["jaw", "Jaw", "Nearly closed."]],
-    check: "Keep it short. It never becomes the “i” of “sit.”" },
-  "so": { tab: 'o', j: 9, p: 6, lift: 1, B: [100, 78], P: [85, 71], L: [66, 79], rx: 101, back: 1, lips: 'round', name: "the Spanish o",
-    like: "The start of the “o” in “go,” frozen before your lips tighten into a “w.”",
-    steps: [["tip", "Tongue tip", "Low, behind your bottom teeth."], ["back", "Back of tongue", "Rises a little toward the back of your mouth."], ["lips", "Lips", "Rounded in an open circle."], ["jaw", "Jaw", "Half open, and it stays still until the sound ends."]],
-    check: "Watch your lips in a mirror. They stay still, so no never sounds like “know.”" },
-  "su": { tab: 'u', j: 4, p: 8, lift: 2, B: [98, 68], P: [84, 60.5], L: [67, 71], rx: 100, back: 1, lips: 'tight', name: "the Spanish u",
-    like: "The “oo” in “food,” held still.",
-    steps: [["tip", "Tongue tip", "Pulled back from your bottom teeth and resting low."], ["back", "Back of tongue", "Rises high toward the soft roof of your mouth."], ["lips", "Lips", "Rounded into a small, tight circle."], ["jaw", "Jaw", "Nearly closed."]],
-    check: "Hold it steady. It never slides into a “w” at the end." },
-  "tap": { tab: 'r', j: 6, p: 0, B: [93, 84], P: [74, 76], L: [57, 72], tip: [45.5, 65.5], voice: 1, lips: 'open', name: "the single r",
-    like: "The quick “tt” in American “butter,” or the “dd” in “ladder.”",
-    steps: [["tip", "Tongue tip", "Flicks up once against the bump of gum just behind your top front teeth, and drops right away."], ["peak", "Tongue body", "Stays low and loose. It never bunches up or pulls back the way it does for an English r."], ["lips", "Lips", "Stay where the vowels around it put them. They never round for the r."], ["voice", "Voice", "On the whole time."]],
-    check: "Say “pot of tea” fast, the American way. The middle of “pot of” is the same quick tap as the r in pero." },
-  "trill": { tab: 'rr', j: 6, p: 0, B: [93, 84], P: [74, 76], L: [57, 72], tip: [45.5, 65.5], rub: [42, 61], voice: 1, lips: 'open', name: "the rolled rr",
-    like: "English has no such sound. It is the rolled r of a cat’s purr, or a child making a motor noise.",
-    steps: [["tip", "Tongue tip", "Rests loosely on the bump of gum behind your top front teeth and flutters against it three or four times."], ["peak", "Tongue body", "Stays low and relaxed. A tense tongue can’t flutter."], ["mouthair", "Air", "A strong, steady push of air does the work. It blows the tip the way wind flaps a flag."], ["voice", "Voice", "On the whole time."]],
-    check: "If it won’t roll yet, say “tra, tra, tra” fast with a loose tongue, then drop the t. Until it rolls, a strong single tap is still understood." },
-  "dh": { tab: 'd', j: 7, p: 0, B: [93, 84], P: [72, 75], L: [55, 72], tip: [42.5, 76.5], voice: 1, lips: 'open', name: "the soft d",
-    like: "The “th” in “this,” said lighter and quicker.",
-    steps: [["tip", "Tongue tip", "Comes up to the back of your top front teeth and barely touches them."], ["mouthair", "Air", "Keeps flowing past the tip, so you hear a soft buzz and never a pop."], ["voice", "Voice", "On the whole time."]],
-    check: "If it pops like the d in “daddy,” the tip pressed too hard. Between vowels, nada sounds close to “nah-tha.”" },
-  "sd": { tab: 'd', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 1, lips: 'open', name: "the full d",
-    like: "The English “d,” with the tip on the back of the top teeth.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, where they meet the gum, then lets go."], ["voice", "Voice", "Starts a moment before the tongue lets go."]],
-    check: "You hear this full d only at the start, after a pause, and after n or l, as in donde and falda." },
-  "bh": { tab: 'b, v', j: 2, p: 1, lift: 1, B: [94, 81], P: [74, 70], L: [56, 75], voice: 1, lips: 'near', name: "the soft b and v",
-    like: "A “b” where your lips almost meet but never close. It sits between a “b” and a “v.”",
-    steps: [["lips", "Lips", "Come close together and almost touch. The air buzzes through the narrow gap. Your top teeth stay out of it."], ["tip", "Tongue", "Rests low, ready for the next vowel."], ["voice", "Voice", "On the whole time."]],
-    check: "Watch in a mirror: your lips never quite close. B and v sound the same in Spanish." },
-  "gh": { tab: 'g', j: 6, p: 0, B: [98.5, 69.5], P: [87, 62], L: [69, 71], rx: 100, back: 1, voice: 1, rub: [96, 58], lips: 'open', name: "the soft g",
-    like: "A soft, gargled “g.” The back of the tongue comes close to the roof of your mouth but doesn’t close.",
-    steps: [["tip", "Tongue tip", "Rests low, behind your bottom front teeth."], ["back", "Back of tongue", "Rises toward the soft roof of your mouth and almost touches it, leaving a narrow gap."], ["voice", "Voice", "On the whole time, so the air hums through the gap."]],
-    check: "If you hear a clean “g” pop between vowels, as in lago, your tongue closed the gap. Let it hover." },
-  "jota": { tab: 'j', j: 6, p: 0, B: [99, 67.5], P: [87, 60.5], L: [69, 71], rx: 100, back: 1, voice: 0, rub: [97, 57], lips: 'open', name: "the Spanish j",
-    like: "The Persian خ, a little softer. In much of Latin America it is closer to a breathy English “h.”",
-    steps: [["tip", "Tongue tip", "Rests low, behind your bottom front teeth."], ["back", "Back of tongue", "Rises toward the soft roof of your mouth and leaves a narrow gap."], ["mouthair", "Air", "Rushes through the gap with a soft scrape."], ["voice", "Voice", "Off."]],
-    check: "Put a hand on your throat: no buzz. G before e or i makes the same sound, as in gente." },
-  "ny": { tab: 'ñ', j: 5, p: 0, B: [91, 78], P: [64, 57.5], L: [52, 64], nasal: 2, voice: 1, lips: 'open', name: "ñ",
-    like: "The “ny” in “canyon,” made as one sound.",
-    steps: [["tip", "Tongue tip", "Stays down, behind your bottom front teeth."], ["peak", "Middle of tongue", "Presses flat against the hard roof of your mouth."], ["noseair", "Air", "All of it leaves through your nose."], ["voice", "Voice", "On."]],
-    check: "Año has one sound in the middle, not an n followed by a y. Cana and caña are different words." },
-  "sy": { tab: 'll, y', j: 3, p: -2, B: [92, 80], P: [65, 58.5], L: [52, 66], voice: 1, lips: 'spread', name: "ll and y",
-    like: "The “y” in “yes,” pressed a little firmer. In Argentina and Uruguay it becomes “sh.”",
-    steps: [["tip", "Tongue tip", "Rests behind your bottom front teeth."], ["peak", "Front of tongue", "Rises close to the hard roof of your mouth, closer than for “ee,” and the air rubs through."], ["voice", "Voice", "On."]],
-    check: "Yo, llamo and calle carry the same sound almost everywhere. It never has an “l” in it." },
-  "sl": { tab: 'l', j: 6, p: 0, B: [93, 84], P: [72, 75], L: [55, 71], up: 1, voice: 1, lips: 'open', name: "the clear l",
-    like: "The light “l” at the start of “leaf,” even at the end of a word.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, where they meet the gum."], ["peak", "Tongue body", "Stays low and flat. The back of the tongue never rises, as it does in the English “l” of “full.”"], ["voice", "Voice", "On, with the air flowing around both sides of your tongue."]],
-    check: "At the end of a word, as in sol or papel, it stays light. No “ull” sound." },
-  "st": { tab: 't', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, voice: 0, lips: 'open', name: "the Spanish t",
-    like: "The “t” in “stop,” which has no puff, with the tip on the teeth.",
-    steps: [["tip", "Tongue tip", "Presses against the back of your top front teeth, where they meet the gum, then lets go."], ["mouthair", "Air", "Almost no puff follows."], ["voice", "Voice", "Starts right away on the next vowel."]],
-    check: "Hold a hand in front of your mouth. You should feel almost nothing." },
-  "sp": { tab: 'p', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], voice: 0, shut: 1, lips: 'closed', name: "the Spanish p",
-    like: "The “p” in “spin,” which has no puff.",
-    steps: [["lips", "Lips", "Pressed together, then opened."], ["mouthair", "Air", "Almost no puff when they open."], ["voice", "Voice", "Starts right away on the next vowel."]],
-    check: "Hold a hand in front of your mouth. You should feel almost nothing." },
-  "sk": { tab: 'k', j: 6, p: 0, B: [99, 65], P: [88, 57.8], L: [70, 70], rx: 100, back: 1, voice: 0, lips: 'open', name: "the Spanish k sound",
-    like: "The “k” in “skin,” which has no puff. It is spelled c, qu or k.",
-    steps: [["back", "Back of tongue", "Presses against the soft roof of your mouth, then lets go."], ["mouthair", "Air", "Almost no puff follows."], ["voice", "Voice", "Starts right away on the next vowel."]],
-    check: "Hold a hand in front of your mouth. You should feel almost nothing." },
-  // ---- Farsi sounds, used by the Farsi lesson ----
-  "fgh": { tab: 'gh', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, voice: 1, rub: [104, 62], lips: 'open', name: "the Farsi gh (ق and غ)",
-    like: "English has no such sound. It is close to the French R, said a little firmer, or a gentle gargle with your voice on.",
-    steps: [["tip", "Tongue tip", "Rests low, behind your bottom front teeth, and stays there."], ["back", "Back of tongue", "Rises to the very back of the soft roof of your mouth, where the small flap called the uvula hangs. At the start of a word it touches there for a moment; between vowels it leaves a narrow gap."], ["lips", "Lips", "They take the shape of the vowel next to it."], ["voice", "Voice", "On, so the air rasps through the gap with a buzz."]],
-    check: "Put a hand on your throat: it buzzes. If you hear a clean English g, or a k, your tongue is too far forward." },
-  "fkh": { tab: 'kh', j: 7, p: 0, B: [100, 69], P: [90, 62], L: [71, 72], rx: 101, back: 1, voice: 0, rub: [103, 60], lips: 'open', name: "the Farsi kh (خ)",
-    like: "The “ch” at the end of “Bach,” a little rougher than the Spanish j.",
-    steps: [["tip", "Tongue tip", "Rests low, behind your bottom front teeth."], ["back", "Back of tongue", "Rises to the back of the soft roof of your mouth, the same spot as gh, and leaves a narrow gap."], ["mouthair", "Air", "Scrapes through the gap."], ["voice", "Voice", "Off."]],
-    check: "No buzz on your throat. If it turns into an h, lift the back of your tongue; if it pops like a k, leave the gap open." },
-  "faa": { tab: 'â', j: 16, p: 3, lift: 1, B: [101, 90], P: [86, 84], L: [62, 88], rx: 104, back: 1, lips: 'open', name: "the deep â (آ)",
-    like: "Close to the “aw” in “law,” or the “o” in British “hot,” held open and a little shorter.",
-    steps: [["tip", "Tongue tip", "Stays low, a little way behind your bottom front teeth."], ["back", "Tongue body", "Low and pulled back, toward your throat."], ["lips", "Lips", "Open, with a slight rounding."], ["jaw", "Jaw", "Wide open."]],
-    check: "Say bâd and bad one after the other. Your tongue should slide back for bâd and forward for bad." },
-  "fae": { tab: 'a', j: 14, p: 0, B: [95, 90], P: [74, 80], L: [57, 85], lips: 'wide', name: "the bright a",
-    like: "The “a” in “cat,” short.",
-    steps: [["tip", "Tongue tip", "Touches the back of your bottom front teeth."], ["peak", "Tongue body", "Low and forward. Nothing bunches up at the back."], ["lips", "Lips", "Open and relaxed, a little wide."], ["jaw", "Jaw", "Open, a bit less than for â."]],
-    check: "It never drifts toward the “a” of “father.” Mast (drunk) and mâst (yogurt) must stay apart." }
+  "a": { tab: 'a', j: 16, p: 0, B: [96, 91], P: [76, 82], L: [58, 86], lips: 'wide', at: [73.7, 92.1], name: "the bright French a", say: '“ah,” mouth wide open', on: { lips: 'open wide', tongue: 'says “ah”' } },
+  "an": { tab: 'an', j: 16, p: 2, B: [101, 90], P: [85, 84], L: [61, 88], rx: 104, nasal: 1, lips: 'open', at: [79.6, 91.9], name: "the nose vowel of an and en", say: '“ah” out your nose', on: { lips: 'open wide', tongue: 'stays down', nose: 'out your nose' } },
+  "in": { tab: 'in', j: 12, p: -2, B: [95, 87], P: [72, 74], L: [56, 80], nasal: 1, lips: 'spread', at: [74.8, 90.5], name: "the nose vowel of in and ain", say: 'smile, “a” out your nose', on: { lips: 'smile', tongue: 'stays down', nose: 'out your nose' } },
+  "on": { tab: 'on', j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, nasal: 1, lips: 'tight', at: [78.0, 88.0], name: "the nose vowel of on", say: '“oh” out your nose', on: { lips: 'tiny O', tongue: 'stays down', nose: 'out your nose' } },
+  "un": { tab: 'un', j: 11, p: 3, B: [95, 86], P: [73, 73], L: [56, 79], nasal: 1, lips: 'round', at: [74.7, 89.5], name: "the nose vowel of un", say: '“uh” out your nose', on: { lips: 'round lips', tongue: 'stays down', nose: 'out your nose' } },
+  "u": { tab: 'u', j: 3, p: 8, lift: 2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'tight', at: [76.7, 87.3], name: "the French u", say: 'whistle lips, say “ee”', on: { lips: 'whistle lips', tongue: 'says “ee”' } },
+  "ou": { tab: 'ou', j: 4, p: 8, lift: 2, B: [98, 68], P: [84, 60.5], L: [67, 71], rx: 100, back: 1, lips: 'tight', at: [80.2, 91.1], name: "the French ou", say: 'whistle lips, say “oo”', on: { lips: 'whistle lips', tongue: 'says “oo”' } },
+  "i": { tab: 'i', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', at: [76.7, 87.3], name: "the French i", say: 'big smile, “ee”', on: { lips: 'big smile', tongue: 'says “ee”' } },
+  "y": { tab: 'y', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', at: [79.5, 91.3], name: "the y sound", say: 'a quick “y,” like “yes”', on: { lips: 'smile', tongue: 'says “y”' } },
+  "e": { tab: 'é', j: 6, p: -1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'spread', at: [77.7, 91.1], name: "é", say: 'smile, say “ay,” freeze', on: { lips: 'smile', tongue: 'says “ay”' } },
+  "eh": { tab: 'è', j: 11, p: -1, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'open', at: [75.8, 91.9], name: "è", say: '“eh,” like “bed”', on: { lips: 'mouth open', tongue: 'says “eh”' } },
+  "le": { tab: 'le', j: 8, p: 5, B: [94, 82], P: [75, 70], L: [56, 77], lips: 'round', at: [77.2, 92.2], name: "the e of le, je and de", say: 'round lips, say “uh”', on: { lips: 'round lips', tongue: 'says “uh”' } },
+  "eu": { tab: 'peu', j: 6, p: 7, lift: 1, B: [93, 83], P: [68, 63.5], L: [54, 71], lips: 'tight', at: [77.7, 91.1], name: "eu as in peu", say: 'kiss lips, say “ay”', on: { lips: 'kiss lips', tongue: 'says “ay”' } },
+  "eur": { tab: 'peur', j: 11, p: 5, B: [94, 86], P: [70, 70], L: [55, 77], lips: 'round', at: [75.8, 91.9], name: "eu as in peur", say: 'round lips, say “eh”', on: { lips: 'round lips', tongue: 'says “eh”' } },
+  "o": { tab: 'ô', j: 6, p: 7, lift: 2, B: [99, 74], P: [85, 67], L: [67, 76], rx: 101, back: 1, lips: 'tight', at: [80.0, 92.0], name: "the closed o of au and eau", say: '“oh,” lips frozen', on: { lips: 'tiny O', tongue: 'says “oh”' } },
+  "oh": { tab: 'o', j: 12, p: 4, B: [100, 83], P: [85, 76], L: [66, 83], rx: 102, back: 1, lips: 'round', at: [77.6, 92.0], name: "the open o", say: 'a short “aw”', on: { lips: 'round lips', tongue: 'says “aw”' } },
+  "r": { tab: 'R', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, rub: [104, 62], lips: 'open', at: [80.1, 87.0], name: "the French R, with your voice on", say: 'gargle and hum', on: { back: 1, spot: 'gargle here', tip: 'tip down', voice: 'hum' } },
+  "rg": { tab: 'R', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, rub: [104, 62], lips: 'open', at: [80.1, 87.0], name: "the French R", say: 'a tiny gargle', on: { back: 1, spot: 'gargle here', tip: 'tip down' } },
+  "rx": { tab: 'tr', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, rub: [104, 62], lips: 'open', at: [80.1, 87.0], name: "the French R, as a breath", say: 'gargle, no hum', on: { back: 1, spot: 'gargle here', tip: 'tip down', voice: 'no hum' } },
+  "l": { tab: 'l', j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, lips: 'open', at: [75.3, 92.2], name: "the French l", say: 'a light “l”', on: { tip: 'tip on teeth' } },
+  "n": { tab: 'n', j: 6, p: 0, B: [93, 83], P: [72, 73], L: [55, 71], up: 1, nasal: 2, lips: 'open', at: [75.3, 92.2], name: "the French n", say: 'a real “n”', on: { tip: 'tip on teeth', nose: 'out your nose' } },
+  "d": { tab: 'd', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, lips: 'open', at: [75.4, 91.8], name: "the French d", say: '“d,” tip on teeth', on: { tip: 'tip on teeth' } },
+  "t": { tab: 't', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, lips: 'open', at: [75.4, 91.8], name: "the French t", say: 'a plain “t”', on: { tip: 'tip on teeth' } },
+  "zh": { tab: 'j', j: 4, p: 5, B: [93, 81], P: [70, 66], L: [56, 66], tip: [48, 72], lips: 'round', at: [75.1, 82.5], name: "the French j", say: '“shh,” but hum', on: { lips: 'round lips', tongue: 'says “shh”', voice: 'hum' } },
+  "sh": { tab: 'ch', j: 4, p: 5, B: [93, 81], P: [70, 66], L: [56, 66], tip: [48, 72], lips: 'round', at: [75.1, 82.5], name: "the French ch", say: 'just “shh”', on: { lips: 'round lips', tongue: 'says “shh”', voice: 'no hum' } },
+  "z": { tab: 'z', j: 3, p: 0, B: [92, 81], P: [68, 66], L: [53, 69], lips: 'spread', at: [71.5, 80.0], name: "the z sound", say: 'buzz like a bee', on: { lips: 'smile', tongue: 'says “zzz”', voice: 'hum' } },
+  "gn": { tab: 'gn', j: 5, p: 0, B: [91, 78], P: [64, 57.5], L: [52, 64], nasal: 2, lips: 'open', at: [77.1, 89.6], name: "gn", say: '“ny,” like “onion”', on: { tongue: 'says “ny”', nose: 'out your nose' } },
+  "g": { tab: 'g', j: 6, p: 0, B: [99, 65], P: [88, 57.8], L: [70, 70], rx: 100, back: 1, lips: 'open', at: [80.9, 81.9], name: "the hard g", say: '“g,” like “go”', on: { back: 1, spot: 'touch here' } },
+  "v": { tab: 'v', j: 3, p: 0, lowp: -7, lift: 1, B: [94, 81], P: [74, 69], L: [56, 75], lips: 'bite', at: [75.5, 92.2], name: "the v sound", say: 'bite your lip, “v”', on: { lips: 'bite your lip', voice: 'hum' } },
+  "b": { tab: 'b', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], shut: 1, lips: 'closed', at: [77.2, 92.2], name: "the b sound", say: 'lips close, then pop', on: { lips: 'pop open', voice: 'hum' } },
+  "m": { tab: 'm', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], nasal: 2, shut: 1, lips: 'closed', at: [77.2, 92.2], name: "the m sound", say: 'lips closed, hum “mmm”', on: { lips: 'lips closed', nose: 'out your nose' } },
+  // ---- Spanish ----
+  "sa": { tab: 'a', j: 15, p: 0, B: [97, 91], P: [79, 83], L: [59, 87], lips: 'wide', at: [75.6, 92.2], name: "the Spanish a", say: 'a short “ah”', on: { lips: 'open', tongue: 'says “ah”' } },
+  "se": { tab: 'e', j: 8, p: -1, B: [93, 84], P: [69, 66], L: [54, 73], lips: 'spread', at: [77.1, 92.2], name: "the Spanish e", say: '“eh,” then freeze', on: { lips: 'small smile', tongue: 'says “eh”' } },
+  "si": { tab: 'i', j: 3, p: -2, B: [92, 81], P: [66, 60], L: [53, 67], lips: 'spread', at: [76.7, 87.3], name: "the Spanish i", say: 'a short “ee”', on: { lips: 'smile', tongue: 'says “ee”' } },
+  "so": { tab: 'o', j: 9, p: 6, lift: 1, B: [100, 78], P: [85, 71], L: [66, 79], rx: 101, back: 1, lips: 'round', at: [78.3, 91.8], name: "the Spanish o", say: '“oh,” lips frozen', on: { lips: 'round lips', tongue: 'says “oh”' } },
+  "su": { tab: 'u', j: 4, p: 8, lift: 2, B: [98, 68], P: [84, 60.5], L: [67, 71], rx: 100, back: 1, lips: 'tight', at: [80.2, 91.1], name: "the Spanish u", say: '“oo,” lips frozen', on: { lips: 'whistle lips', tongue: 'says “oo”' } },
+  "tap": { tab: 'r', j: 6, p: 0, B: [93, 84], P: [74, 76], L: [57, 72], tip: [45.5, 65.5], lips: 'open', at: [74.7, 91.8], name: "the single r", say: 'one quick tap', on: { tip: 'one quick tap' } },
+  "trill": { tab: 'rr', j: 6, p: 0, B: [93, 84], P: [74, 76], L: [57, 72], tip: [45.5, 65.5], rub: [42, 61], lips: 'open', at: [74.7, 91.8], name: "the rolled rr", say: 'a little motor', on: { tip: 'flutter, flutter', voice: 'hum' } },
+  "dh": { tab: 'd', j: 7, p: 0, B: [93, 84], P: [72, 75], L: [55, 72], tip: [42.5, 76.5], lips: 'open', at: [78.2, 91.3], name: "the soft d", say: 'soft, like “this”', on: { tongue: 'says “th”', tip: 'barely touches' } },
+  "sd": { tab: 'd', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, lips: 'open', at: [75.4, 91.8], name: "the full d", say: '“d,” tip on teeth', on: { tip: 'tip on teeth' } },
+  "bh": { tab: 'b, v', j: 2, p: 1, lift: 1, B: [94, 81], P: [74, 70], L: [56, 75], lips: 'near', at: [75.9, 92.1], name: "the soft b and v", say: '“b,” lips never close', on: { lips: 'almost touch', voice: 'hum' } },
+  "gh": { tab: 'g', j: 6, p: 0, B: [98.5, 69.5], P: [87, 62], L: [69, 71], rx: 100, back: 1, rub: [96, 58], lips: 'open', at: [78.2, 86.4], name: "the soft g", say: '“g,” but never close', on: { back: 1, spot: 'almost touch', voice: 'hum' } },
+  "jota": { tab: 'j', j: 6, p: 0, B: [99, 67.5], P: [87, 60.5], L: [69, 71], rx: 100, back: 1, rub: [97, 57], lips: 'open', at: [79.5, 84.4], name: "the Spanish j", say: 'a scratchy “h”', on: { back: 1, spot: 'scratchy air', voice: 'no hum' } },
+  "ny": { tab: 'ñ', j: 5, p: 0, B: [91, 78], P: [64, 57.5], L: [52, 64], nasal: 2, lips: 'open', at: [77.1, 89.6], name: "ñ", say: '“ny,” like “onion”', on: { tongue: 'says “ny”', nose: 'out your nose' } },
+  "sy": { tab: 'll, y', j: 3, p: -2, B: [92, 80], P: [65, 58.5], L: [52, 66], lips: 'spread', at: [79.6, 91.4], name: "ll and y", say: '“y,” like “yes”', on: { lips: 'smile', tongue: 'says “y”' } },
+  "sl": { tab: 'l', j: 6, p: 0, B: [93, 84], P: [72, 75], L: [55, 71], up: 1, lips: 'open', at: [75.0, 92.1], name: "the clear l", say: 'a light “l”', on: { tip: 'tip on teeth' } },
+  "st": { tab: 't', j: 5, p: 0, B: [93, 83], P: [72, 73], L: [55, 70], up: 1, lips: 'open', at: [75.4, 91.8], name: "the Spanish t", say: '“t,” no puff of air', on: { tip: 'tip on teeth', air: 'no puff' } },
+  "sp": { tab: 'p', j: 0, p: 1, lift: 1, B: [94, 80], P: [74, 68], L: [56, 74], shut: 1, lips: 'closed', at: [77.2, 92.2], name: "the Spanish p", say: '“p,” no puff of air', on: { lips: 'pop open', air: 'no puff' } },
+  "sk": { tab: 'k', j: 6, p: 0, B: [99, 65], P: [88, 57.8], L: [70, 70], rx: 100, back: 1, lips: 'open', at: [80.9, 81.9], name: "the Spanish k sound", say: '“k,” no puff of air', on: { back: 1, spot: 'touch here', air: 'no puff' } },
+  // ---- Farsi ----
+  "fgh": { tab: 'gh', j: 8, p: 0, B: [100, 70], P: [91, 63.5], L: [72, 73], rx: 101, back: 1, rub: [104, 62], lips: 'open', at: [80.1, 87.0], name: "the Farsi gh (ق and غ)", say: 'gargle and hum', on: { back: 1, spot: 'gargle here', tip: 'tip down', voice: 'hum' } },
+  "fkh": { tab: 'kh', j: 7, p: 0, B: [100, 69], P: [90, 62], L: [71, 72], rx: 101, back: 1, rub: [103, 60], lips: 'open', at: [79.9, 86.1], name: "the Farsi kh (خ)", say: 'scratchy air, no hum', on: { back: 1, spot: 'scratchy air', tip: 'tip down', voice: 'no hum' } },
+  "faa": { tab: 'â', j: 16, p: 3, lift: 1, B: [101, 90], P: [86, 84], L: [62, 88], rx: 104, back: 1, lips: 'open', at: [81.3, 91.8], name: "the deep â (آ)", say: '“aw,” mouth wide open', on: { lips: 'open wide', tongue: 'says “aw”' } },
+  "fae": { tab: 'a', j: 14, p: 0, B: [95, 90], P: [74, 80], L: [57, 85], lips: 'wide', at: [73.0, 92.2], name: "the bright a", say: '“a,” like “cat”', on: { lips: 'wide smile', tongue: 'says “a”' } }
 };
 function smooth(pts) {   // a closed curve through the points
   var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
@@ -1532,71 +1349,60 @@ function smooth(pts) {   // a closed curve through the points
   return d + 'Z';
 }
 var LIPS = { near: [14, 6.2, 10, 1.3, 0, 0], spread: [17, 6.5, 12.5, 2.8, 1, 0], open: [14, 8.5, 9.5, 4.8, 1, 0], wide: [14, 12, 10, 8.6, 1, 1], round: [10.5, 9.5, 5.6, 5, 0, 0], tight: [8, 8, 2.7, 2.7, 0, 0], closed: [14, 5.5, 10, 0.5, 0, 0], bite: [14, 7, 0, 0, 0, 0] };
-function mirrorSvg(kind) {   // the lips from the front, as in a mirror: [half width, half height, opening w, opening h, teeth, tongue]
+function mirrorSvg(kind, words, big) {   // the lips from the front, as in a mirror: [half width, half height, opening w, opening h, teeth, tongue]
   var l = LIPS[kind] || LIPS.open, W = l[0], H = l[1], ow = l[2], oh = l[3], cx = 23, cy = 16;
   var lips = 'M' + (cx - W) + ' ' + cy + 'Q' + (cx - W * 0.5) + ' ' + (cy - H * 1.2) + ' ' + (cx - 2) + ' ' + (cy - H * 0.95) + 'Q' + cx + ' ' + (cy - H * 0.72) + ' ' + (cx + 2) + ' ' + (cy - H * 0.95) + 'Q' + (cx + W * 0.5) + ' ' + (cy - H * 1.2) + ' ' + (cx + W) + ' ' + cy + 'Q' + cx + ' ' + (cy + H * 1.55) + ' ' + (cx - W) + ' ' + cy + 'Z';
   var cap = function (f, sign) { var y = cy + sign * oh * f, dx = ow * Math.sqrt(1 - f * f); return 'M' + (cx - dx).toFixed(1) + ' ' + y.toFixed(1) + 'A' + ow + ' ' + oh + ' 0 0 ' + (sign < 0 ? 1 : 0) + ' ' + (cx + dx).toFixed(1) + ' ' + y.toFixed(1) + 'Z'; };
   var inside = kind === 'bite' ? '<rect class="mtooth" x="' + (cx - 7) + '" y="' + (cy - 1.5) + '" width="14" height="5" rx="1.6"/><path class="mline" d="M' + cx + ' ' + (cy - 1.5) + 'v5M' + (cx - 3.5) + ' ' + (cy - 1.5) + 'v5M' + (cx + 3.5) + ' ' + (cy - 1.5) + 'v5"/>'
     : '<ellipse class="lin" cx="' + cx + '" cy="' + cy + '" rx="' + ow + '" ry="' + oh + '"/>' + (l[4] ? '<path class="lteeth" d="' + cap(0.45, -1) + '"/>' : '') + (l[5] ? '<path class="ltongue" d="' + cap(0.3, 1) + '"/>' : '');
-  return '<g transform="translate(-49 19)"><rect class="mpanel" x="0" y="0" width="46" height="34" rx="7"/><path class="lout" d="' + lips + '"/>' + inside + '<text class="mcap" x="23" y="41.5" text-anchor="middle">your lips in a mirror</text></g>';
+  if (big) return '<svg class="lipsvg" viewBox="4 1 38 30" aria-hidden="true"><path class="lout" d="' + lips + '"/>' + inside + '</svg>';
+  return '<g transform="translate(-49 19)"><rect class="mpanel" x="0" y="0" width="46" height="34" rx="7"/><path class="lout" d="' + lips + '"/>' + inside + (words ? '<text class="mword" x="23" y="43" text-anchor="middle">' + esc(words) + '</text>' : '') + '</g>';
 }
-function mouthSvg(id, parts) {
+function mouthSvg(id, small, what) {   // one sound: the head from the side, with a word or two on each part that matters and the word it comes from; small = no words
   var o = POSES[id]; if (!o) return '';
-  var j = o.j, p = o.p, lp = o.lowp == null ? p : o.lowp, lift = o.lift || 0, lt = 78 - lift;
+  var w = o.on || {}, j = o.j, p = o.p, lp = o.lowp == null ? p : o.lowp, lift = o.lift || 0, lt = 78 - lift;
   var tip = o.tip || (o.up ? [44.5, 71.5] : o.back ? [51, 82 + j] : [48.5, 80.5 + j]);
   var under = o.up || o.tip ? [53, 84 + j] : [54, 90 + j];
-  var tongue = smooth([[80, 127], [95, 126], [o.rx || 98, 106], o.B, o.P, o.L, tip, under, [64, 100 + j]]);
+  var pts = [[80, 127], [95, 126], [o.rx || 98, 106], o.B, o.P, o.L, tip, under, [64, 100 + j]];
   var nasalAir = o.nasal ? '<path class="mair" d="M27 61.6Q38 45 58 43L94 44Q108 45 112 58L104 60Q101 51 92 50L58 49Q43 50 34 62Z"/>' : '';
   var arrow = function (x1, y1, x2, y2) { var a = Math.atan2(y2 - y1, x2 - x1), h = 5; return '<path class="mflow" d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + (x2 - h * Math.cos(a - 0.6)).toFixed(1) + ' ' + (y2 - h * Math.sin(a - 0.6)).toFixed(1) + 'L' + x2 + ' ' + y2 + 'L' + (x2 - h * Math.cos(a + 0.6)).toFixed(1) + ' ' + (y2 - h * Math.sin(a + 0.6)).toFixed(1) + '"/>'; };
-  var my = 77 + (j - lift) / 2, front = 22 - Math.max(p, 0), mouthOut = !(o.nasal === 2 || o.shut);
-  var flows = (o.nasal ? arrow(23, 63, 8, 70) : '') + (mouthOut ? arrow(front, my, front - 15, my) : '');
-  var voice = o.voice ? '<path class="mvoice" d="M100.6 124l1.8-3 2.3 6 2.3-6 2.3 6 1.5-3"/>' : '';
+  var my = 77 + (j - lift) / 2, front = 22 - Math.max(p, 0);
+  var flows = (o.nasal ? arrow(23, 63, 8, 70) : '') + (w.air ? arrow(front, my, front - 20, my) + '<path class="mno" d="M' + (front - 11.5) + ' ' + (my - 5.5).toFixed(1) + 'l8 11m0 -11l-8 11"/>' : '');   // “no puff” crosses its arrow out
+  var voice = w.voice === 'hum' ? '<path class="mvoice" d="M104.4 124l1.8-3 2.3 6 2.3-6 2.3 6 1.5-3"/>' : '';
   var rub = o.rub ? '<path class="mrub" d="M' + (o.rub[0] + 3) + ' ' + (o.rub[1] - 4) + 'q2.5 2 0 4t0 4"/>' : '';
-  var at = {   // where each numbered marker sits
-    lips: [8 - Math.max(lp, 0), 95 + j], tip: [tip[0] + 7, tip[1] + 6], peak: [o.P[0] + 1, o.P[1] + 9], back: [o.B[0] - 6, o.B[1] + 9],
-    mouthair: [front - 22, my], noseair: [1, 73], voice: [105.6, 111], jaw: [17, 111 + j]
-  };
-  var marks = o.steps.map(function (s, i) {
-    var q = at[s[0]]; if (!q) return '';
-    var lead = s[0] === 'lips' ? '<path class="mlead" d="M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + 'L' + (26 - lp) + ' ' + (85 + j - lift) + '"/>' : s[0] === 'jaw' ? '<path class="mlead" d="M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + 'L' + (35 - Math.max(lp, 0) / 2) + ' ' + (106 + j) + '"/>' : '';
-    return lead + '<g class="mk"><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="5.6"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 2.3).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text></g>';
-  }).join('');
-  if (parts) marks = PARTS.map(function (q, i) {
-    var x = q[1], y = q[2] === 'tip' ? tip[1] + 5 : q[2];
-    return (q[3] ? '<path class="mlead" d="M' + x + ' ' + y + 'L' + q[3] + ' ' + q[4] + '"/>' : '') + '<g class="mk sm"><circle cx="' + x + '" cy="' + y + '" r="4.7"/><text x="' + x + '" y="' + (y + 2.1) + '" text-anchor="middle">' + (i + 1) + '</text></g>';
-  }).join('');
-  var pts = [[80, 127], [95, 126], [o.rx || 98, 106], o.B, o.P, o.L, tip, under, [64, 100 + j]], cx = 0, cy = 0;
-  pts.forEach(function (q) { cx += q[0] / pts.length; cy += q[1] / pts.length; });
-  var label = '<text class="mname" x="' + (cx + 6).toFixed(1) + '" y="' + (cy + 9).toFixed(1) + '" text-anchor="middle">tongue</text>';
-  return '<svg class="mouth" viewBox="-52 14 172 120" role="img" aria-label="Side view of the head, facing left, with the tongue, lips and air marked">' +
+  var say = function (x, y, s, cls, anchor) { return '<text class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(s) + '</text>'; };
+  var words = '';
+  if (!small) {
+    words += say(o.at[0], o.at[1], 'tongue', 'mname', 'middle') + (w.tongue ? say(o.at[0], o.at[1] + 7.8, w.tongue, 'mname', 'middle') : '');
+    if (what) words += say(115, 26, what, 'mwhat', 'end');
+    if (w.spot) words += say(118, 40, w.spot, 'mword', 'end') + '<path class="mlead" d="M' + (o.B[0] + 6) + ' 42.5V' + (o.B[1] - 12) + '"/><circle class="mdot" cx="' + (o.B[0] + 6) + '" cy="' + (o.B[1] - 11) + '" r="2"/>';
+    if (w.back) words += '<path class="mup" d="M' + (o.B[0] - 11) + ' ' + (o.B[1] + 9) + 'v-9m-3.4 3.6l3.4-3.6 3.4 3.6"/>';
+    if (w.nose) words += say(-49, w.lips ? 73 : 66, w.nose, 'mword');
+    if (w.air) words += say(-49, my + 2, w.air, 'mword');
+    if (w.tip) {
+      var up = !!(o.up || o.tip), ly = up ? (w.nose ? 88 : w.air ? 64 : 73) : 108, end = -46 + w.tip.split('').reduce(function (n, c) { return n + (/[iltfrj, ]/.test(c) ? 2.6 : 4.1); }, 0);
+      words += say(-49, ly, w.tip, 'mword') + '<path class="mlead" d="M' + end.toFixed(1) + ' ' + (ly - 2.4) + 'L' + (tip[0] + (up ? 0.5 : 1.5)).toFixed(1) + ' ' + (tip[1] + 1).toFixed(1) + '"/><circle class="mdot" cx="' + (tip[0] + (up ? 0.5 : 1.5)).toFixed(1) + '" cy="' + (tip[1] + 1).toFixed(1) + '" r="2"/>';
+    }
+    if (w.voice === 'hum') words += say(109.5, 113.5, 'hum', 'mword', 'middle'); else if (w.voice) words += say(110, 115, 'no', 'mword', 'middle') + say(110, 123, 'hum', 'mword', 'middle');
+  }
+  return '<svg class="mouth" viewBox="-52 14 172 120" role="img" aria-label="' + esc(o.name.charAt(0).toUpperCase() + o.name.slice(1) + ': ' + o.say) + '">' +
     '<path class="mhead" d="M56 0L48 14Q46 25 36 35L21 52Q17 58 26 59.5L35 61V76H62L74 170H170V0Z"/>' +
     '<path class="mcav" d="M12 76H37Q38 66 46 61Q58 53 74 53Q84 53 90 56L112 58V170H91V114H12Z"/>' +
     (o.nasal ? nasalAir : '<path class="mcav" d="M27 61.6Q38 45 58 43L92 44Q100 44.5 100.5 47.2Q100 50 92 50L58 49Q43 50 34 62Z"/>') +
     '<path class="mhead" d="M35 62Q' + (24 - p) + ' 65 ' + (25 - p) + ' 71Q' + (26 - p) + ' 76.6 36 76Z"/>' +
     '<rect class="mtooth" x="37.4" y="68" width="4" height="11" rx="1.7"/>' +
     '<g transform="translate(0 ' + j + ')"><path class="mhead" d="M37 ' + lt + 'Q' + (25 - lp) + ' ' + (lt - 0.5) + ' ' + (25 - lp) + ' ' + (lt + 7) + 'Q' + (26 - lp) + ' 91 34 93Q28 100 32 108Q37 118 54 120L78 126L84 170H91V84H40Z"/><rect class="mtooth" x="41.6" y="77.2" width="3.6" height="9.5" rx="1.6"/></g>' +
-    '<path class="mtongue" d="' + tongue + '"/>' + (parts ? '' : label) +
-    (o.nasal || parts ? '<path class="mvel" d="M88 54.5Q96 58 98.5 69"/>' : '') + (parts ? voice : rub + voice + flows + mirrorSvg(o.lips)) + marks + '</svg>';
+    '<path class="mtongue" d="' + smooth(pts) + '"/>' +
+    (o.nasal ? '<path class="mvel" d="M88 54.5Q96 58 98.5 69"/>' : '') + rub + voice + flows + (w.lips ? mirrorSvg(o.lips, small ? '' : w.lips) : '') + words + '</svg>';
 }
-// The parts the placements refer to: [name and how to find it, x, y, optional end of a leader line]
-var PARTS = [
-  ['Top front teeth', 5, 62, 38, 72], ['Bottom front teeth', 5, 106, 42, 92],
-  ['The ridge. It is the bump of gum just behind your top front teeth.', 46, 60], ['The hard roof of your mouth. It is bony and runs back from the ridge.', 65, 52.5],
-  ['The soft roof. It is the fleshy back part of the roof. It lifts to shut off your nose and hangs down to open it.', 91, 54], ['The uvula, the small flap that hangs at the very back.', 99.5, 71.5],
-  ['The passage to your nose', 76, 46.5], ['Tongue tip', 53, 'tip'], ['Front of your tongue', 70, 78], ['Back of your tongue', 92, 93], ['Voice box. Your throat buzzes here when your voice is on.', 105.6, 110]
-];
-function partsHtml() {
-  return '<div class="partsbox"><h3>The parts of your mouth</h3><figure class="plate">' + mouthSvg('eh', true) + '<figcaption>To find the ridge and the two roofs, slide the tip of your tongue back from your top teeth. You will feel the ridge first, then the hard roof, and farther back the roof turns soft.</figcaption></figure>' +
-    '<ol class="recipe small">' + PARTS.map(function (q, i) { return '<li><i>' + (i + 1) + '</i><span>' + esc(q[0]) + '</span></li>'; }).join('') + '</ol></div>';
-}
-function soundHtml(entry, parts) {   // "u:une" → where everything goes for the French u, titled with the word it comes from
-  var m = /^([a-z]+)(?::(.*))?$/.exec(entry), o = m && POSES[m[1]]; if (!o) return '';
-  return '<div class="snd"><p class="sname"><span class="pt" lang="' + LANG + '">' + esc(m[2] || o.tab) + '</span><span class="psub">' + esc(o.name.charAt(0).toUpperCase() + o.name.slice(1)) + '</span></p>' +
-    '<figure class="plate">' + mouthSvg(m[1]) + '<figcaption>Your head from the side, facing left. The tongue is pink, the blue arrows show where the air leaves, and the numbers match the list below.</figcaption></figure>' +
-    '<ol class="recipe">' + o.steps.map(function (s, i) { return '<li><i>' + (i + 1) + '</i><span><b>' + esc(s[1]) + '</b>' + esc(s[2]) + '</span></li>'; }).join('') + '</ol>' +
-    '<p class="like"><b>Closest English sound</b>' + esc(o.like) + '</p>' +
-    (o.check ? '<p class="selfcheck"><b>Check yourself</b>' + esc(o.check) + '</p>' : '') +
-    (parts ? partsHtml() + '<button class="link" data-act="parts" style="align-self:flex-start">Hide the parts of the mouth</button>' : '<button class="link quiet" data-act="parts" style="align-self:flex-start">Show me where the ridge and the soft roof are</button>') + '</div>';
+// The pictures on a card: one big one, two small ones side by side, or a row of lips for three or four.
+function picsHtml(entries, lang) {
+  var list = entries.map(function (e) { var m = /^([a-z]+)(?::(.*))?$/.exec(e); return { id: m[1], o: POSES[m[1]], word: m[2] || POSES[m[1]].tab }; }).slice(0, 4);
+  function word(x) { return '<b lang="' + lang + '">' + tidy(esc(x.word)) + '</b>'; }
+  if (!list.length) return '';
+  if (list.length === 1) return '<figure class="plate one">' + mouthSvg(list[0].id, false, list[0].word) + '</figure>';
+  if (list.length === 2) return '<div class="plates">' + list.map(function (x) { return '<figure class="plate">' + mouthSvg(x.id, true) + '<figcaption>' + word(x) + '<span>' + tidy(esc(x.o.say)) + '</span></figcaption></figure>'; }).join('') + '</div>';
+  return '<div class="liprow">' + list.map(function (x) { return '<figure>' + mirrorSvg(x.o.lips, '', true) + '<figcaption>' + word(x) + '<span>' + esc((x.o.on && x.o.on.lips) || '') + '</span></figcaption></figure>'; }).join('') + '</div>';
 }
 function poseLabel(entry) { var m = /^([a-z]+)(?::(.*))?$/.exec(entry), o = m && POSES[m[1]]; return o ? (m[2] || o.tab) : ''; }
 
@@ -1810,11 +1616,11 @@ function vHome() {
     hero = '<section class="first"><p class="k"><span>' + (did ? 'Left for today' : 'Today’s practice') + '</span>' + clockLine() + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n, ear) + '. ' + mix + '</p>' +
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
       '<button class="btn" data-act="start">' + ic('mic', 19) + (did ? 'Continue' : 'Start') + '</button></section>' +
-      (DAYS < 4 ? '<p class="note how">For each phrase you listen, say it out loud, and compare your voice with the model’s. The app walks you through it.</p>' : '');
+      (DAYS < 4 ? '<p class="note how">Listen, say it, and compare. That’s the whole game.</p>' : '');
   } else if (LOG.off) {   // a day off for this language
     var name = LANGS[LANG].name, first = startsOn(LANG) && dayStr() < startsOn(LANG), alt = nextUp();
     var paused = LANG === 'es' && esPaused() && !esSoon(), back = LANG === 'es' && esSoon();
-    hero = '<section class="first done"><p class="lead">' + (paused ? 'Spanish is paused for now.' : back ? 'Spanish comes back ' + whenNext(LANG) + '.' : first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (paused ? 'Neither this app nor Hobbies asks for it. Your phrases and progress are kept, and you can still practice when you like.' : back && justR() ? 'It’s only the r this time, in words like recuperar, about ' + minsFor() + ' minutes, ' + dayNames(LANG) + '.' : first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
+    hero = '<section class="first done"><p class="lead">' + (paused ? 'Spanish is paused for now.' : back ? 'Spanish comes back ' + whenNext(LANG) + '.' : first ? name + ' starts ' + whenNext(LANG) + '.' : 'No ' + name + ' today.') + '</p><p class="meta">' + (paused ? 'Your progress is kept, and you can still practice when you like.' : back && justR() ? 'It’s only the r this time, in words like recuperar, about ' + minsFor() + ' minutes, ' + dayNames(LANG) + '.' : first ? 'Then it comes ' + dayNames(LANG) + ', ' + minsFor() + ' minutes each time.' : name + ' comes ' + dayNames(LANG) + '. The next one is ' + whenNext(LANG) + '.') + '</p>' +
       (alt ? '<button class="btn" data-act="lang" data-l="' + alt + '" style="margin-top:6px">' + ic('mic', 19) + LANGS[alt].name + ' practice</button>' : '') + '</section>' +
       '<button class="link center" data-act="anyway" style="margin:-8px 0">' + (first ? 'Try it now' : 'Practice anyway') + '</button>' +
       (LANG !== 'es' && langCount(LANG === 'fr' ? 'fa' : 'fr') ? '<button class="link center quiet" data-act="swap" style="margin:-8px 0">Make today a ' + name + ' day instead of ' + LANGS[LANG === 'fr' ? 'fa' : 'fr'].name + '</button>' : '');
@@ -1908,34 +1714,37 @@ function earSentence(x) {
   var a = x.r[0], b = x.r[1], s = x.fr;
   return esc(s.slice(0, a)) + '<span class="focus">' + esc(s.slice(a, b)) + '</span>' + esc(s.slice(b));
 }
+function earWhy(x) {   // why this R hums or not, in a few words; the blue letters are the R and any consonant right before it
+  var l = x.fr.slice(x.r[0], x.r[1]).toLowerCase().replace(/r[^]*$/, '').slice(-1).toUpperCase();
+  if (x.k === 'air') return l ? 'It comes right after ' + (l === 'F' ? 'an F' : 'a ' + l) + '.' : 'You can’t sing it.';
+  return l ? 'The ' + l + ' hums, so the R hums too.' : 'You could sing it.';
+}
 function vEar() {
   if (ER.guide) return vEarGuide();
   var n = ER.items.length;
   var head = '<div class="screen"><header class="sbar"><button class="icon" data-act="ear-exit" aria-label="Stop the warm-up">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * (ER.done ? 1 : (ER.pos + (ER.ans ? 1 : 0)) / n)) + '%"></i></div><span class="count">' + (ER.done ? n : ER.pos + 1) + ' of ' + n + '</span>' + clockHtml() + '</header><main class="scroll cscroll">';
   if (ER.done) {
     var m = ER.misses, lines = [];
-    if (!m.hum && !m.air) lines.push('You heard every R right.');
+    if (!m.hum && !m.air) lines.push('You heard them all.');
     else {
-      if (m.air) lines.push((m.air === 1 ? 'One breathy R' : m.air + ' breathy R’s') + ' sounded like humming to you.');
-      if (m.hum) lines.push((m.hum === 1 ? 'One humming R' : m.hum + ' humming R’s') + ' sounded breathy to you.');
-      lines.push('Those come back first next time, in other voices.');
+      lines.push('The ones you missed come back next time.');
     }
     var toPhrases = ER.then === 'daily' && left().length;
     return head + '<section class="first done" style="margin-top:6px"><span class="check">' + ic('check', 26, '#151936') + '</span><p class="lead">' + ER.right + ' of ' + n + ' right.</p><p class="meta">' + lines.join(' ') + '</p></section><div style="flex:1"></div></main><footer class="panel">' +
       (toPhrases ? '<button class="btn blue" data-act="ear-go">Now your phrases</button>' : '<button class="btn blue" data-act="ear-exit">Done</button>') + '<button class="link center" data-act="ear-more">Listen to 8 more</button></footer></div>';
   }
-  var x = ER.items[ER.pos], h = head + '<section class="pcard"><p class="cat"><span class="pill fr">Ear warm-up</span></p><p class="prompt">Humming or breathy?</p><p class="hint">Listen to the R. If it has a note in it, like a soft gargle, it hums. If it is only a scratchy hiss, like a whisper, it is breathy.</p></section>';
+  var x = ER.items[ER.pos], h = head + '<section class="pcard"><p class="cat"><span class="pill fr">Just listen</span></p><p class="prompt">Does the R hum?</p></section>';
   if (ER.ans) {
     var right = ER.ans === x.k;
-    h += '<section class="box pad earfb ' + (right ? 'ok' : 'bad') + '"><b>' + (right ? 'Right. ' : 'Not this time. ') + (x.k === 'hum' ? 'That R hums.' : 'That R is only a breath.') + '</b>' +
-      '<p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="hint">' + esc(x.en) + '</p>' : '') + (x.why ? '<p class="note">' + esc(x.why) + '</p>' : '') + (function () { var y = earContrast(x); return y ? '<div class="egpair"><button class="btn sm ' + (y.k === 'hum' ? 'm' : 'y') + '" data-act="ear-cmp" data-play="eg' + esc(y.id) + '">' + ic('play', 13) + 'Now hear ' + (y.k === 'hum' ? 'a humming' : 'a breathy') + ' R</button><span class="muted" lang="fr">' + earSentence(y) + '</span></div>' : ''; })() +
-      '<p class="src">' + esc(x.speaker) + ' says this one.</p></section>';
+    h += '<section class="box pad earfb ' + (right ? 'ok' : 'bad') + '"><b>' + (right ? 'Yes! ' : 'Not quite. ') + (x.k === 'hum' ? 'It hums.' : 'It’s just air.') + '</b>' +
+      '<p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="hint">' + esc(x.en) + '</p>' : '') + '<p class="note">' + earWhy(x) + '</p>' + (function () { var y = earContrast(x); return y ? '<div class="egpair"><button class="btn sm ' + (y.k === 'hum' ? 'm' : 'y') + '" data-act="ear-cmp" data-play="eg' + esc(y.id) + '">' + ic('play', 13) + (y.k === 'hum' ? 'Now one that hums' : 'Now one that’s air') + '</button><span class="muted" lang="fr">' + earSentence(y) + '</span></div>' : ''; })() +
+      '</section>';
   }
   h += '</main><footer class="panel">';
   if (!ER.ans) {
     h += '<button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 14) + 'Play it again</button>' +
-      '<div class="row pair"><button class="btn two m" data-act="ear-ans" data-k="hum">Humming R<small>a gargle with a note</small></button><button class="btn two y" data-act="ear-ans" data-k="air">Breathy R<small>a hiss, no note</small></button></div>' +
-      '<button class="link center" data-act="ear-guide">How do I tell them apart?</button>';
+      '<div class="row pair"><button class="btn two m" data-act="ear-ans" data-k="hum">It hums<small>a gargle with a song</small></button><button class="btn two y" data-act="ear-ans" data-k="air">Just air<small>a whispered gargle</small></button></div>' +
+      '<button class="link center" data-act="ear-guide">Show me the two R’s</button>';
   } else {
     h += '<div class="row"><button class="btn sm" data-act="ear-play" data-play="ear">' + ic('play', 13) + 'Again</button><button class="btn sm" data-act="ear-slow" data-play="ear-slow">' + ic('play', 13) + 'Slower</button></div>' +
       '<button class="btn blue" data-act="ear-next">' + (ER.pos + 1 < n ? 'Next' : 'See how you did') + '</button>';
@@ -1944,8 +1753,7 @@ function vEar() {
 }
 
 // ---------- how to tell the two R's apart (Dec 10, 2026, at Bardia’s request) ----------
-// He kept mixing the two up, so a round now opens with a short guide: what each R sounds like, how to make it, and
-// the two played side by side by the same speaker.  Each feedback card can also play the other kind in the same voice.
+// He kept mixing the two up, so a round opens with both, each in a few words and three clips (shorter still since Dec 19).
 var EAR_PAIRS = [['351700', '334394'], ['262691', '104504'], ['472731', '472998']];   // hum, air — same speaker each time
 function earItem(id) { return EARSET && EARSET.items.find(function (x) { return x.id === id; }); }
 function playEarItem(x, rate, tag) {
@@ -1961,25 +1769,13 @@ function egBtn(x, cls) { return x ? '<button class="btn sm ' + cls + '" data-act
 function vEarGuide() {
   var pairs = EAR_PAIRS.map(function (p) { return [earItem(p[0]), earItem(p[1])]; }).filter(function (p) { return p[0] && p[1]; });
   var hums = pairs.map(function (p) { return egBtn(p[0], 'm'); }).join(''), airs = pairs.map(function (p) { return egBtn(p[1], 'y'); }).join('');
-  var side = pairs.map(function (p) { return '<div class="egpair">' + egBtn(p[0], 'm') + '<span class="muted">then</span>' + egBtn(p[1], 'y') + '<span class="who">' + esc(p[0].speaker) + ' says both</span></div>'; }).join('');
   return '<div class="screen"><header class="sbar"><button class="icon" data-act="ear-exit" aria-label="Stop the warm-up">' + ic('x') + '</button><div class="prog"><i style="width:0%"></i></div><span class="count">Before you listen</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="eg">' +
     '<h1>Two French R’s</h1>' +
-    '<p class="lead2">Your mouth does exactly the same thing for both. The back of your tongue rises and rubs near the back of the roof of your mouth. The one difference is whether your voice is on.</p>' +
-    '<div class="egk hum"><h2>Humming R</h2>' +
-      '<p><b>Sounds like</b> a soft, low gargle with a note in it. You could hum a tune through it. The voice runs straight through, so the R melts into the vowels around it.</p>' +
-      '<p><b>To make it</b> say “ahh.” Keep your voice going and lift the back of your tongue until it rattles softly at the back of your mouth. Your throat buzzes under your fingers.</p>' +
-      '<p><b>In Persian</b> it is close to a soft <span lang="fa">غ</span> (gh).</p>' +
-      '<div class="row">' + hums + '</div></div>' +
-    '<div class="egk air"><h2>Breathy R</h2>' +
-      '<p><b>Sounds like</b> a short, scratchy hiss with no note, the way a whisper has no note. It sounds a little sharper, as if a whispered bit sits inside the word.</p>' +
-      '<p><b>To make it</b> do the same thing as a whisper. It comes right after p, t, k or f, where your voice is already off, so “pr” in <span lang="fr">prêt</span> is one quick puff of air. Your throat stays still.</p>' +
-      '<p><b>In Persian</b> it is close to a soft <span lang="fa">خ</span> (kh).</p>' +
-      '<div class="row">' + airs + '</div></div>' +
-    '<h2>Hear them side by side</h2><div class="box pad">' + side + '</div>' +
-    '<p class="tip"><b>The question to ask:</b> could you hum along with the R? If there is a note, it hums. If there is only hiss, it is breathy.</p>' +
-    '<p class="tip"><b>Try it on yourself:</b> whisper “<span lang="fr">Je reste</span>” and the R turns breathy. Say it out loud and it hums again. Nothing in your mouth moved.</p>' +
-    '</section></main><footer class="panel"><button class="btn blue" data-act="ear-guide-done">Start listening</button>' +
-    (ER.mid ? '' : '<button class="link center" data-act="ear-guide-off">' + (EAR.guideOff ? 'Show this before each warm-up again' : 'Skip this guide next time') + '</button>') + '</footer></div>';
+    '<div class="egk hum"><h2>One hums</h2><p>A gargle with a song in it. Your throat buzzes.</p><div class="row">' + hums + '</div></div>' +
+    '<div class="egk air"><h2>One is just air</h2><p>A gargle in a whisper. No buzz.</p><div class="row">' + airs + '</div></div>' +
+    '<p class="tipline center">Can you sing it? Then it hums.</p>' +
+    '</section></main><footer class="panel"><button class="btn blue" data-act="ear-guide-done">Start</button>' +
+    (ER.mid ? '' : '<button class="link center" data-act="ear-guide-off">' + (EAR.guideOff ? 'Show this every time' : 'Skip this next time') + '</button>') + '</footer></div>';
 }
 function earContrast(x) {   // one clip of the other kind, the same speaker when there is one
   if (!ER.cmp) ER.cmp = {};
@@ -2006,7 +1802,7 @@ function vHard() {
     var c = CARDS.get(s.id);
     return '<div class="item hardrow"><span class="t"><b' + (c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"') + '>' + esc(cardTitle(c)) + '</b><span>' + (s.again ? 'You asked for more practice ' + (s.again === 1 ? 'once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</span></span><button class="btn m" data-act="hard-model" data-play="hm' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play the model">' + ic('play', 14) + (langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button><button class="btn y" data-act="hard-mine" data-play="hy' + esc(s.id) + '" data-id="' + esc(s.id) + '" aria-label="Play my last recording">' + ic('play', 14) + 'Me</button></div>';
   }).join('') + '</div>' : '<div class="box empty"><b>Nothing here yet</b><p>Phrases where you ask for more practice land here with your latest recording.</p></div>';
-  return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'These phrases gave you the most trouble. Play your recordings in class and ask what to change.') + body + '</main></div>';
+  return '<div class="screen"><main class="scroll">' + backHead('For your teacher', 'The phrases that gave you trouble. Play them in class and ask what to fix.') + body + '</main></div>';
 }
 // Every hard word in this language, in the order the days bring them, each ready to practice on the spot (Dec 18, 2026).
 // Practice from here moves a word's own calendar along, and leaves the day's plan and its count alone.
@@ -2024,9 +1820,9 @@ function vWords() {
   function group(title, cards) { return cards.length ? '<p class="group">' + title + '</p><div class="box list">' + cards.map(row).join('') + '</div>' : ''; }
   function tagged(all, tag) { return all.filter(function (c) { return c.tags.indexOf(tag) >= 0; }); }
   var body = LANG === 'fr' ? group('The R, spot by spot', rules) + group('Words with the R', tagged(list, 'r-long')) + group('Other hard words', tagged(list, 'fr-hard'))
-    : LANG === 'fa' ? group('Packed consonants', tagged(rules, 'fa-long-clusters').concat(tagged(list, 'fa-long-clusters'))) + group('A catch in the throat', tagged(rules, 'fa-long-catch').concat(tagged(list, 'fa-long-catch'))) + group('Every syllable even', tagged(rules, 'fa-long').concat(tagged(list, 'fa-long')))
+    : LANG === 'fa' ? group('Sounds that bump together', tagged(rules, 'fa-long-clusters').concat(tagged(list, 'fa-long-clusters'))) + group('A tiny stop in the throat', tagged(rules, 'fa-long-catch').concat(tagged(list, 'fa-long-catch'))) + group('Even claps', tagged(rules, 'fa-long').concat(tagged(list, 'fa-long')))
     : group('The rule', rules) + group('The words', list);
-  return '<div class="screen"><main class="scroll">' + backHead('Hard words', (met ? 'You’ve said ' + met + ' of ' + list.length + '. ' : '') + 'The app brings you about one each ' + LANGS[LANG].name + ' day. Tap any word to practice it now.') + body + '</main></div>';
+  return '<div class="screen"><main class="scroll">' + backHead('Hard words', (met ? 'You’ve said ' + met + ' of ' + list.length + '. ' : '') + (LANG === 'fa' ? 'Two' : 'One') + ' more each ' + LANGS[LANG].name + ' day. Tap any word to practice it now.') + body + '</main></div>';
 }
 var VERDICT = { good: 'Sounds right', close: 'Close', work: 'Needs work' };
 function noteHtml(id) {
@@ -2039,7 +1835,7 @@ function vNotes() {
     var c = CARDS.get(id), n = NOTES.by[id];
     return '<section class="box pad nrow"><p class="ntitle"' + (c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"') + '>' + esc(cardTitle(c)) + '</p><p class="nverdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</p><p class="ntext">' + n.text + '</p><div class="row">' + (c.audio ? '<button class="btn sm" data-act="hard-model" data-play="hm' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + (langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button>' : '') + '<button class="btn sm" data-act="hard-mine" data-play="hy' + esc(id) + '" data-id="' + esc(id) + '">' + ic('play', 13) + 'Me</button></div></section>';
   }).join('') : '<div class="box empty"><b>No notes yet</b><p>After you practice, send your recordings. Claude’s notes land here and on each phrase.</p></div>';
-  return '<div class="screen"><main class="scroll">' + backHead('Claude’s notes', LANG !== 'fr' ? 'Claude can’t hear the way a teacher does. It runs your recordings through ' + LANGS[LANG].name + ' speech recognition and sound measurements, next to the model clip. If a ' + LANGS[LANG].name + ' teacher tells you something different, follow your teacher.' : 'Claude can’t hear the way a teacher does. It runs your recordings through French speech recognition and sound measurements, next to your teacher’s clip. If your teacher says something different, follow him.') +
+  return '<div class="screen"><main class="scroll">' + backHead('Claude’s notes', 'Claude listens with a computer, not with ears. If your teacher says something different, go with your teacher.') +
     (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send ' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + ' to Claude</button>' : '') + body + '</main></div>';
 }
 // Who reads the phrases.  A card names its speaker, and the licenses are here.
@@ -2064,14 +1860,11 @@ function voicesHtml() {
 }
 function howItWorks() {   // Settings: what a day holds, in a few short lines
   var n = hardCount(), pausedEs = LANG === 'es' && esPaused() && !esSoon(), next = practiceDay() ? 'today' : whenNext();
-  var fits = 'At your pace of about ' + Math.round(pace()) + ' seconds each, ' + phrases(perDayFor()) + ' fit in ' + (LANG === 'fr' ? 'the rest' : minsFor() + ' minutes') + '.';
-  var clock = 'The clock by the progress bar turns green when your minutes are in. Tap it twice to start it over.', again = 'It comes back about a week later, or the next time when you ask for more practice.';
-  if (pausedEs) return ['Spanish is paused for now, and Hobbies doesn’t ask for it. “Practice anyway” on the home screen still opens a practice.'];
-  if (LANG === 'fr') return ['French comes ' + dayNames('fr') + '. The next one is ' + next + '.', 'It opens with a minute of listening, where you tap whether each R hums or is only a breath.', fits, 'More than half of them are from ' + teacherName() + ' lessons.',
-    'One is usually a new hard word, from a list of ' + n + ', and one sets a humming R beside a breathy one.', 'A hard word comes back about a week later, or the next time when you ask for more practice.', 'A sound you miss comes back sooner, on phrases you haven’t said lately.', 'The other tricky French sounds open once the ones from your lessons are solid.', clock];
-  if (LANG === 'es') return ['Spanish comes every other day. The next one is ' + next + '.', fits].concat(justR() ? ['It’s only the r for now: a hard word from a list of ' + n + ', then a short phrase with the single r or the rolled rr.', 'A hard word comes back about a week later, or the next time when you ask for more practice.']
-    : ['Each day has a hard word from a list of ' + n + '. ' + again, 'The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, and p, t and k without a puff.', 'The rest open once those are solid.']).concat([clock]);
-  return ['Farsi comes ' + dayNames('fa') + '. The next one is ' + next + '.', fits, 'Two are hard words, from a list of ' + n + '. A word comes back about a week later, or the next time when you ask for more practice.', 'The sounds an English ear hears least come first: gh, kh, the tapped r, and the deep â next to the bright a.', 'The catch of ع and doubled consonants open once those are solid.', clock];
+  var about = 'about ' + phrases(perDayFor()) + '.', back = 'Hard words come back in about a week. Sounds you miss come back sooner.', clock = 'The clock turns green when you’re done. Tap it twice to start it over.';
+  if (pausedEs) return ['Spanish is paused for now. “Practice anyway” on the home screen still works.'];
+  if (LANG === 'fr') return ['French comes ' + dayNames('fr') + '. The next one is ' + next + '.', 'First, one minute of listening. Then ' + about, 'Most are from ' + teacherName() + ' lessons. One is a hard word, from a list of ' + n + '.', back, clock];
+  if (LANG === 'es') return ['Spanish comes every other day. The next one is ' + next + '.', 'Each day has ' + about + ' One is a hard word, from a list of ' + n + '.', justR() ? 'It’s just the r for now.' : 'The sounds English speakers miss most come first.', back, clock];
+  return ['Farsi comes ' + dayNames('fa') + '. The next one is ' + next + '.', 'Each day has ' + about + ' Two are hard words, from a list of ' + n + '.', 'The sounds an English ear misses most come first.', back, clock];
 }
 function vMore() {
   var es = LANG !== 'fr', list = PACKS.filter(function (p) { return langOf({ lang: p.lang }) === LANG; }).sort(function (a, b) { return LANG === 'fr' ? (a.tier || 1) - (b.tier || 1) : 0; });   // the teacher’s lessons first
@@ -2089,7 +1882,7 @@ function vMore() {
     '<ul class="cues plainlist">' + howItWorks().map(function (x) { return '<li>' + tidy(x) + '</li>'; }).join('') + '</ul>' +
     (LANG === 'es' ? '<button class="link" data-act="es-all" style="align-self:flex-start;margin:-6px -4px">' + (justR() ? 'Practice all the Spanish sounds instead' : 'Go back to just the r') + '</button>' : '') + '</div>' +
     '<h2>Your lessons</h2>' + top + voicesHtml() +
-    '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
+    '<h2>Backup</h2><div class="box pad"><p class="note">A backup moves your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
 }
 function vDone() {
   var final = new Map(), missed = new Set();
@@ -2113,53 +1906,62 @@ function vDone() {
   return '<div class="screen"><main class="scroll">' + h + '</main></div>';
 }
 function meaning(c) { var i = c.hint.indexOf(' — '); return c.kind === 'phrase' && i > 0 ? c.hint.slice(0, i) : ''; }
-// The marks in a sound-it-out line, each with its meaning.  A meaning is spelled out the first five times its mark comes up,
-// and after that it waits behind the small “?”.
+// The letters in a sound-it-out line that mean something special, in the same few words the pictures use.
 function marksOf(c) {
   var t = plain(c.respelling), l = langOf(c), out = [];
-  function add(re, k, says) { if (re.test(t)) out.push([k, says]); }
-  if (l === 'es') { add(/·/, 'es·', 'Dots split the syllables. Say the bold one a little longer and louder.'); add(/‿/, 'es‿', 'A curve ties two words together.'); return out; }
-  if (l === 'fa') { add(/·/, 'fa·', 'Dots split the syllables. The bold one carries the stress.'); add(/'/, 'fa’', 'An apostrophe is a quick catch in your throat.'); return out; }
-  add(/ⁿ/, 'ⁿ', 'A small raised n means the vowel goes through your nose.'); add(/ü/, 'ü', 'ü is the French u.');
-  add(/œ/, 'œ', 'œ is the open eu of “peur.”'); add(/ø/, 'ø', 'ø is the tight eu of “peu.”'); add(/R/, 'R', 'A capital R hums.'); add(/r/, 'r', 'A small r is only a breath.');
+  function add(re, says) { if (re.test(t)) out.push(says); }
+  add(/·/, 'A dot starts a new clap.' + (l === 'fr' ? '' : ' Bold is louder.'));
+  if (l === 'es') { add(/‿/, '‿ glues two words together.'); return out; }
+  if (l === 'fa') { add(/['’]/, '’ is a tiny stop, like “uh-oh.”'); return out; }
+  add(/é/, 'é is “ay.”'); add(/è/, 'è is “eh.”'); add(/ô/, 'ô is a tiny O.'); add(/ü/, 'ü is whistle lips and “ee.”'); add(/ø/, 'ø is kiss lips and “ay.”'); add(/œ/, 'œ is round lips and “eh.”');
+  add(/ⁿ/, 'ⁿ goes out your nose.'); add(/zh/, 'zh is “shh” with a hum.'); add(/R/, 'A big R gargles and hums.'); add(/r/, 'A small r is just air.');
   return out;
 }
+function bits(html) {   // marked-up text split at its spaces, each word with its own mark, and whether it has one
+  var out = [], open = '', cur = '', marked = false;
+  function end() { if (plain(cur)) out.push({ h: cur + (open ? '</' + /^<(\w+)/.exec(open)[1] + '>' : ''), m: marked }); cur = open; marked = false; }
+  String(html).split(/(<[^>]*>|[ \u00a0]+)/).forEach(function (x) {
+    if (!x) return;
+    if (/^[ \u00a0]+$/.test(x)) end();
+    else if (x[0] === '<') { cur += x; open = x[1] === '/' ? '' : x; }
+    else { cur += x; if (open) marked = true; }
+  });
+  end();
+  return out;
+}
+// A phrase shows only the part it is about: the bold words in French, and in Spanish and Farsi the words with blue letters.
+function shortResp(c) {
+  var all = bits(c.respelling), on;
+  if (c.kind === 'rule') return null;
+  if (langOf(c) === 'fr') on = all.map(function (x) { return x.m; });
+  else { var p = bits(c.prompt); if (p.length !== all.length) return null; on = p.map(function (x) { return x.m; }); }
+  var n = on.filter(Boolean).length; if (!n || n === all.length) return null;
+  var out = '', gap = false;
+  all.forEach(function (x, i) { if (!on[i]) { gap = !!out; return; } out += (out ? (gap ? ' … ' : ' ') : '') + x.h; gap = false; });
+  return out.replace(/[,;:|]((?:<[^>]*>)*)$/, '$1');
+}
 function respHtml(c) {
-  if (!c.respelling) return '';
-  var all = marksOf(c), show = cv.allMarks ? all : cv.marks || all;
-  return '<div class="respl"><p class="resp">' + tidy(c.respelling) + '</p>' + (show.length < all.length ? '<button class="q" data-act="marks" aria-label="What the marks mean">?</button>' : '') + '</div>' + (show.length ? '<p class="key">' + show.map(function (m) { return m[1]; }).join(' ') + '</p>' : '');
+  if (!c.respelling || (c.kind === 'rule' && (c.mouth || []).some(poseLabel))) return '';   // on a rule card the pictures say it
+  var short = cv.allMarks ? null : shortResp(c), says = marksOf(c);
+  return '<div class="respl"><p class="resp">' + tidy(short || c.respelling) + '</p>' + (!cv.allMarks && (short || says.length) ? '<button class="q" data-act="marks" aria-label="What these letters mean">?</button>' : '') + '</div>' + (cv.allMarks && says.length ? '<ul class="key">' + says.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' : '');
 }
 function redrawCard() { var sc = $('.cscroll'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.cscroll'); if (s2) s2.scrollTop = top; }
+// Dec 19, 2026, at Bardia’s word: “very simple, explain it like I’m five.  Long explanations will not do.”  So a card says one
+// short thing about the phrase and shows a picture of the mouth.  There is nothing longer behind it.
 function howHtml(c) {
-  var poses = (c.mouth || []).filter(function (e) { return poseLabel(e); }), steps = c.steps || [], i = Math.min(cv.tab || 0, Math.max(0, poses.length - 1));
-  var h = '<section class="howto" id="howto">';
-  if (steps.length) h += '<h3>' + (c.kind === 'rule' ? 'What to remember' : 'In this phrase') + '</h3><ul class="cues">' + steps.map(function (x) { return '<li>' + tidy(x) + '</li>'; }).join('') + '</ul>';
-  if (poses.length) {
-    h += '<h3>' + (poses.length > 1 ? 'How to make each sound' : 'How to make the sound') + '</h3>';
-    if (poses.length > 1) h += '<div class="pick" role="tablist" aria-label="Choose a sound">' + poses.map(function (e, k) { return '<button role="tab" aria-selected="' + (k === i) + '"' + (k === i ? ' class="on"' : '') + ' data-act="pose" data-i="' + k + '">' + esc(poseLabel(e)) + '</button>'; }).join('') + '</div>';
-    h += soundHtml(poses[i], cv.parts);
-  }
-  return h + '</section>';
+  var poses = (c.mouth || []).filter(poseLabel), tip = (c.steps || [])[0] || '';
+  return tip || poses.length ? '<section class="howto" id="howto">' + (tip ? '<p class="tipline">' + tidy(tip) + '</p>' : '') + picsHtml(poses, langTag(c)) + '</section>' : '';
+}
+function promptSize(c) {   // a long phrase, or a hard word with its label above it, is set smaller so the whole card fits one screen
+  var n = plain(c.prompt).replace(/\ufeff/g, '').length;
+  return n > 42 ? ' long longer' : n > 33 || (cv.pill && n > 21) ? ' long' : '';
 }
 function vCard() {
-  var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id) && session.mode === 'daily', rule = c.kind === 'rule';
-  var short = (c.steps && c.steps.length) || (c.mouth && c.mouth.length), mean = meaning(c);
-  var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="pcard">' +
-    (cv.pill ? '<p class="cat"><span class="pill fr">' + cv.pill + '</span></p>' : isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">' + (tierOf(c) === 2 && !c.tags.some(function (t) { return /^r-/.test(t) || HARD.test(t); }) ? 'New phrase, same sound' : tierOf(c) === 3 ? (langOf(c) !== 'fr' ? 'Next step' : 'Beyond your lessons') : 'New') + '</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
-    '<p class="prompt' + (rule ? ' rule"' : '" lang="' + langTag(c) + '"') + '>' + tidy(c.prompt) + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + tidy(c.examples) + '</p>' : '') + (c.script ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + respHtml(c) +
-    (short ? (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') : (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '')) + '</section>';
-  var extra = c.ipa || c.contrast || c.note;
-  var more = (c.ipa ? '<h3>In phonetic symbols</h3><p class="ipa">' + esc(c.ipa) + '</p>' : '') + (c.contrast ? '<h3>Compare with</h3><p>' + c.contrast + '</p>' : '') + (c.note ? '<h3>From your teacher’s notes</h3><p>' + c.note + '</p>' : '');
-  h += noteHtml(c.id);
-  if (short) {
-    h += howHtml(c);
-    if (c.cue || extra) h += cv.open ? '<section class="cue">' + (c.cue ? '<h3>The full explanation</h3><p>' + c.cue + '</p>' : '') + more + '<button class="link" data-act="cue">Hide this</button></section>' : '<button class="link quiet" data-act="cue" style="align-self:flex-start;margin-top:-10px">Read the full explanation</button>';
-  } else if (cv.open && (c.cue || extra)) {
-    h += '<section class="cue">' + (c.cue ? '<h3>How to say it</h3><p>' + c.cue + '</p>' : '') + (cv.open > 1 ? more : '') + '<button class="link" data-act="cue">' + (cv.open > 1 || !extra ? 'Hide this' : 'Show more detail') + '</button></section>';
-  } else if (c.cue || extra) {
-    h += '<button class="link" data-act="cue" style="align-self:flex-start">Show me how to say it</button>';
-  }
-  return h + '</main><footer class="panel" id="panel"></footer></div>';
+  var c = cv.card, pos = session.pos + 1, total = session.ids.length, rule = c.kind === 'rule', mean = meaning(c) || (rule || (c.steps || []).length ? '' : c.hint);
+  return '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="pcard">' +
+    (cv.pill ? '<p class="cat"><span class="pill fr">' + cv.pill + '</span></p>' : '') +
+    '<p class="prompt' + (rule ? ' rule"' : promptSize(c) + '" lang="' + langTag(c) + '"') + '>' + tidy(c.prompt) + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + tidy(c.examples) + '</p>' : '') + (c.script && cv.allMarks ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + respHtml(c) +
+    (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') + '</section>' + noteHtml(c.id) + howHtml(c) + '</main><footer class="panel" id="panel"></footer></div>';
 }
 function artHtml() {   // a small mirrored waveform, different each day
   var seed = Number(dayStr().replace(/-/g, '')) % 2147483647, phase = seed % 11, out = '';
@@ -2170,10 +1972,9 @@ function artHtml() {   // a small mirrored waveform, different each day
   }
   return '<div class="art" aria-hidden="true">' + out + '</div>';
 }
-function gradeRow() {
-  var c = cv.card, tries = (session.again || {})[c.id] || 0, word = isHard(c), daily = session.mode === 'daily', end = session.pos + 1 >= session.ids.length;
-  var sub = !daily ? 'it comes back on your next ' + LANGS[langOf(c)].name + ' day' : word ? (tries >= 1 ? 'it comes back next time' : 'once more at the end, and again next time') : tries >= 1 ? 'the sound comes back next time' : sibling(c) && (LOG.extra || 0) < 2 ? 'a different phrase with it next, and again next time' : 'this phrase again at the end, and the sound next time';
-  return '<button class="btn blue" data-act="grade" data-g="good">' + (!end ? 'Next phrase' : daily ? 'Finish' : 'Done') + '</button><button class="btn two" data-act="grade" data-g="again">More practice on this ' + (word ? 'word' : 'sound') + '<small>' + sub + '</small></button>';
+function gradeRow() {   // on to the next one, or this one again; the app says what comes next only when he asks for more
+  var daily = session.mode === 'daily', end = session.pos + 1 >= session.ids.length;
+  return '<div class="row main grade"><button class="btn blue" data-act="grade" data-g="good">' + (!end ? 'Next phrase' : daily ? 'Finish' : 'Done') + '</button><button class="btn" data-act="grade" data-g="again">More practice</button></div>';
 }
 function stepsHtml(n) {   // a build-up card has one more step in front: n = 0 is the build-up
   var b = !!(cv && cv.pieces && !cv.skip), names = (b ? ['Build it up'] : []).concat(['Listen', 'Say it', 'Compare']), m = b ? n + 1 : n;
@@ -2182,10 +1983,9 @@ function stepsHtml(n) {   // a build-up card has one more step in front: n = 0 i
 function buildHtml() {   // the long word, from its end: hear a piece, say it, add the next
   var c = cv.card, k = cv.rung, last = k === c.build.length - 1;
   return stepsHtml(0) + '<div class="ladder" lang="' + langTag(c) + '">' + c.build.slice(0, k + 1).map(function (b, i) { return '<p class="rung' + (i === k ? ' on' : '') + '">' + b.r + '</p>'; }).join('') + '</div>' +
-    '<p class="src">' + (cv.rungHeard ? 'Say it out loud' + (last ? ', then hear the whole phrase.' : ', then add the next piece.') : k ? 'The new piece goes in front.' : 'Start from the end.' + (c.buildVoice === 'computer' ? ' A computer voice reads the pieces.' : '')) + '</p>' +
-    (cv.rungHeard ? '<button class="btn blue" data-act="rung-next">' + (last ? 'Now the whole phrase' : 'Add the next piece') + '</button><button class="link center" data-act="rung-play" data-play="rung">Hear it again</button>'
-      : '<button class="btn blue" data-act="rung-play" data-play="rung">' + ic('play', 16) + 'Hear it</button>') +
-    (k ? '' : '<button class="link center quiet" data-act="rung-skip">Skip the build-up</button>');
+    '<p class="src">' + (cv.rungHeard ? 'Now say it out loud.' : k ? 'One more piece in front.' : 'Start with the last piece.' + (c.buildVoice === 'computer' ? ' (Computer voice)' : '')) + '</p>' +
+    (cv.rungHeard ? '<div class="row main"><button class="btn blue" data-act="rung-next">' + (last ? 'Now the whole phrase' : 'Add a piece') + '</button><button class="btn" data-act="rung-play" data-play="rung">Again</button></div>'
+      : '<div class="row main"><button class="btn blue" data-act="rung-play" data-play="rung">' + ic('play', 16) + 'Hear it</button><button class="btn" data-act="rung-skip">Skip</button></div>');
 }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
@@ -2193,27 +1993,37 @@ function renderPanel() {
   if (cv.pieces && !cv.built && cv.phase === 'idle') {
     h = buildHtml();
   } else if (cv.phase === 'recorded') {
-    h = stepsHtml(3) + (melodyHtml() || '<p class="src">Play one, then the other. You don’t need to grade yourself.</p>') +
-      '<div class="row pair"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button></div>' +
-      '<div class="row links"><button class="link" data-act="redo">' + ic('redo', 15) + ' Record again</button>' + (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + '</div>' +
+    h = stepsHtml(3) + (melodyHtml() || '<p class="src">Play both. Do they match?</p>') +
+      '<div class="row pair three"><button class="btn m" data-act="listen" data-play="listen">' + ic('play', 14) + modelName + '</button><button class="btn y" data-act="mine" data-play="mine">' + ic('play', 14) + 'You</button><button class="btn" data-act="redo">' + ic('redo', 15) + 'Redo</button></div>' +
+      (cv.first ? '<button class="link center quiet" data-act="first" data-play="first">Your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') +
       (daily ? gradeRow() : '<button class="btn blue" data-act="next">' + (end ? 'Done' : 'Next phrase') + '</button>');
   } else if (!cv.heard && cv.phase === 'idle' && !cv.showGrades) {
-    var src = computer ? 'A computer voice reads this one.' : hasA && c.voice === 'real' && c.kind === 'rule' && c.heard ? LANGS[langOf(c)].speakers + ' say: ' + c.heard.replace(/ · /g, ' ') : hasA && c.voice === 'real' ? LANGS[langOf(c)].speaker + (readBy(c.credit) ? ' (' + readBy(c.credit) + ')' : '') + ' reads this one.' : hasA ? (c.kind === 'rule' && c.heard ? 'You’ll hear: ' + c.heard.replace(/ · /g, ', ') : bare(c.tts) !== bare(plain(c.prompt)) ? 'You’ll hear the whole line: ' + c.tts : 'From your lesson’s recording') : 'There’s no recording of this one yet, so you’ll hear the phone’s ' + LANGS[langOf(c)].name + ' voice.';
-    h = stepsHtml(1) + '<p class="src">' + esc(src) + '</p><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button>' + (cv.skip ? '<div class="row links"><button class="link" data-act="slow" data-play="slow">Play it slower</button><button class="link quiet" data-act="rung-start">Build it up again</button></div>' : '<button class="link center" data-act="slow" data-play="slow">Play it slower</button>');
+    var says = c.kind === 'rule' && c.heard ? c.heard.replace(/ · /g, c.voice === 'real' ? ' ' : ', ') : c.kind !== 'rule' && bare(c.tts) !== bare(plain(c.prompt)) && langOf(c) !== 'fa' ? c.tts : '';
+    if (bare(says) === bare(plain(c.examples || c.prompt))) says = '';   // the card already shows it
+    var src = !hasA ? 'Your phone’s voice' : computer ? 'Computer voice' : says ? 'You’ll hear: ' + says : '';
+    h = stepsHtml(1) + (src ? '<p class="src">' + esc(src) + '</p>' : '') + '<div class="row main"><button class="btn blue" data-act="listen" data-play="listen">' + ic('play', 16) + 'Listen</button><button class="btn" data-act="slow" data-play="slow">Slower</button></div>' + (cv.skip ? '<button class="link center quiet" data-act="rung-start">Build it up again</button>' : '');
   } else {
     var on = cv.phase === 'recording';
-    h = stepsHtml(2) + '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Recording… <span id="rectime">0:00</span></b>Tap again when you’ve said it' : '<b>Now you say it</b>Tap the button, say it out loud, then tap again') + '</span></div>' +
+    h = stepsHtml(2) + '<div class="recrow"><button class="recbtn' + (on ? ' on' : '') + '" data-act="rec" aria-label="' + (on ? 'Stop recording' : 'Record yourself') + '">' + ic('mic', 30, '#fff') + '</button><span class="hl">' + (on ? '<b>Recording… <span id="rectime">0:00</span></b>Tap again when you’ve said it' : '<b>Now you say it</b>Tap, say it, tap again') + '</span></div>' +
       (on ? '' : cv.pieces ? '<div class="row three"><button class="btn sm" data-act="listen" data-play="listen">' + ic('play', 12) + 'Phrase</button><button class="btn sm" data-act="slow" data-play="slow">' + ic('play', 12) + 'Slower</button><button class="btn sm" data-act="word" data-play="word">' + ic('play', 12) + 'Just the word</button></div>' : '<div class="row"><button class="btn sm" data-act="listen" data-play="listen">' + ic('play', 13) + 'Listen again</button><button class="btn sm" data-act="slow" data-play="slow">' + ic('play', 13) + 'Slower</button></div>') +
-      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record right now' : 'Skip this one') + '</button>'));
+      (cv.showGrades && daily ? gradeRow() : (on ? '' : '<button class="link center quiet" data-act="' + (daily ? 'nograde' : 'next') + '" style="min-height:36px;padding:6px 4px;margin:-2px 0 -4px">' + (daily ? 'I can’t record now' : 'Skip this one') + '</button>'));
   }
   el.innerHTML = h;
+  fitPicture();
   markPlaying();
 }
+function fitPicture() {   // the pictures shrink, down to a point, so the card and its buttons fit on one screen
+  var sc = $('.cscroll'), one = $('.plate.one .mouth'), all = Array.from(document.querySelectorAll('.plate .mouth')); if (!sc || !all.length) return;
+  all.forEach(function (p) { p.style.height = ''; });
+  var over = sc.scrollHeight - sc.clientHeight, h = all[0].clientHeight;
+  if (over > 0) all.forEach(function (p) { p.style.height = Math.max(one ? 140 : 74, h - over) + 'px'; });
+}
+window.addEventListener('resize', fitPicture);
 function showCard() {
   stopAll(); cleanupCard();
   var c = CARDS.get(session.ids[session.pos]);
   if (!c) { advance(); return; }
-  var me = cv = { card: c, phase: 'idle', started: Date.now(), open: !ST.get(c.id) && session.mode === 'daily' && !(c.steps && c.steps.length) ? 1 : 0, heard: false, compared: false };
+  var me = cv = { card: c, phase: 'idle', started: Date.now(), heard: false, compared: false };
   if (c.audio) {
     var blob = bufBlob(c.audio);
     me.modelUrl = URL.createObjectURL(blob);
@@ -2225,9 +2035,6 @@ function showCard() {
     else if (before) me.pill = 'Hard word, back from ' + niceDate(was.lastDate);
     if (me.pieces && before && !was.wx && was.last !== 'again') me.skip = me.built = true;   // a word that has come round again starts with the whole phrase
   }
-  SETTINGS.marks = SETTINGS.marks || {};
-  me.marks = marksOf(c).filter(function (m) { return (SETTINGS.marks[m[0]] || 0) < 5; });
-  if (me.marks.length) { me.marks.forEach(function (m) { SETTINGS.marks[m[0]] = (SETTINGS.marks[m[0]] || 0) + 1; }); put('meta', SETTINGS).catch(function () {}); }
   view = { name: 'card' };
   render();
   get('recs', c.id + '|first').then(function (f) {
@@ -2354,9 +2161,6 @@ var actions = {
   'more-new': function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); return; } LOG.plan = LOG.plan.concat(p.ids); put('meta', LOG); render(); },
   'drill-tag': function (el) { var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
   exit: function () { var s = session; addTime(); put('meta', LOG).catch(function () {}); go(s && s.from ? s.from : 'home'); },
-  pose: function (el) { cv.tab = Number(el.dataset.i) || 0; var box = $('#howto'); if (box) box.outerHTML = howHtml(cv.card); },
-  parts: function () { cv.parts = !cv.parts; var box = $('#howto'); if (box) box.outerHTML = howHtml(cv.card); },
-  cue: function () { cv.open = cv.open === 2 ? 0 : cv.open === 1 && !(cv.card.ipa || cv.card.contrast || cv.card.note) ? 0 : 2; redrawCard(); },
   marks: function () { cv.allMarks = true; redrawCard(); },
   listen: function () { heardAfter(false, 'listen'); },
   'rung-play': function () { var c = cv; stopAll(); c.rungHeard = true; renderPanel(); setPlaying('rung'); playEl(pA, c.pieces[c.rung], 1).then(function (ok) { if (ok && cv === c) setPlaying(null); }); },
@@ -2377,10 +2181,12 @@ var actions = {
     var c = cv.card, id = c.id, g = el.dataset.g; addTime(); stopAll(); markUsed(langOf(c));
     var a = session.again = session.again || {}, n = g === 'again' ? (a[id] = (a[id] || 0) + 1) : 0;
     applyGrade(id, g, session.mode !== 'daily').then(function () {
+      if (g === 'again' && (n > 1 || session.mode !== 'daily')) toast('You’ll get it again next time.');
       if (session.mode !== 'daily') { advance(); return; }
       if (n === 1) {   // not yet, the first time: a different phrase with the same sound comes next, and this one returns at the end
         var i = LOG.plan.indexOf(id); if (i >= 0) LOG.plan.splice(i, 1);
         var sib = !isHard(c) && (LOG.extra || 0) < 2 ? sibling(c) : null, rest = left();
+        toast(sib ? 'Another one like it is next.' : 'You’ll get it once more today.');
         if (sib) { LOG.extra = (LOG.extra || 0) + 1; LOG.plan.splice(rest.length ? LOG.plan.indexOf(rest[0]) : LOG.plan.length, 0, sib.id); }
         LOG.plan.push(id);
       } else if (LOG.fin.indexOf(id) < 0) LOG.fin.push(id);
@@ -2428,7 +2234,7 @@ async function init() {
     if (SYNC.schema !== 3) { SYNC.done = []; SYNC.schema = 3; }   // lessons gained diagrams and short cues: load them again once
     await loadDevice();
   } catch (e) {
-    $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronunciation</h1><div class="box empty"><p>This browser is blocking storage, so the app can’t keep your phrases. Private browsing does this. Open the app in a normal Safari or Chrome window.</p></div></main></div>';
+    $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronunciation</h1><div class="box empty"><p>This browser won’t let the app save anything. Open it in a normal Safari or Chrome window.</p></div></main></div>';
     return;
   }
   audioMode('playback');
