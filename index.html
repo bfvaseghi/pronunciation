@@ -423,7 +423,7 @@ function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k)
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
-var PLAN_V = 5;   // raised whenever the planner changes, so a day not yet begun is planned again
+var PLAN_V = 6;   // raised whenever the planner changes, so a day not yet begun is planned again
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
@@ -433,9 +433,9 @@ function niceDate(ds) { var p = ds.split('-').map(Number); return new Date(p[0],
 // Lucas's lessons come first (tier 1), then new phrases for the same sounds (tier 2), and other
 // trouble spots (tier 3) open only once the sounds from the lessons are well learned.
 // Spanish practices the r alone (Dec 18, 2026, see ES_BACK), unless he turns the other Spanish sounds back on in Settings.
-var ES_R = /^es-(tap|trill|long-r)$/;
+var ES_R = /^es-(tap|trill|long-r)$/, HARD = /^(r-long|fr-hard|es-long-r|fa-long.*)$/;   // HARD: the short list of hard words in each language
 function justR(l) { return (l || LANG) === 'es' && !SETTINGS.esAll; }
-function inPlay(c) { return langOf(c) !== 'es' || !!SETTINGS.esAll || c.tags.some(function (t) { return ES_R.test(t); }); }
+function inPlay(c) { return !c.rest && (langOf(c) !== 'es' || !!SETTINGS.esAll || c.tags.some(function (t) { return ES_R.test(t); })); }
 function tagIndex() {
   var m = new Map(), r = justR();
   eachCard(function (c) { if (inPlay(c)) c.tags.forEach(function (t) { if (r && !ES_R.test(t)) return; if (!m.has(t)) m.set(t, []); m.get(t).push(c); }); });
@@ -456,23 +456,27 @@ function beyondOpen(idx) {   // every sound from the lessons has been met, and f
   return solid >= 0.8 * tags.length;
 }
 function pickCards(n, taken) {
-  var t = dayStr(), idx = tagIndex(), picks = [], cover = {}, focus = [], open = beyondOpen(idx);
+  var t = dayStr(), idx = tagIndex(), picks = [], cover = {}, focus = [], open = beyondOpen(idx), room = 99, gap = 10;   // room: how many phrases from outside the teacher’s lessons still fit; gap: days before a phrase may come back
   // Dec 10, 2026, at his word (“The farsi is very repetitive right now”): in Spanish and Farsi a rule card he has already seen rests for three weeks,
   // since it replays phrases from the same sound, and in Spanish and Farsi, which have no teacher's lessons to put first,
   // a sound's phrases come in the order he last said them, the ones never said first, whatever lesson they came from.
-  function usable(c) { var s = ST.get(c.id); return !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t) && !(c.kind === 'rule' && LANG !== 'fr' && s && s.lastDate && dayNum(t) - dayNum(s.lastDate) < 21); }
+  function usable(c) { var s = ST.get(c.id); return inPlay(c) && !taken.has(c.id) && picks.indexOf(c) < 0 && !(s && s.lastDate === t) && !(c.kind === 'rule' && LANG !== 'fr' && s && s.lastDate && dayNum(t) - dayNum(s.lastDate) < 21); }
   function machine(c) { return c.voice === 'computer' ? 1 : 0; }
   function oldest(a, b) {   // never said first, then the one said longest ago; a real voice before a computer one
     var x = ST.get(a.id), y = ST.get(b.id);
     return (x ? 1 : 0) - (y ? 1 : 0) || (!x && !y ? (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || machine(a) - machine(b) : 0) || String(x && x.lastDate || '').localeCompare(String(y && y.lastDate || '')) || machine(a) - machine(b) || (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order;
   }
+  function recent(c) { var s = ST.get(c.id); return !!s && !!s.lastDate && dayNum(t) - dayNum(s.lastDate) < gap; }
   function take(tag, max) {
-    var list = (idx.get(tag) || []).filter(usable), known = !!SOUNDS.tags[tag], got = 0;
+    var o = SOUNDS.tags[tag], missed = !!o && !!o.worst && o.worst !== 'good';   // a sound he asked to practice again comes back at once, whatever phrase it takes
+    var list = (idx.get(tag) || []).filter(function (c) { return usable(c) && (missed || !recent(c)); }), known = !!o, got = 0;
     var mine = list.filter(function (c) { return tierOf(c) === 1; }).sort(oldest), other = list.filter(function (c) { return tierOf(c) > 1; }).sort(oldest), order = [];
     if (!known && mine.length) order = mine;   // a new sound is first met in the lesson's own phrases
     else if (LANG !== 'fr') order = mine.concat(other).sort(oldest);
     else while (mine.length || other.length) { if (mine.length) order.push(mine.shift()); if (other.length) order.push(other.shift()); }
     for (var i = 0; i < order.length && picks.length < n && (cover[tag] || 0) < max; i++) {
+      if (LANG !== 'es' && isHard(order[i])) continue;   // hard words are counted out by the day plan
+      if (tierOf(order[i]) > 1) { if (room <= 0) continue; room--; }
       picks.push(order[i]); got++;
       order[i].tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; });
     }
@@ -485,37 +489,53 @@ function pickCards(n, taken) {
   known.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due) || first(a) - first(b); });
   fresh.sort(function (a, b) { return (lesson[a] ? 0 : 1) - (lesson[b] ? 0 : 1) || first(a) - first(b); });
   var due = known.filter(function (tag) { return SOUNDS.tags[tag].due <= t; }), later = known.filter(function (tag) { return SOUNDS.tags[tag].due > t; }).sort(function (a, b) { return SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due); });
-  // Bardia asked for the French R every day.  On Dec 8, 2026 it was the two kinds of R, humming and breathy.  On Dec 18 he
-  // asked for the R in general too, in words like récupérer, and not only that one (“those kinds of words”).  So each French day opens with four R phrases: the R in one spot of a word (the
-  // start, between vowels, the end, or before a consonant), a long word full of R’s that is built up from its end, a phrase
-  // that sets a humming R beside a breathy one, and a second long word when the day holds eight phrases or more.  Each is
-  // the one said longest ago, so they rotate.  Spanish gets the same in a smaller dose: a long word such as recuperar and
-  // one phrase with the single or the rolled r.  Extra phrases asked for later in the day start with the R if the day’s plan had none.
+  // What a day holds.  On Dec 8, 2026 Bardia asked for the two kinds of French R, humming and breathy, every day, and on Dec 18 for
+  // the R in general, in words like récupérer.  Later that night: “Can you think of other ones that English speakers normally
+  // struggle with across all three languages and add them.  Try to make this all tight so I don’t have a billion cards and I’m
+  // still incorporating Lucas lessons as well.”  So each language has one short list of hard words, some about the R and some
+  // not, and a day opens with one of them (two in Farsi), built up from its end when it is long.  A French day then has the
+  // humming and breathy pair and, when its hard word is not about the R, one phrase with the R in a particular spot.  All the
+  // rest comes from the sounds Lucas marked, and his own phrases are at least six in ten of the day: five of eight.  Spanish has a hard word, then a
+  // phrase with the single or the rolled r.  Each pick is the one said longest ago, so they rotate.  Extra phrases asked for
+  // later in the day start with a hard word if the day’s plan had none.
   function has(c, x) { return c.tags.indexOf(x) >= 0; }
   function isSpot(c) { return c.tags.some(function (x) { return /^r-(between|start|end|before)$/.test(x); }); }
-  function isLong(c) { return has(c, 'r-long') || has(c, 'es-long-r'); }
+  function isHard(c) { return c.tags.some(function (x) { return HARD.test(x); }); }
   function one(test) {
     var list = [];
     eachCard(function (c) { if (test(c) && usable(c) && (tierOf(c) < 3 || open)) list.push(c); });
     if (!list.length || picks.length >= n) return;
     var c = list.sort(oldest)[0];
     picks.push(c);
-    c.tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; if (/^(voice(d|less)-r|r-[a-z]+|es-(tap|trill|long-r))$/.test(x) && focus.indexOf(x) < 0) focus.push(x); });
+    c.tags.forEach(function (x) { cover[x] = (cover[x] || 0) + 1; if ((/^(voice(d|less)-r|r-[a-z]+|es-(tap|trill|long-r))$/.test(x) || HARD.test(x)) && focus.indexOf(x) < 0) focus.push(x); });
   }
-  var given = Array.from(taken).some(function (id) { var c = CARDS.get(id); return !!c && (isSpot(c) || isLong(c)); });
+  var given = Array.from(taken).some(function (id) { var c = CARDS.get(id); return !!c && (isSpot(c) || isHard(c)); });
+  if (!given) one(isHard);
   if (LANG === 'fr') {
-    if (!given) { one(isSpot); one(isLong); }
+    if (!given && !picks.some(function (c) { return has(c, 'r-long'); })) one(isSpot);
     if (!taken.size) one(function (c) { return has(c, 'voiced-r') && has(c, 'voiceless-r'); });
-    if (!taken.size && n >= 8) one(isLong);
+    room = Math.max(0, n - picks.length - Math.max(0, Math.ceil(n * 0.6) - picks.filter(function (c) { return tierOf(c) === 1; }).length));
   }
-  if (LANG === 'es' && !given) { one(isLong); one(function (c) { return has(c, 'es-tap') || has(c, 'es-trill'); }); }
-  due.forEach(function (tag) { take(tag, 2); });
+  if (LANG === 'fa' && !given) one(isHard);
+  if (LANG === 'es' && !given) one(function (c) { return has(c, 'es-tap') || has(c, 'es-trill'); });
+  // the day plan hands these out itself, so the sound schedule leaves them alone (in Spanish the third phrase may be another hard word)
+  var own = LANG === 'es' ? /^$/ : /^(r-[a-z]+|fr-hard|fa-long.*)$/, sched = function (tag) { return !own.test(tag); };
+  due = due.filter(sched); later = later.filter(sched); fresh = fresh.filter(sched); known = known.filter(sched);
+  // after the sounds that are due, the sounds with a phrase from the teacher he has never said, so a new lesson comes up quickly
+  function unsaid(tag) { return idx.get(tag).some(function (c) { return tierOf(c) === 1 && !ST.has(c.id) && !isHard(c); }) ? 0 : 1; }
+  if (LANG === 'fr') later.sort(function (a, b) { return unsaid(a) - unsaid(b) || SOUNDS.tags[a].due.localeCompare(SOUNDS.tags[b].due); });
   var added = 0;
-  fresh.forEach(function (tag) { if (added < 2 && picks.length < n && take(tag, 2)) added++; });
-  later.forEach(function (tag) { take(tag, 2); });
-  focus.slice().forEach(function (tag) { take(tag, 4); });   // still short: more on today's sounds before anything else
-  fresh.forEach(function (tag) { take(tag, 2); });
-  known.forEach(function (tag) { take(tag, 9); });
+  function fill() {
+    due.forEach(function (tag) { take(tag, 2); });
+    fresh.forEach(function (tag) { if (added < 2 && picks.length < n && take(tag, 2)) added++; });
+    later.forEach(function (tag) { take(tag, 2); });
+    focus.filter(sched).forEach(function (tag) { take(tag, 4); });   // still short: more on today's sounds before anything else
+    fresh.forEach(function (tag) { take(tag, 2); });
+    known.forEach(function (tag) { take(tag, 9); });
+  }
+  fill();
+  if (picks.length < n) { gap = 0; fill(); }        // everything else was said within the last ten days
+  if (picks.length < n && room < 99) { room = 99; fill(); }   // the teacher’s phrases have run out for today
   return { ids: picks.map(function (c) { return c.id; }), focus: focus };
 }
 // The day is sized to the minutes Hobbies gives it (six for French), the way Anki's limits are: the app counts how
@@ -976,9 +996,12 @@ async function importPack(p) {
   if (!cards.length) throw new Error('empty');
   Object.keys(p.tagLabels || {}).slice(0, 80).forEach(function (k) { labels[plain(k)] = plain(p.tagLabels[k]); });
   await putMany('cards', cards); await putMany('state', states);
+  // a lesson published again with fewer phrases has dropped the others: they stay for his notes and recordings, but are never planned again
+  var keep = new Set(cards.map(function (c) { return c.id; })), gone = Array.from(CARDS.values()).filter(function (c) { return c.pack === pid && !keep.has(c.id) && !c.rest; });
+  if (gone.length) { gone.forEach(function (c) { c.rest = true; }); await putMany('cards', gone); }
   cards.forEach(function (c) { CARDS.set(c.id, c); });
   states.forEach(function (s) { ST.set(s.id, s); });
-  meta.list[idx] = { id: pid, lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', count: cards.length, audio: withAudio, real: withReal, date: t, tagLabels: labels };
+  meta.list[idx] = { id: pid, lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', teacher: plain(p.teacher), count: cards.length, audio: withAudio, real: withReal, date: t, tagLabels: labels };
   await put('meta', meta); PACKS = meta.list; rebuildLabels();
   return { added: added, total: cards.length, withAudio: withAudio };
 }
@@ -1099,7 +1122,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '1.19.0', DEVICE = null;
+var APP_V = '1.20.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1611,6 +1634,14 @@ async function render() {
   markPlaying();
 }
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
+function num(n) { return ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n); }
+function teachers(id) { var c = CARDS.get(id); return !!c && langOf(c) === 'fr' && tierOf(c) === 1; }
+function hardWord(id) { var c = CARDS.get(id); return !!c && c.tags.some(function (x) { return HARD.test(x); }); }
+function hardCount() { var n = 0; eachCard(function (c) { if (c.kind === 'phrase' && inPlay(c) && hardWord(c.id)) n++; }); return n; }
+function teacherName() {   // “Lucas’s”, or “your teachers’” once more than one has given him lessons
+  var names = new Set(PACKS.filter(function (p) { return (p.tier || 1) === 1 && langOf({ lang: p.lang }) === 'fr'; }).map(function (p) { return p.teacher || 'Lucas'; }));
+  return names.size === 1 ? esc(Array.from(names)[0]) + '’s' : 'your teachers’';
+}
 function minutes(n, ear) { var m = Math.max(1, Math.round((n * pace() + (ear ? 60 : 0)) / 60)); return m + (m === 1 ? ' minute' : ' minutes'); }
 function tomorrowLine() {
   if (LANG === 'es' && esPaused() && !esSoon()) return 'Spanish is paused for now, so nothing more is planned.';
@@ -1671,7 +1702,10 @@ function vHome() {
   if (n && !timeDone) {
     var fresh = ids.filter(function (id) { return !ST.has(id); }).length, sounds = (LOG.focus || []).length, mix;
     if (did) mix = 'You’ve already finished ' + did + ' today.';
-    else mix = (sounds > 1 ? 'They cover ' + sounds + ' sounds. ' : '') + (fresh === n ? 'All of them are new to you.' : fresh ? fresh + (fresh === 1 ? ' is' : ' are') + ' new to you.' : 'You’ve said all of them before.');
+    else if (LANG === 'fr' && ids.some(teachers)) {
+      var his = ids.filter(teachers).length, tough = ids.filter(hardWord).length;
+      mix = (his === n ? 'All' : num(his)) + (his === 1 ? ' is' : ' are') + ' from ' + teacherName() + ' lessons' + (tough ? ', and ' + num(tough).toLowerCase() + (tough === 1 ? ' is a hard word.' : ' are hard words.') : '.');
+    } else mix = (sounds > 1 ? 'They cover ' + sounds + ' sounds. ' : '') + (fresh === n ? 'All of them are new to you.' : fresh ? fresh + (fresh === 1 ? ' is' : ' are') + ' new to you.' : 'You’ve said all of them before.');
     if (ear) mix += ' First, one minute of listening for the R.';
     hero = '<section class="first"><p class="k"><span>' + (did ? 'Left for today' : 'Today’s practice') + '</span>' + clockLine() + '</p><div class="top"><p class="big">' + n + '<small>' + (n === 1 ? 'phrase' : 'phrases') + '</small></p>' + artHtml() + '</div><p class="meta">About ' + minutes(n, ear) + '. ' + mix + '</p>' +
       (did ? '<div class="bar"><i style="width:' + Math.round(100 * did / (did + n)) + '%"></i></div>' : '') +
@@ -1857,7 +1891,7 @@ function earContrast(x) {   // one clip of the other kind, the same speaker when
 }
 function startEar(then, more) { earDrop(); earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
 function cardsForTag(tag) {
-  return Array.from(CARDS.values()).filter(function (c) { return isMine(c) && c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
+  return Array.from(CARDS.values()).filter(function (c) { return isMine(c) && inPlay(c) && c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
 function cardTitle(c) { return c.kind === 'rule' ? (c.category.replace(/^Sound \d+\s*·\s*/, '') || plain(c.prompt)) : plain(c.prompt); }
 function backHead(title, sub) {
@@ -1886,19 +1920,19 @@ function vNotes() {
     (NEWRECS ? '<button class="btn" data-act="send-recs">' + ic('mic', 18) + 'Send ' + NEWRECS + (NEWRECS === 1 ? ' new recording' : ' new recordings') + ' to Claude</button>' : '') + body + '</main></div>';
 }
 function vMore() {
-  var es = LANG !== 'fr', list = PACKS.filter(function (p) { return langOf({ lang: p.lang }) === LANG; });
+  var es = LANG !== 'fr', list = PACKS.filter(function (p) { return langOf({ lang: p.lang }) === LANG; }).sort(function (a, b) { return LANG === 'fr' ? (a.tier || 1) - (b.tier || 1) : 0; });   // the teacher’s lessons first
   var packs = list.length ? '<div class="box list">' + list.map(function (p) {
     var mine = (p.tier || 1) === 1 && !es, who = LANGS[LANG].speakers;
     return '<div class="item"><span class="glyph" aria-hidden="true">' + ic(mine ? 'mic' : 'play', mine ? 22 : 18) + '</span><span class="t"><b' + (mine ? ' lang="fr"' : '') + '>' + esc(p.title) + '</b><span>' + p.count + ' phrases' +
       (mine ? ', ' + p.audio + ' from your teacher’s recording' + (p.real ? ', ' + p.real + ' read by ' + who : '') + (p.audio + (p.real || 0) < p.count ? ', the rest read by a computer voice' : '') : p.real ? ', ' + p.real + ' read by ' + who + (p.real < p.count ? ', the rest by a computer voice' : '') : ', read by a computer voice') + '.' +
-      (p.tier === 3 ? (beyondOpen() ? ' Open.' : es ? ' Opens once the first sounds are solid.' : ' Opens once the sounds from your lessons are solid.') : '') + '</span></span></div>';
+      (p.tier === 3 ? (beyondOpen() ? ' Open.' : es ? ' Opens once the first sounds are solid.' : ' Opens once the sounds from your lessons are solid.') : p.tier === 2 && !es ? ' The app mixes in one or two a day.' : '') + '</span></span></div>';
   }).join('') + '</div>' : '';
   var when = SYNC.last ? ' Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
   var top = SYNC.connected ? packs + '<div class="box pad"><p class="note">New lessons appear by themselves after your classes.' + esc(when) + '</p><button class="btn" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check for new lessons') + '</button></div>' : packs + (syncState === 'busy' ? '<div class="box empty"><b>Checking…</b></div>' : deviceBox());
   return '<div class="screen"><main class="scroll">' + backHead('Settings') +
     '<h2>How much each day</h2><div class="box pad"><div class="rowhead" style="align-items:center"><span><b>' + LANGS[LANG].name + ' minutes a day</b></span><span class="step"><button class="icon" data-act="mn" data-d="-1" aria-label="Fewer minutes">−</button><span class="v">' + minsFor() + '</span><button class="icon" data-act="mn" data-d="1" aria-label="More minutes">+</button></span></div>' +
-    '<p class="note small">' + (minsFor() === (LANG === 'es' ? 2 : 6) ? (LANG === 'es' ? 'Two' : 'Six') + ' matches Hobbies. ' : '') + 'The app fits ' + phrases(perDayFor()) + ' into that, at your own pace of about ' + Math.round(pace()) + ' seconds a phrase' + (LANG === 'fr' ? ', with a minute kept for the R warm-up' : '') + '. The clock beside the progress bar counts today’s minutes and turns green when they’re in. Tap it twice to reset it.</p>' +
-    '<p class="note small">' + (LANG === 'fa' ? 'Farsi comes on Tuesday, Thursday and Saturday, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds an English ear hears least come first: gh and kh at the back of the mouth, the tapped r, the deep â against the bright a, still e and o, stress, the linking -e, and everyday spoken forms. The catch of ع and doubled consonants open once those are solid. Every phrase is a native speaker from Mozilla Common Voice. Each card shows the phrase in Latin letters, with the Persian script under it.' : LANG === 'es' ? (esPaused() && !esSoon() ? 'Spanish is paused for now, and Hobbies doesn’t ask for it. “Practice anyway” on the home screen still opens a practice.' : 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '.') + (justR() ? ' It’s only the r for now: long words like recuperar, built up from the end, then the single r and the rolled rr in short phrases. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards and the pieces of the long words.' : ' The app chooses the phrases, and each day starts with the r. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.') : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Your teacher’s lessons come first. Other tricky French sounds are added once those are solid. French comes on Sunday, Monday, Wednesday and Friday, and Hobbies counts the same days. Every French day opens with the R: one phrase with the R in a particular spot (the start of a word, the middle, the end, or before a consonant), one or two long words full of R’s, like récupérer, built up from the end, and one phrase that sets a humming R beside a breathy one. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p>' +
+    '<p class="note small">' + (LANG !== 'fa' && minsFor() === (LANG === 'es' ? 2 : 6) ? (LANG === 'es' ? 'Two' : 'Six') + ' matches Hobbies. ' : '') + 'The app fits ' + phrases(perDayFor()) + ' into that, at your own pace of about ' + Math.round(pace()) + ' seconds a phrase' + (LANG === 'fr' ? ', with a minute kept for the R warm-up' : '') + '. The clock beside the progress bar counts today’s minutes and turns green when they’re in. Tap it twice to reset it.</p>' +
+    '<p class="note small">' + (LANG === 'fa' ? 'Farsi comes on Tuesday, Thursday and Saturday. Hobbies doesn’t count it for now. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '. The app chooses the phrases. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Each day opens with two hard words from a list of ' + hardCount() + ', built up from the end. The sounds an English ear hears least come first: gh and kh at the back of the mouth, the tapped r, the deep â against the bright a, still e and o, stress, the linking -e, and everyday spoken forms. The catch of ع and doubled consonants open once those are solid. Every phrase is a native speaker from Mozilla Common Voice. Each card shows the phrase in Latin letters, with the Persian script under it.' : LANG === 'es' ? (esPaused() && !esSoon() ? 'Spanish is paused for now, and Hobbies doesn’t ask for it. “Practice anyway” on the home screen still opens a practice.' : 'Spanish comes every other day, and Hobbies counts the same days. The next one is ' + (practiceDay() ? 'today' : whenNext()) + '.') + (justR() ? ' It’s only the r for now: hard words like recuperar and murciélago, built up from the end, then the single r and the rolled rr in short phrases. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards and the pieces of the long words.' : ' The app chooses the phrases, and each day starts with the r. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. The sounds that trip up English speakers most come first: the two r’s, the soft d, b and g, clean vowels, p, t and k without a puff, and stress. The rest open once those are solid. Spanish speakers from Spain and Chile read the phrases, and a computer voice from Spain reads the rule cards.') : 'The app chooses them. Each sound comes back on its own schedule, sooner when you miss it, and each time on phrases you haven’t said lately. Each French day opens with one hard word from a list of ' + hardCount() + ', built up from the end when it’s long, and has a phrase that sets a humming R beside a breathy one. More than half of every day is ' + teacherName() + ' own phrases, on the sounds marked in your lessons. Other tricky French sounds are added once those are solid. French comes on Sunday, Monday, Wednesday and Friday, and Hobbies counts the same days. Before the phrases, a one-minute warm-up plays short clips of French speakers, and you tap whether each R hums or is only a breath.') + '</p>' +
     (LANG === 'es' ? '<button class="link" data-act="es-all" style="align-self:flex-start;margin:-6px -4px">' + (justR() ? 'Practice all the Spanish sounds instead' : 'Go back to just the r') + '</button>' : '') + '</div>' +
     '<h2>Your lessons</h2>' + top +
     '<h2>Backup</h2><div class="box pad"><p class="note">Your progress and recordings stay on this device. A backup file lets you move your progress to a new phone.</p><button class="btn" data-act="export">Save a backup file</button><button class="btn" data-act="import">Restore from a file</button></div>' + (SYNC.connected ? '<h2>This device</h2><div class="box pad"><p class="note">Claude uses this code to connect the device. It isn’t a secret.</p>' + codeBlock() + '</div>' : '') + '<p class="muted" style="font-size:12px;text-align:center">Version ' + APP_V + '</p></main></div>';
@@ -1947,7 +1981,7 @@ function vCard() {
   var c = cv.card, pos = session.pos + 1, total = session.ids.length, isNew = !ST.get(c.id) && session.mode === 'daily', rule = c.kind === 'rule';
   var short = (c.steps && c.steps.length) || (c.mouth && c.mouth.length), mean = meaning(c);
   var h = '<div class="screen"><header class="sbar"><button class="icon" data-act="exit" aria-label="Stop for now">' + ic('x') + '</button><div class="prog"><i style="width:' + Math.round(100 * session.pos / total) + '%"></i></div><span class="count">' + pos + ' of ' + total + '</span>' + clockHtml() + '</header><main class="scroll cscroll"><section class="pcard">' +
-    (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">' + (tierOf(c) === 2 && !c.tags.some(function (t) { return /^r-/.test(t); }) ? 'New phrase, same sound' : tierOf(c) === 3 ? (langOf(c) !== 'fr' ? 'Next step' : 'Beyond your lessons') : 'New') + '</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
+    (isNew || (c.category && !short) ? '<p class="cat">' + (isNew ? '<span class="pill fr">' + (tierOf(c) === 2 && !c.tags.some(function (t) { return /^r-/.test(t) || HARD.test(t); }) ? 'New phrase, same sound' : tierOf(c) === 3 ? (langOf(c) !== 'fr' ? 'Next step' : 'Beyond your lessons') : 'New') + '</span>' : '') + (short ? '' : esc(c.category)) + '</p>' : '') +
     '<p class="prompt' + (rule ? ' rule"' : '" lang="' + langTag(c) + '"') + '>' + c.prompt + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + c.examples + '</p>' : '') + (c.script ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + (c.respelling ? '<p class="resp">' + c.respelling + '</p>' + (symbolKey(plain(c.respelling), langOf(c)) ? '<p class="key">' + symbolKey(plain(c.respelling), langOf(c)) + '</p>' : '') : '') +
     (short ? (mean ? '<p class="hint">' + esc(mean) + '</p>' : '') : (c.hint ? '<p class="hint">' + esc(c.hint) + '</p>' : '')) + '</section>';
   var extra = c.ipa || c.contrast || c.note;
