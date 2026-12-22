@@ -1,11 +1,11 @@
 {
-  "name": "Pronunciation",
+  "name": "Pronounce",
   "short_name": "Pronounce",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F4F5FA",
-  "theme_color": "#F4F5FA",
+  "background_color": "#DCE4FF",
+  "theme_color": "#DCE4FF",
   "icons": [
     {
       "src": "icon-192.png?v=4",
