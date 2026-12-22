@@ -2,7 +2,7 @@
 
 A small web app for pronunciation practice in French, Spanish and Farsi. It plays a model of each phrase, records Bardia saying it, plays the two back to back, and brings each sound back on a schedule.
 
-The Today screen puts the day in one line (“8 minutes: Farsi, then Spanish.”) and gives each language a block. The open block has a ring for the minutes, what the practice holds (a new word, words coming back, how many phrases are Lucas's) and one Start button. The others are closed rows, and a tap opens one. Below them are the recordings waiting to go to Claude, the week (Monday to Sunday, a row for each language, with arrows to earlier weeks), and the open language's hard words, notes from Claude and phrases for his teacher.
+The opening greets him in the day's language and says in one line what is left (“Farsi, then Spanish. 8 minutes in all.”). Under that come the three languages, one Start button, the week (Monday to Sunday, a row for each language, with arrows to earlier weeks), the recordings waiting to go to Claude, and the open language's hard words, notes from Claude and phrases for his teacher. Bardia said the first 2.0 opening looked worse than the one in 1.22.0, so three were drawn on Dec 22, 2026, all in `HOMES`: A is one deep-colored card, B is one ring for the day's minutes, and C is the day as one sound wave, where each phrase is drawn from its own clip and turns plum, in the shape of his own recording, once he has said it. `LOOK` picks one. When he has chosen, take out the other two.
 
 Each phrase runs in three steps: listen, say it, compare. The big button in the middle always does the next thing. A phrase plays when it opens. After “Your turn” the app records until he has been quiet for about a second and a half (longer on rule cards, which have several words to say), then plays the model and then him. The wave of each voice shows above the buttons, both on one clock, so a pause or a rushed word is easy to see. He goes on with “Next phrase” or “More of this.” “Fewer taps” in Settings turns the automatic parts off. A recording with no sound in it says so, and where the phone won't let the app read the microphone's level, the card asks him to tap when he has said it.
 
@@ -37,10 +37,10 @@ Version 2.0 (Dec 22, 2026) redrew every screen, after Bardia asked for a fresh l
 - One big button, always in the same place, does the next thing.
 - Color says whose voice it is. The language's color is the model, and plum is Bardia.
 - Every shape is a measurement. A ring is minutes, a segment is a phrase, a wave is a real recorded voice. Nothing is there for decoration.
-- Black is for words, never a fill, and there is no night mode. He asked for both in Daily.
+- Black is for words, never a fill, as he asked in Daily. At night the grounds turn dark blue with the device, also as in Daily, where he had night mode put back on Dec 21, 2026.
 - The pictures of the mouth are plain: a face cut down the middle, looking left, with the lips from the front beside it, as in a mirror. Skin, lips, tongue and teeth keep their own colors in every language.
 
-In a wide window (1080 pixels and up) the three languages stand side by side, the week and Claude's latest notes sit in a panel on the right, and a card puts the phrase on the left and the picture on the right. The buttons have keys, shown under each: space or Return for the big one, A again, S slower, R redo, M more of this, 1 and 2 in the listening round, and Escape to stop.
+In a wide window (1080 pixels and up) the week, the lists and Claude's latest notes sit in a panel on the right of the opening, and a card puts the phrase on the left and the picture on the right. The buttons have keys, shown under each: space or Return for the big one, A again, S slower, R redo, M more of this, 1 and 2 in the listening round, and Escape to stop.
 
 The typefaces are Jost for the app's own words, Newsreader for phrases and Vazirmatn for Persian script, all under the SIL Open Font License. They sit in `fonts/`, cut down to the letters the app needs, so the app looks the same offline. A new language or an unusual mark may need a letter that is missing; `fonts/LICENSES.md` says how they were made.
 
