@@ -1240,7 +1240,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.1.0', DEVICE = null;
+var APP_V = '2.1.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1758,7 +1758,10 @@ function lately(list) {   // four weeks, or since his first day with these langu
     if (d === t && !s && o.n) break;
     o.n++; o.secs += s; if (on) o.on++;
   }
-  o.mins = o.secs / 60 / o.n; return o;
+  o.mins = o.secs / 60 / o.n;
+  var now = list.reduce(function (n, l) { return n + secsOn(l, t); }, 0), left = list.some(function (l) { return SUM[l].state === 'go'; });
+  if (now && left && o.n > 1) o.mins = Math.max(o.mins, (o.secs - now) / 60 / (o.n - 1));   // a day he is still in the middle of doesn't pull the average down
+  return o;
 }
 function firstTries(list, from, to) {   // of the phrases he said between two days, how many went well the first time that day
   var o = { n: 0, ok: 0 };
