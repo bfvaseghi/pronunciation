@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Pronounce">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F5FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F111A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDF0FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#26282F" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
@@ -18,25 +18,29 @@
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* The look (2.0, Dec 22, 2026).  Pronounce is a sibling of Daily and Stopwatch: the same typeface, the same color for each language, a
-   pale ground in that color.  Four rules hold it together.  One big button, always in the same place, does the next thing.  Color says
-   whose voice it is: the language's color is the model, plum is him.  Every shape is a measurement: a ring is minutes, a segment is a
-   phrase, a wave is a real voice.  Black is for words only, never for a fill, as he asked in Daily, and at night
-   every ground turns dark blue with the device, also as in Daily. */
+/* The look (2.0, Dec 22, 2026).  The opening is a dashboard in the shape and the colors of the one Bardia has in Anki, and the
+   practice screens wear the same colors.  Four rules hold it together.  One bright button at a time, for the next thing to do.  Color
+   says whose voice it is: the language's color is the model, plum is him, and indigo is the app itself.  Every shape is a
+   measurement: a ring is what's solid, a bar is a day, a segment is a phrase, a wave is a real voice.  Black is for words only,
+   never for a fill, as he asked in Daily, and night follows the device. */
 @font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+200C-200D}
-:root{color-scheme:light dark;--card:#fff;--chip:#fff;--track:#fff;--home:#F4F5FA;--air:#E9ECF3;--airc:#46506A;--off:#C6CBD9;--skin:#F6D6C9;--hollow:#C77F86;--tongue:#F59DB4;--lip:#DB5F82;--in:#64173A;--ink:#15161A;--soft:#555A69;--faint:#6F7586;--line:#E3E6EF;--rest:#DDE1EB;
---you:#A3268C;--you-p:#F3D6EC;--you-q:#FBEEF8;--you-d:#7E1469;--ok:#13824A;--ok-q:#E1F1E8;--miss:#B3261E;
+:root{color-scheme:light dark;--card:#fff;--chip:#fff;--track:#fff;--home:#EDF0FA;--tile:#F2F4FB;--disc:#fff;--pick:#5264C8;--air:#E9ECF3;--airc:#46506A;--off:#C6CBD9;--skin:#F6D6C9;--hollow:#C77F86;--tongue:#F59DB4;--lip:#DB5F82;--in:#64173A;--ink:#171922;--soft:#5A6073;--faint:#6F7586;--line:#DFE3EF;--rest:#DDE1EB;--dash:#C9CFDF;--dot:#D3D8E6;
+--shade:0 1px 2px rgba(35,45,95,.06),0 14px 36px rgba(35,45,95,.09);
+--you:#A3268C;--you-p:#F3D6EC;--you-q:#FBEEF8;--you-d:#7E1469;--ok:#19743A;--ok-q:#E1F1E8;--miss:#B3261E;
 --ui:Jost,"Avenir Next",Avenir,Futura,system-ui,-apple-system,"Segoe UI",sans-serif;--say:Newsreader,"Iowan Old Style","Palatino Linotype",Georgia,serif;--pad:20px}
-html[data-lang="fr"],.l-fr{--c:#2B50D8;--p:#D5DCF7;--q:#EBEFFB;--d:#1F3AA6;--g:#DFE5F9;--f1:#DCE4FF;--f2:#EDF1FD;--f3:#F6F7FC}
-html[data-lang="es"],.l-es{--c:#CF3D17;--p:#F6D9D1;--q:#FCEEEA;--d:#98290C;--g:#F8E1DA;--f1:#FBDFD6;--f2:#FCEFEB;--f3:#FBF8F7}
-html[data-lang="fa"],.l-fa{--c:#13824A;--p:#CDE6D9;--q:#E8F3ED;--d:#0E6238;--g:#D8EBE1;--f1:#CFEADC;--f2:#E9F5EF;--f3:#F6FAF8}
+/* each language: c fills a button, b marks (letters, waves, bars), m a thing under way, t a track, h a panel, d words */
+html[data-lang="fr"],.l-fr{--c:#2C5CDD;--b:#2C5CDD;--t:#C0D1FA;--m:#93AFF2;--h:#E1E9FD;--d:#234AB9;--q:#EAF0FE;--p:#CBD8FA;--g:#DFE6FB;--f1:#DCE5FF;--f2:#EDF1FD;--f3:#F5F7FD}
+html[data-lang="es"],.l-es{--c:#CB441A;--b:#DB4A1E;--t:#F6C6B4;--m:#F0A387;--h:#FCE3DA;--d:#A93511;--q:#FDEEE8;--p:#F8D3C6;--g:#F9E1D8;--f1:#FBDFD5;--f2:#FCEFEA;--f3:#FCF7F5}
+html[data-lang="fa"],.l-fa{--c:#0A7D73;--b:#0C8F84;--t:#AEDDD6;--m:#77C4BA;--h:#D6F0EB;--d:#08685F;--q:#E3F4F1;--p:#C3E6E0;--g:#D5ECE8;--f1:#CBEBE5;--f2:#E6F5F2;--f3:#F4FAF9}
 @media (prefers-color-scheme:dark){
-:root{--card:#1B1F2D;--chip:#2A3046;--track:rgba(255,255,255,.15);--home:#0F111A;--air:#272C3C;--airc:#BAC1D6;--off:#454C63;--ink:#F0F1F7;--soft:#A9AFC4;--faint:#868CA4;--line:#2B3043;--rest:#363C52;--you:#C94FB2;--you-p:#5B2751;--you-q:#341C32;--you-d:#F2B3E5;--ok:#4FC58C;--ok-q:#17352A;--miss:#FF9187;--skin:#A3766A;--hollow:#6E3F49;--tongue:#E08BA4;--lip:#C9506F;--in:#3A0B20}
-html[data-lang="fr"],.l-fr{--c:#5C7DFA;--p:#2D3B78;--q:#212A49;--d:#ADBEFF;--g:#222B4B;--f1:#1A2247;--f2:#121729;--f3:#0F111A}
-html[data-lang="es"],.l-es{--c:#E4623E;--p:#5E2C1F;--q:#39221D;--d:#FFB7A1;--g:#392622;--f1:#381C16;--f2:#1C1416;--f3:#0F111A}
-html[data-lang="fa"],.l-fa{--c:#26A266;--p:#1D4F3A;--q:#18332A;--d:#8ADFB3;--g:#1C352D;--f1:#12331F;--f2:#101B19;--f3:#0F111A}
+:root{--card:#353945;--chip:#434857;--track:rgba(255,255,255,.15);--home:#26282F;--tile:#414654;--disc:#282B35;--pick:#5969D6;--air:#444A5A;--airc:#CDD2E0;--off:#5D6377;--ink:#F6F7FB;--soft:#BCC1D0;--faint:#9BA1B4;--line:#474C5C;--rest:#4B5163;--dash:#565C70;--dot:#5E6478;
+--shade:0 1px 2px rgba(0,0,0,.18),0 14px 34px rgba(0,0,0,.2);
+--you:#C24AAB;--you-p:#79406F;--you-q:#573650;--you-d:#FAC4EF;--ok:#8FE3AA;--ok-q:#264A38;--miss:#FFA79E;--skin:#A3766A;--hollow:#6E3F49;--tongue:#E08BA4;--lip:#C9506F;--in:#3A0B20}
+html[data-lang="fr"],.l-fr{--c:#3A67E6;--b:#739BFF;--t:#465DA6;--m:#5975CC;--h:#2F4384;--d:#BACDFF;--q:#34447A;--p:#465DA6;--g:#2E3A63;--f1:#2B3560;--f2:#293048;--f3:#26282F}
+html[data-lang="es"],.l-es{--c:#CC471A;--b:#FC7646;--t:#A9573A;--m:#C56C49;--h:#863619;--d:#FFB79E;--q:#6B3825;--p:#A9573A;--g:#4D352D;--f1:#4E2F26;--f2:#372D2C;--f3:#26282F}
+html[data-lang="fa"],.l-fa{--c:#0E8378;--b:#2FC5B6;--t:#24736B;--m:#2A8F84;--h:#14554F;--d:#93EADF;--q:#1E524D;--p:#24736B;--g:#264846;--f1:#1D4642;--f2:#223637;--f3:#26282F}
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -61,35 +65,52 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-8px);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:24px;font-size:16px;line-height:1.3;font-weight:550;width:max-content;max-width:min(88%,460px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;box-shadow:0 2px 6px rgba(28,34,66,.1),0 14px 34px -8px rgba(28,34,66,.3)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* the opening: the day as tiles, one for each phrase */
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.home{background:var(--home)}.home .scroll{gap:20px}
-.hi{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hi .date{font-size:17px;font-weight:500;color:var(--soft);line-height:1.3}
-.hi h1{font:600 54px/1.02 var(--say);letter-spacing:-.022em;margin-top:2px}.hi .lg{font-size:44px;line-height:1.2;white-space:nowrap}
-.dayline{text-wrap:balance;font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);margin-top:-8px}
-.tracks{display:grid;gap:2px}.trk{width:100%;text-align:left}.open{padding-bottom:7px}
-.trk h2,.trk b{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:0;color:var(--ink)}.trk .m{font-size:17px;color:var(--soft);white-space:nowrap}.trk em{font-style:normal;font-weight:600;color:var(--you)}
-.shut+.open{margin-top:12px}.th{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.tl{display:flex;align-items:center;justify-content:center;min-width:0;height:100%}.tl i{flex:1;max-width:5px;min-height:4px;border-radius:3px;background:var(--c);transition:height .5s}.tl.me i{background:var(--you)}.tl.mute i{opacity:.45}
-.tls{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);height:112px;margin-top:12px}.tls .tl{border-radius:12px;background:var(--q);padding:11px var(--side);gap:2.5px;transition:opacity .2s}.tls .me{background:var(--you-q)}
-.tls:has(.playing) .tl:not(.playing){opacity:.35}
-.nw{min-height:53px;margin-top:12px;font-size:17px;line-height:1.55;color:var(--soft);text-wrap:pretty}.nw b{font-size:20px;line-height:1.2;font-weight:600;color:var(--d)}
-.nw .hd{font:600 21px/1.3 var(--say);color:var(--d);white-space:nowrap}.nw .hd.me{color:var(--you-d)}.nw .mn{line-height:1.45;white-space:nowrap}
-.shut{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:50px}.shut.off{grid-template-columns:1fr auto}.shut.off b{font-weight:500;color:var(--soft)}
-.shut .m{display:inline-flex;align-items:center;gap:6px}.shut .m svg:last-child{transform:rotate(90deg);color:var(--faint);margin-right:-3px}
-.wave3{display:flex;gap:7px;height:34px;min-width:0}.wave3 .tl{flex:0 1 13px;gap:2px}.wave3.many{gap:4px}.wave3.many .tl{flex-basis:7px}
-.btn.big{min-height:62px;border-radius:31px;font-size:19px;color:#fff}.btn.big.rest{background:var(--q);color:var(--d)}
-.hrows{padding:4px 0!important}.hrow{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:7px 16px;position:relative}.hrow+.hrow::before{content:"";position:absolute;left:72px;right:16px;top:0;height:1px;background:var(--line)}
-.hrow b{flex:1;font-size:18px;font-weight:600}.hrow i{font-style:normal}.hrow>span:not(.hi-ic){font-size:16px;color:var(--soft)}.hrow>svg{color:var(--faint);margin-left:-6px}.hi-ic{width:42px;height:42px;border-radius:14px;background:var(--q);color:var(--d);display:grid;place-items:center;flex:none}.hrow.y .hi-ic{background:var(--you-q);color:var(--you-d)}
+/* the dashboard, in the shape of the one in Anki: tabs, then a page that opens with what it found */
+.dash{background:var(--home)}.dash .scroll{gap:16px;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px}
+.tabs button{height:40px;padding:0 15px;border-radius:22px;background:var(--card);color:var(--soft);font-size:16px;font-weight:500;line-height:39px;white-space:nowrap}.tabs [aria-current]{background:var(--pick);color:#fff;font-weight:600}
+.ld{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px;padding:6px 4px 0}.ld>div:first-child{flex:1}
+.ld h1,.pc h1{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:0;text-wrap:balance}.ld p,.pc>p{font-size:16px;line-height:1.45;color:var(--soft);margin-top:6px;text-wrap:pretty}
+.ld .round{margin:-3px -4px 0 0;background:var(--card);color:var(--soft)}
+.wk{flex:0 0 100%;display:flex;gap:4px;margin-top:16px}.wk span{height:12px;border-radius:6px;background:var(--t);overflow:hidden}.wk i{display:block;height:100%;border-radius:6px;background:var(--b)}
+.langs,.pair{display:grid;gap:16px}
+.lc,.gc,.pc{border-radius:26px;background:var(--card);box-shadow:var(--shade)}.dash .card,.dash .note{box-shadow:var(--shade)}.dash .week .hl{background:var(--tile)}
+.dash .page{--c:var(--pick);--b:var(--pick);--q:var(--tile);--d:var(--ink)}
+.lc{display:flex;overflow:hidden}.lc[data-act]{cursor:pointer}.pan{flex:none;width:124px;display:grid;place-items:center;background:var(--h)}.done .pan{background:var(--c)}
+.dial .dk{fill:var(--disc)}.d0,.d1,.d2{fill:none;stroke:var(--rest);stroke-linecap:round}.d1{stroke:var(--m)}.d2{stroke:var(--b)}.dial text{font-weight:600;fill:var(--ink);text-anchor:middle}.dial .wd{font-weight:450;fill:var(--soft)}
+.inf{flex:1;display:flex;flex-direction:column;gap:12px;padding:15px 16px 16px}
+.nm{display:flex;align-items:center;justify-content:space-between;gap:8px}.lc h2{display:flex;align-items:center;gap:7px;font-size:20px;line-height:26px;font-weight:600;color:var(--d)}.nm>span{font-size:15px;font-weight:600;color:var(--soft);white-space:nowrap}
+.ck{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff}.ck svg{stroke-width:3}
+.nums{display:grid;grid-template-columns:37% 36% 1fr;font-size:14px;line-height:18px;color:var(--soft)}.nums b{display:block;font-size:24px;line-height:28px;font-weight:600;color:var(--ink);white-space:nowrap}.nums small{font-size:14px;font-weight:500;color:var(--soft)}
+.go{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;border-radius:22px;background:var(--q);color:var(--d);font-size:16.5px;font-weight:600}.go.on{background:var(--c);color:#fff}
+.foot{padding:2px 14px 0;text-align:center;font-size:14px;line-height:1.5;color:var(--soft);text-wrap:balance}
+.gc{overflow:hidden;display:flex;flex-direction:column}.gh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px 15px;background:var(--h)}
+.gh h2{font-size:20px;line-height:24px;font-weight:600;color:var(--d)}.gh p{font-size:44px;line-height:48px;font-weight:600}.gh small{font-size:18px;font-weight:500}.gh.one h2,.gh strong{font-size:24px;line-height:28px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(var(--n),12px);gap:5px;direction:ltr}.grid i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--m)}.grid .u{background:var(--m)}.grid .s{background:var(--b);box-shadow:none}
+.rows{display:flex;flex-direction:column;gap:8px;padding:12px}.rows h3{margin:10px 4px 0;font-size:16px;line-height:1.3;font-weight:600;color:var(--d)}.rows h3:first-child{margin-top:4px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 12px 10px 14px;border-radius:16px;background:var(--tile)}.row .t{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
+.row b{font-size:17.5px;line-height:1.22;font-weight:600}.row b[lang]{font-size:20px}.row .t i{font-style:normal;font-size:15px;line-height:1.3;color:var(--soft)}
+.mt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px;line-height:1.2;color:var(--soft);white-space:nowrap}.mt span{display:flex;gap:4px}.mt i{width:9px;height:9px;border-radius:50%;background:var(--dot)}.mt .on{background:var(--m)}.mt.s .on{background:var(--b)}
+.more{width:100%;min-height:44px;font-size:16px;font-weight:600;color:var(--d);text-align:center}.pc .more{color:var(--ink)}.gf{padding:0 20px 18px;font-size:15px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+.pc{padding:22px 20px 18px}.plot{width:100%;height:auto;margin-top:22px;touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}.plot text{font-weight:450}.plot .off{display:none}
+.vt{fill:var(--soft)}.plot .vi{fill:var(--ink);font-weight:600}.plot .vn{fill:var(--d);font-weight:600}.vb{fill:var(--b)}.vp,.vq{fill:var(--m)}.vm{fill:var(--dash)}.vl{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:1 6;opacity:.5}
+.vg{stroke:var(--line);stroke-width:1.5}.vs{fill:none;stroke:var(--b);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}.vd{fill:var(--b);stroke:var(--card);stroke-width:3}.vc{fill:var(--ink);opacity:.08}.vx{fill:none;stroke:var(--faint);stroke-width:1.5}
+.tb{margin-top:10px}.tr{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:19px;font-weight:600;line-height:1.1;text-align:right}.tr.th{min-height:32px;border:0;font-size:14px;font-weight:450;color:var(--soft)}
+.tr span:first-child{display:flex;align-items:center;gap:8px;font-size:16px;text-align:left}.tr i{width:12px;height:12px;border-radius:50%;background:var(--b);flex:none}
+.nr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}.nr+.nr{border-top:1px solid var(--line)}.nr p{font-size:15px;line-height:20px;color:var(--soft)}.nr b{display:block;font-size:18px;line-height:24px;font-weight:600;color:var(--ink)}.nr strong{font-size:30px;line-height:1;font-weight:600;white-space:nowrap}.nr small{font-size:16px;font-weight:500;color:var(--soft)}.pc .nrs{margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 1px 12px;border-radius:22px;background:var(--tile);color:var(--b)}.chip.air{color:var(--airc)}.chip b{font-size:19px;font-weight:600;color:var(--ink)}.chip i{font-style:normal;font-size:14px;color:var(--soft)}.chip.playing{box-shadow:0 0 0 3px currentColor}
+.pbtn.y{background:var(--you-q);color:var(--you-d)}.pc.list{padding-left:12px;padding-right:12px;padding-bottom:12px}.pc.list h1,.pc.list>p{padding:0 8px}.pc.list .rows{padding:14px 0 0}.row.up{flex-direction:column;align-items:stretch;gap:8px;padding:12px 12px 12px}.row.up .t{padding:0 2px}.row.up .duo{margin:0}.row.up .duo button{min-height:44px}
+@media (max-width:395px){.send{font-size:16px;gap:11px;padding-left:13px;padding-right:12px}}
+@media (max-width:389px){:root{--pad:16px}.tabs button{padding:0 13px}.pan{width:116px}.inf{padding-left:13px;padding-right:13px}.nums b{font-size:22px}}
 .ring{position:relative;flex:none;width:86px;height:86px;display:grid;place-items:center;text-align:center;font-weight:650}
 .ring svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring .tr{fill:none;stroke:var(--p);stroke-width:9}.ring .fg{fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round}
+.ring .tr{fill:none;stroke:var(--p);stroke-width:9}.ring .fg{fill:none;stroke:var(--b);stroke-width:9;stroke-linecap:round}
 .ring b{font-size:25px;line-height:1;font-weight:650;letter-spacing:-.01em}.ring small{display:block;font-size:14px;line-height:1.1;font-weight:600}
-.ring.done{color:var(--c)}
+.ring.done{color:var(--b)}
 .ring.off .tr{stroke:var(--rest)}
 .send{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:10px 16px;border-radius:24px;background:var(--you-q);color:var(--you-d);font-weight:600;font-size:17px;line-height:1.25}
-.send .gi{background:var(--you-p);color:var(--you)}.send span:not(.gi){flex:1}
-.gi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--q);color:var(--c)}
+.send .gi{background:var(--you-p);color:var(--you-d)}.send span:not(.gi){flex:1}
+.gi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--q);color:var(--b)}
 /* the week: a row for each language, a dot for each day */
 .whead{display:flex;align-items:center;gap:6px;margin-bottom:8px}.whead h2{flex:1;white-space:nowrap}.whead span{font-size:16px;color:var(--soft);font-weight:500;margin-right:4px}
 .whead button{width:44px;height:44px;margin:-8px 0;border-radius:50%;display:grid;place-items:center;color:var(--soft)}.whead button+button{margin-right:-10px;margin-left:-8px}.whead button:disabled{opacity:.25}
@@ -114,8 +135,8 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .prompt{font-size:38px;font-weight:550;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
 .prompt.long{font-size:32px}.prompt.longer{font-size:28px}
 .prompt.rule{font-family:var(--ui);font-size:27px;font-weight:650;line-height:1.16;letter-spacing:-.008em}
-.examples{font-size:23px;font-weight:500;line-height:1.3;text-wrap:balance}
-.focus{color:var(--c)}.fk{letter-spacing:.09em}
+.examples .focus{color:var(--d)}.examples{font-size:23px;font-weight:500;line-height:1.3;text-wrap:balance}
+.focus{color:var(--b)}.fk{letter-spacing:.09em}
 .resp{font-size:18px;line-height:1.35;color:var(--soft)}.resp b{color:var(--ink);font-weight:650}
 .ar{display:inline-block;width:.74em;height:.74em;vertical-align:-.03em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nz{font-size:.66em;vertical-align:.5em;line-height:0}
@@ -132,11 +153,11 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .claps i.loud{background:var(--c);color:#fff;font-size:22px;padding:8px 11px 9px}
 .claps.many i{font-size:17.5px;padding:7px 6px 8px}.claps.many i.loud{font-size:20px;padding:8px 9px 9px}
 .claps button{display:flex;align-items:center;gap:8px}
-.claps .pi{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--c);display:grid;place-items:center}
+.claps .pi{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--b);display:grid;place-items:center}
 .look{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .tip{font-size:22px;font-weight:600;line-height:1.32;text-wrap:balance;padding:14px 18px 18px}
 .tip:first-child{padding:32px 22px 34px;font-size:26px}
-.tip b{font-family:var(--say);font-weight:650;font-size:1.05em;color:var(--c)}
+.tip b{font-family:var(--say);font-weight:650;font-size:1.05em;color:var(--b)}
 .tip .beats{display:inline-flex;gap:2px;vertical-align:baseline;white-space:nowrap}
 .tip .beats i{font-style:normal;padding:0 7px 1px;border-radius:8px;background:var(--q)}
 .tip .beats i:first-child{border-radius:14px 8px 8px 14px;padding-left:9px}.tip .beats i:last-child{border-radius:8px 14px 14px 8px;padding-right:9px}
@@ -146,15 +167,15 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .pic{background:var(--g)}
 .face{width:100%;height:auto;background:var(--g)}
 .f-skin{fill:var(--skin)}.f-air{fill:var(--hollow)}.f-tooth,.f-tooth2{fill:#fff}.f-tongue{fill:var(--tongue)}.f-lip{fill:var(--lip)}.f-in{fill:var(--in)}.f-seam{fill:none;stroke:#64173A;stroke-width:2;stroke-linecap:round}
-.f-word{font:600 16.5px var(--ui);fill:var(--ink)}.f-says{font:650 21px var(--ui);fill:#64173A}.f-says.big{font-size:29px}.f-what{font:600 25px var(--say);fill:var(--c)}
-.f-lead{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}.f-dot{fill:#fff;stroke:var(--c);stroke-width:4}.f-halo{fill:var(--c);opacity:.24;transform-box:fill-box;transform-origin:center}
-.f-case{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.f-flow{fill:none;stroke:var(--c);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-.f-hum{fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.f-hum.big{stroke-width:5}
+.f-word{font:600 16.5px var(--ui);fill:var(--ink)}.f-says{font:650 21px var(--ui);fill:#64173A}.f-says.big{font-size:29px}.f-what{font:600 25px var(--say);fill:var(--b)}
+.f-lead{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}.f-dot{fill:#fff;stroke:var(--b);stroke-width:4}.f-halo{fill:var(--b);opacity:.24;transform-box:fill-box;transform-origin:center}
+.f-case{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.f-flow{fill:none;stroke:var(--b);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.f-hum{fill:none;stroke:var(--b);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.f-hum.big{stroke-width:5}
 .f-up{fill:none;stroke:#64173A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.f-puff{fill:none;stroke:#8A90A2;stroke-width:3.4;stroke-linecap:round}.f-no{fill:none;stroke:var(--miss);stroke-width:3;stroke-linecap:round}
 .sound .f-halo{animation:halo 1s ease-in-out infinite}@keyframes halo{50%{transform:scale(1.5);opacity:.12}}
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--card)}
 .plates figcaption{padding:10px 10px 2px;font-size:17px;line-height:1.25;font-weight:550;text-wrap:balance}
-.plates b,.liprow b{display:block;font-size:21px;font-weight:650;line-height:1.15;color:var(--c);margin-bottom:2px}
+.plates b,.liprow b{display:block;font-size:21px;font-weight:650;line-height:1.15;color:var(--b);margin-bottom:2px}
 .liprow{display:flex;padding:20px 6px 4px}.liprow figure{flex:1}.liprow svg{width:100%;max-width:92px;margin:0 auto 6px}.liprow figcaption{font-size:16px;font-weight:550;line-height:1.2}
 .stage.tight{gap:9px}.tight.said .mean{display:none}.tight .liprow{padding-top:12px}.tight .liprow svg{max-width:60px;margin-bottom:3px}.tight .tip{padding-top:9px;padding-bottom:12px}
 /* the three buttons: the big one in the middle is always the next thing to do */
@@ -173,10 +194,10 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .ctl kbd{display:none}
 .panel .link{margin:-4px 0 -6px;min-height:40px}.panel .link.up{margin:-6px 0 2px}.panel .hint.low{min-height:30px;padding-top:2px}.panel .hint{font-size:16px;line-height:1.3;color:var(--soft);text-align:center;text-wrap:balance}
 .ladder{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 4px}
-.rung{font-size:19px;line-height:1.3;color:var(--faint)}.rung.on{font-size:33px;line-height:1.2;font-weight:600;color:var(--ink)}.rung.on b{color:var(--c);font-weight:650}.rung b{font-weight:inherit}
+.rung{font-size:19px;line-height:1.3;color:var(--faint)}.rung.on{font-size:33px;line-height:1.2;font-weight:600;color:var(--ink)}.rung.on b{color:var(--b);font-weight:650}.rung b{font-weight:inherit}
 /* two real voices: the model above, him below, on one clock */
 .waves{display:flex;flex-direction:column;gap:6px}
-.wave{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:5px 14px 5px 7px;border-radius:25px;background:var(--q);color:var(--c)}
+.wave{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:5px 14px 5px 7px;border-radius:25px;background:var(--q);color:var(--b)}
 .wave.y{background:var(--you-q);color:var(--you)}
 .wave .pi{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
 .wave em{font-style:normal;font-weight:600;font-size:16px;width:50px;flex:none;color:var(--d);text-align:left}.wave.y em{color:var(--you-d)}
@@ -185,10 +206,10 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .wave.playing .pi{box-shadow:0 0 0 3px currentColor}
 .waves.pair{flex-direction:row}.pair .wave{justify-content:center}.pair .bars{display:none}.pair .wave em{width:auto}
 .melody{background:var(--f3);border-radius:22px;padding:6px 10px}.melody svg{width:100%;height:84px}
-.melody .mid{stroke:#C3C8D8;stroke-width:1;stroke-dasharray:3 5}.melody .ml,.melody .yl{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.melody .ml{stroke:var(--c)}.melody .yl{stroke:var(--you)}
+.melody .mid{stroke:#C3C8D8;stroke-width:1;stroke-dasharray:3 5}.melody .ml,.melody .yl{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.melody .ml{stroke:var(--b)}.melody .yl{stroke:var(--you)}
 /* the listening round */
 .ear{align-items:center;justify-content:center;gap:18px;flex:1 0 auto}
-.earbtn{width:148px;height:148px;border-radius:50%;background:var(--card);color:var(--c);display:grid;place-items:center}
+.earbtn{width:148px;height:148px;border-radius:50%;background:var(--card);color:var(--b);display:grid;place-items:center}
 .earbtn.playing{box-shadow:0 0 0 10px var(--p);animation:beat2 1.1s ease-in-out infinite}@keyframes beat2{50%{box-shadow:0 0 0 20px var(--p)}}
 .earans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .earans button{min-height:104px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:20px;font-weight:650;background:var(--q);color:var(--d)}
@@ -213,14 +234,7 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 /* lists */
 .cols{display:flex;flex-direction:column;gap:14px}
 .back{display:flex;align-items:center;gap:13px}.back h1{font-size:29px}
-.group{font-size:17px;font-weight:650;margin:8px 4px -4px}
-.list{background:var(--card);border-radius:26px;padding:4px 0}
-.it{display:flex;align-items:center;gap:12px;padding:0 12px 0 0;position:relative}.it+.it::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--line)}
-.wgo{flex:1;padding:13px 0 13px 18px;display:flex;flex-direction:column;gap:1px}.wgo b{font-size:21px;font-weight:600;line-height:1.2}.wgo b:not([lang]){font-size:18px}
-.wgo span{font-size:16px;line-height:1.3;color:var(--soft)}
-.stg{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;font-size:14px;color:var(--soft);font-weight:500}
-.stg u{display:flex;gap:3px;text-decoration:none}.stg u i{width:9px;height:9px;border-radius:50%;background:var(--p)}.stg u i.on{background:var(--c)}
-.play{flex:none}.pbtn{width:44px;height:44px;border-radius:50%;background:var(--q);color:var(--c);display:grid;place-items:center;flex:none}
+.play{flex:none}.pbtn{width:44px;height:44px;border-radius:50%;background:var(--q);color:var(--b);display:grid;place-items:center;flex:none}
 .pbtn.playing,.duo .playing{box-shadow:0 0 0 3px currentColor}
 .note{background:var(--card);border-radius:26px;padding:17px 18px;display:flex;flex-direction:column;gap:7px}.note .t{font-size:22px;line-height:1.2;font-weight:600}.note .t:not([lang]){font-size:19px}
 .verdict{align-self:flex-start;font-size:15px;font-weight:650;padding:3px 11px 4px;border-radius:13px;background:var(--q);color:var(--d)}.verdict.work{background:var(--you-q);color:var(--you-d)}.verdict.good{background:var(--ok-q);color:#0E6238}
@@ -230,7 +244,7 @@ h2{font-size:21px;line-height:1.2;font-weight:650}
 .sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--off);position:relative;transition:background .18s}.sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(20,25,50,.25)}.sw[aria-checked="true"]{background:var(--c)}.sw[aria-checked="true"]::after{transform:translateX(20px)}
 details{border-top:1px solid var(--line)}details:first-child{border-top:0}summary{min-height:52px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary svg{margin-left:auto;color:var(--faint);transition:transform .18s}details[open] summary svg{transform:rotate(90deg)}
 details>div{padding:0 0 16px;display:flex;flex-direction:column;gap:10px}
-.plain{display:flex;flex-direction:column;gap:7px}.plain li{position:relative;padding-left:16px;font-size:16px;line-height:1.38;color:var(--soft)}.plain li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.plain{display:flex;flex-direction:column;gap:7px}.plain li{position:relative;padding-left:16px;font-size:16px;line-height:1.38;color:var(--soft)}.plain li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--b)}
 .lesson{padding:11px 0}.lesson+.lesson{border-top:1px solid var(--line)}.lesson b{font-size:19px;font-weight:600;line-height:1.2;display:block}.lesson b:not([lang]){font-size:17px}.lesson span{font-size:15.5px;color:var(--soft);line-height:1.3;display:block;margin-top:1px}
 .devcode{font:600 17px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;background:var(--q);border-radius:18px;padding:12px;text-align:center;-webkit-user-select:all;user-select:all}
 .pack{padding:14px 18px;display:flex;flex-direction:column}
@@ -242,11 +256,15 @@ details>div{padding:0 0 16px;display:flex;flex-direction:column;gap:10px}
 /* on the Mac: the whole width, the three languages side by side, and keys for the buttons */
 @media (min-width:1080px){
  :root{--pad:36px}
- .home{flex-direction:row}
- .home .scroll{max-width:none;padding:34px 36px 24px;gap:26px;align-items:center}.home .scroll>*{width:100%;max-width:720px}
- .aside{flex:none;width:372px;background:var(--card);border-radius:40px 0 0 40px;padding:30px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
- .aside .card{padding:0;background:none;border-radius:0}.aside .send>svg{display:none}
- .latest{display:flex;flex-direction:column;gap:4px}.latest button{padding:12px 0;display:flex;flex-direction:column;gap:3px}.latest button+button{border-top:1px solid var(--line)}.latest b{font-size:19px;font-weight:600;line-height:1.2;color:var(--c)}.latest b:not([lang]){font-size:17px}.latest span{font-size:16px;line-height:1.35;color:var(--soft)}.aside .week .hl{width:36px}
+ .dash .scroll{max-width:1160px;padding:26px 36px 34px;gap:20px}
+ .tabs{gap:8px}.tabs button{height:44px;padding:0 20px;font-size:18px;line-height:43px}
+ .ld{flex-wrap:nowrap;align-items:flex-end;gap:28px;padding:12px 4px 4px}.ld h1,.pc h1{font-size:32px;line-height:1.2}.ld p,.pc>p{font-size:18px}.ld .round{order:3;margin:0}.wk{flex:0 0 300px;order:2;margin:0 0 17px}
+ .langs,.pair{gap:20px}.langs{grid-template-columns:repeat(3,minmax(0,1fr))}.gc{align-self:start}.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .lc,.gc,.pc{border-radius:32px}.lc{flex-direction:column}.pan{width:auto;padding:18px 20px 22px;gap:14px}.lc h2{font-size:24px;line-height:28px;gap:10px}.done h2{color:#fff}.done .ck{background:#fff;color:var(--c)}
+ .ck{width:auto;height:28px;border-radius:14px;padding:0 12px 0 8px;gap:4px;font-size:17px}.st{height:32px;padding:0 16px;border-radius:16px;font-size:16px;font-weight:600;line-height:31px;background:var(--card);color:var(--d)}.done .st{background:rgba(20,22,30,.26);color:#fff}
+ .lc .inf{padding:6px 24px 24px;gap:0}.lc .go{margin-top:12px;min-height:52px;border-radius:26px;font-size:18px}
+ .gh{padding:18px 24px 19px}.gh h2{font-size:22px}.rows{padding:14px}.gf{padding:0 24px 20px}
+ .pc{padding:30px 34px 26px}.pc.list{padding:30px 18px 18px}.pc.list h1,.pc.list>p{padding:0 16px}.foot{font-size:15px}.pc .go{max-width:280px}
  .bar{max-width:1240px;padding:20px 36px 8px;gap:18px}.segs{height:9px}
  .stage{max-width:1240px;display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-content:safe center;align-items:center;gap:20px 44px;padding:10px 36px 24px;flex:1}
  .stage.solo{grid-template-columns:minmax(0,780px);justify-content:center}
@@ -256,23 +274,17 @@ details>div{padding:0 0 16px;display:flex;flex-direction:column;gap:10px}
  .panel{max-width:620px;padding:18px 28px 22px;border-radius:34px 34px 0 0}
  .claps i{font-size:23px;padding:8px 12px 10px}.claps i.loud{font-size:27px;padding:10px 14px 12px}
  .page{max-width:1080px!important;padding-top:28px!important}
- .page .cols{display:block;columns:2;column-gap:18px}.page .cols>*{break-inside:avoid;margin-bottom:14px}.page .list.cols2{display:grid;grid-template-columns:1fr 1fr;padding:6px 8px}.page .list.cols2 .it:nth-child(2)::before{display:none}
+ .dash .cols{display:block;columns:2;column-gap:20px}.dash .cols>*{break-inside:avoid;margin-bottom:20px}
  .ear{display:flex;flex-direction:column}.two{flex-direction:row}.two section{flex:1;padding:28px 20px}
  .donepage{max-width:620px;padding-top:40px}
 }
-@media (min-width:1080px){.mac .hi h1{font-size:68px}.mac .hi .lg{font-size:62px}.mac .dayline{font-size:23px}
-.mac .tracks{gap:6px}.mac .trk h2,.mac .trk b{font-size:25px}.mac .trk .m{font-size:20px}.mac .tls{height:172px;margin-top:16px}.mac .tls .tl{border-radius:18px;padding-top:18px;padding-bottom:18px;gap:3.5px}
-.mac .nw{font-size:20px;min-height:62px;margin-top:16px}.mac .nw b{font-size:24px}.mac .nw .hd{font-size:26px}
-.mac .shut{grid-template-columns:104px minmax(0,1fr) auto;min-height:60px}.mac .shut.off{grid-template-columns:1fr auto}.mac .wave3{height:42px;gap:12px}.mac .wave3 .tl{flex-basis:19px;gap:3px}.mac .wave3.many .tl{flex-basis:11px}.mac .btn.big{min-height:68px;border-radius:34px;font-size:21px}
-@media (max-height:779px){.home .scroll{gap:16px;padding-top:20px}.mac .hi h1{font-size:54px}.mac .hi .lg{font-size:50px}.mac .tracks{gap:2px}.mac .tls{height:122px;margin-top:12px}.mac .tls .tl{padding-top:13px;padding-bottom:13px}.mac .nw{min-height:60px;margin-top:10px}.mac .shut{min-height:50px}.mac .btn.big{min-height:60px}}
-.aside .hrows{margin:0 -4px}.aside .hrow{padding-left:4px;padding-right:4px;gap:11px}.aside .hrow b{font-size:17px;white-space:nowrap}.aside .hrow>span:not(.hi-ic){font-size:15px;white-space:nowrap}.aside .hrow+.hrow::before{left:57px;right:4px}}
+@media (min-width:1080px) and (max-height:819px){.dash .scroll{padding-top:18px;gap:16px}.ld{padding-top:4px}.pan{padding:14px 20px 16px;gap:10px}.dial[width="180"]{width:150px;height:150px}.lc .nr{min-height:58px}.lc .inf{padding-bottom:18px}.lc .go{margin-top:8px;min-height:48px}}
 @media (min-width:1080px) and (hover:hover) and (pointer:fine){
  .ctl kbd{display:inline-block;font:600 13px/1 var(--ui);color:var(--soft);background:var(--f3);border-radius:7px;padding:4px 7px 5px;margin-top:-1px}
- .btn:hover,.round:hover,.tls .tl:hover,.wgo:hover b,.pbtn:hover{filter:brightness(.97)}
+ .btn:hover,.go:hover,.round:hover,.tabs button:hover,button.row:hover,.pbtn:hover,.chip:hover{filter:brightness(1.05)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (min-width:1080px) and (max-width:1339px){.aside .hrow i{display:none}.home .scroll{padding-left:26px;padding-right:26px}.aside{width:318px;padding:26px 22px}.aside .whead h2{font-size:19px}.aside .whead span{font-size:15px}}
-.scroll,.aside{scrollbar-width:thin;scrollbar-color:var(--p) transparent}
+.scroll{scrollbar-width:thin;scrollbar-color:var(--p) transparent}
 @media (prefers-color-scheme:dark){.f-what{fill:#fff}.f-hum{stroke:var(--d)}.f-tooth,.f-tooth2,.f-dot{fill:#F6F0EE}.verdict.good{color:var(--ok)}#toast{background:var(--chip);box-shadow:0 2px 6px rgba(0,0,0,.4),0 14px 34px -8px rgba(0,0,0,.7)}}
 </style>
 </head>
@@ -326,7 +338,7 @@ var ICONS = {
   play: '<path d="M8 4.6l11.4 7.4L8 19.4z" fill="currentColor" stroke-width="2.4"/>', mic: '<rect x="8.6" y="2.4" width="6.8" height="11.8" rx="3.4"/><path d="M5 11.4a7 7 0 0 0 14 0M12 18.4v3.2"/>', stop: '<rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.6" fill="currentColor"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M14.6 18l-6-6 6-6"/>', chev: '<path d="M9.4 6l6 6-6 6"/>', check: '<path d="M5 12.6l4.6 4.6L19.4 7.4"/>', next: '<path d="M4.6 12h14.4M13 5.6l6.4 6.4-6.4 6.4"/>',
   redo: '<path d="M4 12.4a8 8 0 1 0 2.7-6.4M4 3.8v5h5"/>', more: '<path d="M17 2.6l3.6 3.6L17 9.8"/><path d="M3.4 11.4V9.6a3.4 3.4 0 0 1 3.4-3.4h13.6M7 21.4l-3.6-3.6L7 14.2"/><path d="M20.6 12.6v1.8a3.4 3.4 0 0 1-3.4 3.4H3.6"/>', slow: '<path d="M4.4 17.2a8.6 8.6 0 1 1 15.2 0"/><path d="M12 13.8L8 9.4"/>', skip: '<path d="M5.4 5l9.6 7-9.6 7z" fill="currentColor"/><path d="M18.8 5.4v13.2"/>', plus: '<path d="M12 5v14M5 12h14"/>',
-  ear: '<path d="M7 9.4a5.4 5.4 0 1 1 10.4 2c-.9 2-2.9 2.8-3.4 5-.4 1.9-1.4 4.2-3.8 4.2a3.4 3.4 0 0 1-3.2-2.6"/><path d="M9.8 9.6a2.4 2.4 0 0 1 4.8 0c0 1.6-1.8 1.9-1.8 3.4"/>', words: '<path d="M4 18L8.6 6.4h.8L14 18M5.6 14.2h6.8"/><path d="M20 18v-6.4M20 14.8a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0"/>', chat: '<path d="M20.4 11.6a7.6 7.6 0 0 1-8 7.2 9 9 0 0 1-2.8-.5L4.4 20l1.3-3.9a6.8 6.8 0 0 1-1.7-4.5 7.6 7.6 0 0 1 8-7.2 7.8 7.8 0 0 1 8.4 7.2z"/>', person: '<circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.2c.9-3.8 3.8-5.7 7.4-5.7s6.5 1.9 7.4 5.7"/>',
+  ear: '<path d="M7 9.4a5.4 5.4 0 1 1 10.4 2c-.9 2-2.9 2.8-3.4 5-.4 1.9-1.4 4.2-3.8 4.2a3.4 3.4 0 0 1-3.2-2.6"/><path d="M9.8 9.6a2.4 2.4 0 0 1 4.8 0c0 1.6-1.8 1.9-1.8 3.4"/>', words: '<path d="M4 18L8.6 6.4h.8L14 18M5.6 14.2h6.8"/><path d="M20 18v-6.4M20 14.8a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0"/>',
   send: '<path d="M12 15.4V3.8M7.4 8L12 3.4 16.6 8M5 13.6v4.2A2.6 2.6 0 0 0 7.6 20.4h8.8a2.6 2.6 0 0 0 2.6-2.6v-4.2"/>', sliders: '<path d="M4 7.4h9M19.4 7.4h.6M4 16.6h.6M11 16.6h9"/><circle cx="16.2" cy="7.4" r="2.8"/><circle cx="7.8" cy="16.6" r="2.8"/>', hum: '<path d="M2.6 12c1.6-6.4 3.1-6.4 4.7 0s3.1 6.4 4.7 0 3.1-6.4 4.7 0 3.1 6.4 4.7 0"/>', air: '<path d="M3 9.4h10.4a2.6 2.6 0 1 0-2.6-2.7M3 14.6h14.6a2.7 2.7 0 1 1-2.7 2.8M3 12h5"/>'
 };
 function ic(name, size) { return '<svg aria-hidden="true" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>'; }
@@ -883,6 +895,7 @@ async function saveRec(id, blob) {
     var first = await get('recs', id + '|first');
     if (!first) await put('recs', { k: id + '|first', buf: buf, type: blob.type, date: t });
     await put('recs', { k: id + '|last', buf: buf, type: blob.type, date: t, ts: Date.now() });
+    STALE.sent = STALE.voice = true;
   } catch (e) {}
 }
 // A test run through iPhone Mirroring at 1:45 a.m. on Dec 9, 2026 saved one silent recording, because mirroring turns
@@ -1102,7 +1115,7 @@ async function importPack(p) {
   // a lesson published again with fewer phrases has dropped the others: they stay for his notes and recordings, but are never planned again
   var keep = new Set(cards.map(function (c) { return c.id; })), gone = Array.from(CARDS.values()).filter(function (c) { return c.pack === pid && !keep.has(c.id) && !c.rest; });
   if (gone.length) { gone.forEach(function (c) { c.rest = true; }); await putMany('cards', gone); }
-  cards.forEach(function (c) { CARDS.set(c.id, c); });
+  cards.forEach(function (c) { CARDS.set(c.id, c); }); STALE.sent = STALE.voice = true;
   states.forEach(function (s) { ST.set(s.id, s); });
   meta.list[idx] = { id: pid, lang: String(p.lang || 'fr').slice(0, 5), tier: Math.min(3, Math.max(1, Math.round(Number(p.tier) || 1))), title: plain(p.title) || 'Lesson pack', teacher: plain(p.teacher), count: cards.length, audio: withAudio, real: withReal, date: t, tagLabels: labels };
   await put('meta', meta); PACKS = meta.list; rebuildLabels();
@@ -1120,7 +1133,7 @@ async function importBackup(b) {
   for (var i = 0; i < recs.length; i++) { var u = b64Bytes(recs[i].b64); await put('recs', { k: String(recs[i].k), buf: u.buffer, type: String(recs[i].type || 'audio/mp4'), date: String(recs[i].date || ''), ts: Number(recs[i].ts) || undefined }); }
   if (b.notes && typeof b.notes === 'object') { Object.keys(b.notes).forEach(function (id) { if (!NOTES.by[id]) NOTES.by[id] = b.notes[id]; }); await put('meta', NOTES); }
   if (b.sent && typeof b.sent === 'object') { var se = (await get('meta', 'sent')) || { k: 'sent', at: {} }; Object.keys(b.sent).forEach(function (id) { se.at[id] = b.sent[id]; }); await put('meta', se); }
-  LOG = null; await loadLog();
+  LOG = null; STALE.sent = STALE.voice = true; await loadLog();
   return states.length;
 }
 async function handleFile(file) {
@@ -1180,7 +1193,7 @@ function zip(files) {   // a plain, uncompressed zip: [{ name, bytes }]
 function dataBytes(uri) { var b = atob(String(uri).split(',')[1] || ''), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 async function newRecs() {   // recordings Claude has not been sent yet, newest first
   var sent = ((await get('meta', 'sent')) || {}).at || {}, all = await getAll('recs');
-  TAKES = {}; all.forEach(function (r) { if (/\|last$/.test(r.k)) TAKES[r.k.slice(0, -5)] = r; });
+  MINE = new Set(all.filter(function (r) { return /\|last$/.test(r.k) && r.buf; }).map(function (r) { return r.k.slice(0, -5); }));
   return all.filter(function (r) { var id = r.k.slice(0, -5); return /\|last$/.test(r.k) && CARDS.has(id) && r.buf && sent[id] !== (r.ts || r.date); })
     .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || String(b.date).localeCompare(String(a.date)); });
 }
@@ -1205,7 +1218,7 @@ async function sendRecordings() {
   }
   var sent = (await get('meta', 'sent')) || { k: 'sent', at: {} };
   list.forEach(function (r) { sent.at[r.k.slice(0, -5)] = r.ts || r.date; });
-  await put('meta', sent);
+  await put('meta', sent); STALE.sent = true;
   toast(shared ? phrases(items.length).replace('phrase', 'recording') + ' handed over.' : 'Saved a file with ' + phrases(items.length).replace('phrase', 'recording') + '. Attach it to a chat with Claude.');
   render();
 }
@@ -1488,7 +1501,7 @@ function picsHtml(entries, lang) {
 function poseLabel(entry) { var m = /^([a-z]+)(?::(.*))?$/.exec(entry), o = m && POSES[m[1]]; return o ? (m[2] || o.tab) : ''; }
 
 // ---------- views ----------
-var view = { name: 'home' }, session = null, cv = null, toastTimer = null, WEEKS = {}, SUM = {};
+var view = { name: 'home' }, session = null, cv = null, toastTimer = null, WEEKS = {}, SUM = {}, STALE = { sent: true, voice: true };   // STALE: recordings have changed since they were last counted, or last timed
 function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600); }
 var WIDE = window.matchMedia('(min-width:1080px)');   // the Mac layout
 function wide() { return WIDE.matches; }
@@ -1541,10 +1554,10 @@ function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lan
 
 // ---------- what today holds, in every language ----------
 var LASTIDS = {};   // the phrases of the last practice in each language
-async function loadWeek() {   // the days each language was practiced
-  var all = await getAll('meta'); WEEKS = {};
-  LIST.forEach(function (l) { WEEKS[l] = new Set(); });
-  all.forEach(function (m) { if (!m.grades || !m.grades.length) return; LIST.forEach(function (l) { if (logRe(l).test(m.k)) { var d = m.k.slice(m.k.indexOf(':') + 1); WEEKS[l].add(d); } }); });
+async function loadWeek() {   // every day on record, and the days each language was practiced
+  var all = await getAll('meta'); WEEKS = {}; LOGS = {};
+  LIST.forEach(function (l) { WEEKS[l] = new Set(); LOGS[l] = {}; });
+  all.forEach(function (m) { LIST.forEach(function (l) { if (!logRe(l).test(m.k)) return; var d = m.k.slice(m.k.indexOf(':') + 1); LOGS[l][d] = m; if (m.grades && m.grades.length) WEEKS[l].add(d); }); });
   LASTIDS = {}; LIST.forEach(function (l) { var last = null; all.forEach(function (m) { if (logRe(l).test(m.k) && m.grades && m.grades.length && (!last || m.k > last.k)) last = m; }); if (last) LASTIDS[l] = Array.from(new Set(last.grades.map(function (g) { return g.id; }))); });
 }
 function dayInfo() {   // the open language's day in a few numbers.  state: go (practice left), done (finished, or the full minutes are in), off
@@ -1570,14 +1583,16 @@ function dayOrder() {
   function before(l) { var b = ''; (WEEKS[l] || new Set()).forEach(function (d) { if (d < t && d > b) b = d; }); return b; }
   return LIST.filter(function (l) { return SUM[l]; }).sort(function (a, b) { return (SUM[a].state === 'off' ? 1 : 0) - (SUM[b].state === 'off' ? 1 : 0) || before(a).localeCompare(before(b)) || LIST.indexOf(a) - LIST.indexOf(b); });
 }
+var LINKED = '';   // the language a link from Daily asked for.  Its card comes first until he starts something.
 function nextUp() { return dayOrder().filter(function (l) { return l !== LANG && SUM[l].state === 'go'; })[0] || ''; }   // another language that still has practice today, or ''
 async function chooseLang() {   // open on the first language with something left today
+  LINKED = '';
   var asked = /^#(fr|es|fa)(-day)?$/.exec(location.hash || '');
   if (asked && asked[2] && asked[1] !== 'es') setSwap(asked[1]);   // Daily says the day is this language's
   var have = LIST.filter(function (l) { return langCount(l); });
   if (!have.length) { LANG = 'fr'; return; }
   if (asked) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }   // read once, so it doesn't stick
-  if (asked && have.indexOf(asked[1]) >= 0) { setLang(asked[1]); return; }   // Daily opens Pronounce on the language of its row
+  if (asked && have.indexOf(asked[1]) >= 0) { setLang(LINKED = asked[1]); return; }   // Daily opens Pronounce on the language of its row
   await loadWeek(); await loadDays();
   var order = dayOrder(), go = order.filter(function (l) { return SUM[l].state === 'go'; }), today = order.filter(function (l) { return SUM[l].state !== 'off'; });
   setLang(go[0] || today[today.length - 1] || order[0]);
@@ -1586,29 +1601,31 @@ window.addEventListener('hashchange', function () {
   var m = /^#(fr|es|fa)(-day)?$/.exec(location.hash || ''); if (!m) return;
   if (m[2] && m[1] !== 'es') { setSwap(m[1]); LOG = null; }
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  if (langCount(m[1]) && (m[1] !== LANG || m[2]) && view.name !== 'card' && view.name !== 'ear') { setLang(m[1]); go('home'); }
+  if (langCount(m[1]) && view.name !== 'card' && view.name !== 'ear') { setLang(LINKED = m[1]); go('home'); }
 });
 function go(name, extra) { stopAll(); cleanupCard(); if (name !== 'card') session = null; view = Object.assign({ name: name }, extra || {}); render(); }
-var FIELD = { home: ['#F4F5FA', '#0F111A'], fr: ['#DCE4FF', '#1A2247'], es: ['#FBDFD6', '#381C16'], fa: ['#CFEADC', '#12331F'] };   // the strip behind the phone's clock, by day and by night
+var FIELD = { home: ['#EDF0FA', '#26282F'], fr: ['#DCE5FF', '#2B3560'], es: ['#FBDFD5', '#4E2F26'], fa: ['#CBEBE5', '#1D4642'] };   // the strip behind the phone's clock, by day and by night
 var DRAW = 0;
 async function render() {   // when two are asked for at once, only the later one draws
   var me = ++DRAW;
   if (!langCount(LANG)) { var has = LIST.filter(function (l) { return langCount(l); }); if (has.length) setLang(has[0]); }   // a device without this language's lessons
-  if (view.name === 'home' || view.name === 'done') { await loadWeek(); await loadDays(); } else await loadLog();
+  var own = view.name === 'card' || view.name === 'ear' || view.name === 'more';   // the screens that need only the open language's day
+  if (own) await loadLog(); else { await loadWeek(); await loadDays(); }
   if (me !== DRAW) return;
+  if (!own) countAll();
   document.documentElement.setAttribute('data-lang', LANG);   // each language has its own color
-  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = FIELD[view.name === 'home' ? 'home' : LANG][i]; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = FIELD[view.name === 'card' || view.name === 'ear' || view.name === 'done' ? LANG : 'home'][i]; });
   if (view.name === 'done' && SUM[LANG]) SUM[LANG].state = 'done';
-  if (view.name !== 'card') { try { NEWRECS = (await newRecs()).length; } catch (e) { NEWRECS = 0; } }
+  if (view.name !== 'card' && STALE.sent) { STALE.sent = false; try { NEWRECS = (await newRecs()).length; } catch (e) { NEWRECS = 0; } }
   if (me !== DRAW) return;
   if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   if (view.name === 'ear' && !ER) view = { name: 'home' };
-  var fn = { home: vHome, card: vCard, done: vDone, hard: vHard, words: vWords, more: vMore, notes: vNotes, ear: vEar }[view.name] || vHome;
+  var fn = { home: vHome, sounds: vSounds, words: vWords, time: vTime, listening: vHearing, voice: vVoice, hard: vHard, notes: vNotes, more: vMore, card: vCard, ear: vEar, done: vDone }[view.name] || vHome;
   $('#app').innerHTML = fn();
   if (view.name === 'card') renderPanel();
-  if (view.name === 'home') { HEARD = ''; if (CARDS.size && SUM[LANG]) growTiles(); }
-  if (view.name === 'words') { var ws = $('.scroll'); if (ws) ws.scrollTop = WORDSTOP; }   // back where he was in the list
+  if (SPOT && view.name !== 'card' && view.name !== 'ear') { if (SPOT.on === view.name && $('.scroll')) $('.scroll').scrollTop = SPOT.top; SPOT = null; }   // back where he was in the list
   markPlaying();
+  if (!own && STALE.voice && CARDS.size) setTimeout(timeVoices, view.name === 'voice' ? 0 : 1500);
 }
 WIDE.addEventListener('change', function () { if (view.name === 'card') redrawCard(); else render(); });
 function phrases(n) { return n + (n === 1 ? ' phrase' : ' phrases'); }
@@ -1630,7 +1647,7 @@ function troubleToday() {   // sounds you asked for more practice on today
 }
 function nameList(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
 function hardList() {
-  return Array.from(ST.values()).filter(function (s) { return isMine(CARDS.get(s.id)) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); }).slice(0, 25);
+  return Array.from(ST.values()).filter(function (s) { return isMine(CARDS.get(s.id)) && ((s.again || 0) > 0 || s.last === 'hard'); }).sort(function (a, b) { return (b.again || 0) - (a.again || 0) || String(b.lastDate || '').localeCompare(String(a.lastDate || '')); });
 }
 function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -1660,154 +1677,378 @@ function weekCard() {   // Monday to Sunday, a row for each language: a full dot
     '<button data-act="week" data-d="1" aria-label="The week before"' + (first === '9999' || addDays(mon, -1) < first ? ' disabled' : '') + '>' + ic('back', 20) + '</button><button data-act="week" data-d="-1" aria-label="The week after"' + (WEEKBACK ? '' : ' disabled') + '>' + ic('chev', 20) + '</button></div>' +
     '<div class="week" role="img" aria-label="' + esc(label + ': ' + n + ' of ' + due + ' practices done') + '">' + cells + '</div></section>';
 }
-function latestHtml() {   // on the Mac: the last few things Claude heard, the ones that need work first
-  var rank = { work: 0, close: 1, good: 2 }, ids = Object.keys(NOTES.by).filter(function (id) { return CARDS.has(id); }).sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b]; return rank[x.verdict] - rank[y.verdict] || y.date.localeCompare(x.date); }).slice(0, 4);
-  return '<section class="latest"><h2>From Claude</h2>' + (ids.length ? ids.map(function (id) { var c = CARDS.get(id), l = langOf(c); return '<button class="l-' + l + '" data-act="tab" data-go="notes" data-l="' + l + '"><b' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</b><span>' + NOTES.by[id].text + '</span></button>'; }).join('') : '<p class="small">Send your recordings after you practice, and what Claude hears lands here.</p>') + '</section>';
-}
 function sendHtml() { return !NEWRECS ? '' : '<button class="send" data-act="send-recs"><span class="gi">' + ic('send', 21) + '</span><span>Send ' + (NEWRECS > 30 ? 30 : NEWRECS) + (NEWRECS === 1 ? ' recording' : ' recordings') + ' to Claude</span>' + ic('chev', 20) + '</button>'; }
 function vHome() {
-  var d = dayStr().split('-').map(Number);   // the practice day, which turns over at 4 a.m.
-  var today = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-  var head = '<header class="top"><div><h1>Today</h1><p class="sub">' + esc(today) + '</p></div>' + (CARDS.size ? '<button class="round" data-act="tab" data-go="more" aria-label="Settings">' + ic('sliders', 22) + '</button>' : '') + '</header>';
   if (!CARDS.size || !SUM[LANG]) {
     var body = CARDS.size ? '<section class="card boxed"><p class="lead">Getting your lessons…</p></section>' : syncState === 'waiting' || (syncState === 'idle' && !SYNC.connected) ? deviceBox()
       : syncState === 'error' ? '<section class="card boxed"><p class="lead">Your lessons didn’t load</p><p>The app needs a connection the first time. Check it, then try again.</p><button class="btn fill" data-act="sync-now">Try again</button></section>'
       : '<section class="card boxed"><p class="lead">Getting your lessons…</p><p>This takes a few seconds the first time.</p></section>';
-    return '<div class="screen"><main class="scroll">' + head + body + '</main></div>';
+    return '<div class="screen dash"><main class="scroll"><h1>Pronounce</h1>' + body + '</main></div>';
   }
   return vOpening();
 }
-// ---------- the opening ----------
-// Dec 22, 2026: three were drawn, and Bardia liked the idea of the third, the day as sound, but found it a little confusing.  So every
-// phrase has a tile of its own with its wave on it, the counts stand in words beside the tiles, and a tap on a tile plays it.  A tile
-// turns plum, in the shape of his own voice, once he has said its phrase.
-function greeting(l) {
-  var h = new Date().getHours();
-  if (l === 'es') return h < 5 || h >= 20 ? 'Buenas noches.' : h < 12 ? 'Buenos días.' : 'Buenas tardes.';
-  if (l === 'fa') return h >= 5 && h < 12 ? 'Sobh bekheyr.' : 'Salâm.';
-  return h < 5 || h >= 18 ? 'Bonsoir.' : 'Bonjour.';
+// ---------- the numbers ----------
+// Dec 22, 2026, at Bardia’s word: “Make it more like the anki dashboard I don't really need this information up top but give me
+// some stats that I can look at.”  Everything here is counted from what this device has saved: the days, the phrases, the sounds
+// and the listening rounds.  Nothing is guessed at, and a number with nothing behind it yet isn't shown.
+//
+// Solid: a sound or a hard word that can go eight days or more between practices.  New kinds of sounds open at the same line.
+var SOLID = 8, LOGS = {}, STATS = {};
+function solid(x) { return x.gap >= SOLID; }
+function secsOn(l, d) {   // a day's practice.  Days before 2.0 kept only the time spent on phrases, without the listening minute.
+  var m = (LOGS[l] || {})[d], s = m ? Math.max(m.time || 0, m.seconds || 0) : 0;
+  return d === dayStr() ? Math.max(s, clockSecs(l)) : s;
 }
-function homeHead() {
-  var d = dayStr().split('-').map(Number), today = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), g = greeting(LANG);
-  return '<header class="hi"><div><p class="date">' + esc(today) + '</p><h1 lang="' + (LANG === 'fa' ? 'fa-Latn' : LANG) + '"' + (g.length > 9 ? ' class="lg"' : '') + '>' + g + '</h1></div><button class="round" data-act="tab" data-go="more" aria-label="Settings">' + ic('sliders', 22) + '</button></header>';
+function asMins(s) { return s > 0 ? Math.max(1, Math.round(s / 60)) : 0; }
+function monday(d) { return addDays(d, -((weekday(d) + 6) % 7)); }
+function firstDay() { var f = ''; LIST.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (d) { if (!f || d < f) f = d; }); }); return f; }   // the first day he practiced anything
+function weekOf(l, mon) {   // a week from its Monday: minutes practiced, and minutes planned
+  var t = dayStr(), o = { secs: 0, plan: 0 };
+  for (var i = 0; i < 7; i++) { var d = addDays(mon, i); if (d <= t) o.secs += secsOn(l, d); if (practiceDay(l, d)) o.plan += minsFor(l); }
+  o.mins = asMins(o.secs); return o;
 }
-function minsLeft(l) { return Math.max(1, Math.ceil(SUM[l].goal - SUM[l].secs / 60)); }
-function dayText() {   // the whole day in one line
-  var order = dayOrder(), todo = order.filter(function (l) { return SUM[l].state === 'go'; }), did = order.filter(function (l) { return SUM[l].state === 'done'; }), names = todo.map(function (l) { return LANGS[l].name; });
-  if (todo.length) {
-    var m = todo.reduce(function (s, l) { return s + minsLeft(l); }, 0), begun = did.length || todo.some(function (l) { return SUM[l].did > 0 || SUM[l].secs >= 30; });
-    return todo.length === 1 ? minutesOf(m) + ' of ' + names[0] + (begun ? ' left.' : ' today.') : names.join(', then ') + '. ' + minutesOf(m) + (begun ? ' left.' : ' in all.');
-  }
-  var next = LIST.filter(function (l) { return SUM[l] && !(l === 'es' && esPaused() && !esSoon()); }).map(function (l) { return { l: l, d: nextDay(l) }; }).sort(function (a, b) { return a.d.localeCompare(b.d); })[0];
-  return (did.length ? 'All done.' : 'No practice today.') + (next ? ' ' + LANGS[next.l].name + ' is next, ' + whenNext(next.l) + '.' : '');
+function streak() {   // days in a row with some practice in any language.  Today counts once it has begun.
+  var any = new Set(), d = dayStr(), n = 0; LIST.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (x) { any.add(x); }); });
+  if (!any.has(d)) d = addDays(d, -1);
+  while (any.has(d)) { n++; d = addDays(d, -1); }
+  return n;
 }
-function whenOff(l) { return l === 'es' && esPaused() && !esSoon() ? 'Paused' : cap(whenNext(l).replace(/^on /, '')); }
-function numWord(n) { return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n); }
-function saidOf(l) { var s = SUM[l]; return s.plan.filter(function (id) { return s.fin.indexOf(id) >= 0; }).length; }
-function countText(l) {   // beside the open language's name.  “4 said” is in his color, like the tiles it counts.
-  var s = SUM[l], n = s.plan.length, d = saidOf(l);
-  return s.state === 'off' ? whenOff(l) : !n ? '' : !d ? phrases(n) + (s.state === 'done' ? '' : ', ' + (s.secs >= 30 ? minsLeft(l) + ' min left' : s.goal + ' min')) : d >= n ? '<em>' + (n > 1 ? 'All ' + n + ' said' : 'Said') + '</em>' : '<em>' + d + (s.state === 'done' ? ' of ' + n : '') + ' said</em>' + (s.state === 'done' ? '' : ', ' + (n - d) + ' to go');   // once the minutes are in, nothing is “to go”
+function needsWork(a, b) {   // under way first, the shortest gap and the most trouble leading, then the solid ones, then the ones still to come
+  function kind(x) { return !x.met ? 2 : solid(x) ? 1 : 0; }
+  function rate(x) { return x.n ? x.miss / x.n : 0; }
+  return kind(a) - kind(b) || a.gap - b.gap || rate(b) - rate(a) || b.n - a.n;
 }
-function rowText(l) {   // at the end of a closed row
-  var s = SUM[l]; return s.state === 'done' ? ic('check', 17) + 'Done' : s.state === 'off' ? whenOff(l) : s.secs >= 30 ? minsLeft(l) + ' min left' : s.goal + ' min';
-}
-function trackText(l) {   // what is in the open language's practice, in plain words
-  var s = SUM[l], a = [];
-  if (s.state === 'off') return whenOff(l) === 'Paused' ? LANGS[l].name + ' is paused for now.' : 'No ' + LANGS[l].name + ' today. The next one is ' + whenNext(l) + '.';
-  if (s.state === 'done') return (s.secs >= 30 ? clockText(s.secs) + ' today. ' : '') + LANGS[l].name + ' is back ' + whenNext(l) + '.';
-  if (s.ear) a.push('First, a minute of listening.');
-  if (s.fresh.length) a.push((s.fresh.length > 1 ? 'New words: ' : 'New word: ') + nameList(s.fresh) + '.');
-  if (s.back.length) a.push('Review: ' + nameList(s.back) + '.');
-  if (s.his) a.push(cap(numWord(s.his)) + (s.his === 1 ? ' is' : ' are') + ' from ' + teacherName() + '.');
-  return a.join(' ') + (heardOne() ? '' : (a.length ? '<br>' : '') + 'Tap a wave to hear that phrase.');
-}
-function bigBtn(l) {   // the one big button
-  var s = SUM[l], b = s.state === 'go' ? ['start', s.did > 0 || s.secs >= 30 ? 'Keep going' : 'Start ' + LANGS[l].name, 'play'] : s.state === 'off' ? ['anyway', 'Practice anyway', 'play'] : s.n ? ['start', s.n + ' more', 'play'] : ['more-new', 'Add 5 more', 'plus'];
-  return '<button class="btn fill big l-' + l + (b[0] === 'more-new' ? ' rest' : '') + '" data-act="' + b[0] + '" data-l="' + l + '">' + ic(b[2], 20) + b[1] + '</button>';
-}
-function swapHtml(l) {
-  var other = l === 'fr' ? 'fa' : 'fr';
-  return SUM[l].state === 'off' && l !== 'es' && langCount(other) && SUM[other] && SUM[other].state !== 'done' && !SUM[other].did ? '<button class="link quiet" data-act="swap" data-l="' + l + '">Swap today’s ' + LANGS[other].name + ' for ' + LANGS[l].name + '</button>' : '';
-}
-function rowsHtml(l) {   // the open language's own lists, and the recordings for Claude
-  var s = SUM[l], out = '';
-  function row(act, icon, label, v, cls) { return '<button class="hrow ' + (cls || '') + '" ' + act + '><span class="hi-ic">' + ic(icon, 21) + '</span><b>' + label + '</b><span>' + v + '</span>' + ic('chev', 19) + '</button>'; }
-  if (NEWRECS) out += row('data-act="send-recs"', 'send', 'Send to Claude', (NEWRECS > 30 ? 30 : NEWRECS) + '<i> ' + (NEWRECS === 1 ? 'recording' : 'recordings') + '</i>', 'y');
-  if (s.words) out += row('data-act="tab" data-go="words"', 'words', 'Hard words', s.met + ' of ' + s.words);
-  if (s.notes) out += row('data-act="tab" data-go="notes"', 'chat', 'Claude’s notes', s.notes);
-  if (s.trouble) out += row('data-act="tab" data-go="hard"', 'person', 'For your teacher', s.trouble);
-  return out ? '<section class="card hrows">' + out + '</section>' : '';
-}
-
-// ---------- the tiles ----------
-// Each tile is drawn from the phrase's own clip, or from his latest recording once he has said it today: a few bars, as tall as that
-// stretch is loud.  The shapes are kept, so each clip is read only once.
-var SHAPE = null, SHAPING = Promise.resolve(), TAKES = {};   // TAKES: his latest recording of each phrase
-function squeeze(s) { var out = [], i, k, v; for (i = 0; i < s.e.length; i += 2) { v = 0; for (k = i; k < i + 2 && k < s.e.length; k++) v = Math.max(v, s.e[k]); out.push(Math.min(100, Math.round(100 * v / (s.hi || 1)))); } return out; }   // one number for every 40 ms
-function takeKey(id) { var r = TAKES[id]; return r ? id + '|me@' + (r.ts || r.date) : ''; }
-function takeBlob(id) { var r = TAKES[id]; return r && r.buf ? new Blob([r.buf], { type: r.type }) : null; }
-function phraseKey(id) { var c = CARDS.get(id); return id + '@' + (c && c.audio && c.audio.buf ? c.audio.buf.byteLength : 0); }
-function bars(v, n) {   // n bars from a shape: the average loudness of each stretch, so a phrase swells and falls the way it is said
-  var out = [], i, k, a, b, t, top = 1;
-  for (i = 0; i < n; i++) { a = Math.floor(i * v.length / n); b = Math.max(a + 1, Math.floor((i + 1) * v.length / n)); t = 0; for (k = a; k < b && k < v.length; k++) t += v[k]; out.push(t / (b - a)); top = Math.max(top, t / (b - a)); }
-  return out.map(function (x) { return 100 * Math.pow(x / top, 1.5); });
-}
-function barsOf(id, done, n) { var v = SHAPE && (done && SHAPE[takeKey(id)] || SHAPE[phraseKey(id)]); return v ? bars(v, n) : new Array(n).fill(0); }
-function fitTiles(n, w) {   // the open language's tiles fill the row, so the fewer there are, the more of each voice they show
-  var cols = Math.max(3, n), gap = cols > 18 ? 3 : cols > 13 ? 4 : cols > 10 ? 5 : 6, all = w ? 720 : 354; if (w) gap = Math.round(gap * 1.7);
-  var tile = (all - gap * (cols - 1)) / cols, pad = Math.max(2, Math.min(w ? 18 : 13, Math.round(tile * 0.17))), bar = w ? 9.5 : cols > 10 ? 5.5 : 7;
-  return { cols: cols, gap: gap, pad: pad, n: Math.max(2, Math.round((tile - 2 * pad + 2.5) / bar)) };
-}
-function tilesOf(l, n, tap) {
-  var s = SUM[l];
-  return s.plan.map(function (id, k) {
-    var done = s.fin.indexOf(id) >= 0, t = tap ? 'button' : 'span';
-    return '<' + t + ' class="tl' + (done ? TAKES[id] ? ' me' : ' me mute' : '') + '" data-id="' + esc(id) + '"' + (tap ? ' data-act="hear" data-play="tile:' + esc(id) + '" aria-label="Hear phrase ' + (k + 1) + ' of ' + s.plan.length + (done ? ', said' : '') + '"' : '') + '>' +
-      barsOf(id, done, n).map(function (x) { return '<i style="height:' + Math.max(4, x).toFixed(0) + '%"></i>'; }).join('') + '</' + t + '>';
-  }).join('');
-}
-function tracksHtml(w) {   // the languages in the day's order.  The open one has its tiles, and the others are a row each.
-  var order = dayOrder(), f = fitTiles(SUM[LANG].plan.length, w);
-  return '<div class="tracks" style="--cols:' + f.cols + ';--gap:' + f.gap + 'px;--side:' + f.pad + 'px">' + order.map(function (l) {
-    var off = SUM[l].state === 'off', name = LANGS[l].name, n = SUM[l].plan.length;
-    if (l !== LANG) return '<button class="trk shut l-' + l + (off ? ' off' : '') + '" data-act="lang" data-l="' + l + '"><b>' + name + '</b>' + (off ? '' : '<span class="wave3' + (n > 11 ? ' many' : '') + '" aria-hidden="true">' + tilesOf(l, n > 16 ? 1 : n > 11 ? 2 : 3) + '</span>') + '<span class="m">' + rowText(l) + ic('chev', 18) + '</span></button>';
-    return '<section class="trk open l-' + l + '" aria-label="' + name + '"><div class="th"><h2>' + name + '</h2><span class="m">' + countText(l) + '</span></div>' + (off || !n ? '' : '<div class="tls">' + tilesOf(l, f.n, true) + '</div>') + '<div class="nw">' + trackText(l) + '</div></section>';
-  }).join('') + '</div>';
-}
-function growTiles() {   // reads the clips that have no shape yet, and each tile rises as its own comes in
-  var want = [];
-  LIST.forEach(function (l) {
-    if (!SUM[l] || SUM[l].state === 'off') return;
-    SUM[l].plan.forEach(function (id) {
-      var c = CARDS.get(id), done = SUM[l].fin.indexOf(id) >= 0;
-      if (done && takeKey(id)) want.push({ id: id, k: takeKey(id), blob: function () { return takeBlob(id); }, l: l }); else if (c && c.audio) want.push({ id: id, k: phraseKey(id), blob: function () { return bufBlob(c.audio); }, l: l });
-    });
+function soundsOf() {   // the sounds the open language is working on.  shut: how many wait until the ones from the lessons are solid.
+  var idx = tagIndex(), base = {}, open = beyondOpen(idx), out = [], shut = 0;
+  lessonSounds(idx).forEach(function (t) { base[t] = 1; });
+  idx.forEach(function (list, tag) {
+    if (hardTag(tag)) return;
+    var o = SOUNDS.tags[tag];
+    if (!o && !base[tag] && !open && !/^r-(between|start|end|before)$/.test(tag)) { shut++; return; }
+    out.push({ tag: tag, base: !!base[tag], met: !!o, gap: o ? o.ivl || 0 : 0, due: o ? o.due || '' : '', n: o ? o.reps || 0 : 0, miss: o ? o.miss || 0 : 0 });
   });
-  want.sort(function (a, b) { return (a.l === LANG ? 0 : 1) - (b.l === LANG ? 0 : 1); });
-  SHAPING = SHAPING.then(async function () {
-    if (!SHAPE) { var m = await get('meta', 'shapes'); SHAPE = m && m.by || {}; want.forEach(growOne); }
-    var news = false;
-    for (var i = 0; i < want.length; i++) {
-      var w = want[i]; if (SHAPE[w.k]) continue;
-      try { var b = await w.blob(), s = b && shapeOf(await decodeBlob(b)); if (s) { SHAPE[w.k] = squeeze(s); news = true; growOne(w); } } catch (e) {}
-    }
-    if (news) { var keep = {}; Object.keys(SHAPE).slice(-400).forEach(function (k) { keep[k] = SHAPE[k]; }); SHAPE = keep; await put('meta', { k: 'shapes', by: SHAPE }); }
-  }).catch(function () {});
+  out.sort(needsWork); out.shut = shut;
+  return out;
 }
-function growOne(w) {
-  if (view.name !== 'home') return;
-  document.querySelectorAll('.tl').forEach(function (t) { if (t.dataset.id !== w.id) return; var i = t.children, h = barsOf(w.id, t.classList.contains('me'), i.length); h.forEach(function (x, k) { i[k].style.height = Math.max(4, x).toFixed(0) + '%'; }); });
+function wordsOf() {   // the hard words, the next one back leading
+  return hardWords().map(function (c) { var s = ST.get(c.id); return { c: c, met: !!s, gap: s && !s.wx ? s.wi || 0 : 0, due: s ? wordDue(s) : '' }; })
+    .sort(function (a, b) { return (a.met ? 0 : 1) - (b.met ? 0 : 1) || (solid(a) ? 1 : 0) - (solid(b) ? 1 : 0) || String(a.due).localeCompare(String(b.due)) || a.c.order - b.c.order; });
 }
-var HEARD = '';   // the tile he tapped last, while its phrase is on the screen
-function heardOne() { try { return !!localStorage.getItem('pron-heard'); } catch (e) { return false; } }   // the hint goes away once he has tapped a tile
-function showHeard(id, mine) {   // the phrase and its meaning stand in for the line under the tiles while it plays
-  var box = $('.nw'), c = CARDS.get(id), m = c ? meaning(c) || (c.kind === 'rule' ? '' : c.hint || '') : ''; HEARD = c ? id : ''; if (!box || !SUM[LANG]) return;
-  box.innerHTML = c ? '<p class="hd' + (mine ? ' me' : '') + '"' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</p>' + (m ? '<p class="mn">' + esc(cap(m)) + '</p>' : '') : trackText(LANG);
-  box.querySelectorAll('p').forEach(function (p) { var k = p.clientWidth / p.scrollWidth; if (k < 1) p.style.fontSize = Math.max(12, Math.floor(parseFloat(getComputedStyle(p).fontSize) * k)) + 'px'; });   // one line each, so nothing under them moves
+function countAll() {   // every language's numbers.  Each language is open only inside this one uninterrupted step.
+  var keep = LANG; STATS = {};
+  LIST.forEach(function (l) {
+    if (!SUM[l]) return;
+    LANG = l;
+    var said = [], all = 0;
+    eachCard(function (c) { if (c.kind !== 'phrase') return; var s = ST.get(c.id); if (s && s.reps) said.push(s.introduced || s.lastDate); if (inPlay(c) || (s && s.reps)) all++; });
+    STATS[l] = { sounds: soundsOf(), words: wordsOf(), trouble: hardList(), said: said.sort(), all: all };
+  });
+  LANG = keep;
+}
+function shareOf(l) {   // the ring: of the sounds and the hard words together, how many are solid and how many are under way
+  var all = STATS[l].sounds.concat(STATS[l].words), o = { all: all.length, solid: all.filter(solid).length, met: all.filter(function (x) { return x.met; }).length };
+  o.pct = o.all ? Math.round(100 * o.solid / o.all) : 0; return o;
+}
+function saidBy(l, d) { var n = 0; STATS[l].said.forEach(function (x) { if (x <= d) n++; }); return n; }   // phrases said at least once by the end of a day
+function rounds() {   // the listening rounds, oldest first, each with the average of the last five up to it
+  var out = Object.keys(LOGS.fr || {}).sort().map(function (d) { return { d: d, e: LOGS.fr[d].ear }; }).filter(function (x) { return x.e && x.e.n >= 5; }).map(function (x) { return { d: x.d, n: x.e.n, right: x.e.right }; });
+  out.forEach(function (x, i) { var last = out.slice(Math.max(0, i - 4), i + 1); x.avg = Math.round(100 * last.reduce(function (s, y) { return s + y.right; }, 0) / last.reduce(function (s, y) { return s + y.n; }, 0)); });
+  return out;
+}
+// ---------- the dashboard ----------
+// The same shape as the dashboard Bardia has in Anki: tabs across the top, a ring and three numbers for each language, and behind
+// each tab a page whose first line says what it found.
+var TABS = [['home', 'Overview'], ['sounds', 'Sounds'], ['words', 'Words'], ['time', 'Time'], ['listening', 'Listening'], ['voice', 'Voice'], ['hard', 'Trouble'], ['notes', 'Notes']];
+var OPENED = {}, SPOT = null;   // OPENED: the lists shown in full.  SPOT: where he was on a page before an extra practice.
+function dash(body) {
+  return '<div class="screen dash"><main class="scroll"><nav class="tabs" aria-label="Pages">' + TABS.filter(function (x) { return x[0] !== 'listening' || langCount('fr'); }).map(function (x) {
+    return '<button data-act="tab" data-go="' + x[0] + '"' + (x[0] === view.name ? ' aria-current="page"' : '') + '>' + x[1] + '</button>'; }).join('') + '</nav>' + body + '</main></div>';
+}
+function lead(title, sub, extra) { return '<header class="ld"><div><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (extra || '') + '</header>'; }
+function shown() { return LIST.filter(function (l) { return STATS[l]; }); }
+var SOLIDIS = 'Solid means it can go eight days or more between practices.';
+
+// ---------- overview ----------
+function minsLeft(l) { return Math.max(1, Math.ceil(SUM[l].goal - SUM[l].secs / 60)); }
+function whenOff(l) { return l === 'es' && esPaused() && !esSoon() ? 'Paused' : cap(whenNext(l).replace(/^on /, '')); }
+function saidOf(l) { var s = SUM[l]; return s.plan.filter(function (id) { return s.fin.indexOf(id) >= 0; }).length; }   // today's phrases he has finished
+function stateText(l) {
+  var s = SUM[l], n = s.plan.length, d = saidOf(l);
+  return s.state === 'off' ? whenOff(l) : s.state === 'done' ? (d ? d + ' said' : 'Done') : d ? d + ' of ' + n + ' said' : phrases(n);
+}
+function dial(o, size) {   // the ring.  Bright: solid.  Paler: under way.  The rest is still to come.
+  var big = size > 120, c = size / 2, sw = size * (big ? 0.098 : 0.108), r = c - size * 0.05 - sw / 2, len = 2 * Math.PI * r, f = size * (big ? 0.26 : 0.25);
+  function arc(p, cls) {   // the round ends are part of the length, so a small number looks small
+    return !(p > 0) ? '' : '<circle class="' + cls + '" cx="' + c + '" cy="' + c + '" r="' + r.toFixed(1) + '" stroke-width="' + sw.toFixed(1) + '"' + (p > 0.995 ? '' : ' stroke-dasharray="' + Math.max(0.1, len * p - sw).toFixed(1) + ' ' + len.toFixed(1) + '" stroke-dashoffset="' + (-sw / 2).toFixed(1) + '" transform="rotate(-90 ' + c + ' ' + c + ')"') + '/>';
+  }
+  return '<svg class="dial" viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" role="img" aria-label="' + o.pct + '% solid, ' + o.solid + ' of ' + o.all + ' sounds and hard words"><circle class="dk" cx="' + c + '" cy="' + c + '" r="' + c + '"/>' + arc(1, 'd0') + arc(o.met / o.all, 'd1') + arc(o.solid / o.all, 'd2') +
+    '<text x="' + c + '" y="' + (c + size * (big ? 0.044 : 0.03)).toFixed(1) + '" font-size="' + f.toFixed(1) + '">' + o.pct + '<tspan font-size="' + (f * 0.6).toFixed(1) + '" dx="1">%</tspan></text><text class="wd" x="' + c + '" y="' + (c + size * (big ? 0.165 : 0.185)).toFixed(1) + '" font-size="' + (big ? 16 : 14) + '">solid</text></svg>';
+}
+function goBtn(l, first) {   // the language's one button.  The next language to practice has the bright one.
+  var s = SUM[l], b = s.state === 'go' ? ['start', (s.did > 0 || s.secs >= 30 ? 'Keep going, ' : 'Start, ') + minsLeft(l) + ' min', 'play'] : s.state === 'off' ? ['anyway', 'Practice anyway'] : s.n ? ['start', s.n + ' more', 'play'] : ['more-new', 'Do 5 more', 'play'];
+  return '<button class="go' + (first ? ' on' : '') + '" data-act="' + b[0] + '" data-l="' + l + '">' + (b[2] ? ic(b[2], 17) : '') + b[1] + '</button>';
+}
+function langCard(l, first, w) {
+  var s = SUM[l], t = STATS[l], k = weekOf(l, monday(dayStr())), done = s.state === 'done', name = LANGS[l].name;
+  var nums = [['Sounds', 'sounds', t.sounds.filter(solid).length, ' of ' + t.sounds.length, 'solid so far'], ['Hard words', 'words', t.words.filter(solid).length, ' of ' + t.words.length, 'solid so far'], ['This week', 'this week', k.mins, ' min', 'your plan is ' + k.plan]];
+  var open = '<section class="lc l-' + l + (done ? ' done' : '') + '" aria-label="' + name + '"' + (s.state === 'go' ? ' data-act="start" data-l="' + l + '"' : '') + '>', check = done ? '<span class="ck" role="img" aria-label="Done today">' + ic('check', w ? 17 : 15) + (w ? 'Done' : '') + '</span>' : '';
+  if (w) return open + '<div class="pan"><h2>' + name + check + '</h2>' + dial(shareOf(l), 180) + '<span class="st">' + stateText(l) + '</span></div><div class="inf">' + nums.map(function (x) { return '<div class="nr"><p><b>' + x[0] + '</b>' + x[4] + '</p><strong>' + x[2] + '<small>' + x[3] + '</small></strong></div>'; }).join('') + goBtn(l, first) + '</div></section>';
+  return open + '<div class="pan">' + dial(shareOf(l), 104) + '</div><div class="inf"><div class="nm"><h2>' + name + check + '</h2><span>' + stateText(l) + '</span></div><div class="nums">' + nums.map(function (x) { return '<p><b>' + x[2] + '<small>' + x[3] + '</small></b>' + x[1] + '</p>'; }).join('') + '</div>' + goBtn(l, first) + '</div></section>';
+}
+function swapHtml() {   // French and Farsi can trade places on a day not yet begun
+  var l = ['fr', 'fa'].filter(function (x) { return SUM[x] && SUM[x].state === 'off'; })[0], other = l === 'fr' ? 'fa' : 'fr';
+  return l && SUM[other] && SUM[other].state !== 'done' && !SUM[other].did ? '<button class="link quiet" data-act="swap" data-l="' + l + '">Swap today’s ' + LANGS[other].name + ' for ' + LANGS[l].name + '</button>' : '';
 }
 function vOpening() {
-  var w = wide();   // on the Mac the week, the lists and Claude's latest notes stand beside it
-  return '<div class="screen home' + (w ? ' mac' : '') + '"><main class="scroll">' + homeHead() + '<p class="dayline">' + dayText() + '</p>' + tracksHtml(w) + bigBtn(LANG) + swapHtml(LANG) + (w ? '' : weekCard() + rowsHtml(LANG)) + '</main>' + (w ? '<aside class="aside">' + weekCard() + rowsHtml(LANG) + latestHtml() + '</aside>' : '') + '</div>';
+  var w = wide(), order = dayOrder(); if (LINKED && order.indexOf(LINKED) > 0) order = [LINKED].concat(order.filter(function (l) { return l !== LINKED; }));
+  var next = order.filter(function (l) { return SUM[l].state === 'go'; })[0], mon = monday(dayStr()), wk = {}, sum = 0, plan = 0, total = 0, run = streak();
+  order.forEach(function (l) { wk[l] = weekOf(l, mon); sum += wk[l].mins; plan += wk[l].plan; total += STATS[l].said.length; });
+  var bar = '<div class="wk" role="img" aria-label="' + order.map(function (l) { return LANGS[l].name + ' ' + wk[l].mins + ' of ' + wk[l].plan + ' minutes'; }).join(', ') + '">' + order.map(function (l) { var o = wk[l], full = Math.max(o.plan, o.mins); return full ? '<span class="l-' + l + '" style="flex:' + full + '"><i style="width:' + Math.min(100, 100 * o.mins / full).toFixed(0) + '%"></i></span>' : ''; }).join('') + '</div>';
+  return dash(lead(sum > plan ? sum + ' minutes this week' : sum + ' of ' + plan + ' minutes this week', total ? (run > 1 ? run + ' days in a row. ' : '') + phrases(total) + ' said.' : run ? 'Your first day.' : 'Your numbers start with your first practice.', '<button class="round" data-act="tab" data-go="more" aria-label="Settings">' + ic('sliders', 22) + '</button>' + bar) +
+    '<div class="langs">' + order.map(function (l) { return langCard(l, l === next, w); }).join('') + '</div>' + sendHtml() + swapHtml() + '<p class="foot">The ring is what’s solid: the sounds and hard words that can go eight days or more between practices. The paler part is under way.</p>');
+}
+
+// ---------- the lists: sounds, hard words, trouble ----------
+function grid(list) {   // a dot for each: bright once it is solid, paler while it is under way, hollow while it is still to come
+  var a = list.filter(solid).length, b = list.filter(function (x) { return x.met; }).length;
+  return '<span class="grid" style="--n:' + Math.min(list.length > 32 ? 10 : 8, list.length) + '" role="img" aria-label="' + a + ' solid, ' + (b - a) + ' under way, ' + (list.length - b) + ' to come">' + list.map(function (x, i) { return '<i' + (i < a ? ' class="s"' : i < b ? ' class="u"' : '') + '></i>'; }).join('') + '</span>';
+}
+function groupHead(l, list) { return '<header class="gh"><div><h2>' + LANGS[l].name + '</h2><p>' + list.filter(solid).length + '<small> of ' + list.length + '</small></p></div>' + grid(list) + '</header>'; }
+function moreRows(key, n) { return n > 0 || OPENED[key] ? '<button class="more" data-act="more-rows" data-key="' + key + '">' + (OPENED[key] ? 'Show fewer' : n + ' more') + '</button>' : ''; }
+function meter(n, on, text) { var h = ''; for (var i = 1; i <= 4; i++) h += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return '<span class="mt' + (on ? ' s' : '') + '"><span role="img" aria-label="' + n + ' of 4 steps">' + h + '</span>' + text + '</span>'; }
+function dueText(d) { var t = dayStr(); return !d ? '' : d <= t ? 'Due now' : d === addDays(t, 1) ? 'Tomorrow' : niceDate(d); }
+function few() { return wide() ? 6 : 4; }
+function soundRow(x) {
+  var say = !x.met ? 'Not practiced yet' : x.miss ? x.miss + ' of ' + x.n + ' tries needed more' : x.n > 1 ? x.n + ' tries, no trouble' : 'Said once, no trouble', t = x.met ? 'button' : 'div';
+  return '<' + t + ' class="row"' + (x.met ? ' data-act="sound-go" data-tag="' + esc(x.tag) + '"' : '') + '><span class="t"><b>' + tidy(esc(tagLabel(x.tag))) + '</b><i>' + say + '</i></span>' + meter(!x.met ? 0 : x.gap >= 16 ? 4 : solid(x) ? 3 : x.gap >= 3 ? 2 : 1, solid(x), dueText(x.due)) + '</' + t + '>';
+}
+function vSounds() {
+  var have = shown(), all = 0, n = 0; have.forEach(function (l) { all += STATS[l].sounds.length; n += STATS[l].sounds.filter(solid).length; });
+  return dash(lead(n + ' of your ' + all + ' sounds are solid', SOLIDIS + ' Tap a sound to practice it.') + '<div class="langs">' + have.map(function (l) {
+    var list = STATS[l].sounds, key = 'sounds-' + l, base = list.filter(function (x) { return x.base; }).length, first = OPENED[key] ? list : list.slice(0, few());
+    return '<section class="gc l-' + l + '">' + groupHead(l, list) + '<div class="rows">' + first.map(soundRow).join('') + moreRows(key, list.length - first.length) + '</div>' + (list.shut ? '<p class="gf">' + (list.shut === 1 ? 'One more kind opens' : list.shut + ' more kinds open') + ' once ' + Math.ceil(base * 0.8) + ' of the ' + (l === 'fr' ? base + ' from your lessons' : 'first ' + base) + ' are solid.</p>' : '') + '</section>';
+  }).join('') + '</div>');
+}
+function wordRow(x) {
+  var c = x.c, rule = c.kind === 'rule', s = ST.get(c.id), n = rule ? 0 : wordStage(s);
+  return '<div class="row"><button class="t" data-act="word-go" data-id="' + esc(c.id) + '"><b' + langAttr(c) + '>' + tidy(esc(rule ? plain(c.prompt) : wordOf(c))) + '</b><i' + (rule && !c.examples ? '' : ' lang="' + langTag(c) + '"') + '>' + tidy(esc(plain(rule ? c.examples : c.prompt))) + '</i></button>' +
+    (rule ? '<span class="mt">' + (s && s.lastDate ? 'Read ' + niceDate(s.lastDate) : '') + '</span>' : meter(n, solid(x), dueText(x.due))) + (c.audio ? '<button class="pbtn" data-act="hard-model" data-play="hm' + esc(c.id) + '" data-id="' + esc(c.id) + '" aria-label="Hear it">' + ic('play', 17) + '</button>' : '') + '</div>';
+}
+function wordGroups(l) {   // the whole list, in the order the days bring the words, with the short rules that go with them
+  var keep = LANG, by = {}, rules = [], out = []; LANG = l;
+  STATS[l].words.forEach(function (x) { by[x.c.id] = x; });
+  var list = hardWords().map(function (c) { return by[c.id]; });
+  eachCard(function (c) { if (c.kind === 'rule' && inPlay(c) && c.tags.some(function (x) { return hardTag(x) || /^r-(between|start|end|before)$/.test(x); })) rules.push({ c: c }); });
+  LANG = keep; rules.sort(function (a, b) { return a.c.order - b.c.order; });
+  function tagged(all, tag) { return all.filter(function (x) { return x.c.tags.indexOf(tag) >= 0; }); }
+  if (l === 'fr') out = [['Words with the R', tagged(list, 'r-long')], ['Other hard words', tagged(list, 'fr-hard')], ['The R, spot by spot', rules]];
+  else if (l === 'fa') out = [['Sounds that bump together', tagged(rules.concat(list), 'fa-long-clusters')], ['A tiny stop in the throat', tagged(rules.concat(list), 'fa-long-catch')], ['Even claps', tagged(rules.concat(list), 'fa-long')]];
+  else out = [['The words', list], ['The rule', rules]];
+  return out.filter(function (g) { return g[1].length; });
+}
+function vWords() {
+  var have = shown(), all = 0, n = 0; have.forEach(function (l) { all += STATS[l].words.length; n += STATS[l].words.filter(solid).length; });
+  return dash(lead(n + ' of your ' + all + ' hard words are solid', SOLIDIS + ' Tap a word to practice it.') + '<div class="langs">' + have.map(function (l) {
+    var list = STATS[l].words, key = 'words-' + l, rows = OPENED[key] ? wordGroups(l).map(function (g) { return '<h3>' + g[0] + '</h3>' + g[1].map(wordRow).join(''); }).join('') : list.slice(0, few()).map(wordRow).join('');
+    return '<section class="gc l-' + l + '">' + groupHead(l, list) + '<div class="rows">' + rows + moreRows(key, list.length - few()) + '</div></section>';
+  }).join('') + '</div>');
+}
+var MINE = new Set();   // the phrases with a recording of his
+function vHard() {
+  var have = shown().filter(function (l) { return STATS[l].trouble.length; }), n = have.reduce(function (s, l) { return s + STATS[l].trouble.length; }, 0);
+  if (!n) return dash(lead('Nothing has given you trouble yet', 'When you ask for more practice on a phrase, it lands here with your latest recording.'));
+  return dash(lead(n === 1 ? 'One phrase gave you trouble' : n + ' phrases gave you trouble', 'You asked for more practice on these. Play them for your teacher and ask what to fix.') + '<div class="langs">' + have.map(function (l) {
+    var list = STATS[l].trouble, key = 'hard-' + l, first = OPENED[key] ? list : list.slice(0, few() + 1);
+    return '<section class="gc l-' + l + '"><header class="gh one"><h2>' + LANGS[l].name + '</h2><strong>' + list.length + '</strong></header><div class="rows">' + first.map(function (s) {
+      var c = CARDS.get(s.id), id = esc(c.id);
+      return '<div class="row"><p class="t"><b' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</b><i>' + (s.again ? (s.again === 1 ? 'Once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + niceDate(s.lastDate) : '') + '</i></p>' + (c.audio ? '<button class="pbtn" data-act="hard-model" data-play="hm' + id + '" data-id="' + id + '" aria-label="Hear it">' + ic('play', 17) + '</button>' : '') + (MINE.has(c.id) ? '<button class="pbtn y" data-act="hard-mine" data-play="hy' + id + '" data-id="' + id + '" aria-label="Hear yourself">' + ic('play', 17) + '</button>' : '') + '</div>';
+    }).join('') + moreRows(key, list.length - first.length) + '</div></section>';
+  }).join('') + '</div>');
+}
+
+// ---------- the charts ----------
+var PLOTS = {}, ONPLOT = null;   // what each chart says about the day under a finger or the pointer
+function pcard(title, sub, body, cls) { return '<section class="pc' + (cls ? ' ' + cls : '') + '"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + body + '</section>'; }
+function num(n) { return n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10); }
+function timeChart(w) {   // four weeks, a bar for each day.  One scale for all the languages, so a minute is the same height everywhere.
+  var t = dayStr(), mon = addDays(monday(t), -21), have = shown(), first = firstDay(), days = [], xs = [], i, most = 0, out = '', y = 0;
+  for (i = 0; i < 28; i++) days.push(addDays(mon, i));
+  var W = w ? 980 : 330, x0 = w ? 186 : 0, x1 = w ? 906 : 330, gap = w ? 24 : 9, step = (x1 - x0 - 3 * gap) / 28, bw = w ? 14 : 7.6;
+  days.forEach(function (d, n) { xs.push(x0 + n * step + Math.floor(n / 7) * gap + step / 2); });
+  have.forEach(function (l) { most = Math.max(most, minsFor(l)); days.forEach(function (d) { most = Math.max(most, secsOn(l, d) / 60); }); });
+  var k = Math.min(w ? 13 : 8, (w ? 130 : 84) / most), says = {};
+  have.forEach(function (l, r) {
+    var plan = minsFor(l), high = plan, week = weekOf(l, monday(t)); days.forEach(function (d) { high = Math.max(high, secsOn(l, d) / 60); });
+    var top = y + (w ? 6 : 40), base = top + high * k, bars = '', sums = ''; if (w) base = Math.max(base, y + 66);
+    days.forEach(function (d, n) {
+      var s = secsOn(l, d), x = (xs[n] - bw / 2).toFixed(1), h = Math.max(w ? 7 : 6, s / 60 * k);
+      if (s > 0) bars += '<rect class="vb" x="' + x + '" y="' + (base - h).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="' + (w ? 4 : 2.8) + '"/>';
+      else if (d >= first && d <= t && practiceDay(l, d)) bars += '<rect class="' + (d === t ? 'vp' : 'vm') + '" x="' + x + '" y="' + (base - 4).toFixed(1) + '" width="' + bw + '" height="4" rx="2"/>';
+    });
+    for (i = 0; i < 4; i++) { var o = weekOf(l, addDays(mon, i * 7)), x = ((xs[i * 7] + xs[i * 7 + 6]) / 2).toFixed(1); if (o.secs || (o.plan && addDays(mon, i * 7 + 6) >= first && addDays(mon, i * 7) <= t && i < 3)) sums += '<text class="vn" x="' + x + '" y="' + (base + 22).toFixed(1) + '" font-size="15" text-anchor="middle">' + o.mins + '</text>'; if (r === have.length - 1 && addDays(mon, i * 7 + 6) >= first) sums += '<text class="vt" x="' + x + '" y="' + (base + 44).toFixed(1) + '" font-size="14" text-anchor="middle">' + niceDate(addDays(mon, i * 7)) + '</text>'; }
+    says[l] = '<tspan class="vi" font-size="' + (w ? 30 : 19) + '">' + week.mins + '</tspan><tspan> min this week</tspan>';
+    out += '<g class="l-' + l + '"><text class="vn" x="0" y="' + (y + (w ? 20 : 20)) + '" font-size="' + (w ? 18 : 19) + '">' + LANGS[l].name + '</text><text class="vt" data-r="' + l + '" x="' + (w ? 0 : W) + '" y="' + (y + (w ? 52 : 20)) + '" font-size="' + (w ? 16 : 14) + '"' + (w ? '' : ' text-anchor="end"') + '>' + says[l] + '</text>' + bars +
+      '<path class="vl" d="M' + (xs[0] - bw / 2).toFixed(1) + ' ' + (base - plan * k).toFixed(1) + 'H' + (xs[27] + bw / 2).toFixed(1) + '"/>' + (w ? '<text class="vt" x="' + (x1 + 14) + '" y="' + (base - plan * k + 5).toFixed(1) + '" font-size="15">plan ' + plan + '</text>' : '') + sums + '</g>';
+    y = base + (r === have.length - 1 ? 50 : w ? 50 : 46);
+  });
+  PLOTS.time = { xs: xs, show: function (n, s) {
+    s.querySelector('.vc').setAttribute('class', n < 0 || days[n] > t ? 'vc off' : 'vc'); if (n >= 0) s.querySelector('.vc').setAttribute('x', (xs[n] - step / 2).toFixed(1));
+    have.forEach(function (l) { var m = n < 0 || days[n] > t ? null : secsOn(l, days[n]); s.querySelector('[data-r="' + l + '"]').innerHTML = m === null ? says[l] : '<tspan class="vi" font-size="' + (w ? 30 : 19) + '">' + asMins(m) + '</tspan><tspan> min on ' + niceDate(days[n]) + '</tspan>'; });
+  } };
+  return '<svg class="plot" data-plot="time" viewBox="0 0 ' + W + ' ' + Math.ceil(y) + '" role="img" aria-label="Minutes practiced each day: ' + have.map(function (l) { return LANGS[l].name + ', ' + weekOf(l, monday(t)).mins + ' this week'; }).join('; ') + '"><rect class="vc off" x="0" y="0" width="' + step.toFixed(1) + '" height="' + Math.ceil(y) + '" rx="' + (w ? 8 : 5) + '"/>' + out + '</svg>';
+}
+function ticksTo(max) { var s = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].filter(function (x) { return max / x <= 4; })[0] || 2000, out = [0]; while (out[out.length - 1] < max) out.push(out[out.length - 1] + s); return out; }
+function apart(ys, min, lo, hi) {   // end labels kept from sitting on each other: ys in any order, moved as little as it takes
+  var o = ys.map(function (y, i) { return { y: y, i: i }; }).sort(function (a, b) { return a.y - b.y; }), k;
+  for (k = 1; k < o.length; k++) o[k].y = Math.max(o[k].y, o[k - 1].y + min);
+  if (o.length && o[o.length - 1].y > hi) { o[o.length - 1].y = hi; for (k = o.length - 2; k >= 0; k--) o[k].y = Math.min(o[k].y, o[k + 1].y - min); }
+  if (o.length && o[0].y < lo) { o[0].y = lo; for (k = 1; k < o.length; k++) o[k].y = Math.max(o[k].y, o[k - 1].y + min); }
+  var out = []; o.forEach(function (x) { out[x.i] = x.y; }); return out;
+}
+function saidChart(w) {   // how many phrases he has said at least once, day by day
+  var t = dayStr(), from = addDays(firstDay(), -1), have = shown().filter(function (l) { return STATS[l].said.length; }), n = dayNum(t) - dayNum(from) + 1, days = [], i;
+  for (i = 0; i < n; i++) days.push(addDays(from, i));
+  var W = w ? 466 : 330, H = 268, x0 = 48, x1 = w ? 368 : 240, y0 = 22, y1 = 232, rows = have.map(function (l) { return days.map(function (d) { return saidBy(l, d); }); });
+  var ticks = ticksTo(Math.max.apply(null, rows.map(function (r) { return r[n - 1]; }))), top = ticks[ticks.length - 1], xs = days.map(function (d, i) { return x0 + (x1 - x0) * i / (n - 1); });
+  function y(v) { return y1 - (y1 - y0) * v / top; }
+  var ends = apart(rows.map(function (r) { return y(r[n - 1]); }), 44, y0 + 4, y1 - 6);
+  PLOTS.said = { xs: xs, show: function (k, s) {
+    var on = k >= 0, i = on ? k : n - 1; s.querySelector('.vx').setAttribute('class', on ? 'vx' : 'vx off'); s.querySelector('.vx').setAttribute('d', 'M' + xs[i].toFixed(1) + ' ' + y0 + 'V' + y1); s.querySelector('[data-r="day"]').textContent = on ? niceDate(days[i]) : 'today';
+    have.forEach(function (l, r) { s.querySelector('[data-r="' + l + '"]').textContent = rows[r][i]; var dot = s.querySelector('[data-dot="' + l + '"]'); dot.setAttribute('cx', xs[i].toFixed(1)); dot.setAttribute('cy', y(rows[r][i]).toFixed(1)); });
+  } };
+  return '<svg class="plot" data-plot="said" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Phrases said: ' + have.map(function (l, r) { return LANGS[l].name + ' ' + rows[r][n - 1]; }).join(', ') + '">' +
+    ticks.map(function (v) { return '<path class="vg" d="M' + x0 + ' ' + y(v).toFixed(1) + 'H' + x1 + '"/><text class="vt" x="' + (x0 - 12) + '" y="' + (y(v) + 5).toFixed(1) + '" font-size="14" text-anchor="end">' + v + '</text>'; }).join('') + '<path class="vx off" d="M0 0"/>' +
+    have.map(function (l, r) { return '<g class="l-' + l + '"><path class="vs" d="M' + rows[r].map(function (v, i) { return xs[i].toFixed(1) + ' ' + y(v).toFixed(1); }).join('L') + '"/></g>'; }).join('') +
+    have.map(function (l, r) { return '<g class="l-' + l + '"><circle class="vd" data-dot="' + l + '" cx="' + x1 + '" cy="' + y(rows[r][n - 1]).toFixed(1) + '" r="7.5"/><text class="vn" x="' + (x1 + 18) + '" y="' + (ends[r] - 4).toFixed(1) + '" font-size="14">' + LANGS[l].name + '</text><text class="vi" data-r="' + l + '" x="' + (x1 + 18) + '" y="' + (ends[r] + 15).toFixed(1) + '" font-size="19">' + rows[r][n - 1] + '</text></g>'; }).join('') +
+    '<text class="vt" x="' + x0 + '" y="' + (H - 8) + '" font-size="14">' + niceDate(firstDay()) + '</text><text class="vt" data-r="day" x="' + x1 + '" y="' + (H - 8) + '" font-size="14" text-anchor="middle">today</text></svg>';
+}
+function hearChart(w, all) {   // the listening rounds: a faint dot for each, and a line for the average of the last five
+  var W = w ? 466 : 330, H = 236, x0 = 48, x1 = w ? 392 : 262, y0 = 18, y1 = 200, n = all.length, xs = all.map(function (x, i) { return n > 1 ? x0 + 8 + (x1 - x0 - 8) * i / (n - 1) : x1; });
+  function y(p) { return y1 - (y1 - y0) * p / 100; }
+  var end = all[n - 1], label = '<tspan class="vi" font-size="22">' + end.avg + '</tspan><tspan font-size="14">%</tspan>';
+  PLOTS.hear = { xs: xs, show: function (k, s) {
+    var on = k >= 0, i = on ? k : n - 1, x = all[i]; s.querySelector('.vx').setAttribute('class', on ? 'vx' : 'vx off'); s.querySelector('.vx').setAttribute('d', 'M' + xs[i].toFixed(1) + ' ' + y0 + 'V' + y1);
+    s.querySelector('[data-r="day"]').textContent = on ? niceDate(x.d) + ': ' + x.right + ' of ' + x.n : 'latest'; var dot = s.querySelector('[data-dot]'); dot.setAttribute('cx', xs[i].toFixed(1)); dot.setAttribute('cy', y(x.avg).toFixed(1)); s.querySelector('[data-r="avg"]').innerHTML = on ? '<tspan class="vi" font-size="22">' + x.avg + '</tspan><tspan font-size="14">%</tspan>' : label;
+  } };
+  return '<svg class="plot l-fr" data-plot="hear" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + end.avg + '% right over the last five rounds">' +
+    [0, 100].map(function (v) { return '<path class="vg" d="M' + x0 + ' ' + y(v) + 'H' + x1 + '"/><text class="vt" x="' + (x0 - 10) + '" y="' + (y(v) + 5) + '" font-size="14" text-anchor="end">' + v + '%</text>'; }).join('') + '<path class="vl" d="M' + x0 + ' ' + y(50) + 'H' + x1 + '"/><text class="vt" x="' + (x0 - 10) + '" y="' + (y(50) - 2) + '" font-size="14" text-anchor="end">50%</text><text class="vt" x="' + (x0 - 10) + '" y="' + (y(50) + 14) + '" font-size="13" text-anchor="end">guess</text><path class="vx off" d="M0 0"/>' +
+    all.map(function (x, i) { return '<circle class="vq" cx="' + xs[i].toFixed(1) + '" cy="' + y(100 * x.right / x.n).toFixed(1) + '" r="4.5"/>'; }).join('') + (n > 1 ? '<path class="vs" d="M' + all.map(function (x, i) { return xs[i].toFixed(1) + ' ' + y(x.avg).toFixed(1); }).join('L') + '"/>' : '') +
+    '<circle class="vd" data-dot="1" cx="' + xs[n - 1].toFixed(1) + '" cy="' + y(end.avg).toFixed(1) + '" r="7.5"/><text class="vt" data-r="avg" x="' + (x1 + 16) + '" y="' + (y(end.avg) + 8).toFixed(1) + '">' + label + '</text><text class="vt" x="' + x0 + '" y="' + (H - 8) + '" font-size="14">' + niceDate(all[0].d) + '</text>' + (n > 1 ? '<text class="vt" data-r="day" x="' + x1 + '" y="' + (H - 8) + '" font-size="14" text-anchor="end">latest</text>' : '<text class="vt off" data-r="day"></text>') + '</svg>';
+}
+function onPlot(e) {   // a finger or the pointer on a chart: the nearest day answers.  Anywhere else puts the chart back.
+  var s = e.target && e.target.closest ? e.target.closest('svg[data-plot]') : null, p = s && PLOTS[s.dataset.plot];
+  if (ONPLOT && ONPLOT.s !== s) { if (ONPLOT.s.isConnected) ONPLOT.p.show(-1, ONPLOT.s); ONPLOT = null; }
+  if (!p) return;
+  var r = s.getBoundingClientRect(), x = (e.clientX - r.left) * s.viewBox.baseVal.width / r.width, best = 0;
+  p.xs.forEach(function (v, i) { if (Math.abs(v - x) < Math.abs(p.xs[best] - x)) best = i; });
+  if (!ONPLOT || ONPLOT.i !== best) p.show(best, s);
+  ONPLOT = { s: s, p: p, i: best };
+}
+['pointerdown', 'pointermove'].forEach(function (ev) { document.addEventListener(ev, onPlot, { passive: true }); });
+
+// ---------- time ----------
+function table(heads, rows) { return '<div class="tb" role="table"><div class="tr th" role="row"><span role="columnheader"></span>' + heads.map(function (h) { return '<span role="columnheader">' + h + '</span>'; }).join('') + '</div>' + rows.map(function (r) { return '<div class="tr l-' + r[0] + '" role="row"><span role="rowheader"><i></i>' + r[1] + '</span>' + r.slice(2).map(function (x) { return '<span role="cell">' + x + '</span>'; }).join('') + '</div>'; }).join('') + '</div>'; }
+function vTime() {
+  var t = dayStr(), first = firstDay(), w = wide(), have = shown();
+  if (!first) return dash(lead('No practice yet', 'Your minutes and your phrases show up here after the first one.'));
+  var from = addDays(monday(t), -21), to = have.some(function (l) { return secsOn(l, t) > 0; }) || first === t ? t : addDays(t, -1), secs = 0, total = 0, week = 0; if (from < first) from = first;
+  var n = Math.max(1, dayNum(to) - dayNum(from) + 1); for (var i = 0; i < n; i++) have.forEach(function (l) { secs += secsOn(l, addDays(from, i)); });
+  have.forEach(function (l) { total += STATS[l].said.length; week += STATS[l].said.length - saidBy(l, addDays(t, -7)); });
+  return dash(pcard('You average ' + num(secs / 60 / n) + ' minutes a day', 'Each bar is one day. The number under each week is that week’s total, and the dotted line is your plan.', timeChart(w)) + '<div class="pair">' +
+    (total ? pcard('You’ve said ' + (total === 1 ? 'one phrase' : total + ' different phrases'), total === week ? 'All of them in the last seven days.' : week ? week + ' of them for the first time in the last seven days.' : 'None of them new in the last seven days.', saidChart(w) + table(['Said', 'This week', 'In the app'], have.map(function (l) { var s = STATS[l]; return [l, LANGS[l].name, s.said.length, '+' + (s.said.length - saidBy(l, addDays(t, -7))), s.all]; }))) : '') + weekCard() + '</div>');
+}
+
+// ---------- listening ----------
+function earKind(k) { var all = Object.keys(EAR.items).map(earItem).filter(function (x) { return x && x.k === k; }), ok = all.filter(function (x) { return !EAR.items[x.id].wrong; }).length; return { n: all.length, ok: ok }; }
+function vHearing() {
+  var all = rounds(), w = wide(), go = '<button class="go on l-fr" data-act="ear-extra">' + ic('ear', 19) + 'Listen to 8' + (all.length ? ' more' : '') + '</button>';
+  if (!all.length) return dash(lead('No listening rounds yet', 'A minute of listening opens each French day: does the R hum, or is it just air? How often you hear it right will show up here.') + (EARSET ? go : ''));
+  var end = all[all.length - 1], was = all[all.length - 6], hum = EARSET ? earKind('hum') : { n: 0 }, air = EARSET ? earKind('air') : { n: 0 }, diff = was ? end.avg - was.avg : 0;
+  var fooled = EARSET ? Object.keys(EAR.items).filter(function (id) { return EAR.items[id].wrong && earItem(id); }).sort(function (a, b) { return EAR.items[b].wrong - EAR.items[a].wrong || String(EAR.items[b].last).localeCompare(String(EAR.items[a].last)); }).slice(0, w ? 14 : 10).map(earItem) : [];
+  function row(k, o) { return '<div class="nr"><p><b>' + (k === 'hum' ? 'It hums' : 'It’s just air') + '</b>heard right the last time</p><strong>' + o.ok + '<small> of ' + o.n + '</small></strong></div>'; }
+  return dash('<div class="pair">' + pcard('You hear the French R right ' + end.avg + '% of the time', 'That’s ' + (all.length >= 5 ? 'your last five rounds' : all.length === 1 ? 'one round' : 'your ' + ['', '', 'two', 'three', 'four'][all.length] + ' rounds') + ' together. Guessing would get about half.' + (Math.abs(diff) >= 3 ? ' Five rounds ago it was ' + was.avg + '%.' : ''), hearChart(w, all.slice(-30)) + '<div class="nrs l-fr">' + (hum.n ? row('hum', hum) : '') + (air.n ? row('air', air) : '') + '</div>' + go) +
+    (fooled.length ? pcard('These fooled you last time', 'Tap one to hear it.', '<div class="chips l-fr">' + fooled.map(function (x) { return '<button class="chip ' + x.k + '" data-act="clip" data-id="' + esc(x.id) + '" data-play="clip' + esc(x.id) + '">' + ic('play', 13) + '<b lang="fr">' + esc(earWord(x)) + '</b><i>' + (x.k === 'hum' ? 'hums' : 'air') + '</i></button>'; }).join('') + '</div>') : '') + '</div>');
+}
+function playClip(x, mark) {   // one clip from the listening set, outside a round
+  stopAll(); setPlaying(mark);
+  var my = token, un = unlock(pA, SILENT);
+  fetch(x.audio).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { var u = URL.createObjectURL(b); return un.then(function () { return my === token ? playEl(pA, u, 1) : false; }).then(function (ok) { URL.revokeObjectURL(u); if (ok) setPlaying(null); }); })
+    .catch(function () { if (my === token) { setPlaying(null); toast('That clip needs a connection.'); } });
+}
+
+// ---------- Claude's notes ----------
+var VERDICT = { good: 'Sounds right', close: 'Close', work: 'Needs work' };
+function vNotes() {
+  var rank = { work: 0, close: 1, good: 2 }, ids = Object.keys(NOTES.by).filter(function (id) { return CARDS.has(id); }).sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b]; return y.date.localeCompare(x.date) || rank[x.verdict] - rank[y.verdict]; }), work = ids.filter(function (id) { return NOTES.by[id].verdict === 'work'; }).length;
+  return dash(lead(!ids.length ? 'No notes yet' : (ids.length === 1 ? 'One note from Claude' : ids.length + ' notes from Claude') + (work ? ', ' + work + ' to work on' : ''), ids.length ? 'Claude listens with a computer, not with ears. If your teacher says something different, go with your teacher.' : 'After you practice, send your recordings. What Claude hears lands here and on each phrase.') + sendHtml() + (ids.length ? '<div class="cols">' + ids.map(function (id) {
+    var c = CARDS.get(id), n = NOTES.by[id];
+    return '<section class="note l-' + langOf(c) + '"><span class="verdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</span><p class="t"' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</p><p>' + n.text + '</p>' + duoHtml(c) + '</section>';
+  }).join('') + '</div>' : ''));
+}
+// ---------- his voice next to the speakers' ----------
+// How long a phrase takes him, next to how long it takes the person he learned it from.  Both are timed the way the practice screen
+// draws them, from the first sound to the last.  The computer voice isn't a person, so its phrases don't count.  Each clip is timed
+// once, here on the device, a moment after a page is drawn and never while he practices.
+var SPANS = null, VOICE = null, TIMING = false;
+function rest(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function fair(a, b) { return a > 0.25 && b > 0.25 && a / b > 0.3 && a / b < 2.5; }   // a clip too short, or too far off to be the same phrase, says nothing about pace
+async function timeVoices() {
+  if (TIMING || !STALE.voice) return;
+  TIMING = true; STALE.voice = false;
+  try {
+    var by = {}, keep = {}, news = 0, rows = [], ctx = null, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!SPANS) { var had = await get('meta', 'spans'); SPANS = had && had.by || {}; }
+    (await getAll('recs')).forEach(function (r) {
+      var m = /^(.*)\|(first|last)$/.exec(r.k), c = m && CARDS.get(m[1]);
+      if (c && r.buf && c.kind === 'phrase' && c.voice !== 'computer' && c.audio && c.audio.buf) (by[m[1]] = by[m[1]] || {})[m[2]] = r;
+    });
+    var span = async function (key, buf) {   // seconds from the first sound to the last, or 0 when there is no voice in it
+      key += '@' + buf.byteLength;
+      if (!(key in SPANS)) {
+        while (view.name === 'card' || view.name === 'ear') await rest(1500);
+        try {
+          ctx = ctx || new OAC(1, 16000, 16000);
+          var s = shapeOf(await new Promise(function (res, rej) { var p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); }));
+          SPANS[key] = s && s.hi >= 0.0015 ? Math.round((s.b - s.a) * 100) / 100 : 0;
+        } catch (e) { SPANS[key] = 0; }
+        news++; await rest(0);
+      }
+      return keep[key] = SPANS[key];
+    };
+    for (var id in by) {
+      var o = by[id], c = CARDS.get(id); if (!o.last) continue;
+      var two = !!o.first && o.first.buf.byteLength !== o.last.buf.byteLength, his = await span('y|' + id, o.last.buf), first = two ? await span('f|' + id, o.first.buf) : 0, model = await span('m|' + id, c.audio.buf);
+      if (fair(model, his)) rows.push({ id: id, l: langOf(c), now: model / his, was: fair(model, first) ? model / first : 0, from: o.first ? o.first.date : '', to: o.last.date });
+    }
+    if (news) { SPANS = keep; await put('meta', { k: 'spans', by: keep }); }
+    VOICE = rows;
+  } catch (e) { VOICE = VOICE || []; }
+  TIMING = false;
+  if (view.name === 'voice') keepPlace();
+}
+function middle(list) { var s = list.slice().sort(function (a, b) { return a - b; }), n = s.length; return n ? (s[Math.floor((n - 1) / 2)] + s[Math.floor(n / 2)]) / 2 : 0; }
+function pct(x) { return Math.round(100 * x); }
+function voiceChart(w, rows) {   // a dot for each phrase, by how fast he says it next to the speaker, and a bar at the middle one
+  var W = w ? 466 : 330, have = shown().filter(function (l) { return rows.some(function (r) { return r.l === l; }); }), row = 84, H = have.length * row + 28;
+  function x(v) { return 8 + (W - 16) * (Math.max(0.4, Math.min(1.45, v)) - 0.4) / 1.05; }
+  return '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + have.map(function (l) { return LANGS[l].name + ' ' + pct(middle(rows.filter(function (r) { return r.l === l; }).map(function (r) { return r.now; }))) + '% of the speakers’ speed'; }).join(', ') + '">' +
+    have.map(function (l, i) {
+      var mine = rows.filter(function (r) { return r.l === l; }), m = middle(mine.map(function (r) { return r.now; })), y = i * row + 56;
+      return '<g class="l-' + l + '"><text class="vn" x="0" y="' + (i * row + 20) + '" font-size="19">' + LANGS[l].name + '</text><text class="vt" x="' + W + '" y="' + (i * row + 20) + '" font-size="14" text-anchor="end"><tspan class="vi" font-size="19">' + pct(m) + '%</tspan><tspan> of their speed</tspan></text><path class="vg" d="M0 ' + y + 'H' + W + '"/><path class="vl" d="M' + x(1).toFixed(1) + ' ' + (y - 20) + 'v44"/>' +
+        mine.map(function (r, k) { return '<circle class="vq" opacity=".75" cx="' + x(r.now).toFixed(1) + '" cy="' + (y + [0, -7, 6, -3, 9, -10, 3][k % 7]) + '" r="4.4"/>'; }).join('') + '<rect class="vb" x="' + (x(m) - 2.5).toFixed(1) + '" y="' + (y - 17) + '" width="5" height="34" rx="2.5"/></g>';
+    }).join('') + '<text class="vt" x="' + x(1).toFixed(1) + '" y="' + (H - 6) + '" font-size="14" text-anchor="middle">same speed</text><text class="vt" x="' + x(0.5).toFixed(1) + '" y="' + (H - 6) + '" font-size="14" text-anchor="middle">half</text></svg>';
+}
+function vVoice() {
+  if (!VOICE) return dash(lead('Timing your recordings', 'This takes a few seconds the first time.'));
+  if (!VOICE.length) return dash(lead('No recordings to time yet', 'Record yourself on a few phrases, and this page shows how your pace compares with the speakers’.'));
+  var w = wide(), all = pct(middle(VOICE.map(function (r) { return r.now; }))), again = VOICE.filter(function (r) { return r.was; }), days = again.filter(function (r) { return r.from < r.to; }).sort(function (a, b) { return dayNum(b.to) - dayNum(b.from) - dayNum(a.to) + dayNum(a.from) || b.to.localeCompare(a.to); });
+  var a = pct(middle(again.map(function (r) { return r.was; }))), b = pct(middle(again.map(function (r) { return r.now; }))), first = OPENED.voice ? days : days.slice(0, few());
+  var then = again.length < 3 ? '' : 'On the ' + again.length + ' phrases you’ve recorded more than once, you were at ' + a + '% on the first take' + (a === b ? ', and you still are.' : ' and ' + b + '% on the latest.');
+  return dash('<div class="pair">' + pcard(Math.abs(all - 100) < 3 ? 'You keep up with the speakers' : all < 100 ? 'You’re at ' + all + '% of the speakers’ speed' : 'You’re ' + (all - 100) + '% faster than the speakers', 'Each dot is a phrase, timed against the voice you learned it from. The bar is the middle one. Slower is fine while a sound is new.', voiceChart(w, VOICE)) +
+    (then || days.length ? '<section class="pc list"><h1>Then and now</h1><p>' + then + (days.length ? ' Tap a date to hear yourself.' : '') + '</p><div class="rows">' + first.map(function (r) {
+      var c = CARDS.get(r.id), id = esc(r.id);
+      return '<div class="row up l-' + r.l + '"><p class="t"><b' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</b><i>' + pct(r.was) + '% then, ' + pct(r.now) + '% now</i></p><div class="duo"><button class="y" data-act="hard-first" data-play="hf' + id + '" data-id="' + id + '">' + ic('play', 15) + niceDate(r.from) + '</button><button class="y" data-act="hard-mine" data-play="hy' + id + '" data-id="' + id + '">' + ic('play', 15) + niceDate(r.to) + '</button></div></div>';
+    }).join('') + moreRows('voice', days.length - first.length) + '</div></section>' : '') + '</div>');
 }
 // ---------- ear warm-up: humming or breathy R? ----------
 // Short clips of native speakers, each with one R.  He hears one, taps which R it was, and sees the answer at once.
@@ -1820,7 +2061,7 @@ function loadEar() {
     var ok = d.items.filter(function (x) { return x && (x.k === 'hum' || x.k === 'air') && typeof x.fr === 'string' && /^ear\/r\/[\w-]+\.mp3$/.test(x.audio || '') && Array.isArray(x.r); });
     if (!ok.length) return;
     var was = !!EARSET; EARSET = { items: ok };
-    if (!was && view.name === 'home') render();
+    if (!was && (view.name === 'home' || view.name === 'listening')) render();
     // once per set: fetch every clip in the background, slowly, so the service worker has them all for offline days
     var mark = 'pron-ear-cached', tag = APP_V + '|' + (d.made || '') + '|' + ok.length, had = '';
     try { had = localStorage.getItem(mark) || ''; } catch (e) {}
@@ -1950,60 +2191,23 @@ function vEar() {
     ctl(side('ear-play', 'play', 'Again', { play: 'ear', key: 'a' }), main('ear-next', ER.pos + 1 < n ? 'next' : 'check', ER.pos + 1 < n ? 'Next' : 'See how you did'), side('ear-slow', 'slow', 'Slower', { play: 'ear-slow', key: 's' })) + '</footer></div>';
 }
 
-// ---------- lists: hard words, phrases for class, Claude's notes ----------
+// ---------- what the lists and the cards share ----------
 function cardsForTag(tag) {
   return Array.from(CARDS.values()).filter(function (c) { return isMine(c) && inPlay(c) && c.tags.indexOf(tag) >= 0; }).sort(function (a, b) { return (a.kind === 'rule' ? 0 : 1) - (b.kind === 'rule' ? 0 : 1) || a.order - b.order; });
 }
 function cardTitle(c) { return plain(c.prompt); }
 function bare(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9œ]+/g, ''); }   // letters only, to see whether a clip says more than the card shows
-function page(title, sub, body) { return '<div class="screen"><main class="scroll page"><header class="back"><button class="round" data-act="tab" data-go="home" aria-label="Back">' + ic('back', 22) + '</button><h1>' + title + '</h1></header>' + (sub ? '<p class="small">' + sub + '</p>' : '') + body + '</main></div>'; }
+function page(title, sub, body) { return '<div class="screen dash"><main class="scroll page"><header class="back"><button class="round" data-act="tab" data-go="home" aria-label="Back">' + ic('back', 22) + '</button><h1>' + title + '</h1></header>' + (sub ? '<p class="small">' + sub + '</p>' : '') + body + '</main></div>'; }
 function langAttr(c) { return c.kind === 'rule' ? '' : ' lang="' + langTag(c) + '"'; }
 function duoHtml(c) {   // the model and his latest recording
   return '<div class="duo">' + (c.audio ? '<button data-act="hard-model" data-play="hm' + esc(c.id) + '" data-id="' + esc(c.id) + '">' + ic('play', 16) + (c.voice === 'computer' ? 'Computer' : langOf(c) !== 'fr' || c.voice ? 'Model' : 'Lesson') + '</button>' : '') + '<button class="y" data-act="hard-mine" data-play="hy' + esc(c.id) + '" data-id="' + esc(c.id) + '">' + ic('play', 16) + 'You</button></div>';
 }
-function vHard() {
-  var list = hardList();
-  return page('For your teacher', 'Phrases that gave you trouble in ' + LANGS[LANG].name + '. Play them in class and ask what to fix.', list.length ? '<div class="cols">' + list.map(function (s) {
-    var c = CARDS.get(s.id);
-    return '<section class="note"><p class="t"' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</p><p class="small">' + (s.again ? 'You asked for more ' + (s.again === 1 ? 'once' : s.again + ' times') : 'Still close') + (s.lastDate ? ', last on ' + esc(niceDate(s.lastDate)) : '') + '</p>' + duoHtml(c) + '</section>';
-  }).join('') + '</div>' : '<section class="card empty"><b>Nothing here yet</b><p>When you ask for more practice on a phrase, it lands here with your latest recording.</p></section>');
-}
-// Every hard word in this language, in the order the days bring them, each ready to practice on the spot (Dec 18, 2026).
-// Practice from here moves a word's own calendar along, and leaves the day's plan and its count alone.
-var WORDSTOP = 0;
 function wordStage(s) { var i = s && !s.wx ? s.wi || 0 : 0; return !s ? 0 : i >= 90 ? 4 : i >= 38 ? 3 : i >= 15 ? 2 : 1; }   // how far a word has come: a week, two weeks, five weeks, three months
-function vWords() {
-  var list = hardWords(), met = list.filter(function (c) { return ST.has(c.id); }).length, rules = [], t = dayStr();
-  eachCard(function (c) { if (c.kind === 'rule' && inPlay(c) && c.tags.some(function (x) { return hardTag(x) || /^r-(between|start|end|before)$/.test(x); })) rules.push(c); });
-  rules.sort(function (a, b) { return a.order - b.order; });
-  function row(c) {
-    var s = ST.get(c.id), rule = c.kind === 'rule', when = '', g = wordStage(s), dots = '';
-    if (s && s.lastDate) when = rule ? 'Read ' + niceDate(s.lastDate) : s.wx || s.last === 'again' ? 'Back next time' : wordDue(s) > t ? 'Back ' + niceDate(wordDue(s)) : 'Back soon';
-    if (!rule) for (var i = 1; i <= 4; i++) dots += '<i' + (i <= g ? ' class="on"' : '') + '></i>';
-    return '<div class="it"><button class="wgo" data-act="word-go" data-id="' + esc(c.id) + '"><b' + langAttr(c) + '>' + tidy(esc(rule ? plain(c.prompt) : wordOf(c))) + '</b><span' + (rule && !c.examples ? '' : ' lang="' + langTag(c) + '"') + '>' + tidy(esc(plain(rule ? c.examples : c.prompt))) + '</span></button>' +
-      '<span class="stg">' + (dots ? '<u role="img" aria-label="' + g + ' of 4 steps">' + dots + '</u>' : '') + when + '</span><button class="pbtn" data-act="hard-model" data-play="hm' + esc(c.id) + '" data-id="' + esc(c.id) + '" aria-label="Hear it">' + ic('play', 17) + '</button></div>';
-  }
-  function group(title, cards) { return cards.length ? '<h2 class="group">' + title + '</h2><div class="list cols2">' + cards.map(row).join('') + '</div>' : ''; }
-  function tagged(all, tag) { return all.filter(function (c) { return c.tags.indexOf(tag) >= 0; }); }
-  var body = LANG === 'fr' ? group('Words with the R', tagged(list, 'r-long')) + group('Other hard words', tagged(list, 'fr-hard')) + group('The R, spot by spot', rules)
-    : LANG === 'fa' ? group('Sounds that bump together', tagged(rules, 'fa-long-clusters').concat(tagged(list, 'fa-long-clusters'))) + group('A tiny stop in the throat', tagged(rules, 'fa-long-catch').concat(tagged(list, 'fa-long-catch'))) + group('Even claps', tagged(rules, 'fa-long').concat(tagged(list, 'fa-long')))
-    : group('The words', list) + group('The rule', rules);
-  return page('Hard words', 'You’ve said ' + met + ' of ' + list.length + ' in ' + LANGS[LANG].name + '. Tap one to practice it. The dots fill up as a word sticks.', body);
-}
-var VERDICT = { good: 'Sounds right', close: 'Close', work: 'Needs work' };
 function lineHtml(c) {   // the card’s one line.  What Claude heard him get wrong takes its place, until a take sounds right.
   var n = NOTES.by[c.id], tip = (c.steps || [])[0] || '';
   if (n && n.verdict !== 'good') return '<div class="tip from"><b class="by">Claude, ' + esc(niceDate(n.date)) + '</b><p>' + tidy(n.text.replace(/([.!?])\s+(?=\S)/g, '$1<br>')) + '</p></div>';   // a sentence to a line
   return tip ? '<p class="tip">' + beats(tidy(tip)) + '</p>' : '';
 }
-function vNotes() {
-  var ids = Object.keys(NOTES.by).filter(function (id) { return isMine(CARDS.get(id)); }).sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b], rank = { work: 0, close: 1, good: 2 }; return y.date.localeCompare(x.date) || rank[x.verdict] - rank[y.verdict]; });
-  return page('Claude’s notes', 'Claude listens with a computer, not with ears. If your teacher says something different, go with your teacher.', sendHtml() + (ids.length ? '<div class="cols">' + ids.map(function (id) {
-    var c = CARDS.get(id), n = NOTES.by[id];
-    return '<section class="note"><span class="verdict ' + n.verdict + '">' + VERDICT[n.verdict] + ', ' + esc(niceDate(n.date)) + '</span><p class="t"' + langAttr(c) + '>' + tidy(esc(cardTitle(c))) + '</p><p>' + n.text + '</p>' + duoHtml(c) + '</section>';
-  }).join('') + '</div>' : '<section class="card empty"><b>No notes yet</b><p>After you practice, send your recordings. Claude’s notes land here and on each phrase.</p></section>'));
-}
-
 // ---------- settings ----------
 // Who reads the phrases.  A card names its speaker, and the licenses are here.
 function readBy(credit) {   // “Phoenix on Tatoeba, CC BY-NC 4.0” → “Phoenix”
@@ -2054,7 +2258,7 @@ function vMore() {
     (langCount('fr') ? sw('guide', !EAR.guideOff, 'Show the two French R’s', 'A short reminder before the listening minute.') : '') +
     (langCount('es') ? sw('es-all', SETTINGS.esAll, 'All the Spanish sounds', 'Off, Spanish is just the r.') : '') + '</section>';
   var about = '<section class="card pack">' + have.map(function (l) { return '<details class="l-' + l + '"><summary>What’s in ' + LANGS[l].name + ic('chev', 20) + '</summary><div><ul class="plain">' + howItWorks(l).map(function (x) { return '<li>' + tidy(x) + '</li>'; }).join('') + '</ul><div>' + lessonsHtml(l) + '</div></div></details>'; }).join('') +
-    '<details><summary>When things come back' + ic('chev', 20) + '</summary><div><ul class="plain"><li>A hard word comes back in about a week, then two, then five, then every three months.</li><li>A sound you ask for more of comes back sooner.</li><li>The day counts as done when the ring is full, even with phrases left. Tap the clock twice to start it over.</li></ul></div></details>' + voicesHtml() + '</section>';
+    '<details><summary>When things come back' + ic('chev', 20) + '</summary><div><ul class="plain"><li>A hard word comes back in about a week, then two, then five, then every three months.</li><li>A sound you ask for more of comes back sooner.</li><li>Either is solid once it can go eight days or more between practices.</li><li>A day counts as done when its minutes are in, even with phrases left. Tap the clock twice to start it over.</li></ul></div></details>' + voicesHtml() + '</section>';
   var sync = '<section class="card boxed"><h2>New lessons</h2><p class="small">They appear by themselves after your classes. ' + esc(when) + '</p><button class="btn tint" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check now') + '</button></section>';
   var dev = '<section class="card pack"><details><summary>This device’s code' + ic('chev', 20) + '</summary><div><p class="small">Claude uses it to connect the device.</p>' + codeBlock() + '</div></details></section>';
   return page('Settings', '', '<div class="cols">' + mins + hand + about + sync + backupHtml() + dev + '</div><p class="small" style="text-align:center">Version ' + APP_V + '</p>');
@@ -2230,7 +2434,8 @@ function startSession(mode, ids, tag, from) {   // from: the screen to go back t
   session = { mode: mode, ids: ids.slice(), pos: 0, tag: tag, from: from || '' };
   showCard();
 }
-function addTime() { if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
+function addTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.round(clockSecs(LANG));   // the whole clock, listening and extra practice too, for the minutes on the dashboard
+  if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
   LOG.seconds = (LOG.seconds || 0) + Math.min(180, (Date.now() - cv.started) / 1000); } }
 function advance() {
   session.pos++;
@@ -2259,7 +2464,7 @@ function playStored(id, which, name) {
   }
   // wake the player inside the tap, then swap in the stored recording once it has been read
   var my = token, un = unlock(pA, SILENT);
-  get('recs', id + '|last').then(function (r) {
+  get('recs', id + (which === 'first' ? '|first' : '|last')).then(function (r) {
     if (my !== token) return;
     if (!r) { setPlaying(null); toast('No recording of this phrase yet.'); return; }
     var u2 = URL.createObjectURL(new Blob([r.buf], { type: r.type }));
@@ -2274,17 +2479,29 @@ function heardAfter(slow, name, quiet) {   // Listen becomes Your turn once the 
 }
 function openLang(l) { if (LANGS[l] && l !== LANG && langCount(l)) setLang(l); }   // a button that belongs to one language opens it first
 async function beginDay() {   // the listening minute when it is due, then the phrases
-  await loadLog();
+  LINKED = ''; await loadLog();
   if (earDue()) { startEar('daily'); return; }
   var ids = left(); if (ids.length) startSession('daily', ids); else go('home');
 }
+function drill(tag, from) {   // the phrases with one sound that he has said before, the ones that gave him the most trouble first
+  var list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6);
+  startSession('drill', list.map(function (c) { return c.id; }), tag, from);
+}
+function extra(l, fn) {   // extra practice from a page: that language opens first, and the page is waiting where he left it
+  var sc = $('.scroll'), from = view.name; SPOT = { on: from, top: sc ? sc.scrollTop : 0 };
+  openLang(l); loadLog().then(function () { fn(from); });
+}
 var actions = {
-  tab: function (el) { if (el.dataset.l) openLang(el.dataset.l); if (el.dataset.go === 'words') WORDSTOP = 0; go(el.dataset.go); },
-  'word-go': function (el) { prime(); var sc = $('.scroll'); WORDSTOP = sc ? sc.scrollTop : 0; startSession('drill', [el.dataset.id], null, 'words'); },
+  tab: function (el) { if (el.dataset.l) openLang(el.dataset.l); SPOT = null; go(el.dataset.go); },
+  'more-rows': function (el) { OPENED[el.dataset.key] = !OPENED[el.dataset.key]; keepPlace(); },
+  'word-go': function (el) { var id = el.dataset.id, c = CARDS.get(id); if (!c) return; prime(); extra(langOf(c), function (from) { startSession('drill', [id], null, from); }); },
+  'sound-go': function (el) { var tag = el.dataset.tag; prime(); extra(tagLang(tag), function (from) { drill(tag, from); }); },
+  clip: function (el) { var x = earItem(el.dataset.id); if (!x) return; if (PLAYING === el.dataset.play) stopAll(); else playClip(x, el.dataset.play); },
+  'ear-extra': function () { prime(); extra('fr', function (from) { startEar('home', true); ER.from = from; }); },   // a listening round from the Listening page
   'sync-now': function () { sync(true); },
   import: function () { var f = $('#file'); f.value = ''; f.click(); },
   export: function () { exportBackup(); },
-  week: function (el) { WEEKBACK = Math.max(0, WEEKBACK + Number(el.dataset.d)); render(); },
+  week: function (el) { WEEKBACK = Math.max(0, WEEKBACK + Number(el.dataset.d)); keepPlace(); },
   mn: function (el) {
     var l = el.dataset.l || LANG, m = SETTINGS.mins = SETTINGS.mins || { fr: 6, es: 2, fa: 6 };
     m[l] = Math.min(30, Math.max(2, minsFor(l) + Number(el.dataset.d)));
@@ -2299,7 +2516,7 @@ var actions = {
     prime(); setLang(l); stopAll(); cleanupCard(); session = null; beginDay();
   },
   swap: function (el) { var l = el.dataset.l || LANG; openLang(l); setSwap(l); LOG = null; toast('Today is a ' + LANGS[l].name + ' day now.'); render(); },
-  anyway: function (el) { var l = el.dataset.l || LANG; openLang(l); loadLog().then(function () { LOG.anyway = true; LOG.plan = null; return put('meta', LOG); }).then(function () { LOG = null; render(); }).catch(function () { render(); }); },
+  anyway: function (el) { var l = el.dataset.l || LANG; prime(); openLang(l); loadLog().then(function () { LOG.anyway = true; LOG.plan = null; return put('meta', LOG); }).then(function () { LOG = null; return beginDay(); }).catch(function () { render(); }); },   // a day off gets a plan, and it starts
   clock: function () {
     if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
     else CLK.ask = Date.now();
@@ -2336,7 +2553,7 @@ var actions = {
     if (ER.pos >= ER.items.length) {
       ER.done = true; ER.pos = ER.items.length - 1;
       var prev = LOG.ear || { n: 0, right: 0 };
-      LOG.ear = { n: prev.n + ER.items.length, right: prev.right + ER.right };
+      LOG.ear = { n: prev.n + ER.items.length, right: prev.right + ER.right }; LOG.time = Math.round(clockSecs(LANG));
       put('meta', LOG).catch(function () {});
     } else playEar();
     render();
@@ -2344,13 +2561,13 @@ var actions = {
   'ear-exit': function () {
     stopAll();
     if (ER && !ER.done && (ER.pos > 0 || ER.ans) && !LOG.ear) { LOG.ear = { n: ER.pos + (ER.ans ? 1 : 0), right: ER.right }; put('meta', LOG).catch(function () {}); }
-    else if (ER && !ER.done && !LOG.ear) { LOG.ear = { n: 0, right: 0, skipped: true }; put('meta', LOG).catch(function () {}); }
-    earDrop(); ER = null; go('home');
+    else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; put('meta', LOG).catch(function () {}); }
+    var back = ER && ER.from || 'home'; earDrop(); ER = null; go(back);
   },
   'ear-go': function () { prime(); earDrop(); ER = null; startSession('daily', left()); },
-  'ear-more': function () { var then = ER ? ER.then : 'home'; startEar(left().length ? then : 'home', true); },
-  'more-new': function (el) { openLang(el.dataset.l || ''); loadLog().then(function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); render(); return; } LOG.plan = LOG.plan.concat(p.ids); return put('meta', LOG).then(function () { render(); }); }); },
-  'drill-tag': function (el) { prime(); var tag = el.dataset.tag, list = cardsForTag(tag).filter(function (c) { return ST.has(c.id); }).sort(function (a, b) { return (ST.get(b.id).again || 0) - (ST.get(a.id).again || 0); }).slice(0, 6); startSession('drill', list.map(function (c) { return c.id; }), tag); },
+  'ear-more': function () { var then = ER ? ER.then : 'home', from = ER && ER.from; startEar(left().length ? then : 'home', true); ER.from = from; },
+  'more-new': function (el) { prime(); openLang(el.dataset.l || ''); loadLog().then(function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); render(); return; } LOG.plan = LOG.plan.concat(p.ids); return put('meta', LOG).then(beginDay); }); },
+  'drill-tag': function (el) { prime(); drill(el.dataset.tag); },
   exit: function () { var s = session, t = $('#toast'); if (t) t.classList.remove('show'); addTime(); put('meta', LOG).catch(function () {}); go(s && s.from ? s.from : 'home'); },
   marks: function () { cv.allMarks = !cv.allMarks; redrawCard(); },
   listen: function () { heardAfter(false, 'listen'); },
@@ -2387,13 +2604,7 @@ var actions = {
     });
   },
   next: function () { prime(); addTime(); advance(); },
-  hear: function (el) {   // a tile: his own recording once he has said the phrase, the model before that.  A second tap stops it.
-    var id = el.dataset.id, mark = el.dataset.play, mine = el.classList.contains('me') && !!TAKES[id];
-    if (PLAYING === mark) { stopAll(); showHeard(''); return; }
-    try { localStorage.setItem('pron-heard', '1'); } catch (e) {}
-    playStored(id, mine ? 'mine' : 'model', mark); showHeard(id, mine);
-    (function wait(n) { setTimeout(function () { if (HEARD !== id) return; if (PLAYING === mark) wait(0); else if (n > 4) showHeard(''); else wait(n + 1); }, 500); })(0);
-  },
+  'hard-first': function (el) { playStored(el.dataset.id, 'first', el.dataset.play); },
   'hard-model': function (el) { playStored(el.dataset.id, 'model', el.dataset.play); },
   'send-recs': function () { sendRecordings(); },
   'hard-mine': function (el) { playStored(el.dataset.id, 'mine', el.dataset.play); }
@@ -2457,7 +2668,7 @@ async function init() {
   sync(false);
   loadEar();
 }
-window.__pron = { esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, numbers: function () { countAll(); return JSON.parse(JSON.stringify(STATS)); }, voice: function () { return VOICE; }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, id: cv && cv.card ? cv.card.id : null, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
