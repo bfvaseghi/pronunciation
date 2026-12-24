@@ -1049,13 +1049,25 @@ function melodyHtml() {
 }
 // The shape of a voice: where it starts and stops, and how loud it is every 20 ms in between.
 function shapeOf(ab) {
+  var v = loudOf(ab); if (!v) return null;
+  var at = edgesOf(v.e, v.hi, Math.min(0.3, Math.max(0.025, v.lo / (v.hi || 1) * 3)));
+  return { a: at[0] * 0.02, b: (at[1] + 1) * 0.02, e: v.e.slice(at[0], at[1] + 1), hi: v.hi };
+}
+function loudOf(ab) {   // every 20 ms of a clip, how loud its loudest part is (hi), and the room behind it (lo)
   var x = ab.getChannelData(0), w = Math.round(ab.sampleRate * 0.02), e = [], i, k, s;
   for (i = 0; i + w <= x.length; i += w) { s = 0; for (k = i; k < i + w; k++) s += x[k] * x[k]; e.push(Math.sqrt(s / w)); }
   if (e.length < 5) return null;
-  var r = e.slice().sort(function (p, q) { return p - q; }), hi = r[Math.floor(r.length * 0.98)], lo = r[Math.floor(r.length * 0.1)], gate = Math.max(hi * 0.07, Math.min(lo * 2.5, hi * 0.3)), a = 0, b = e.length - 1;
-  while (a < b && !(e[a] >= gate && e[a + 1] >= gate)) a++;
-  while (b > a && !(e[b] >= gate && e[b - 1] >= gate)) b--;
-  return { a: a * 0.02, b: (b + 1) * 0.02, e: e.slice(a, b + 1), hi: hi };
+  var r = e.slice().sort(function (p, q) { return p - q; });
+  return { e: e, hi: r[Math.floor(r.length * 0.98)], lo: r[Math.floor(r.length * 0.1)] };
+}
+function edgesOf(e, hi, gate) {   // a voice starts and stops where a tenth of a second is clearly loud, then reaches out over the quieter sounds that touch it, so a soft last sound counts and a click or a breath before the phrase doesn't
+  var loud = Math.max(gate, 0.1) * hi, low = gate * hi, a = 0, b = e.length - 1, i, q;
+  function on(i) { for (var k = 0; k < 5; k++) if (!(e[i + k] >= loud)) return false; return true; }
+  while (a < b && !on(a)) a++;
+  while (b > a && !on(b - 4)) b--;
+  for (i = a - 1, q = 0; i >= 0 && q < 8; i--) { if (e[i] >= low) { a = i; q = 0; } else q++; }
+  for (i = b + 1, q = 0; i < e.length && q < 8; i++) { if (e[i] >= low) { b = i; q = 0; } else q++; }
+  return [a, b];
 }
 function readVoices(c) {   // after a recording: the shape of the model (once per phrase) and of the new one, and the tune where the card is about it
   if (!c || !c.mine) return Promise.resolve();
@@ -1146,16 +1158,41 @@ async function importPack(p) {
   await put('meta', meta); PACKS = meta.list; rebuildLabels();
   return { added: added, total: cards.length, withAudio: withAudio };
 }
+// A backup adds to what this device has.  A day practiced on both counts both, and the same backup brought in twice counts once.
+function dayBoth(a, b) {
+  if (!a) return b;
+  function str(m, k) { return '|' + (m[k] || []).map(function (g) { return g.id + ' ' + g.g + '|'; }).join(''); }
+  function heard(m) { return m.ear && m.ear.n || 0; }
+  function holds(x, y) { return ['grades', 'more'].every(function (k) { return str(x, k).indexOf(str(y, k)) >= 0; }) && heard(x) >= heard(y); }
+  function secs(m) { return m.time || m.seconds || 0; }
+  if (holds(a, b)) { if (secs(b) > secs(a)) a.time = secs(b); return a; }
+  if (holds(b, a)) { if (secs(a) > secs(b)) b.time = secs(a); return b; }
+  function all(k) { return (a[k] || []).concat(b[k] || []); }
+  function either(k) { return Array.from(new Set(all(k))); }
+  function two(k) { var x = a.ear && a.ear[k] || [0, 0], y = b.ear && b.ear[k] || [0, 0]; return [x[0] + y[0], x[1] + y[1]]; }
+  var out = Object.assign({}, b, a, { grades: all('grades'), more: all('more'), fin: either('fin'), plan: either('plan'), seconds: (a.seconds || 0) + (b.seconds || 0), time: Math.round(secs(a) + secs(b)) });
+  if (heard(a) || heard(b)) out.ear = { n: heard(a) + heard(b), right: (a.ear && a.ear.right || 0) + (b.ear && b.ear.right || 0), hum: two('hum'), air: two('air') };
+  return out;
+}
 async function importBackup(b) {
-  var states = (b.state || []).filter(function (s) { return s && s.id; });
-  await putMany('state', states); states.forEach(function (s) { ST.set(s.id, s); });
-  var logs = (b.logs || []).filter(function (l) { return l && /^log(-es|-fa)?:/.test(l.k); });
+  var states = (b.state || []).filter(function (s) { return s && s.id; }), newer = states.filter(function (s) { var had = ST.get(s.id); return !had || String(s.lastDate || '') > String(had.lastDate || '') || (String(s.lastDate || '') === String(had.lastDate || '') && (s.reps || 0) >= (had.reps || 0)); });
+  await putMany('state', newer); newer.forEach(function (s) { ST.set(s.id, s); });
+  var here = {}, logs = []; (await getAll('meta')).forEach(function (m) { here[m.k] = m; });
+  (b.logs || []).forEach(function (l) { if (l && /^log(-es|-fa)?:/.test(l.k)) logs.push(dayBoth(here[l.k], l)); });
   await putMany('meta', logs);
+  LIST.forEach(function (l) {   // today's clock goes on from what the two of them add up to
+    var m = logs.filter(function (x) { return x.k === logKey(l); })[0], o = clockOf(l), more = m ? (m.time || m.seconds || 0) - clockTotal(o) : 0;
+    if (more > 0) { o.past = (o.past || 0) + more; clockSave(l, o); }
+  });
   if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
   if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: b.settings.esR ? Number(b.settings.mins.es) || 2 : 2, fa: Number(b.settings.mins.fa) || 6 }; SETTINGS.esAll = !!b.settings.esAll; if (b.settings.auto === false) SETTINGS.auto = false; await put('meta', SETTINGS); }
-  if (b.sounds && typeof b.sounds === 'object') { SOUNDS.tags = b.sounds; await put('meta', SOUNDS); }
+  if (b.sounds && typeof b.sounds === 'object') { Object.keys(b.sounds).forEach(function (t) { var x = b.sounds[t], had = SOUNDS.tags[t]; if (x && (!had || String(x.day || '') > String(had.day || '') || (String(x.day || '') === String(had.day || '') && (x.reps || 0) >= (had.reps || 0)))) SOUNDS.tags[t] = x; }); await put('meta', SOUNDS); }
+  if (b.ear && typeof b.ear === 'object') { Object.keys(b.ear).forEach(function (id) { var had = EAR.items[id]; if (b.ear[id] && (!had || String(b.ear[id].last || '') > String(had.last || ''))) EAR.items[id] = b.ear[id]; }); await put('meta', EAR); }
   var recs = (Array.isArray(b.recs) ? b.recs : []).filter(function (r) { return r && /\|(first|last)$/.test(String(r.k)) && typeof r.b64 === 'string'; });
-  for (var i = 0; i < recs.length; i++) { var u = b64Bytes(recs[i].b64); await put('recs', { k: String(recs[i].k), buf: u.buffer, type: String(recs[i].type || 'audio/mp4'), date: String(recs[i].date || ''), ts: Number(recs[i].ts) || undefined }); }
+  for (var i = 0; i < recs.length; i++) {
+    var had = await get('recs', String(recs[i].k)), d = String(recs[i].date || ''), first = /\|first$/.test(recs[i].k); if (had && had.buf && (first ? had.date <= d : had.date > d || (had.date === d && (had.ts || 0) > (recs[i].ts || 0)))) continue;   // the earliest first take and the latest one
+    var u = b64Bytes(recs[i].b64); await put('recs', { k: String(recs[i].k), buf: u.buffer, type: String(recs[i].type || 'audio/mp4'), date: d, ts: Number(recs[i].ts) || undefined });
+  }
   if (b.notes && typeof b.notes === 'object') { Object.keys(b.notes).forEach(function (id) { if (!NOTES.by[id]) NOTES.by[id] = b.notes[id]; }); await put('meta', NOTES); }
   if (b.sent && typeof b.sent === 'object') { var se = (await get('meta', 'sent')) || { k: 'sent', at: {} }; Object.keys(b.sent).forEach(function (id) { se.at[id] = b.sent[id]; }); await put('meta', se); }
   LOG = null; STALE.sent = STALE.voice = true; await loadLog();
@@ -1172,7 +1209,7 @@ async function handleFile(file) {
       go('home');
     } else if (data && data.format === 'pron-backup-1') {
       var n = await importBackup(data);
-      toast('Restored your progress on ' + n + ' phrases' + (Array.isArray(data.recs) && data.recs.length ? ', with your recordings.' : '.'));
+      toast('Added your progress on ' + n + ' phrases' + (Array.isArray(data.recs) && data.recs.length ? ', with your recordings.' : '.'));
       go('home');
     } else toast('That file isn’t one this app can read.');
   } catch (e) { toast('That file couldn’t be added.'); }
@@ -1185,7 +1222,7 @@ async function exportBackup() {
   // new copy of the app (re-adding it to the home screen for a new icon) loses nothing.
   var recs = (await getAll('recs')).filter(function (r) { return r && r.buf; }).map(function (r) { return { k: r.k, type: r.type, date: r.date, ts: r.ts, b64: bytesB64(new Uint8Array(r.buf)) }; });
   var sent = all.filter(function (m) { return m.k === 'sent'; })[0];
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins, esR: 1, esAll: !!SETTINGS.esAll, auto: auto() }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {} };
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins, esR: 1, esAll: !!SETTINGS.esAll, auto: auto() }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {}, ear: EAR.items };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -1269,7 +1306,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.2.0', DEVICE = null;
+var APP_V = '2.2.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1546,8 +1583,13 @@ function wide() { return WIDE.matches; }
 var CLK = { act: Date.now(), last: 0, ask: 0 };
 function clockAll() { try { var m = JSON.parse(localStorage.getItem('pron-clock') || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
 function clockOf(l) { var o = clockAll()[l || LANG]; return o && o.day === dayStr() ? o : { day: dayStr(), s: 0 }; }
-function clockSave(l, o) { var m = clockAll(); m[l] = o; try { localStorage.setItem('pron-clock', JSON.stringify(m)); } catch (e) {} }
+function clockSave(l, o) { var m = clockAll(), was = m[l]; if (was && was.day && was.day !== o.day) bankClock(l, was); m[l] = o; try { localStorage.setItem('pron-clock', JSON.stringify(m)); } catch (e) {} }
 function clockSecs(l) { return clockOf(l).s || 0; }
+function clockTotal(o) { return (o.past || 0) + (o.s || 0); }   // past: what was on it before he set it back to 0:00, which he practiced all the same
+function clockAllDay(l) { return clockTotal(clockOf(l)); }
+// The clock is saved every second, but a day's log only when a phrase or a round ends.  A day he left in the middle of a phrase gets the rest of its time here.
+function bankInto(m, o) { var s = Math.round(clockTotal(o)); if (!m || s <= (m.time || 0) || (!m.time && s < (m.seconds || 0) / 2)) return false; m.time = s; return true; }   // a clock far behind the time his phrases took was set back to 0:00 by an older version, so the phrases are believed
+function bankClock(l, o) { get('meta', logKey(l, o.day)).then(function (m) { if (bankInto(m, o)) return put('meta', m); }).catch(function () {}); }
 function clockText(s) { s = Math.floor(s); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
 function clockDone(l) { return clockSecs(l) >= minsFor(l) * 60; }
 function clockHtml() {
@@ -1587,7 +1629,11 @@ var LASTIDS = {};   // the phrases of the last practice in each language
 async function loadWeek() {   // every day on record, and the days each language was practiced
   var all = await getAll('meta'); WEEKS = {}; LOGS = {};
   LIST.forEach(function (l) { WEEKS[l] = new Set(); LOGS[l] = {}; });
-  all.forEach(function (m) { if (m.k === 'speed') SPEED = m.by || {}; LIST.forEach(function (l) { if (!logRe(l).test(m.k)) return; var d = m.k.slice(m.k.indexOf(':') + 1); LOGS[l][d] = m; if (m.grades && m.grades.length) WEEKS[l].add(d); }); });
+  all.forEach(function (m) { if (m.k === 'speed') SPEED = m.by || {}; LIST.forEach(function (l) { if (!logRe(l).test(m.k)) return; var d = m.k.slice(m.k.indexOf(':') + 1); LOGS[l][d] = m; }); });
+  var clocks = clockAll(); LIST.forEach(function (l) {
+    var o = clocks[l], m = o && o.day && o.day <= dayStr() ? LOGS[l][o.day] : null; if (m && bankInto(m, o) && o.day < dayStr()) put('meta', m).catch(function () {});   // today's is only counted here, since the practice screens save it themselves
+    Object.keys(LOGS[l]).forEach(function (d) { if (worked(LOGS[l][d])) WEEKS[l].add(d); });
+  });
   LASTIDS = {}; LIST.forEach(function (l) { var last = null; all.forEach(function (m) { if (logRe(l).test(m.k) && m.grades && m.grades.length && (!last || m.k > last.k)) last = m; }); if (last) LASTIDS[l] = Array.from(new Set(last.grades.map(function (g) { return g.id; }))); });
 }
 function dayInfo() {   // the open language's day in a few numbers.  state: go (practice left), done (finished, or the full minutes are in), off
@@ -1706,32 +1752,51 @@ function vHome() {
 // saved: the days, the phrases, the sounds and the listening rounds.  It is all counted again each time a page is drawn, so a practice
 // shows as soon as it is over.  Nothing is guessed at, and a number with nothing behind it yet isn't shown.
 //
-// Learned: a sound or a hard word that can go eight days or more between practices (solid(x) below).  New kinds of sounds open at the same line.
-var SOLID = 8, LOGS = {}, STATS = {};
-function solid(x) { return x.gap >= SOLID; }
+// Learned: he has said it well for about a week with no “More of this” in between: a sound on three days or more, and a hard word, which comes
+// back only once a week, on two.  It is read from the days themselves.  It used to be read from the calendar that brings a sound back (Dec 22 and 23, 2026), and that one also grows when he says the
+// same sound three days running, so it could call a sound learned in the same week he had asked for more of it.
+var SOLID = 8, LATER = 6, LOGS = {}, STATS = {};   // SOLID: the gap at which new kinds of sounds open (a.js).  LATER: the days between the first good day and one that proves it.
+function solid(x) { return !!x.on; }
 function fresh(x) { return solid(x) && x.on > addDays(dayStr(), -7); }   // learned in the last week
+function learnedOn(days, need) {   // days: { day: true when every try that day went well }.  need: how many good days it takes.  The day it was learned, or '' when it isn't.
+  var since = '', on = '', n = 0;
+  Object.keys(days || {}).sort().forEach(function (d) { if (!days[d]) { since = on = ''; n = 0; return; } since = since || d; n++; if (!on && n >= need && dayNum(d) - dayNum(since) >= LATER) on = d; });
+  return on;
+}
 // How a sound is going lately: his last twenty tries at it, and how many of them he tapped “More of this” on.  Only the last twenty, so a
 // sound that he has fixed leaves the list of trouble within a week or two.
 var TRIES = 20;
-function triesOf(l) {
-  var by = {};
+function triesOf(l) {   // by: each sound's last tries.  days: how each day went for a sound or a phrase.  first: the day he first said a phrase.
+  var by = {}, days = {}, first = {};
+  function went(k, d, g) { var o = days[k] = days[k] || {}; o[d] = o[d] !== false && g === 'good'; }
   Object.keys(LOGS[l] || {}).sort().forEach(function (d) { var m = LOGS[l][d]; (m.grades || []).concat(m.more || []).forEach(function (g) {
-    var c = CARDS.get(g.id); if (c && !isHard(c)) c.tags.forEach(function (t) { (by[t] = by[t] || []).push(g.g === 'again' ? 1 : 0); });
+    if (!first[g.id]) first[g.id] = d; went(g.id, d, g.g);
+    var c = CARDS.get(g.id); if (c && !isHard(c)) c.tags.forEach(function (t) { (by[t] = by[t] || []).push(g.g === 'again' ? 1 : 0); went('#' + t, d, g.g); });
   }); });
   Object.keys(by).forEach(function (t) { by[t] = by[t].slice(-TRIES); });
-  return by;
+  return { by: by, days: days, first: first };
 }
-function secsOn(l, d) {   // a day's practice.  Days before 2.0 kept only the time spent on phrases, without the listening minute.
-  var m = (LOGS[l] || {})[d], s = m ? Math.max(m.time || 0, m.seconds || 0) : 0;
-  return d === dayStr() ? Math.max(s, clockSecs(l)) : s;
+function worked(m) { return !!m && ((m.grades || []).length > 0 || (m.more || []).length > 0 || !!(m.ear && m.ear.n) || Math.max(m.time || 0, m.seconds || 0) >= 30); }   // a day counts once he has finished a phrase or answered a clip, or spent half a minute.  A phrase opened and closed again is no practice.
+function secsOn(l, d) {   // a day's practice, by the clock on the practice screens.  Days before 2.0 kept only the time spent on phrases, without the listening minute.
+  var m = (LOGS[l] || {})[d], s = m ? m.time || m.seconds || 0 : 0; if (d === dayStr()) s = Math.max(s, clockAllDay(l));
+  return worked(m) ? s || 1 : 0;
 }
 function asMins(s) { return s > 0 ? Math.max(1, Math.round(s / 60)) : 0; }
+function minsOn(l, d) { return asMins(secsOn(l, d)); }   // every total is a sum of these, so a week is what its days add up to
 function monday(d) { return addDays(d, -((weekday(d) + 6) % 7)); }
 function firstDay(list) { var f = ''; (list || LIST).forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (d) { if (!f || d < f) f = d; }); }); return f; }   // the first day he practiced anything
 function weekOf(l, mon) {   // a week from its Monday: minutes practiced, and minutes planned
-  var t = dayStr(), o = { secs: 0, plan: 0 };
-  for (var i = 0; i < 7; i++) { var d = addDays(mon, i); if (d <= t) o.secs += secsOn(l, d); if (practiceDay(l, d)) o.plan += minsFor(l); }
-  o.mins = asMins(o.secs); return o;
+  var t = dayStr(), o = { mins: 0, plan: 0 };
+  for (var i = 0; i < 7; i++) { var d = addDays(mon, i); if (d <= t) o.mins += minsOn(l, d); if (practiceDay(l, d)) o.plan += minsFor(l); }
+  return o;
+}
+function weekly(l) {   // his minutes in a week: the average of the last three full weeks, the same ones that stand under the drawing.  kind says how many there are to go by.
+  var t = dayStr(), first = firstDay([l]); if (!first) return { n: 0, kind: 'none' };
+  var from = first === monday(first) ? first : addDays(monday(first), 7), mon = monday(t), full = [], i, now = weekOf(l, mon).mins;
+  for (i = 3; i > 0; i--) { var w = addDays(mon, -7 * i); if (w >= from) full.push(weekOf(l, w).mins); }
+  if (!full.length) { var all = 0; for (i = weeksBack([l]); i >= 0; i--) all += weekTotal(i, [l]); return { n: all, kind: 'far' }; }
+  var sum = full.reduce(function (a, b) { return a + b; }, 0); if (!sum) return now ? { n: now, kind: 'this' } : { n: 0, kind: 'none', of: full.length };
+  return { n: Math.max(1, Math.round(sum / full.length)), kind: full.length === 1 ? 'last' : 'avg' };
 }
 function streak() {   // days in a row with some practice in any language.  Today counts once it has begun.
   var any = new Set(), d = dayStr(), n = 0; LIST.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (x) { any.add(x); }); });
@@ -1751,14 +1816,15 @@ function soundsOf() {   // the sounds the open language is working on.  shut: ho
     if (hardTag(tag)) return;
     var o = SOUNDS.tags[tag];
     if (!o && !base[tag] && !open && !/^r-(between|start|end|before)$/.test(tag)) { shut++; return; }
-    var had = tries[tag] || [], gap = o ? o.ivl || 0 : 0;
-    out.push({ tag: tag, base: !!base[tag], met: !!o, gap: gap, due: o ? o.due || '' : '', n: had.length, had: had, miss: had.reduce(function (n, x) { return n + x; }, 0), on: gap < SOLID ? '' : o.got !== undefined ? o.got : (o.base || 0) < SOLID ? o.day || '' : '' });   // on: the day it was learned, where that is known
+    var had = tries.by[tag] || [], gap = o ? o.ivl || 0 : 0;
+    out.push({ tag: tag, base: !!base[tag], met: had.length > 0, gap: gap, due: o ? o.due || '' : '', n: had.length, had: had, miss: had.reduce(function (n, x) { return n + x; }, 0), on: learnedOn(tries.days['#' + tag], 3) });   // met: said here at least once.  What came over from Anki isn't.  on: the day it was learned
   });
   out.sort(needsWork); out.shut = shut;
   return out;
 }
 function wordsOf() {   // the hard words, the next one back leading
-  return hardWords().map(function (c) { var s = ST.get(c.id); var gap = s && !s.wx ? s.wi || 0 : 0; return { c: c, met: !!s, gap: gap, due: s ? wordDue(s) : '', on: gap < SOLID ? '' : s.wg !== undefined ? s.wg : (s.wb || 0) < SOLID ? s.wt || '' : '' }; })
+  var tries = triesOf(LANG);
+  return hardWords().map(function (c) { var s = ST.get(c.id), met = !!tries.first[c.id]; return { c: c, met: met, gap: s && !s.wx ? s.wi || 0 : 0, due: met && s ? wordDue(s) : '', on: learnedOn(tries.days[c.id], 2) }; })
     .sort(function (a, b) { return (a.met ? 0 : 1) - (b.met ? 0 : 1) || (solid(a) ? 1 : 0) - (solid(b) ? 1 : 0) || String(a.due).localeCompare(String(b.due)) || a.c.order - b.c.order; });
 }
 function countAll() {   // every language's numbers.  Each language is open only inside this one uninterrupted step.
@@ -1766,8 +1832,8 @@ function countAll() {   // every language's numbers.  Each language is open only
   LIST.forEach(function (l) {
     if (!SUM[l]) return;
     LANG = l;
-    var said = [], all = 0;
-    eachCard(function (c) { if (c.kind !== 'phrase') return; var s = ST.get(c.id); if (s && s.reps) said.push(s.introduced || s.lastDate); if (inPlay(c) || (s && s.reps)) all++; });
+    var said = [], all = 0, first = triesOf(l).first;
+    eachCard(function (c) { if (c.kind !== 'phrase') return; var d = first[c.id]; if (d) said.push(d); if (inPlay(c) || d) all++; });   // d: the day he first said it, here
     STATS[l] = { sounds: soundsOf(), words: wordsOf(), trouble: hardList(), said: said.sort(), all: all };
   });
   LANG = keep;
@@ -1776,7 +1842,7 @@ function countAll() {   // every language's numbers.  Each language is open only
 // later day.  One that Claude heard moves to the second list then, until Claude hears the new take.
 function toRedo(l) {
   var now = [], since = [], seen = {}, bad = {};
-  Object.keys(LOGS[l] || {}).forEach(function (d) { (LOGS[l][d].grades || []).forEach(function (g) { if (g.g === 'again' && !(bad[g.id] > d)) bad[g.id] = d; }); });
+  Object.keys(LOGS[l] || {}).forEach(function (d) { (LOGS[l][d].grades || []).concat(LOGS[l][d].more || []).forEach(function (g) { if (g.g === 'again' && !(bad[g.id] > d)) bad[g.id] = d; }); });
   function open(s, day) { return !s || s.last !== 'good' || !(s.lastDate > day); }   // day: the last one it went wrong
   Object.keys(NOTES.by).filter(function (id) { return CARDS.has(id) && langOf(CARDS.get(id)) === l && NOTES.by[id].verdict !== 'good'; })
     .sort(function (a, b) { var x = NOTES.by[a], y = NOTES.by[b]; return y.date.localeCompare(x.date) || (x.verdict === 'work' ? 0 : 1) - (y.verdict === 'work' ? 0 : 1); })
@@ -1785,22 +1851,14 @@ function toRedo(l) {
   return { now: now, since: since };
 }
 function saidBy(l, d) { var n = 0; STATS[l].said.forEach(function (x) { if (x <= d) n++; }); return n; }   // phrases said at least once by the end of a day
-function rounds() {   // the listening rounds, oldest first, each with the average of the last five up to it
-  var out = Object.keys(LOGS.fr || {}).sort().map(function (d) { return { d: d, e: LOGS.fr[d].ear }; }).filter(function (x) { return x.e && x.e.n >= 5; }).map(function (x) { return { d: x.d, n: x.e.n, right: x.e.right, hum: x.e.hum, air: x.e.air }; });
+function rounds() {   // the days he listened, oldest first, each with the average of the last five up to it.  Every answer counts, in a round he stopped as well.
+  var out = Object.keys(LOGS.fr || {}).sort().map(function (d) { return { d: d, e: LOGS.fr[d].ear }; }).filter(function (x) { return x.e && x.e.n; }).map(function (x) { return { d: x.d, n: x.e.n, right: x.e.right, hum: x.e.hum, air: x.e.air }; });
   out.forEach(function (x, i) { var last = out.slice(Math.max(0, i - 4), i + 1); x.avg = Math.round(100 * last.reduce(function (s, y) { return s + y.right; }, 0) / last.reduce(function (s, y) { return s + y.n; }, 0)); });
   return out;
 }
-function lately(list) {   // four weeks, or since his first day with these languages: his minutes, and on how many days he practiced.  Today is left out until he begins it.
-  var t = dayStr(), first = firstDay(list), o = { n: 0, on: 0, secs: 0 }; if (!first) return null;
-  o.from = addDays(monday(t), -21); if (o.from < first) o.from = first;
-  for (var d = o.from; d <= t; d = addDays(d, 1)) {
-    var on = list.some(function (l) { return WEEKS[l].has(d); }), s = list.reduce(function (n, l) { return n + secsOn(l, d); }, 0);
-    if (d === t && !s && o.n) break;
-    o.n++; o.secs += s; if (on) o.on++;
-  }
-  o.mins = o.secs / 60 / o.n;
-  var now = list.reduce(function (n, l) { return n + secsOn(l, t); }, 0), left = list.some(function (l) { return SUM[l].state === 'go'; });
-  if (now && left && o.n > 1) o.mins = Math.max(o.mins, (o.secs - now) / 60 / (o.n - 1));   // a day he is still in the middle of doesn't pull the average down
+function lately(l) {   // on how many of the last days he practiced: four weeks, or since his first day with this language.  Today is left out until he begins it.
+  var t = dayStr(), first = firstDay([l]), o = { n: 0, on: 0 }, d = addDays(monday(t), -21); if (d < first) d = first;
+  for (; d <= t; d = addDays(d, 1)) { var on = WEEKS[l].has(d); if (d === t && !on && o.n) break; o.n++; if (on) o.on++; }
   return o;
 }
 function firstTries(list, from, to) {   // of the phrases he said between two days, how many went well the first time that day
@@ -1817,12 +1875,12 @@ function daysTo(d) { return dayNum(dayStr()) - dayNum(d); }
 function ago(n) { return n < 1 ? 'Earlier today' : n === 1 ? 'Yesterday' : n < 7 ? cap(NUMS[n]) + ' days ago' : n < 9 ? 'A week ago' : n < 12 ? cap(NUMS[n > 10 ? 10 : n]) + ' days ago' : n < 18 ? 'Two weeks ago' : n < 25 ? 'Three weeks ago' : n < 46 ? 'A month ago' : cap(inWords(Math.round(n / 30.4))) + ' months ago'; }
 function tens(p) { return Math.max(0, Math.min(10, Math.round(p / 10))); }   // a share of a hundred, out of ten
 function earNow() {   // how often he tells the two R's apart, out of ten, now and about two weeks back
-  var all = rounds(), end = all[all.length - 1]; if (!end) return null;
+  var all = rounds(), end = all[all.length - 1]; if (!end || all.slice(-5).reduce(function (n, x) { return n + x.n; }, 0) < 5) return null;   // fewer than five answers say nothing yet
   var was = all.filter(function (x) { return daysTo(x.d) >= 7; }).sort(function (a, b) { return Math.abs(daysTo(a.d) - 14) - Math.abs(daysTo(b.d) - 14); })[0] || (daysTo(all[0].d) > 2 ? all[0] : null);
   return { now: tens(end.avg), p: end.avg, was: was && was !== end ? tens(was.avg) : -1, days: was ? daysTo(was.d) : 0 };
 }
 function troubles(list) {   // the sounds he wanted more of the most.  One tried only a few times weighs less, since one bad day says little, and one he has learned since is no trouble now, so no page says both.
-  var out = []; list.forEach(function (l) { STATS[l].sounds.forEach(function (x) { if (x.n > 2 && x.miss && !solid(x)) out.push({ l: l, x: x, part: x.miss / (x.n + 3) }); }); });
+  var out = []; list.forEach(function (l) { STATS[l].sounds.forEach(function (x) { if (x.n > 2 && x.miss > 1 && !solid(x)) out.push({ l: l, x: x, part: x.miss / (x.n + 3) }); }); });
   return out.sort(function (a, b) { return b.part - a.part || b.x.miss - a.x.miss || a.x.gap - b.x.gap; });
 }
 // ---------- the drawings ----------
@@ -1862,9 +1920,11 @@ function sayWeek(l) {   // this week so far in one language
 }
 // Every sentence is about one language, l, and says which.
 function lang(l) { return LANGS[l].name + ' '; }
-function sayTime(o, l) {
-  return o.n < 7 ? 'You’ve practiced ' + LANGS[l].name + ' for ' + mins(asMins(o.secs)) + ' so far' : 'You practice ' + LANGS[l].name + ' about ' + mins(Math.max(1, Math.round(o.mins * 7))) + ' a week';
+function sayTime(o, l) {   // o: weekly(l)
+  var name = LANGS[l].name; if (!o.n) return o.of > 1 ? 'You haven’t practiced ' + name + ' in the last ' + inWords(o.of) + ' weeks' : 'You didn’t practice ' + name + ' last week';
+  return o.kind === 'avg' ? 'You practice ' + name + ' about ' + mins(o.n) + ' a week' : o.kind === 'last' ? 'You practiced ' + name + ' for ' + mins(o.n) + ' last week' : 'You’ve practiced ' + name + ' for ' + mins(o.n) + (o.kind === 'this' ? ' this week' : ' so far');
 }
+function howLong(n) { var h = Math.floor(n / 60), m = n % 60; return n < 120 ? mins(n) : h + ' hours' + (m ? ' and ' + mins(m) : ''); }
 function sayDays(o) { return o.n < 2 ? '' : o.on === o.n ? 'You practiced on each of the last ' + o.n + ' days.' : 'You practiced on ' + o.on + ' of the last ' + o.n + ' days.'; }
 function times(n) { return n === 1 ? 'one time' : n + ' times'; }
 function sayEar(e) { return !e ? 'Can you tell the two French R’s apart?' : e.now === 10 ? 'You tell the two French R’s apart ' + (e.p < 100 ? 'almost ' : '') + 'every time' : e.now ? 'You tell the two French R’s apart ' + times(e.now) + ' out of 10' : 'You almost never tell the two French R’s apart'; }
@@ -1979,7 +2039,7 @@ function waveHtml() {
 }
 function nowHtml() {   // how long, of what, and the button
   var l = LANG, s = SUM[l], name = LANGS[l].name, big, of, icon = 'play', says, on = s.state === 'go' && begun(l);
-  if (s.state === 'done') { big = 'All done'; of = mins(LIST.reduce(function (n, l) { return n + asMins(secsOn(l, dayStr())); }, 0)) + ' today'; icon = s.n ? 'play' : 'plus'; says = s.n ? s.n + ' more' : 'Do 5 more'; }
+  if (s.state === 'done') { big = 'All done'; of = mins(LIST.reduce(function (n, l) { return n + minsOn(l, dayStr()); }, 0)) + ' today'; icon = s.n ? 'play' : 'plus'; says = s.n ? s.n + ' more' : 'Do 5 more'; }
   else if (s.state === 'off') { big = 'Day off'; of = 'nothing planned today'; says = 'Practice ' + name + ' anyway'; }
   else { big = mins(minsLeft(l)); of = 'of ' + name + (on ? ' left' : ' today'); says = on ? 'Keep going' : 'Start ' + name; }
   return '<section class="next' + (s.state === 'go' ? '' : ' calm') + '"><p class="hm"><b>' + big + '</b>' + of + '</p><button class="start" data-act="play" data-l="' + l + '">' + waveHtml() + '<span class="disc">' + (icon === 'play' ? playMark(44) : ic(icon, 46)) + '</span><span class="go1">' + says + '</span><kbd>space</kbd></button></section>';
@@ -2000,9 +2060,9 @@ function miniEar() {
   return mini('listening', vsvg(82, 44, out), e ? e.now + ' of 10' : 'Two R’s', e ? 'French R’s heard right' : 'Can you tell them apart?');
 }
 function miniTime(l) {   // the last thirteen days, a line for each
-  var o = weekly(l), out = '', day = [], i; for (i = 12; i >= 0; i--) day.push(asMins(secsOn(l, addDays(dayStr(), -i)))); var top = Math.max.apply(null, day.concat(fullDay(l)));
+  var o = weekly(l), out = '', day = [], i; for (i = 12; i >= 0; i--) day.push(minsOn(l, addDays(dayStr(), -i))); var top = Math.max.apply(null, day.concat(fullDay(l)));
   day.forEach(function (m, i) { out += m ? vl(2 + i * 6.5, 22, Math.max(8, 42 * m / top), 4, 'l-' + l + ' on', i) : vl(2 + i * 6.5, 22, 4, 4, 'nil', 0); });
-  return mini('time', vsvg(82, 44, out), o.n + ' min', 'of ' + LANGS[l].name + (o.so || !o.n ? ' so far' : ' a week'));
+  return mini('time', vsvg(82, 44, out), o.n + ' min', 'of ' + LANGS[l].name + (!o.n && !o.of ? '' : { far: ' so far', 'this': ' this week', avg: ' a week' }[o.kind] || ' last week'));
 }
 function miniSpeed(l) {
   var o = speedNow(l), w = /^(.*) (\S+)$/.exec(o ? howFast(o.p) : ''), p = o ? Math.max(.5, Math.min(1.6, o.p / 100)) : 1, them = 78 * Math.min(1, p), me = 78 * Math.min(1, 1 / p);
@@ -2038,7 +2098,7 @@ function cap2(text) { return text ? '<p class="cap">' + text + '</p>' : ''; }   
 // clock.  The arrows or a swipe go to the next phrase, and a different one leads each day.
 var THEN = '', SHAPES = {}, RUN = -1, TAKEBARS = 36;   // THEN: the phrase he has flipped to, or nothing for today's first one.  SHAPES: the voices on the page now, by phrase.  RUN: the sound that “Play all three” started, so a second tap stops it.
 function takes() {   // the phrases he has recorded on different days, the longest apart first
-  var list = VOICE ? VOICE.filter(function (r) { return r.was && r.from && r.from < r.to; }).map(function (r) { return [r.id, r.from, r.to]; }) : SPEED.takes || [];
+  var list = VOICE ? VOICE.filter(function (r) { return r.f && r.from && r.from < r.to; }).map(function (r) { return [r.id, r.from, r.to]; }) : SPEED.takes || [];
   function apart(r) { return dayNum(r[2]) - dayNum(r[1]); }
   return list.filter(function (r) { return CARDS.has(r[0]) && MINE.has(r[0]); }).sort(function (a, b) { return apart(b) - apart(a) || b[2].localeCompare(a[2]) || (a[0] < b[0] ? -1 : 1); });
 }
@@ -2171,12 +2231,11 @@ function weeksHtml(list, from, to) {
   return '<div class="wks' + (top > 99 ? ' hun' : '') + '">' + rows.map(function (i) { return weekRow(i, top, list); }).join('') + '</div>';
 }
 function weeksBack(list) { return Math.round((dayNum(monday(dayStr())) - dayNum(monday(firstDay(list)))) / 7); }   // how many weeks ago he began
-function weekly(l) { var o = lately([l]); return !o ? { n: 0, so: false } : o.n < 7 ? { n: asMins(o.secs), so: true } : { n: Math.max(1, Math.round(o.mins * 7)), so: false }; }   // his minutes in a week, or so far when he began it less than a week ago
 function vTime() {
-  var l = statLang(), list = [l]; if (!firstDay(list)) return statPage('time', 'No ' + lang(l) + 'practice yet', cap2('Your minutes show up here after the first one.'));
-  var o = lately(list), last = weeksBack(list), all = 0, i; for (i = 0; i <= last; i++) all += weekTotal(i, list); BACK = Math.min(BACK, last);
-  return statPage('time', sayTime(o, l), monthHtml(l), linesHtml([line('days', 'Day by day', '', function () { return daysOf(l); }),
-    last && line('weeks', 'Every week', last + 1, function () { return '<p class="says">' + (sayDays(o) + ' That’s ' + (all < 120 ? mins(all) : Math.round(all / 60) + ' hours') + ' in all.').trim() + '</p>' + weeksHtml(list, 0, OPENED.weeks || last < 9 ? last : 7) + (last < 9 ? '' : '<button class="more" data-act="more-rows" data-key="weeks">' + (OPENED.weeks ? 'Show fewer' : 'Show ' + (last - 7) + ' more') + '</button>'); }), saidLine(l), firstLine(l)]));
+  var l = statLang(), list = [l]; if (!firstDay(list)) return statPage('time', 'No ' + lang(l) + 'practice on this device yet', cap2('Your minutes show up here after the first one. Each device counts only the practice you do on it.'));
+  var last = weeksBack(list), all = 0, i; for (i = 0; i <= last; i++) all += weekTotal(i, list); BACK = Math.min(BACK, last);
+  return statPage('time', sayTime(weekly(l), l), monthHtml(l), linesHtml([line('days', 'Day by day', '', function () { return daysOf(l); }),
+    last && line('weeks', 'Every week', last + 1, function () { return '<p class="says">' + (sayDays(lately(l)) + ' That’s ' + howLong(all) + ' in all.').trim() + '</p>' + weeksHtml(list, 0, OPENED.weeks || last < 9 ? last : 7) + (last < 9 ? '' : '<button class="more" data-act="more-rows" data-key="weeks">' + (OPENED.weeks ? 'Show fewer' : 'Show ' + (last - 7) + ' more') + '</button>'); }), saidLine(l), firstLine(l)]));
 }
 // The last weeks as one long voice: a line for each day, as tall as its minutes.  A day without this language is a dot.  The weeks under it
 // open day by day.
@@ -2184,7 +2243,7 @@ var MONTH = [];
 function fullDay(l) { return Math.max(2, minsFor(l)) * 1.35; }   // a day that did what it planned stands three quarters tall, in any language
 function monthHtml(l) {
   var t = dayStr(), last = weeksBack([l]), n = wide() ? Math.max(4, Math.min(8, last + 1)) : 4, mon = addDays(monday(t), -7 * (n - 1)), W = 88.25, H = 236, top = fullDay(l), out = '', i, w; MONTH = [];
-  for (i = 0; i < 7 * n; i++) { var d = addDays(mon, i), m = d > t ? 0 : asMins(secsOn(l, d)); MONTH.push({ d: d, m: m }); top = Math.max(top, m); }
+  for (i = 0; i < 7 * n; i++) { var d = addDays(mon, i), m = d > t ? 0 : minsOn(l, d); MONTH.push({ d: d, m: m }); top = Math.max(top, m); }
   MONTH.forEach(function (x, i) {
     var X = Math.floor(i / 7) * W + 6 + i % 7 * 11.8; if (i && i % 7 === 0) out += '<path class="sep" d="M' + r1(X - 11.5) + ' 6V' + (H - 6) + '"/>';
     out += '<g data-i="' + i + '">' + (x.m ? vl(X, H / 2, x.m * (H - 14) / top, 7.6, 'l-' + l + ' on', i) : vl(X, H / 2, 6, 6, 'nil' + (x.d > t ? ' far' : ''), 0)) + '</g>';
@@ -2202,7 +2261,7 @@ function tellDay(svg, x) {   // the day under his finger, in words
 function daysOf(l) {   // one week, day by day
   var t = dayStr(), first = firstDay(), list = [l], last = weeksBack(list), mon = addDays(monday(t), -7 * BACK), days = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return addDays(mon, i); }), n = weekTotal(BACK, list), on = days.filter(function (d) { return WEEKS[l].has(d); }).length, planned = false;
   var row = days.map(function (d) {
-    var s = d <= t ? asMins(secsOn(l, d)) : 0, plan = d >= first && practiceDay(l, d); if (plan && !s) planned = true;
+    var s = d <= t ? minsOn(l, d) : 0, plan = d >= first && practiceDay(l, d); if (plan && !s) planned = true;
     return '<i class="' + (s ? 'on' : plan ? 'plan' : 'none') + '">' + (s || '') + '</i>'; }).join('');
   var step = last ? '<div class="step"><button data-act="weeks" data-d="1" aria-label="The week before"' + (BACK < last ? '' : ' disabled') + '>' + ic('back', 20) + '</button><button data-act="weeks" data-d="-1" aria-label="The week after"' + (BACK ? '' : ' disabled') + '>' + ic('chev', 20) + '</button></div>' : '';
   return '<header class="wh"><b>' + (BACK < 2 ? weekName(BACK) : weekRange(mon)) + '</b>' + step + '</header><p>' + (!BACK ? sayWeek(l) : n ? 'You practiced ' + mins(n) + ', on ' + (on === 7 ? 'every day' : on === 1 ? 'one day' : on + ' days') + '.' : 'You didn’t practice ' + LANGS[l].name + ' this week.') + '</p>' +
@@ -2256,7 +2315,7 @@ function vLearned() {
   }
   return statPage('learned', sayLearned(o.n, o.all, l), ringHtml(l) + cap2('Each line is a sound or a word. The long ones are learned.'),
     (got.length ? '<section class="down"><h2>You’ve got these down</h2>' + namesHtml(got, wide() ? 9 : 6) + (k ? '<p class="cap">' + cap(inWords(k)) + (k === 1 ? ' is' : ' are') + ' new in the last week.</p>' : '') + '</section>' : '') +
-    linesHtml([part('got', 'Learned', solid, 0, 'You’ve learned one when you can go a week without practicing it.'), part('on', 'Still working on', function (x) { return x.met && !solid(x); }), part('next', 'Not started yet', function (x) { return !x.met; }, s.sounds.shut),
+    linesHtml([part('got', 'Learned', solid, 0, 'You’ve learned one when you’ve said it well for about a week, with no “More of this” in between.'), part('on', 'Still working on', function (x) { return x.met && !solid(x); }), part('next', 'Not started yet', function (x) { return !x.met; }, s.sounds.shut),
       rules.length && line('rule', 'Short lessons', rules.length, function () { return rowsHtml('rule-' + l, rules.map(wordRow), 6); })], got.length ? 'on' : ''));   // what he has learned is already named above
 }
 
@@ -2271,7 +2330,7 @@ function troRow(o) {   // one of the three.  A line for each of his last tries a
 function vWork() {   // the three sounds he wanted more of the most, then the phrases themselves and what Claude heard in them
   var l = statLang(), top = troubles([l]).slice(0, 3), o = toRedo(l), n = o.now.length, noted = o.now.some(function (x) { return x.note; }), since = o.since;
   var good = Object.keys(NOTES.by).filter(function (id) { return CARDS.has(id) && langOf(CARDS.get(id)) === l && NOTES.by[id].verdict === 'good'; }).sort(function (a, b) { return NOTES.by[b].date.localeCompare(NOTES.by[a].date); });
-  return statPage('work', sayTrouble(top.length, l), top.length ? '<div class="tros">' + top.map(troRow).join('') + '</div>' + cap2('Each line is a try. The tall ones are where you tapped “More of this.”') : cap2(n || STATS[l].sounds.some(function (x) { return x.miss; }) ? 'A sound shows up here once you’ve tried it three times and tapped “More of this” on it. It leaves once you’ve learned it.' : 'You haven’t tapped “More of this” lately.'),
+  return statPage('work', sayTrouble(top.length, l), top.length ? '<div class="tros">' + top.map(troRow).join('') + '</div>' + cap2('Each line is a try. The tall ones are where you tapped “More of this.”') : cap2(n || STATS[l].sounds.some(function (x) { return x.miss; }) ? 'A sound shows up here once you’ve tapped “More of this” on it twice in your last 20 tries. It leaves once you’ve learned it.' : 'You haven’t tapped “More of this” lately.'),
     (n ? '<section class="down"><h2>' + (noted ? (n === 1 ? 'One phrase' : cap(inWords(n)) + ' phrases') + ' to practice more' : 'You wanted more of ' + (n === 1 ? 'one phrase' : inWords(n) + ' phrases')) + '</h2><button class="go tint" data-act="redo-go">' + ic('play', 17) + (n > 5 ? 'Practice five now' : n === 1 ? 'Practice it now' : 'Practice them now') + '</button></section>' : '') +
     linesHtml([n && line('redo', n === 1 ? 'See which one' : 'See which ones', '', function () { return rowsHtml('redo-' + l, o.now.map(redoRow), 5); }),
     since.length + good.length && line('heard', 'What Claude heard', since.length + good.length, function () {
@@ -2286,12 +2345,12 @@ function vChanged() {   // the phrase and its three voices are thenCard, in stat
 }
 
 // ---------- the two R's ----------
-function earKind(k) { return rounds().filter(function (x) { return x[k]; }).slice(-5).reduce(function (o, x) { o.ok += x[k][0]; o.n += x[k][1]; return o; }, { ok: 0, n: 0 }); }   // one of the two R's over the last five rounds, the same ones the sentence above it counts
+function earKind(k) { return rounds().slice(-5).reduce(function (o, x) { if (x[k]) { o.ok += x[k][0]; o.n += x[k][1]; } return o; }, { ok: 0, n: 0 }); }   // one of the two R's over the last five days he listened, the same ones the sentence above it counts
 function earRow(k, o) {   // one of the two.  A line for each one he heard, bright where he was right.  The R that hums swings high and low, and the breathy one stays small.
   var out = '', i, hum = k === 'hum'; for (i = 0; i < o.n; i++) out += vl(3 + i * 10.5, 30, hum ? 30 + 28 * Math.abs(Math.sin(i * .78 + .5)) : 13 + 17 * Math.abs(Math.sin(i * 2.4 + 1) * Math.cos(i * .9)), 5.6, i < o.ok ? 'on' : 'off', i);
   return '<div class="er ' + k + '">' + (hum ? dFork() : dBreath()) + '<div><p><b>' + (hum ? 'It hums' : 'It’s just air') + '</b><em>' + o.ok + ' of ' + o.n + '</em></p>' + vsvg(o.n * 10.5 - 4.5, 60, out).replace('<svg ', '<svg style="width:' + r1(o.n * 10.5 - 4.5) + 'px" ') + '</div></div>';
 }
-function roundsHtml(all) {   // every time he listened, as tall as what he heard right
+function roundsHtml(all) {   // every day he listened, as tall as what he heard right
   var list = all.slice(-24), step = Math.min(29, 353 / list.length), th = Math.min(11, step * .5), out = list.map(function (x, i) { var X = th / 2 + i * step, h = 84 * x.right / x.n; return vl(X, 42, 84, th, 'off', i) + (h ? vl(X, 84 - Math.max(h, th) / 2, h, th, 'on', i) : ''); }).join('');
   return '<div class="rounds">' + vsvg(353, 84, out) + '<p style="width:' + r1(100 * ((list.length - 1) * step + th) / 353) + '%"><span>' + shortDate(list[0].d) + '</span><span>' + (list.length < 3 ? '' : list[list.length - 1].d === dayStr() ? 'Today' : shortDate(list[list.length - 1].d)) + '</span></p></div>';
 }
@@ -2299,11 +2358,11 @@ function vHearing() {
   var all = rounds(), e = earNow(), go = EARSET ? '<button class="go" data-act="ear-extra">' + ic('ear', 20) + 'Listen to 8' + (all.length ? ' more' : '') + '</button>' : '';
   if (!e) return statPage('listening', sayEar(e), '<div class="ers"><div class="er hum">' + dFork() + '<div><p><b>One hums</b></p></div></div><div class="er air">' + dBreath() + '<div><p><b>One is just air</b></p></div></div></div>' + cap2('Each French day opens with a minute of listening, and how often you’re right shows up here.') + go);
   var hum = earKind('hum'), air = earKind('air'), both = hum.n > 4 && air.n > 4;
-  var fooled = EARSET ? Object.keys(EAR.items).filter(function (id) { return EAR.items[id].wrong && earItem(id); }).sort(function (a, b) { return EAR.items[b].wrong - EAR.items[a].wrong || String(EAR.items[b].last).localeCompare(String(EAR.items[a].last)); }).slice(0, wide() ? 14 : 10).map(earItem) : [];
+  var fooled = EARSET ? Object.keys(EAR.items).filter(function (id) { return EAR.items[id].wrong && earItem(id); }).sort(function (a, b) { return EAR.items[b].wrong - EAR.items[a].wrong || String(EAR.items[b].last).localeCompare(String(EAR.items[a].last)); }).map(earItem) : [], few = wide() ? 14 : 10, some = OPENED.fooled || fooled.length <= few + 2 ? fooled : fooled.slice(0, few);
   return statPage('listening', sayEar(e), (both ? '<div class="ers">' + earRow('hum', hum) + earRow('air', air) + '</div>' + cap2('Each line is one you heard. The pale ones fooled you.') : tenLines('ear', e.now, 'l-fr')) + go,
-    '<section class="by"><header><h2>Each time you listened</h2></header>' + roundsHtml(all) + cap2(earThen(e)) + '</section>' + linesHtml([
-    fooled.length && line('fooled', 'The ones that fooled you', fooled.length, function () { return '<p class="says">Tap one to hear it.</p><div class="chips">' + fooled.map(function (x) { return '<button class="chip ' + x.k + '" data-act="clip" data-id="' + esc(x.id) + '" data-play="clip' + esc(x.id) + '">' + ic('play', 13) + '<b lang="fr">' + esc(earWord(x)) + '</b><i>' + (x.k === 'hum' ? 'hums' : 'air') + '</i></button>'; }).join('') + '</div>'; }),
-    line('rounds', 'Every round', all.length, function () { return '<p class="says">Guessing would get you about 5 of 10.</p>' + rowsHtml('rounds', all.slice().reverse().map(function (x) { return '<div class="li heard"><b>' + (x.d === dayStr() ? 'Today' : shortDate(x.d)) + '</b><span class="dots">' + new Array(Math.min(24, x.n)).fill(0).map(function (v, i) { return '<i' + (i < x.right * Math.min(24, x.n) / x.n ? ' class="y"' : '') + '></i>'; }).join('') + '</span><em>' + x.right + ' of ' + x.n + '</em></div>'; }), 6); })]));
+    '<section class="by"><header><h2>Each day you listened</h2></header>' + roundsHtml(all) + cap2(earThen(e)) + '</section>' + linesHtml([
+    fooled.length && line('fooled', 'The ones that fooled you', fooled.length, function () { return '<p class="says">Tap one to hear it.</p><div class="chips">' + some.map(function (x) { return '<button class="chip ' + x.k + '" data-act="clip" data-id="' + esc(x.id) + '" data-play="clip' + esc(x.id) + '">' + ic('play', 13) + '<b lang="fr">' + esc(earWord(x)) + '</b><i>' + (x.k === 'hum' ? 'hums' : 'air') + '</i></button>'; }).join('') + '</div>' + (fooled.length <= few + 2 ? '' : '<button class="more" data-act="more-rows" data-key="fooled">' + (OPENED.fooled ? 'Show fewer' : 'Show ' + (fooled.length - few) + ' more') + '</button>'); }),
+    line('rounds', 'Every day', all.length, function () { return '<p class="says">Guessing would get you about 5 of 10.</p>' + rowsHtml('rounds', all.slice().reverse().map(function (x) { return '<div class="li heard"><b>' + (x.d === dayStr() ? 'Today' : shortDate(x.d)) + '</b><span class="dots">' + new Array(Math.min(24, x.n)).fill(0).map(function (v, i) { return '<i' + (i < x.right * Math.min(24, x.n) / x.n ? ' class="y"' : '') + '></i>'; }).join('') + '</span><em>' + x.right + ' of ' + x.n + '</em></div>'; }), 6); })]));
 }
 function playClip(x, mark) {   // one clip from the listening set, outside a round
   stopAll(); setPlaying(mark);
@@ -2313,47 +2372,53 @@ function playClip(x, mark) {   // one clip from the listening set, outside a rou
 }
 
 // ---------- how fast he talks ----------
-function paceOf(o) { var them = o.them || 1.9, now = them * 100 / o.p, was = o.was ? them * 100 / o.was : 0; return { them: them, now: now, was: was && Math.abs(r2(was) - r2(now)) < .05 ? 0 : was }; }   // the seconds an average phrase takes: them, him now, and him at first
+function paceOf(o) { return { them: o.them, now: o.me, was: o.was && Math.abs(r2(o.was) - r2(o.me)) >= .05 ? o.was : 0 }; }   // the seconds an average phrase takes: them, him now, and him the first time, when that shows
 function paceHtml(o) {   // three voices on one clock, so a longer line is a slower voice
   var x = paceOf(o), top = Math.max(x.them, x.now, x.was);
-  function row(label, sec, cls) { return '<div class="pace ' + cls + '"><b>' + label + '</b>' + (o.them ? '<em>' + r2(sec).toFixed(1) + ' sec</em>' : '') + vsvg(353, 72, '<path class="rail" d="M2 36H351"/>' + talkLines(sec / top * 351, 36, 72, 9.2, 5.2, cls)) + '</div>'; }
+  function row(label, sec, cls) { return '<div class="pace ' + cls + '"><b>' + label + '</b><em>' + r2(sec).toFixed(1) + ' sec</em>' + vsvg(353, 72, '<path class="rail" d="M2 36H351"/>' + talkLines(sec / top * 351, 36, 72, 9.2, 5.2, cls)) + '</div>'; }
   return '<div class="paces">' + row('Native speakers', x.them, 'on') + row(x.was ? 'You now' : 'You', x.now, 'me') + (x.was ? row('You at first', x.was, 'me0') : '') + '</div>';
 }
 function vVoice() {
   var l = statLang(), o = speedNow(l);
-  if (!VOICE && !(o && o.them)) return statPage('voice', MINE.size ? 'Timing your recordings' : 'No ' + lang(l) + 'recordings to time yet', cap2(MINE.size ? 'This takes a few seconds the first time.' : 'Record yourself on a few phrases, and this page shows how long they take you and how long they take a native speaker.'));
+  if (!VOICE && !o) return statPage('voice', MINE.size ? 'Timing your recordings' : 'No ' + lang(l) + 'recordings to time yet', cap2(MINE.size ? 'This takes a few seconds the first time.' : 'Record yourself on a few phrases, and this page shows how long they take you and how long they take a native speaker.'));
   if (!o) return statPage('voice', 'No ' + lang(l) + 'recordings to time yet', cap2('Record yourself on a few phrases, and this page shows how long they take you and how long they take a native speaker.'));
   return statPage('voice', saySpeed(o, l), paceHtml(o) + cap2('That’s how long an average ' + lang(l) + 'phrase takes.' + (o.p < 95 ? ' Slower is fine while a sound is new.' : '')), linesHtml([paceLine(l)]));
 }
 function paceLine(l) {   // the phrases behind the average, the slowest first
-  var list = (VOICE || []).filter(function (r) { return r.l === l && CARDS.has(r.id); }).sort(function (a, b) { return a.now - b.now; });
-  return list.length < 2 ? null : line('pace', 'Phrase by phrase', list.length, function () { return rowsHtml('pace-' + l, list.map(function (r) { return phraseRow(CARDS.get(r.id), 'You ' + r2(r.m / r.now).toFixed(1) + ' sec, them ' + r2(r.m).toFixed(1)); }), 5); });
+  var list = (VOICE || []).filter(function (r) { return r.l === l && CARDS.has(r.id); }).sort(function (a, b) { return a.m / a.y - b.m / b.y; });
+  return list.length < 2 ? null : line('pace', 'Phrase by phrase', list.length, function () { return rowsHtml('pace-' + l, list.map(function (r) { return phraseRow(CARDS.get(r.id), 'You ' + r.y.toFixed(1) + ' sec, them ' + r.m.toFixed(1)); }), 5); });
 }
 // ---------- his voice next to the speakers' ----------
-// How long a phrase takes him, next to how long it takes the person he learned it from.  Both are timed the way the practice screen
-// draws them, from the first sound to the last.  The computer voice isn't a person, so its phrases don't count.  Each clip is timed
-// once, here on the device, a moment after a page is drawn and never while he practices.
+// How long a phrase takes him, next to how long it takes the person he learned it from, from the first sound to the last.  A phone in a room hides
+// the quiet ends of a phrase that a studio clip keeps, so each clip is timed at twelve levels of quiet, and all the voices of a phrase are compared
+// at the lowest one that the noisiest of them can hear.  The computer voice isn't a person, so its phrases don't count.  Each clip is timed once,
+// here on the device, a moment after a page is drawn and never while he practices.
 var SPANS = null, VOICE = null, TIMING = false;
 function rest(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+var LEVELS = 12;   // from 32 dB under the loudest part of a voice up to 10 dB under it
+function levels(v) {
+  if (!v || v.hi < 0.0015) return 0;
+  var out = []; for (var k = 0; k < LEVELS; k++) { var gate = Math.pow(10, (2 * k - 32) / 20); if (gate * v.hi < v.lo * 3 && k < LEVELS - 1) continue; var at = edgesOf(v.e, v.hi, gate); out.push(Math.round((at[1] - at[0] + 1) * 2) / 100); }
+  return out;
+}
 function fair(a, b) { return a > 0.25 && b > 0.25 && a / b > 0.3 && a / b < 2.5; }   // a clip too short, or too far off to be the same phrase, says nothing about pace
 async function timeVoices() {
   if (TIMING || !STALE.voice) return;
   TIMING = true; STALE.voice = false;
   try {
     var by = {}, keep = {}, news = 0, rows = [], ctx = null, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!SPANS) { var had = await get('meta', 'spans'); SPANS = had && had.by || {}; }
+    if (!SPANS) { var had = await get('meta', 'times'); SPANS = had && had.by || {}; }
     (await getAll('recs')).forEach(function (r) {
       var m = /^(.*)\|(first|last)$/.exec(r.k), c = m && CARDS.get(m[1]);
       if (c && r.buf && c.kind === 'phrase' && c.voice !== 'computer' && c.audio && c.audio.buf) (by[m[1]] = by[m[1]] || {})[m[2]] = r;
     });
-    var span = async function (key, buf) {   // seconds from the first sound to the last, or 0 when there is no voice in it
+    var span = async function (key, buf) {   // the seconds from the first sound to the last at each level, from the lowest one this clip can hear, or 0 when there is no voice in it
       key += '@' + buf.byteLength;
       if (!(key in SPANS)) {
         while (view.name === 'card' || view.name === 'ear') await rest(1500);
         try {
           ctx = ctx || new OAC(1, 16000, 16000);
-          var s = shapeOf(await new Promise(function (res, rej) { setTimeout(function () { rej(new Error('slow')); }, 4000); var p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); }));
-          SPANS[key] = s && s.hi >= 0.0015 ? Math.round((s.b - s.a) * 100) / 100 : 0;
+          SPANS[key] = levels(loudOf(await new Promise(function (res, rej) { setTimeout(function () { rej(new Error('slow')); }, 4000); var p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); })));
         } catch (e) { SPANS[key] = 0; }
         news++; await rest(0);
       }
@@ -2361,23 +2426,26 @@ async function timeVoices() {
     };
     for (var id in by) {
       var o = by[id], c = CARDS.get(id); if (!o.last) continue;
-      var two = !!o.first && o.first.buf.byteLength !== o.last.buf.byteLength, his = await span('y|' + id, o.last.buf), first = two ? await span('f|' + id, o.first.buf) : 0, model = await span('m|' + id, c.audio.buf);
-      if (fair(model, his)) rows.push({ id: id, l: langOf(c), m: model, now: model / his, was: fair(model, first) ? model / first : 0, from: o.first ? o.first.date : '', to: o.last.date });
+      var two = !!o.first && o.first.buf.byteLength !== o.last.buf.byteLength, clips = [await span('m|' + id, c.audio.buf), await span('y|' + id, o.last.buf), two ? await span('f|' + id, o.first.buf) : 0];
+      var few = Math.min.apply(null, clips.filter(Boolean).map(function (x) { return x.length; })), t = clips.map(function (x) { return x ? x[x.length - few] : 0; });   // t: a native speaker, him, and him the first time
+      if (fair(t[0], t[1])) rows.push({ id: id, l: langOf(c), m: t[0], y: t[1], f: fair(t[0], t[2]) ? t[2] : 0, from: o.first ? o.first.date : '', to: o.last.date });
     }
-    if (news) { SPANS = keep; await put('meta', { k: 'spans', by: keep }); }
+    if (news) { SPANS = keep; await put('meta', { k: 'times', by: keep }); del('meta', 'spans').catch(function () {}); }
     VOICE = rows;
   } catch (e) { VOICE = VOICE || []; }
   TIMING = false; tellSpeed();
   if (view.name === 'voice' || view.name === 'changed') keepPlace();
 }
-// His pace in one language.  p: his speed for a native speaker's 100, on the middle phrase.  them: the seconds the
-// middle phrase takes them.  was: his speed when he began, from the phrases he has recorded on more than one day.
+// His pace in one language, over every phrase that could be timed both ways, each counted once: the seconds a phrase takes a native speaker on
+// average (them), and him, the last time he said it (me).  was: him the first time, once he has said three of them on two different days.  All three
+// are averages over the same phrases, the ones listed under them.  p: his speed for a native speaker's 100.
 function speedNow(l) {
-  if (!VOICE) { var o = SPEED[l]; return !o ? null : o.p ? o : { p: o }; }
-  var r = VOICE.filter(function (x) { return x.l === l; }), again = r.filter(function (x) { return x.was && x.from < x.to; }); if (!r.length) return null;
-  function mid(list, k) { return middle(list.map(function (x) { return x[k]; })); }
-  var out = { p: pct(mid(r, 'now')), them: Math.round(100 * mid(r, 'm')) / 100 };
-  if (again.length > 2) out.was = pct(mid(r, 'now') * mid(again, 'was') / mid(again, 'now'));
+  if (!VOICE) { var o = SPEED[l]; return o && o.me ? o : null; }
+  var r = VOICE.filter(function (x) { return x.l === l; }); if (!r.length) return null;
+  function twice(x) { return x.f && x.from < x.to; }
+  function mean(f) { return Math.round(100 * r.reduce(function (s, x) { return s + f(x); }, 0) / r.length) / 100; }
+  var out = { them: mean(function (x) { return x.m; }), me: mean(function (x) { return x.y; }) }; out.p = pct(out.them / out.me);
+  if (r.filter(twice).length > 2) out.was = mean(function (x) { return twice(x) ? x.f : x.y; });
   return out;
 }
 function tellSpeed() {   // Today shows the speed last worked out at once, and the new one takes its place without moving anything
@@ -2386,7 +2454,6 @@ function tellSpeed() {   // Today shows the speed last worked out at once, and t
   if (!same) { SPEED = by; put('meta', { k: 'speed', by: by }).catch(function () {}); }
   if (b) { var t = document.createElement('div'); t.innerHTML = miniSpeed(LANG); if (t.firstChild.innerHTML !== b.innerHTML) b.innerHTML = t.firstChild.innerHTML; }
 }
-function middle(list) { var s = list.slice().sort(function (a, b) { return a - b; }), n = s.length; return n ? (s[Math.floor((n - 1) / 2)] + s[Math.floor(n / 2)]) / 2 : 0; }
 function pct(x) { return Math.round(100 * x); }
 // ---------- ear warm-up: humming or breathy R? ----------
 // Short clips of native speakers, each with one R.  He hears one, taps which R it was, and sees the answer at once.
@@ -2459,6 +2526,12 @@ function playEar(rate) {
   earFetch(x).then(function (u) {
     un.then(function () { return my === token ? playEl(pA, u || x.audio, rate || 1) : false; }).then(done);
   });
+}
+function earBank(k) {   // the first k answers of this round go into the day, whether he finished it or stopped
+  var prev = LOG.ear || { n: 0, right: 0 }, had = ER.items.slice(0, k);
+  function each(kind) { var n = had.filter(function (x) { return x.k === kind; }).length, p = prev[kind] || [0, 0]; return [p[0] + n - ER.misses[kind], p[1] + n]; }   // each kind of R: how many heard right, of how many
+  LOG.ear = { n: prev.n + k, right: prev.right + ER.right, hum: each('hum'), air: each('air') }; logTime();
+  put('meta', LOG).catch(function () {});
 }
 function earSentence(x) {
   var a = x.r[0], b = x.r[1], s = x.fr;
@@ -2591,7 +2664,7 @@ function vMore() {   // what he may want to change is on the page, and everythin
     (langCount('fr') ? sw('guide', !EAR.guideOff, 'Show the two French R’s', 'A short reminder before the listening minute.') : '') +
     (langCount('es') ? sw('es-all', SETTINGS.esAll, 'All the Spanish sounds', 'Off, Spanish is just the r.') : '') + '</section>';
   var list = have.map(function (l) { return line('in-' + l, 'What’s in ' + LANGS[l].name, '', function () { return '<ul class="plain l-' + l + '">' + howItWorks(l).map(function (x) { return '<li>' + tidy(x) + '</li>'; }).join('') + '</ul><div>' + lessonsHtml(l) + '</div>'; }); }).concat([
-    line('back', 'When things come back', '', function () { return '<ul class="plain"><li>A hard word comes back in about a week, then two, then five, then every three months.</li><li>A sound you ask for more of comes back sooner.</li><li>You’ve learned one when you can go a week without practicing it.</li><li>A day counts as done when its minutes are in, even with phrases left. Tap the clock twice to start it over.</li></ul>'; }),
+    line('back', 'When things come back', '', function () { return '<ul class="plain"><li>A hard word comes back in about a week, then two, then five, then every three months.</li><li>A sound you ask for more of comes back sooner.</li><li>You’ve learned one when you’ve said it well for about a week, with no “More of this” in between.</li><li>A day counts as done when its minutes are in, even with phrases left. Tap the clock twice to start it over.</li></ul>'; }),
     line('voices', 'Who reads the phrases', '', voicesHtml),
     line('new', 'New lessons', '', function () { return '<p class="small">They appear by themselves after your classes. ' + esc(SYNC.last ? 'Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '') + '</p><button class="btn tint" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check now') + '</button>'; }),
     MINE.size && line('recs', 'Your recordings', NEWRECS ? NEWRECS + ' new' : '', function () { return '<p class="small">' + (!NEWRECS ? 'Claude has all of them. New ones stay' : (NEWRECS === 1 ? 'One is new since the last time you sent them. It stays' : NEWRECS + ' are new since the last time you sent them. They stay')) + ' on this device until you send ' + (NEWRECS === 1 ? 'it' : 'them') + '.</p>' + (NEWRECS ? '<button class="btn tint" data-act="send-recs">Send to Claude</button>' : ''); }),
@@ -2599,7 +2672,7 @@ function vMore() {   // what he may want to change is on the page, and everythin
     line('code', 'This device’s code', '', function () { return '<p class="small">Claude uses it to connect the device.</p>' + codeBlock(); })]);
   return page('Settings', '<div class="sides"><div class="col">' + mins + hand + '</div><div class="col">' + linesHtml(list) + '<p class="small ver">Version ' + APP_V + '</p></div></div>');
 }
-function backupHtml() { return '<p class="small">Moves your progress, recordings and notes to a new phone.</p><button class="btn tint" data-act="export">Save a backup file</button><button class="btn tint" data-act="import">Restore from a file</button>'; }
+function backupHtml() { return '<p class="small">Each device keeps its own practice, and its stats count only that. A backup from one adds its practice, recordings and notes to another.</p><button class="btn tint" data-act="export">Save a backup file</button><button class="btn tint" data-act="import">Restore from a file</button>'; }
 
 // ---------- the end of a practice ----------
 function newCard() {   // the sounds and words he learned today
@@ -2613,7 +2686,7 @@ function vDone() {   // what he did, what he got down, and his week
   var ids = Array.from(final.keys()).filter(function (id) { return CARDS.has(id); });
   ids.forEach(function (id) { if (isHard(CARDS.get(id))) return; CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
-  var h = '<section class="finish"><p class="hm"><b>' + LANGS[LANG].name + ' is done</b>' + phrases(ids.length) + ' in ' + mins(Math.max(1, asMins(clockSecs(LANG) || LOG.seconds || 0))) + '</p><div class="start">' + waveHtml() + '<span class="disc">' + ic('check', 46) + '</span></div></section>' + (STATS[LANG] ? newCard() : '') + '<section class="run"><h2>' + sayStreak() + '</h2>' + weekHtml() + '</section>';
+  var h = '<section class="finish"><p class="hm"><b>' + LANGS[LANG].name + ' is done</b>' + phrases(ids.length) + ' in ' + mins(Math.max(1, asMins(clockAllDay(LANG) || LOG.time || LOG.seconds || 0))) + '</p><div class="start">' + waveHtml() + '<span class="disc">' + ic('check', 46) + '</span></div></section>' + (STATS[LANG] ? newCard() : '') + '<section class="run"><h2>' + sayStreak() + '</h2>' + weekHtml() + '</section>';
   var foot = then ? ctl(side('tab', 'x', 'Not now', { data: ' data-go="home" data-l="' + then + '"' }), main('lang-go', 'play', 'Now ' + LANGS[then].name, { cls: 'l-' + then, data: ' data-l="' + then + '"', under: minsFor(then) + ' min' }), side())
     : (worst ? '<button class="link up" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">A few more minutes on ' + esc(soundName(worst.tag)) + '</button>' : '') + ctl(side(), main('tab', 'check', 'Done', { data: ' data-go="home"' }), sendSide());
   return '<div class="screen"><main class="scroll donepage">' + h + '</main><footer class="panel">' + foot + '</footer></div>';
@@ -2771,7 +2844,8 @@ function startSession(mode, ids, tag, from) {   // from: the screen to go back t
   session = { mode: mode, ids: ids.slice(), pos: 0, tag: tag, from: from || '' };
   showCard();
 }
-function addTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.round(clockSecs(LANG));   // the whole clock, listening and extra practice too, for the minutes on the dashboard
+function logTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.max(LOG.time || 0, Math.round(clockAllDay(LANG))); }   // the whole clock, listening and extra practice too, for the minutes on Stats
+function addTime() { logTime();
   if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
   LOG.seconds = (LOG.seconds || 0) + Math.min(180, (Date.now() - cv.started) / 1000); } }
 function advance() {
@@ -2886,7 +2960,7 @@ var actions = {
   swap: function (el) { var l = el.dataset.l || LANG; openLang(l); setSwap(l); LOG = null; toast('Today is a ' + LANGS[l].name + ' day now.'); render(); },
   anyway: function (el) { var l = el.dataset.l || LANG; prime(); openLang(l); loadLog().then(function () { LOG.anyway = true; LOG.plan = null; return put('meta', LOG); }).then(function () { LOG = null; return beginDay(); }).catch(function () { render(); }); },   // a day off gets a plan, and it starts
   clock: function () {
-    if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
+    if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.past = clockTotal(o); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
     else CLK.ask = Date.now();
     paintClock();
     setTimeout(paintClock, 3100);
@@ -2920,16 +2994,14 @@ var actions = {
     stopAll(); ER.pos++; ER.ans = null;
     if (ER.pos >= ER.items.length) {
       ER.done = true; ER.pos = ER.items.length - 1;
-      var prev = LOG.ear || { n: 0, right: 0 }, each = function (k) { var n = ER.items.filter(function (x) { return x.k === k; }).length, had = prev[k] || [0, 0]; return [had[0] + n - ER.misses[k], had[1] + n]; };   // each kind of R: how many heard right, of how many
-      LOG.ear = { n: prev.n + ER.items.length, right: prev.right + ER.right, hum: each('hum'), air: each('air') }; LOG.time = Math.round(clockSecs(LANG));
-      put('meta', LOG).catch(function () {});
+      earBank(ER.items.length);
     } else playEar();
     render();
   },
   'ear-exit': function () {
     stopAll();
-    if (ER && !ER.done && (ER.pos > 0 || ER.ans) && !LOG.ear) { LOG.ear = { n: ER.pos + (ER.ans ? 1 : 0), right: ER.right }; put('meta', LOG).catch(function () {}); }
-    else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; put('meta', LOG).catch(function () {}); }
+    if (ER && !ER.done && (ER.pos > 0 || ER.ans)) earBank(ER.pos + (ER.ans ? 1 : 0));
+    else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; logTime(); put('meta', LOG).catch(function () {}); }
     var back = ER && ER.from || 'home'; earDrop(); ER = null; go(back);
   },
   'ear-go': function () { prime(); earDrop(); ER = null; startSession('daily', left()); },
