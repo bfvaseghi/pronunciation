@@ -25,7 +25,7 @@
 .card:has(.pr.q) { background: var(--field); }
 /* on the Mac the color runs up behind Anki’s own menu, and the white is painted from where the answer begins */
 html:not(.mobile) .card:not(.mobile):has(.pr) { background: var(--field); }
-html:not(.mobile) .pr .cb { box-shadow: 0 100vh 0 100vh var(--sheet); }
+html:not(.mobile) .card:not(.mobile) .pr .cb { box-shadow: 0 100vh 0 100vh var(--sheet); }
 
 /* one phrase at a time; which one is up to the script, and without it the first */
 .pr .p { display: none; }
@@ -101,12 +101,16 @@ html:not(.mobile) .card:not(.mobile) .ct::before { background: linear-gradient(v
 .grade { box-sizing: border-box; max-width: 27rem; margin: 0 auto; padding: 15px 24px 0; font-size: 18px; line-height: 1.36; text-wrap: balance; } .grade b { font-weight: 650; }
 .c { box-sizing: border-box; max-width: 27rem; margin: 0 auto; padding: 6px 24px 16px; font-size: 15px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
 
-html:not(.mobile) .q .w { font-size: 68px; } html:not(.mobile) .q .w.z2 { font-size: 58px; } html:not(.mobile) .q .w.z3 { font-size: 50px; } html:not(.mobile) .q .w.z4 { font-size: 42px; }
-html:not(.mobile) .a .ct { padding-top: 34px; padding-bottom: 21px; } html:not(.mobile) .face { max-height: none; } html:not(.mobile) .t { padding-top: 31px; padding-bottom: 33px; } html:not(.mobile) .bare .t { padding-top: 44px; padding-bottom: 47px; } html:not(.mobile) .grade { padding-top: 20px; } html:not(.mobile) .c { padding: 9px 24px 26px; } html:not(.mobile) .a .w { font-size: 44px; } html:not(.mobile) .a .w.z3 { font-size: 38px; } html:not(.mobile) .a .w.z4 { font-size: 33px; }
-/* the Mac has room around the picture, so there it sits on a panel of its own */
-html:not(.mobile) .card:not(.mobile) .look { margin-top: 24px; padding: 0; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--tint) 42%, var(--sheet)); } html:not(.mobile) .card:not(.mobile) .plates { padding: 0 0 13px; } html:not(.mobile) .card:not(.mobile) .liprow { padding: 20px 8px 16px; }
-@media (max-height: 740px) {
-  html:not(.mobile) .a .ct { padding-top: 22px; padding-bottom: 17px; } html:not(.mobile) .t { padding-top: 26px; padding-bottom: 28px; } html:not(.mobile) .bare .t { padding-top: 40px; padding-bottom: 43px; }
-  html:not(.mobile) .card:not(.mobile) .look { max-width: 23.5rem; margin-top: 17px; } html:not(.mobile) .grade { padding-top: 15px; } html:not(.mobile) .c { padding: 6px 24px 14px; }
+/* a wide window, on the Mac or an iPad: larger type, and the picture on a panel of its own */
+@media (min-width: 560px) {
+  .q .w { font-size: 68px; } .q .w.z2 { font-size: 58px; } .q .w.z3 { font-size: 50px; } .q .w.z4 { font-size: 42px; }
+  .a .w { font-size: 44px; } .a .w.z3 { font-size: 38px; } .a .w.z4 { font-size: 33px; }
+  .a .ct { padding-top: 34px; padding-bottom: 21px; } .t { padding-top: 31px; padding-bottom: 33px; } .bare .t { padding-top: 44px; padding-bottom: 47px; }
+  .look { margin-top: 24px; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--tint) 42%, var(--sheet)); } .face { max-height: none; } .plates { padding: 0 0 13px; } .liprow { padding: 20px 8px 16px; }
+  .grade { padding-top: 20px; } .c { padding: 9px 24px 26px; }
 }
-@media (max-height: 600px) { .a .ct { padding-top: 16px; } .t { padding-top: 26px; padding-bottom: 27px; font-size: 25px; } }
+@media (min-width: 560px) and (max-height: 740px) {
+  .a .ct { padding-top: 22px; padding-bottom: 17px; } .t { padding-top: 26px; padding-bottom: 28px; } .bare .t { padding-top: 40px; padding-bottom: 43px; }
+  .look { max-width: 23.5rem; margin-top: 17px; } .grade { padding-top: 15px; } .c { padding: 6px 24px 14px; }
+}
+@media (max-width: 559px) and (max-height: 600px) { .a .ct { padding-top: 14px; } .t { padding-top: 24px; padding-bottom: 25px; font-size: 25px; } }

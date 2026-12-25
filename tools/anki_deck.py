@@ -3,7 +3,8 @@
 
     python3 tools/anki_deck.py LESSONS_DIR Pronounce.apkg
 
-LESSONS_DIR holds the lesson-*.json files and anki-sounds.json.  Both are private and live in Drive, never in this repo.
+LESSONS_DIR holds the lesson-*.json files, the anki-only-*.json files (phrases the app doesn't have) and anki-sounds.json.
+All are private and live in Drive, never in this repo.
 Needs ffmpeg and `pip install anki` (the same engine the Anki app runs on).
 
 One card is one sound, not one phrase.  It holds several phrases with that sound, the teacher's own first, and shows a different one
@@ -154,8 +155,8 @@ def main():
 
     plan = json.load(open(os.path.join(a.lessons, 'anki-sounds.json'), encoding='utf-8'))
     cards = {}
-    for path in glob.glob(os.path.join(a.lessons, 'lesson-*.json')):
-        pack = os.path.basename(path)[len('lesson-'):-len('.json')]
+    for path in glob.glob(os.path.join(a.lessons, 'lesson-*.json')) + glob.glob(os.path.join(a.lessons, 'anki-only-*.json')):
+        pack = re.sub(r'^(lesson|anki-only)-|\.json$', '', os.path.basename(path))
         for c in json.load(open(path, encoding='utf-8'))['cards']:
             c['_lang'] = pack[:2]; cards[pack + '/' + c['id']] = c
 
@@ -180,10 +181,11 @@ def main():
 
     front, back = templates(used)
     kind = col.models.new(TYPE_NAME)
-    for f in FIELDS:
-        col.models.add_field(kind, col.models.new_field(f))
+    for k, name in enumerate(FIELDS):   # Anki matches fields and templates by a hidden id, random unless given: a new one each build would double his cards
+        f = col.models.new_field(name); f['id'] = TYPE_ID * 1000 + k + 1
+        col.models.add_field(kind, f)
     t = col.models.new_template('Say it')
-    t.update(qfmt=front, afmt=back, bqfmt='{{Sound}}', bafmt='{{Language}}')
+    t.update(qfmt=front, afmt=back, bqfmt='{{Sound}}', bafmt='{{Language}}', id=TYPE_ID * 1000 + 101)
     col.models.add_template(kind, t)
     kind['css'] = read('tools', 'anki', 'card.css')
     made = col.models.add_dict(kind).id
@@ -192,6 +194,7 @@ def main():
     path = col.path; col.close(); col = Collection(path)
     kind = col.models.get(TYPE_ID)
     assert kind and kind['name'] == TYPE_NAME and len(kind['flds']) == len(FIELDS) and len(kind['tmpls']) == 1
+    assert [f['id'] for f in kind['flds']] == [TYPE_ID * 1000 + k + 1 for k in range(len(FIELDS))] and kind['tmpls'][0]['id'] == TYPE_ID * 1000 + 101
 
     did = col.decks.id(DECK)
     conf = col.decks.add_config(TYPE_NAME)

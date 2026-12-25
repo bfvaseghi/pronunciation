@@ -3,3 +3,4 @@ __pycache__/
 *.apkg
 anki-sounds.json
 lesson-*.json
+anki-only-*.json

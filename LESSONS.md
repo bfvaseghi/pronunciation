@@ -177,7 +177,7 @@ Write English in American spelling with curly quotes. Look at `lesson-fr-julien-
 
 Bardia, that evening: “Make the focus on French with a little Spanish. And integrate it into Anki please.” So the same phrases also live in his Anki, in a deck of their own called 🎙️ Pronounce. Anki is where he practices a sound every day. Pronounce is where he records himself and compares, because a card on the iPhone can’t use the microphone.
 
-`python3 tools/anki_deck.py LESSONS_DIR Pronounce.apkg` builds it. LESSONS_DIR is a private folder holding the `lesson-*.json` files and `anki-sounds.json`, all kept in the Drive folder above. The card’s look and script are in `tools/anki/`, and the mouth pictures come straight out of `index.html`.
+`python3 tools/anki_deck.py LESSONS_DIR Pronounce.apkg` builds it. LESSONS_DIR is a private folder holding the `lesson-*.json` files, `anki-only-fr-r-more.json` and `anki-sounds.json`, all kept in the Drive folder above. The card’s look and script are in `tools/anki/`, and the mouth pictures come straight out of `index.html`.
 
 - **A card is a sound, not a phrase.** It shows a different phrase each time it comes up. He had left Anki for this on Dec 5 because it kept repeating the same card, so never make a card with one phrase in it.
 - **`anki-sounds.json` says which phrases a sound goes through,** the teacher’s own first, then real voices, then the computer’s. A phrase belongs to one sound only, the one its line is about. The order of the sounds is the order they first come up: an R sound every day, a sound from Lucas’s lessons beside it, Spanish every other day, and the sounds no lesson has touched last.
@@ -185,7 +185,7 @@ Bardia, that evening: “Make the focus on French with a little Spanish. And int
 - He doesn’t like handling files. Send a new one when a whole lesson has been added, not for a small change.
 - **The deck’s name matters.** His Anki timer counts a deck as French or Spanish minutes when its name has that word in it or “pronunci,” so the name has none of them.
 - The file carries its own settings: three new sounds a day, and nothing that turns a card over by itself. Anki takes them only if “Import any deck presets” is on when the file is opened.
-- `lesson-fr-r-more.json` in Drive is only for this deck: 45 more phrases with the French R, cut from the app on Dec 19 to keep its list short. Here they add variety without adding cards.
+- `anki-only-fr-r-more.json` in Drive is only for this deck, so never publish it to the app: 45 more phrases with the French R, cut from the app on Dec 19 to keep its list short. Here they add variety without adding cards.
 
 ## Adding a device
 
