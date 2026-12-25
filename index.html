@@ -2800,7 +2800,7 @@ function vEarGuide() {
   if (n === 0) body = '<h1>Two sounds you already make</h1><p class="big">Hand on your throat. Hold each one.</p><div class="two">' +
     twoCard('hum', 'V hums', '<p class="ltr">vvvv</p><p>Your throat buzzes.</p>') + twoCard('air', 'F is just air', '<p class="ltr">ffff</p><p>Nothing buzzes.</p>') + '</div>';
   else if (n === 1) body = '<h1>The French R does both</h1><div class="two">' +
-    twoCard('hum', 'This R hums', '<p>Like V. Like <b>gh</b> in Farsi <b>ghazâ</b>.</p>', twoBtn('vrai') + twoBtn('vrai-r', 'From the R')) + twoCard('air', 'This R is just air', '<p>Like F. Like <b>kh</b> in Farsi <b>khub</b>.</p>', twoBtn('frais') + twoBtn('frais-r', 'From the R')) + '</div><p class="big">Your mouth doesn’t change. Only the hum does.</p>';
+    twoCard('hum', 'This R hums', '<p>Like V. Like <b>gh</b> in Farsi <b>ghazâ</b>.</p>', twoBtn('vrai') + twoBtn('vrai-r', 'From the R')) + twoCard('air', 'This R is just air', '<p>Like F. Like <b>kh</b> in Farsi <b>khub</b>.</p>', twoBtn('frais') + twoBtn('frais-r', 'From the R')) + '</div><p class="big">They sound almost the same. Your throat can tell them apart.</p>';
   else if (n === 2) body = '<h1>The R copies the letter before it</h1><div class="prs"><h2>' + dFork() + 'Hums</h2><h2 class="air">' + dBreath() + 'Just air</h2>' + TWO.map(function (p) {
     return p.map(function (w, i) { return '<button class="' + (i ? 'air' : 'hum') + '" lang="fr" data-act="ear-two" data-id="' + w + '" data-play="egp-' + w + '">' + ic('play', 15) + '<span><u>' + w.charAt(0) + '</u>' + w.slice(1) + '</span></button>'; }).join(''); }).join('') + '</div><p class="big rule"><span>P, T, C or F before it? Just air.</span><span>If not, it hums.</span></p>';
   else body = buzzHtml();
