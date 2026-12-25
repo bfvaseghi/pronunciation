@@ -239,18 +239,18 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .panel.put{gap:0;padding:11px 14px calc(env(safe-area-inset-bottom) + 6px)}
 .vos{display:flex;flex-direction:column;gap:6px}.vo{display:flex;align-items:center;gap:8px;padding:3px 6px 3px 4px;border-radius:25px;background:var(--q);color:var(--b)}.vo.y{background:var(--you-q);color:var(--you)}
 .hear{flex:1;display:flex;align-items:center;gap:11px;min-height:43px;text-align:left}.hear .pi{width:41px;height:41px;border-radius:50%;background:var(--card);transition:box-shadow .15s}.hear em{flex:none;width:50px;font-style:normal;font-weight:600;font-size:16.5px;color:var(--d)}.vo.y em{color:var(--you-d)}.cpu .hear em{width:78px}.hear .line{flex:1;display:block;height:34px}.hear .bars{height:34px}
-.hear:disabled .pi{opacity:.5}.vo.y .hear:disabled .bars i{opacity:.4}.hear.playing .pi{box-shadow:0 0 0 3px currentColor}.hear.playing .bars i{opacity:.28}.hear.playing .bars i.on{opacity:1}
+.hear.none .pi{opacity:.5}.hear.none .bars i{opacity:.4}.hear.playing .pi{box-shadow:0 0 0 3px currentColor}.hear.playing .bars i{opacity:.28}.hear.playing .bars i.on{opacity:1}
 .put[data-state="recording"] .vo.y .bars i,.put[data-state="opening"] .vo.y .bars i{opacity:.32;transition:height .1s linear}.put[data-state="recording"] .vo.y .bars i.on{opacity:1}
 .tune{width:100%;height:34px;overflow:visible}.tune path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.pip{flex:none;min-height:38px;padding:0 13px 1px;border-radius:19px;background:var(--card);color:var(--d);font-size:15px;font-weight:600}.vo.y .pip{color:var(--you-d)}.pip:disabled{opacity:.5}.pip.playing{box-shadow:0 0 0 2px currentColor}
-.now{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;margin:9px 0 7px;text-align:center}.now .l1{font-size:23px;line-height:28px;font-weight:650;letter-spacing:-.01em}.now .l2{min-height:24px;font-size:16.5px;line-height:24px;color:var(--soft)}
+.pip{flex:none;min-height:38px;padding:0 13px 1px;border-radius:19px;background:var(--card);color:var(--d);font-size:15px;font-weight:600}.vo.y .pip{color:var(--you-d)}.pip.playing{box-shadow:0 0 0 2px currentColor}
+.put .now{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;margin:9px 0 7px;text-align:center}.now .l1{font-size:23px;line-height:28px;font-weight:650;letter-spacing:-.01em}.now .l2{min-height:24px;font-size:16.5px;line-height:24px;color:var(--soft)}
 .put[data-state="recording"] .l1{color:var(--you-d)}.like{min-height:24px;padding:0 12px;font-weight:600;color:var(--d);position:relative}.like::after{content:"";position:absolute;inset:-9px 0 -7px}
 .keys{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}.keys kbd{display:none}
 .keys .side{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:96px;font-size:16px;line-height:20px;font-weight:600;color:var(--d)}.keys .side .ci{width:56px;height:56px;background:var(--q);color:var(--d)}.keys .nx .ci{background:var(--c);color:#fff}.keys .side:disabled{opacity:.32}
-.keys button:active .ci{transform:scale(.95)}.keys .mic{padding:7px}.keys .mic .ci{position:relative;width:80px;height:80px;background:var(--you);color:#fff}.keys .mic.off .ci{background:var(--you-q);color:var(--you-d)}.keys .mic:disabled .ci{opacity:.6}
+.keys button:active .ci{transform:scale(.95)}.keys .mic{padding:7px}.keys .mic .ci{position:relative;width:80px;height:80px;background:var(--you);color:#fff}.keys .mic.off .ci{background:var(--you-q);color:var(--you-d)}
 .put[data-state="turn"] .mic:not(.off) .ci{animation:beat3 1.5s ease-in-out infinite}.put[data-state="hear"] .vo.m .pi{animation:beat 1.3s ease-in-out infinite}
 .put[data-state="recording"] .mic .ci{box-shadow:0 0 0 calc(4px + var(--lv,0)*8px) var(--you-p);transition:box-shadow .12s linear}
-.put[data-state="opening"] .mic .ci::after,.put[data-state="ask"] .mic .ci::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--you-p);border-top-color:var(--you);animation:turn .9s linear infinite}
+.put[data-state="opening"] .mic .ci::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--you-p);border-top-color:var(--you);animation:turn .9s linear infinite}
 .head{font-size:17.5px;line-height:1.25;font-weight:600;color:var(--d);text-wrap:balance}.stage.put{gap:13px}.stage.put.bare{gap:20px}.put.bare .prompt{font-size:40px}.put.bare .prompt.long{font-size:34px}.put.bare .prompt.longer{font-size:29px}
 .bits{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:0 10px 14px;color:var(--b)}.bits:first-child{padding-top:18px}.bits>svg{margin-right:6px}.bits button{min-height:40px;padding:0 10px 1px;border-radius:8px;background:var(--q);color:var(--d);font-size:18px;font-weight:550}.bits button:first-of-type{border-radius:20px 8px 8px 20px;padding-left:14px}.bits button:last-of-type{border-radius:8px 20px 20px 8px;padding-right:14px}.bits .playing,.bits .playing~button{background:var(--c);color:#fff}.tip+.bits{margin-top:-4px}.tip.from+.bits{margin-top:12px}
 .put.tight{gap:9px}.put.tight .prompt{font-size:34px}.put.tight .prompt.long{font-size:29px}.put.tight .prompt.longer{font-size:25px}.put.tight .resp{font-size:19px}.put.tight .resp.long{font-size:18px}.put.tight .say{gap:6px}.put.tight .tip{font-size:20px;padding:9px 16px 12px}.put.tight .bits{padding-bottom:12px}.put.tighter{gap:7px;padding-bottom:9px}.put.tighter .mean{font-size:16.5px}
@@ -291,7 +291,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 @media (max-width:379px){:root{--pad:16px}.week h1{font-size:27px;line-height:32px}.see h1{font-size:27px;line-height:32px}.itabs{padding:0 6px}.itabs button{font-size:12px}.itabs svg{width:27px;height:27px}.three strong{font-size:18.5px}.three span{font-size:15px;line-height:18px}.lp{padding:0 10px 1px 14px;gap:9px}.wks4 strong{font-size:18px}.ph{font-size:29px}.ph.long{font-size:25px}.ph.longer{font-size:22px}.fh{gap:6px}.days{grid-template-columns:repeat(7,36px)}.days i{height:36px}.er{gap:14px}.tro,.take{gap:14px}}
 @media (max-width:350px){.tabs .who{flex-basis:196px}.lsw button{gap:5px;font-size:16.5px}.mk{width:16px;height:16px}.ph{font-size:25px}.ph.long{font-size:21px}.ph.longer{font-size:18.5px}.itabs button{font-size:11px;letter-spacing:-.01em}.three strong{font-size:16.5px}.three span{font-size:14px;line-height:17px}.three svg{width:72px;height:39px}.hm{font-size:19px;line-height:24px}.lp{font-size:15.5px}.lp em{font-size:13.5px}.wks4 strong{font-size:16px}.wks4 span{font-size:13.5px}.pace em{font-size:21px}.days{grid-template-columns:repeat(7,33px)}.days i{height:33px;font-size:15.5px}.wks .rw{grid-template-columns:90px 1fr 52px;gap:9px;font-size:16px}.rw{grid-template-columns:58px 1fr auto;gap:10px;font-size:16px}.fold h2 button{font-size:17px;gap:8px}.ctl em{font-size:14px}.prompt{font-size:32px}.prompt.long{font-size:28px}.ctl button,.ctl>span{min-width:80px}}
-@media (max-height:700px){.panel.put{padding-top:9px}.vos{gap:5px}.vo{padding:3px 6px 3px 3px}.hear{min-height:40px}.hear .pi{width:38px;height:38px}.hear .line,.hear .bars,.tune{height:28px}.pip{min-height:34px}.now{min-height:48px;margin:7px 0 5px}.now .l1{font-size:21px;line-height:26px}.now .l2{min-height:22px;font-size:16px;line-height:22px}.keys .mic .ci{width:70px;height:70px}.keys .side .ci{width:48px;height:48px}.keys .side{gap:3px;font-size:15px;line-height:18px}.donepage .hm b{font-size:36px}.donepage>.down,.donepage>.run{margin-top:14px;padding-top:14px}.donepage .names i{min-height:35px;font-size:15.5px}html{--ds:74px}.start .big{height:108px}.hm{font-size:19px;line-height:23px}.hm b{font-size:44px}.week{margin-top:12px}.go1{margin-top:7px;font-size:19px}.three svg{height:38px}.three strong{margin-top:4px}.lp{min-height:48px}.ctl .main .ci{width:72px;height:72px}.ctl .side .ci{width:50px;height:50px;margin-top:11px}.panel{padding-top:10px;gap:7px}.stage,.stage.bare{gap:10px}.prompt{font-size:33px}.bare .prompt{font-size:36px}.bare .prompt.long{font-size:31px}.tip:first-child{font-size:23px;padding:18px 18px 20px}.tip{font-size:20px;padding:10px 16px 14px}.rung:not(.on){display:none}.wave{min-height:46px}.wave .pi{width:36px;height:36px}.melody svg{height:64px}.earbtn{width:112px;height:112px}}
+@media (max-height:700px){.panel.put{padding-top:9px}.vos{gap:5px}.vo{padding:3px 6px 3px 3px}.hear{min-height:40px}.hear .pi{width:38px;height:38px}.hear .line,.hear .bars,.tune{height:28px}.pip{min-height:34px}.put .now{min-height:48px;margin:7px 0 5px}.now .l1{font-size:21px;line-height:26px}.now .l2{min-height:22px;font-size:16px;line-height:22px}.keys .mic .ci{width:70px;height:70px}.keys .side .ci{width:48px;height:48px}.keys .side{gap:3px;font-size:15px;line-height:18px}.donepage .hm b{font-size:36px}.donepage>.down,.donepage>.run{margin-top:14px;padding-top:14px}.donepage .names i{min-height:35px;font-size:15.5px}html{--ds:74px}.start .big{height:108px}.hm{font-size:19px;line-height:23px}.hm b{font-size:44px}.week{margin-top:12px}.go1{margin-top:7px;font-size:19px}.three svg{height:38px}.three strong{margin-top:4px}.lp{min-height:48px}.ctl .main .ci{width:72px;height:72px}.ctl .side .ci{width:50px;height:50px;margin-top:11px}.panel{padding-top:10px;gap:7px}.stage,.stage.bare{gap:10px}.prompt{font-size:33px}.bare .prompt{font-size:36px}.bare .prompt.long{font-size:31px}.tip:first-child{font-size:23px;padding:18px 18px 20px}.tip{font-size:20px;padding:10px 16px 14px}.rung:not(.on){display:none}.wave{min-height:46px}.wave .pi{width:36px;height:36px}.melody svg{height:64px}.earbtn{width:112px;height:112px}}
 
 /* on the Mac: practice in two columns, with keys for the buttons.  The pages for it are further down. */
 @media (min-width:1080px){
@@ -303,7 +303,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
  .stage .look{border-radius:34px}.tip{font-size:26px;padding:18px 26px 24px}.tip:first-child{font-size:31px;padding:44px 34px 48px}
  .stage .look{grid-column:2;grid-row:1}.tip.from{font-size:23px}.stage.solo>*{grid-column:1!important;grid-row:auto!important}
  .panel{max-width:620px;padding:18px 28px 22px;border-radius:34px 34px 0 0}
- .panel.put{padding:16px 24px 18px}.stage.put .prompt{font-size:50px}.stage.put .prompt.long{font-size:43px}.stage.put .prompt.longer{font-size:36px}.head{font-size:22px}.bits button{font-size:21px;min-height:44px}.now{margin:14px 0 12px}.now .l1{font-size:25px;line-height:31px}.now .l2{font-size:17.5px}
+ .panel.put{padding:16px 24px 18px}.stage.put .prompt{font-size:50px}.stage.put .prompt.long{font-size:43px}.stage.put .prompt.longer{font-size:36px}.head{font-size:22px}.bits button{font-size:21px;min-height:44px}.put .now{margin:14px 0 12px}.now .l1{font-size:25px;line-height:31px}.now .l2{font-size:17.5px}
  .ear{display:flex;flex-direction:column}.two{flex-direction:row}.two section{flex:1;padding:28px 20px}
 }
 @media (max-width:599px) and (max-height:600px){.week{margin-top:9px}.week h1{font-size:24px;line-height:28px}.wk{margin-top:7px}.wk i{gap:4px}.next{padding:5px 0 7px}.hm b{font-size:40px}.start{margin-top:3px}.start .big{height:82px}html{--ds:57px}.go1{margin-top:3px}.three{padding-top:8px}.three svg{height:32px}.three strong{margin-top:2px}.pills{margin-top:8px}.lp{min-height:46px}}
@@ -427,24 +427,51 @@ function logKey(l, d) { return LANGS[l || LANG].log + (d || dayStr()); }
 function logRe(l) { return new RegExp('^' + LANGS[l || LANG].log); }
 function openDB() {
   return new Promise(function (res, rej) {
-    var r = indexedDB.open('pron', 1);
+    var r = indexedDB.open('pron', 1), slow = setTimeout(function () { rej(new Error('slow')); }, 8000);   // an iPhone sometimes never answers the first time
     r.onupgradeneeded = function () {
       var d = r.result;
       [['cards', 'id'], ['state', 'id'], ['recs', 'k'], ['meta', 'k']].forEach(function (s) { if (!d.objectStoreNames.contains(s[0])) d.createObjectStore(s[0], { keyPath: s[1] }); });
     };
-    r.onsuccess = function () { res(r.result); };
-    r.onerror = function () { rej(r.error); };
+    r.onsuccess = function () { clearTimeout(slow); res(r.result); };
+    r.onerror = function () { clearTimeout(slow); rej(r.error || new Error('storage')); };
   });
 }
-var DIRTY = true;   // something has been saved since the numbers were last counted
-function tx(store, mode, fn) {
+// The line to the storage.  An iPhone can close it without a word while Pronounce is in the background, and then every read and every save fails (“Connection to
+// Indexed Database server lost,” WebKit 197050 and 273827).  Until 2.6 that froze the app: Next did nothing, and after the X the old card stayed on the screen with
+// no button working.  Now a line that fails is dropped and opened again (tx), nothing he taps waits for a save, and what can't be saved yet is kept for later (save).
+var DIRTY = true, DBP = null, OWED = new Map();   // DIRTY: something has been saved since the numbers were last counted.  DBP: the line, while it is being opened.  OWED: what is still to be saved
+function dbLine() {
+  if (db) return Promise.resolve(db);
+  if (!DBP) DBP = openDB().then(function (d) { DBP = null; db = d; d.onclose = function () { if (db === d) db = null; }; d.onversionchange = function () { dropLine(d); }; return d; }, function (e) { DBP = null; throw e; });
+  return DBP;
+}
+function dropLine(d) { if (db === d) db = null; try { d.close(); } catch (e) {} }
+function tx(store, mode, fn, n) {
   if (mode === 'readwrite') DIRTY = true;
-  return new Promise(function (res, rej) {
-    var t = db.transaction(store, mode), req;
-    try { req = fn(t.objectStore(store)); } catch (e) { rej(e); return; }
-    t.oncomplete = function () { res(req ? req.result : undefined); };
-    t.onerror = t.onabort = function () { rej(t.error); };
+  function own(e) { return /^(QuotaExceeded|DataClone|Constraint|Data)Error$/.test(e && e.name || ''); }   // trouble with what is being saved, and not with the line
+  return dbLine().then(function (d) {
+    return new Promise(function (res, rej) {
+      var t, req, slow = setTimeout(function () { rej(new Error('slow')); }, 10000);
+      try { t = d.transaction(store, mode); req = fn(t.objectStore(store)); } catch (e) { clearTimeout(slow); rej(e); return; }
+      t.oncomplete = function () { clearTimeout(slow); res(req ? req.result : undefined); };
+      t.onerror = t.onabort = function () { clearTimeout(slow); rej(t.error || new Error('aborted')); };
+    }).catch(function (e) { if (!own(e)) dropLine(d); throw e; });
+  }).catch(function (e) {
+    n = n || 0; if (n > 3 || own(e)) throw e;
+    return rest(80 * Math.pow(3, n)).then(function () { return tx(store, mode, fn, n + 1); });
   });
+}
+function save(s, v) {   // for everything he taps: the screen goes on, and the saving happens behind it
+  var k = s + '|' + (v.k || v.id);
+  return put(s, v).then(function () { if (OWED.delete(k)) owe(); if (OWED.size) { var rest_ = Array.from(OWED.values()); OWED.clear(); rest_.forEach(function (x) { save(x[0], x[1]); }); } }, function () { OWED.set(k, [s, v]); owe(); });
+}
+function owe() {   // a copy outside the storage, in case the app is closed before the storage answers
+  try { var list = Array.from(OWED.values()).filter(function (x) { return x[0] === 'state' || (x[0] === 'meta' && x[1].k !== 'device'); }); if (list.length) localStorage.setItem('pron-owed', JSON.stringify(list)); else localStorage.removeItem('pron-owed'); } catch (e) {}
+}
+async function payBack() {   // what was still to be saved when the app was last closed
+  var list = []; try { list = JSON.parse(localStorage.getItem('pron-owed') || '[]'); } catch (e) {}
+  for (var i = 0; i < list.length; i++) await put(list[i][0], list[i][1]);
+  if (list.length) try { localStorage.removeItem('pron-owed'); } catch (e) {}
 }
 function getAll(s) { return tx(s, 'readonly', function (o) { return o.getAll(); }); }
 function get(s, k) { return tx(s, 'readonly', function (o) { return o.get(k); }); }
@@ -739,7 +766,7 @@ function soundGrade(c, g) {
     o.reps = (o.reps || 0) + 1; if (g === 'again') o.miss = (o.miss || 0) + 1;
   });
 }
-async function applyGrade(id, g, extra) {   // extra: said from the list of hard words, outside the day's plan
+function applyGrade(id, g, extra) {   // extra: said from the list of hard words, outside the day's plan
   var t = dayStr(), c = CARDS.get(id);
   var s = ST.get(id) || { id: id, reps: 0, again: 0, introduced: t };
   if (g === 'again') s.again = (s.again || 0) + 1;
@@ -747,22 +774,37 @@ async function applyGrade(id, g, extra) {   // extra: said from the list of hard
   ST.set(id, s);
   if (c && isHard(c)) wordGrade(s, g); else if (c) soundGrade(c, g);
   if (extra) (LOG.more = LOG.more || []).push({ id: id, g: g }); else LOG.grades.push({ id: id, g: g });   // practice outside the day's plan is kept apart, and counts toward how a sound is going
-  await put('state', s); await put('meta', SOUNDS); await put('meta', LOG);
+  save('state', s); save('meta', SOUNDS); save('meta', LOG);
 }
 
 // ---------- audio ----------
-var pA = new Audio(), pB = new Audio(), token = 0, keepU = null, DIAG = [];
+// Two players: pA for the speakers and pB for him.  Dec 25, 2026: “I click listen and it iwll not work.”  What stops a player on an iPhone, or in Safari on a
+// Mac, and what is done about each:
+//  - The address of a sound (blob:…) dies with the process that holds it, and the phone restarts that process while the app is in the background.  Every tap on
+//    Listen failed from then on, until the next card.  So what is kept is the sound itself, { buf, type }, and each play gives it a new address.
+//  - A player can take a sound and never start it, or stop halfway (WebKit 295518).  So a play is watched, and one that stands still is started again, the second
+//    time from an address that needs no other process (data:).
+//  - A phone only lets a player speak that was first started inside a tap.  A player that has failed is thrown away, and the next tap makes a new one.  Both are
+//    new after the app has been in the background.
+// Listening never waits for the mic, whatever the mic is doing: it is let go first (abortRec).
+var pA = newPlayer(), pB = newPlayer(), token = 0, keepU = null, DIAG = [];
+function newPlayer() { var p = { el: null, url: '', job: 0, bad: 0, woke: false }; remake(p); return p; }   // job: goes up with every sound it is given.  bad: how many times in a row it has failed.  woke: started inside a tap
+function remake(p) {
+  var old = p.el; p.job++;
+  if (old) { old.onended = old.onerror = null; try { old.pause(); old.removeAttribute('src'); old.load(); } catch (e) {} }
+  p.el = new Audio(); p.el.preload = 'auto'; p.el.setAttribute('playsinline', ''); p.woke = false;
+}
 function audioMode(type) {   // iPhone: 'playback' uses the loudspeaker and ignores the silent switch; recording needs 'play-and-record'
-  if (type === 'playback' && (ASK || GETS)) return;   // the mic is on its way: a phone turns the request down if the page says it only plays
+  if (type === 'playback' && REC) return;   // a recording is on its way: a phone turns the mic down if the page says it only plays
   try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch (e) {}
 }
 function auto() { return SETTINGS.auto !== false; }   // plays each phrase when it opens, stops the recording when he stops talking, and plays both back
-function playFail(why) {
-  DIAG.push({ at: new Date().toISOString(), id: cv && cv.card ? cv.card.id : '', why: String(why).slice(0, 80) }); if (DIAG.length > 40) DIAG.shift();
-  put('meta', { k: 'diag', list: DIAG }).catch(function () {});
-  setPlaying(null); toast('That didn’t play. Turn the volume up and try again.');
+function noteFail(why) { DIAG.push({ at: new Date().toISOString(), id: cv && cv.card ? cv.card.id : '', why: String(why).slice(0, 80) }); if (DIAG.length > 40) DIAG.shift(); save('meta', { k: 'diag', list: DIAG }); }
+function playFail(p, why) {   // it says so where he is looking, and the same tap tries again.  A second time over, the app offers to open itself again, which frees a phone's sound.
+  noteFail(why); p.bad++; setPlaying(null);
+  if (view.name === 'card' && cv) { cv.hold = cv.starting = null; cv.trouble = p.bad < 2 ? ['That didn’t play', 'Tap ▶ to try again.'] : ['The sound is stuck', '', { act: 'reopen', label: 'Open Pronounce again' }]; renderPanel(); }
+  else toast(p.bad < 2 ? 'That didn’t play. Tap it again.' : 'The sound is stuck. Close Pronounce and open it again.');
 }
-[pA, pB].forEach(function (p) { p.preload = 'auto'; p.setAttribute('playsinline', ''); });
 var PLAYING = null;   // the button that started the sound now playing, kept so a redrawn screen still shows it
 function markPlaying() {
   paintAll3();
@@ -774,56 +816,74 @@ function markPlaying() {
 function setPlaying(name) { PLAYING = name || null; markPlaying(); }
 function stopAll() {
   token++; NOW = null; if (cv) cv.hold = cv.starting = null;
-  [pA, pB].forEach(function (p) { try { p.pause(); } catch (e) {} });
+  [pA, pB].forEach(function (p) { try { p.el.pause(); } catch (e) {} });
   if (window.speechSynthesis) speechSynthesis.cancel();
   setPlaying(null);
 }
-var NOW = null;   // what is playing: the element, and where to stop it when the rest is silence
-function playEl(p, url, rate, o) {   // o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds; o.off: the seconds left out at the start of a copy
-  var my = token, again = 0; o = o || {}; abortRec();   // the mic is never open while something plays
-  function fail(why) { if (my !== token) return; if (o.quiet) setPlaying(null); else playFail(why); }
+var NOW = null;   // what is playing: the player's element, and where to stop it when the rest is silence
+function give(p, clip, plain) {   // a sound for a player, at a new address.  plain: written out in full, so nothing else has to be alive.  A clip can also be an address on the site.
+  var was = p.url, u = typeof clip === 'string' ? clip : plain ? 'data:' + (clip.type || 'audio/mpeg') + ';base64,' + bytesB64(new Uint8Array(clip.buf)) : URL.createObjectURL(bufBlob(clip));
+  p.url = u.indexOf('blob:') === 0 ? u : ''; p.el.src = u; if (was) URL.revokeObjectURL(was);
+}
+function playEl(p, clip, rate, o) {   // true once it has played to its end.  o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds; o.off: the seconds left out at the start of a copy
+  o = o || {}; abortRec(); audioMode('playback');   // the mic is never open while something plays
+  if (p.bad && !o.quiet) remake(p);
+  var my = token, job = ++p.job, el = p.el, tries = 0, began = false, over = false, at = 0, since = 0, watch = 0;
   return new Promise(function (res) {
-    p.onended = function () { if (NOW && NOW.p === p) NOW = null; res(my === token); };
-    p.onerror = function () { fail('error ' + (p.error ? p.error.code : '')); res(false); };
-    (function watch() {   // after a recording an iPhone sometimes takes a clip and never starts it.  It is started once more, and then the screen goes on without it.
-      setTimeout(function () {
-        if (my !== token || !NOW || NOW.p !== p || p.ended || p.currentTime > 0) return;
-        if (again++) { fail('stuck'); res(false); return; }
-        try { p.load(); p.playbackRate = rate || 1; var q = p.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {} watch();
-      }, 2200);
-    })();
-    audioMode('playback');
-    if (p.dataset.u !== url) { p.src = url; p.dataset.u = url; }
-    p.muted = false;
-    try { p.preservesPitch = true; p.webkitPreservesPitch = true; } catch (e) {}
-    p.defaultPlaybackRate = rate || 1; p.playbackRate = rate || 1;
-    try { p.currentTime = 0; } catch (e) {}
-    NOW = { p: p, end: o.end || 0, off: o.off || 0 }; follow();
-    var pr = p.play();
-    if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fail(e && e.name || 'play'); res(false); });
+    function mine() { return my === token && job === p.job; }
+    function done(ok) { if (over) return; over = true; clearInterval(watch); if (NOW && NOW.job === job) NOW = null; if (job === p.job) el.onended = el.onerror = null; if (ok) p.bad = 0; res(ok && my === token); }
+    function fail(why) { if (over) return; var m = mine(); done(false); if (m) playFail(p, why); }
+    function again(why) { if (over) return; if (!mine()) { done(false); return; } if (tries < 3) go(); else fail(why); }
+    function go() {
+      var n = ++tries; at = 0; began = false; since = Date.now();
+      try {
+        give(p, clip, n === 2);
+        el.muted = false; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+        el.defaultPlaybackRate = rate || 1; el.playbackRate = rate || 1;
+        el.onended = function () { done(true); };
+        el.onerror = function () { if (n === tries) again('error ' + (el.error ? el.error.code : '')); };
+        NOW = { el: el, job: job, end: o.end || 0, off: o.off || 0, stop: function () { done(true); } }; follow();
+        var pr = el.play();
+        if (pr && pr.catch) pr.catch(function (e) {
+          var name = e && e.name || 'play'; if (over || n !== tries) return;
+          if (!mine()) { done(false); return; }
+          if (name === 'NotAllowedError') { if (o.quiet) { done(false); setPlaying(null); } else fail(name); return; }   // the browser wants a tap first
+          if (name !== 'AbortError') again(name);   // that one means something else took its place, and the watch sees to it
+        });
+      } catch (e) { again(e && e.name || 'play'); }
+    }
+    go();
+    watch = setInterval(function () {
+      if (!mine()) { done(false); return; }
+      if (el.ended) { done(true); return; }
+      var t = el.currentTime; if (t !== at) { at = t; since = Date.now(); if (t > 0) began = true; return; }
+      var still = Date.now() - since;
+      if (!began) { if (still > (tries < 2 ? 1500 : 2200)) again('stuck'); }
+      else if (still > 1500) { if (el.duration && at > el.duration - 0.3) done(true); else if (el.paused) { done(false); setPlaying(null); } else again('stalled'); }   // paused, and not by the app: a call, or another app's sound
+    }, 150);
   });
 }
 var following = false;
 function follow() {   // while a clip plays, light its wave up to where it is, and stop a recording where the voice ends
   if (following) return; following = true;
   (function step() {
-    if (!NOW || NOW.p.ended || (NOW.p.paused && NOW.p.currentTime > 0)) { following = false; paintHead(0); return; }
-    if (NOW.end && NOW.p.currentTime >= NOW.end) { var p = NOW.p, f = p.onended; following = false; try { p.pause(); } catch (e) {} paintHead(0); if (f) f(); return; }
-    paintHead(NOW.p.currentTime + NOW.off);
+    if (!NOW || NOW.el.ended) { following = false; paintHead(0); return; }
+    if (NOW.end && NOW.el.currentTime >= NOW.end) { var n = NOW; following = false; try { n.el.pause(); } catch (e) {} paintHead(0); n.stop(); return; }
+    paintHead(NOW.el.currentTime + NOW.off);
     requestAnimationFrame(step);
   })();
 }
-var primed = null;
-function prime() {   // inside a tap: wake both players once, so a clip can start later without one
-  if (!primed) primed = Promise.race([Promise.all([unlock(pA, SILENT), unlock(pB, SILENT)]), rest(1500)]);   // a player that doesn't answer is not waited for
-  return primed;
+function prime() {   // inside a tap: start each player that has never been started in one, on a blink of silence, so it can play later without a tap
+  return Promise.race([Promise.all([wake(pA), wake(pB)]), rest(700)]);   // a player that doesn't answer is not waited for
 }
-function unlock(p, url) {   // called inside a tap so this element may play later without one
-  if (p.dataset.u !== url) { p.src = url; p.dataset.u = url; }
-  p.muted = true;
-  var pr = p.play();
-  if (!pr || !pr.then) { p.pause(); p.muted = false; return Promise.resolve(); }
-  return pr.then(function () { p.pause(); p.currentTime = 0; p.muted = false; }).catch(function () { p.muted = false; });
+function wake(p) {
+  if (p.woke || (NOW && NOW.el === p.el)) return Promise.resolve();
+  var job = ++p.job, el = p.el, pr;
+  function quiet() { if (p.job !== job) return; try { el.pause(); } catch (e) {} el.muted = false; }   // unless it has been given a real sound since
+  el.muted = true; el.src = SILENT;
+  try { pr = el.play(); } catch (e) {}
+  if (!pr || !pr.then) { p.woke = true; quiet(); return Promise.resolve(); }
+  return pr.then(function () { p.woke = true; quiet(); }, function (e) { if (e && e.name === 'AbortError') p.woke = true; quiet(); });
 }
 function frVoice(lang) {
   var all = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
@@ -859,20 +919,22 @@ function speak(text, rate, lang) {
   });
 }
 function bufBlob(a) { return new Blob([a.buf], { type: a.type || 'audio/mpeg' }); }
-var SILENT = (function () {   // a blink of silence, used to wake an audio element inside a tap
+var SILENT = (function () {   // a blink of silence, used to wake a player inside a tap
   var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = function (o, t) { for (var i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
   w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
   for (var i = 44; i < b.length; i++) b[i] = 128;
-  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  return 'data:audio/wav;base64,' + btoa(String.fromCharCode.apply(null, b));
 })();
 
 // ---------- recording ----------
-// Dec 24, 2026, 7:58 pm: “The recordings are also so broke you don’t know what to do.”  10:24 pm: “i need this to be less borken.”  What an iPhone does with a
-// page that records, read in Apple’s own code (WebKit: MediaDevices.cpp, UserMediaPermissionRequestManagerProxy.cpp, MediaSessionManagerCocoa.mm) and in other
-// people’s reports, and what this part of the app does about each:
-//  - An app on the home screen has to ask for the mic every time it is opened (bug 327237).  Only the first request of a tap counts as his, and any other asks
-//    him again once the mic has been shut for a minute.  So the app asks inside the tap that starts a practice (askMic), and after that every request is the
-//    first thing a tap does.  A remembered mic is a wish and not a demand, so a request never fails for it and is never made twice.
+// Dec 24, 2026: “The recordings are also so broke you don’t know what to do.”  Dec 25: “I click record and it will now ork.”  What an iPhone does with a page that
+// records, read in Apple’s own code (WebKit: MediaDevices.cpp, UserMediaPermissionRequestManagerProxy.cpp, MediaSessionManagerCocoa.mm) and in other people’s
+// reports, and what this part of the app does about each:
+//  - The first request for the mic after the app is opened brings up the phone's question (bug 327237), and a request that nobody answers never comes back.  Until 2.6
+//    the app asked as a practice began and waited for the answer with every button off.  Now the mic is asked for when he taps the mic and at no other time, everything
+//    else goes on working meanwhile, and a request that gets no answer is given up after a while, with a way on.
+//  - Only the first request of a tap counts as his, and any other brings the question up again once the mic has been shut for a minute.  So a request is the first thing a tap
+//    does.  A remembered mic is a wish and not a demand, so a request never fails for it and is never made twice.
 //  - Sound played while the mic is open comes out quiet and rough (236219, 311451), and the page has to say beforehand which of the two it will do.  So the
 //    mic is open for one take and no longer, nothing plays while it is, and the phone is told before and after (audioMode).
 //  - An AudioContext left open, even asleep, keeps the page on the smallest sound buffer there is.  So the level meter is made with a take and closed with it.
@@ -880,7 +942,8 @@ var SILENT = (function () {   // a blink of silence, used to wake an audio eleme
 //  - A stop that is never reported, a phone call or another app must not leave the screen waiting.  Every step has a limit, and says what to do next.
 // A take, from the tap to the copy he hears, is one object (REC while it is under way).  What happened in it is kept (TAKES) and goes along with the recordings
 // he sends to Claude, since a real iPhone is the one place this can't be tested from here.
-var REC = null, ASK = null, GETS = 0, MICAT = 0, MICKNOWN = '', MICERR = null, STOPPED = 0, LATE = false, TAKES = [];   // GETS: requests for the mic that the phone hasn't answered.  MICAT: when the mic was last open.  STOPPED: when a take last ended by itself.  LATE: this phone won't start a meter once the mic is open
+var REC = null, GETS = [], STOPPED = 0, LATE = false, TAKES = [];   // GETS: requests for the mic that the phone hasn't answered.  STOPPED: when a take last ended.  LATE: this phone won't start a meter once the mic is open
+var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1), CHROME = /Chrome\//.test(navigator.userAgent);
 function pickType() {
   var types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
   if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
@@ -898,13 +961,15 @@ function homeApp() { return !!(navigator.standalone || (window.matchMedia && mat
 function phoneTab() { return /iPhone/.test(navigator.userAgent) && !homeApp(); }   // Safari on the phone, which is where Daily's small arrow opens this: a link can't open an app on the Home Screen, and each of the two keeps its own practice
 function shutTracks(s) { if (s) s.getTracks().forEach(function (t) { t.onended = t.onmute = null; try { t.stop(); } catch (e) {} }); }
 function getMic() {   // one request, and in a tap it has to be the first one.  A bare deviceId is only a wish.
-  var id = ownId(), c = id ? Object.assign({ deviceId: id }, MIC) : MIC;
-  audioMode('play-and-record'); var p; GETS++;
+  var id = ownId(), c = id ? Object.assign({ deviceId: id }, MIC) : MIC, g = { at: Date.now() }, p;
+  audioMode('play-and-record'); GETS.push(g);
+  function over() { GETS = GETS.filter(function (x) { return x !== g; }); }
   try { p = navigator.mediaDevices.getUserMedia({ audio: c }); } catch (e) { p = Promise.reject(e); }
-  return p.then(function (s) { GETS--; return s; }, function (e) { GETS--; throw e; });
+  return p.then(function (s) { over(); return s; }, function (e) { over(); throw e; });
 }
-function backToPlay() { if (!REC && !ASK && !GETS) audioMode('playback'); }
-function micIdle(n) { return !GETS || n > 40 ? Promise.resolve() : rest(60).then(function () { return micIdle((n || 0) + 1); }).then(function () { return n ? null : rest(250); }); }   // he went on while the mic was still opening: the next phrase waits until it has been shut again
+function deadMic() { return GETS.some(function (g) { return Date.now() - g.at > 9000; }); }   // a request that was never answered.  The next one would wait behind it.
+function backToPlay() { if (!REC && !GETS.length) audioMode('playback'); }   // not while a request he has given up on may still open the mic
+function micIdle(n) { return !GETS.length || n > 20 ? Promise.resolve() : rest(60).then(function () { return micIdle((n || 0) + 1); }).then(function () { return n ? null : rest(250); }); }   // he went on while the mic was still opening: the next phrase waits a moment, until it has been shut again
 function ownMic(s) {   // Bluetooth headphones drop to the sound of a phone call while their mic is open, for him and for the recording.  The device's own mic takes its place.
   var t = s.getAudioTracks()[0];
   if (!t || !BT.test(t.label || '') || !navigator.mediaDevices.enumerateDevices) return Promise.resolve(s);
@@ -915,32 +980,23 @@ function ownMic(s) {   // Bluetooth headphones drop to the sound of a phone call
     return getMic();
   }, function () { return s; });
 }
-function askMic() {   // inside the tap that starts a practice, so the phone's question comes before the first phrase and not in the middle of one
-  if (ASK || REC || !micThere() || micOff() || MICKNOWN === 'granted' || (MICAT && Date.now() - MICAT < 480000)) return;   // after a yes the phone keeps it for ten minutes from the last take
-  var a = ASK = { at: Date.now() }; setTimeout(function () { if (ASK === a) { a.asked = true; if (cv) renderPanel(); } }, 500);
-  a.done = getMic().then(ownMic).then(function (s) { var t = s.getAudioTracks()[0]; a.label = t && t.label; shutTracks(s); MICAT = Date.now(); }, function (e) { a.err = e; }).then(function () {
-    ASK = null; backToPlay(); keepTake({ ask: Date.now() - a.at, mic: a.label, err: a.err && a.err.name });
-    return rest(a.err ? 0 : 250);   // the phone goes back to playing
-  }).then(function () {
-    if (a.err) { a.err.fast = Date.now() - a.at < 600; if (cv && !cv.mine && session) { cv.trouble = troubleOf(a.err); if (steady()) session.nomic = true; } else MICERR = a.err; }
-    if (cv) renderPanel();
-  });
-}
-function keepTake(o) { TAKES.push(Object.assign({ at: new Date().toISOString(), app: homeApp() ? 'home' : 'browser', v: APP_V }, o)); while (TAKES.length > 80) TAKES.shift(); put('meta', { k: 'takes', list: TAKES }).catch(function () {}); }
+function keepTake(o) { TAKES.push(Object.assign({ at: new Date().toISOString(), app: homeApp() ? 'home' : 'browser', v: APP_V }, o)); while (TAKES.length > 80) TAKES.shift(); save('meta', { k: 'takes', list: TAKES }); }
 function longest(c) { var m = c.modelLen || 0; return Math.min(25, Math.max(7, 3 * m + 3)); }   // how long a recording may run, next to the model's length
 function startRec() {
-  var c = cv; if (!c || REC || c.phase === 'opening' || c.phase === 'recording') return;
-  stopAll(); c.trouble = null; c.quiet = c.fresh = false; LIVE = [];
+  var c = cv; if (!c || REC) return;
+  stopAll(); c.trouble = null; c.quiet = c.fresh = c.ready = false; LIVE = [];
   if (!micThere()) { micTrouble(c, { name: 'none' }); return; }
+  if (deadMic()) { reopen(); return; }   // only opening the app again frees it.  It comes back to this phrase.
   var r = REC = { c: c, at: Date.now(), chunks: [], timers: [], log: { id: c.card.id } };
   var got = getMic();   // before anything else in this tap
   if (LATE) { try { r.ac = new (window.AudioContext || window.webkitAudioContext)(); if (r.ac.resume) r.ac.resume().catch(function () {}); } catch (e) {} }
   c.phase = 'opening'; c.asked = false; renderPanel();
-  later(r, 900, function () { if (c.phase === 'opening' && !r.stream) { c.asked = true; renderPanel(); } });   // nothing yet: the phone may be asking him
+  later(r, 900, function () { if (!r.stream) { c.asked = true; renderPanel(); } });   // nothing yet: the phone may be asking him
+  later(r, 12000, function () { if (!r.stream) micTrouble(c, { name: 'slow' }); });
   got.then(ownMic).then(function (s) {
-    if (REC !== r) { shutTracks(s); backToPlay(); return; }   // he cancelled, or went on
+    if (REC !== r) { shutTracks(s); backToPlay(); if (cv === c && c.late) { c.late = false; c.ready = true; c.trouble = null; renderPanel(); } return; }   // he cancelled, or went on, or answered the phone late
     r.stream = s; r.log.open = Date.now() - r.at; record(r);
-  }).catch(function (e) { if (REC === r) micTrouble(c, e); else backToPlay(); });
+  }).catch(function (e) { if (REC === r) micTrouble(c, e); else { backToPlay(); if (cv === c && c.late) { c.late = false; micTrouble(c, e); } } });
 }
 function later(r, ms, fn) { r.timers.push(setTimeout(function () { if (REC === r && cv === r.c) fn(); }, ms)); }
 function record(r) {   // the mic is open: it records from here on, and he is told to speak once sound is coming in
@@ -954,7 +1010,7 @@ function record(r) {   // the mic is open: it records from here on, and he is to
     t.onended = function () { stopRec('ended'); }; t.onmute = function () { later(r, 700, function () { if (t.muted) stopRec('muted'); }); };   // a call, another app, or headphones taken out
   }
   try { m.start(); } catch (e) { micTrouble(c, e); return; }
-  MICAT = Date.now(); startMeter(r);
+  startMeter(r);
   later(r, 1000, function () { sayNow(r); });   // a phone whose level can't be read is not kept waiting
 }
 function sayNow(r) {   // “Say it now”
@@ -999,14 +1055,15 @@ function paintLive() {   // his voice as it comes in, a line for each tenth of a
 }
 function shutMic(r) {   // the mic, its meter and its timers, and the phone goes back to playing
   if (!r || r.shut) return; r.shut = true; r.timers.forEach(clearTimeout); clearInterval(r.meter);
-  if (r.stream) MICAT = Date.now(); shutTracks(r.stream); if (r.ac && r.ac.close) { try { var p = r.ac.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } r.ac = null;
+  shutTracks(r.stream); if (r.ac && r.ac.close) { try { var p = r.ac.close(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } r.ac = null;
   if (REC === r) REC = null; backToPlay();
 }
 function abortRec() {   // he stopped it before it was over: nothing is kept
-  var r = REC; if (!r) return; r.over = true; if (r.rec) { r.rec.onstop = r.rec.onerror = null; try { if (r.rec.state !== 'inactive') r.rec.stop(); } catch (e) {} } shutMic(r);
+  var r = REC, c = r && r.c; if (!r) return; r.over = true; if (r.rec) { r.rec.onstop = r.rec.onerror = null; try { if (r.rec.state !== 'inactive') r.rec.stop(); } catch (e) {} } shutMic(r);
+  if (c.phase === 'opening' || c.phase === 'recording') { c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; }
 }
 function stopRec(why) {
-  var r = REC; if (!r || !r.rec || r.stopping) return; r.stopping = true; r.log.why = why || 'tap'; r.log.dur = Date.now() - (r.hot || r.at); if (why) STOPPED = Date.now();
+  var r = REC; if (!r || !r.rec || r.stopping) return; r.stopping = true; r.log.why = why || 'tap'; r.log.dur = Date.now() - (r.hot || r.at); STOPPED = Date.now();
   try { if (r.rec.state !== 'inactive') r.rec.stop(); else finish(r); } catch (e) { finish(r); }
   setTimeout(function () { if (!r.over) { r.log.stuck = 1; finish(r); } }, 2500);   // some phones never say that they have stopped
 }
@@ -1014,41 +1071,55 @@ function finish(r) {   // the take is in: what he hears, sees and keeps
   if (r.over) return; r.over = true; var c = r.c, type = (r.rec && r.rec.mimeType) || pickType() || 'audio/mp4', blob = new Blob(r.chunks, { type: type }), cut = /^(ended|muted|error|hidden)$/.test(r.log.why || ''), had = r.log.said || 0;
   shutMic(r); r.log.size = blob.size; r.log.type = type; if (!r.log.why) { r.log.why = 'itself'; cut = true; }
   if (cv !== c) { keepTake(r.log); return; }
-  if (!blob.size || (cut && had < 0.3)) { keepTake(r.log); c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; c.trouble = ['The recording was cut off', 'Tap the mic and say it again.']; renderPanel(); return; }
-  if (c.mine) URL.revokeObjectURL(c.mine.url);
-  c.mine = { blob: blob, url: URL.createObjectURL(blob) }; c.wave = c.wave && c.wave.m ? { m: c.wave.m } : null; c.mel = c.mel ? { m: c.mel.m } : null; c.silent = false; c.fresh = true;
-  c.phase = 'recorded'; renderPanel();
+  if (!blob.size || (cut && had < 0.3)) { cutOff(r); return; }
+  Promise.race([blob.arrayBuffer(), rest(2500)]).then(function (buf) { if (buf && buf.byteLength) taken(r, { buf: buf, type: type }); else cutOff(r); }, function () { cutOff(r); });   // the sound itself is kept, so nothing that happens to the phone's copy of it matters
+}
+function cutOff(r) { var c = r.c; STOPPED = 0; keepTake(r.log); if (cv !== c) return; c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; c.trouble = ['The recording was cut off', 'Tap the mic and say it again.']; renderPanel(); }
+function taken(r, clip) {
+  var c = r.c; if (cv !== c || REC) { keepTake(r.log); return; }
+  c.mine = clip; c.wave = c.wave && c.wave.m ? { m: c.wave.m } : null; c.mel = c.mel ? { m: c.mel.m } : null; c.silent = false; c.fresh = true;
+  c.phase = 'recorded'; STOPPED = Date.now(); renderPanel();
   var read = readVoices(c), t0 = Date.now();
-  Promise.race([read, rest(3000)]).then(function () { r.log.read = Date.now() - t0; r.log.silent = !!c.silent; if (c.wave && c.wave.y) r.log.hi = Math.round(c.wave.y.hi * 1e5) / 1e5; else if (c.mine && c.mine.blob === blob) r.log.read = 'no'; keepTake(r.log); if (!(c.mine && c.mine.blob === blob && c.silent)) saveRec(c.card.id, blob); });   // a take with nothing in it doesn't replace a good one
+  Promise.race([read, rest(3000)]).then(function () { r.log.read = Date.now() - t0; r.log.silent = !!c.silent; if (c.mine === clip) { if (c.wave && c.wave.y) r.log.hi = Math.round(c.wave.y.hi * 1e5) / 1e5; else r.log.read = 'no'; } keepTake(r.log); if (!(c.mine === clip && c.silent)) saveRec(c.card.id, clip); });   // a take with nothing in it doesn't replace a good one
   Promise.race([read, rest(2500)]).then(function () { return rest(380); }).then(function () {
-    if (cv !== c || c.phase !== 'recorded' || !c.mine || c.mine.blob !== blob) return; var go_ = auto() && !PLAYING && !document.hidden && !c.silent; c.fresh = false;
+    if (cv !== c || c.phase !== 'recorded' || c.mine !== clip) return; var go_ = auto() && !PLAYING && !document.hidden && !c.silent; c.fresh = false;
     if (go_) playBoth(c); else if (steady()) renderPanel();
   });
 }
-function troubleOf(err) {
-  var n = err && err.name || '', app = homeApp();
-  // fast: it was turned down before he can have read a question, so asking again won't help
-  return n === 'NotAllowedError' || n === 'SecurityError' ? ['Your mic is off', !err.fast ? 'Tap the mic again and choose Allow.' : app ? 'Close Pronounce, open it again and tap Allow.' : 'Allow it for this page in your browser’s settings.']
-    : n === 'NotFoundError' ? ['There’s no mic here', 'Plug one in, or say it without one.']
+function troubleOf(err) {   // [what is wrong, what to do about it]
+  var n = err && err.name || '', says = String(err && err.message || '');
+  if (n === 'NotAllowedError' || n === 'SecurityError') return ['Your mic is off', !err.fast || /dismiss/i.test(says) ? (IOS ? 'Tap the mic again and choose Allow.' : 'Click the mic again and choose Allow.')   // fast: it was turned down before he can have read a question, so asking again won't help
+    : IOS ? 'In Settings, open Apps, Safari, Microphone, and pick Ask.' : /system/i.test(says) || (homeApp() && !CHROME) ? 'Turn it on in System Settings, Privacy, Microphone.' : CHROME ? 'Click the icon beside the address and allow the mic.' : 'Allow it in Safari’s settings, under Websites.'];
+  return n === 'NotFoundError' ? ['There’s no mic here', 'Plug one in, or say it without one.']
     : n === 'none' ? ['This browser can’t record', 'Open Pronounce in Safari or Chrome.']
+    : n === 'slow' ? ['The mic isn’t answering', IOS ? 'Tap it to try again.' : 'Click Allow if your browser is asking, or click the mic again.']
     : ['The mic didn’t start', 'Close any app that’s using it, and tap again.'];
 }
 function micTrouble(c, err) {   // what went wrong stays on the card, with a way on
   var r = REC, n = err && err.name || ''; if (r && err) err.fast = Date.now() - r.at < 600; abortRec(); backToPlay();
   keepTake(Object.assign(r ? r.log : { id: c.card.id }, { why: 'trouble', err: (n + ' ' + (err && err.message || '')).trim().slice(0, 120) }));
-  if (cv !== c) return; c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; c.trouble = troubleOf(err); if (steady() && session && /^(NotAllowedError|SecurityError|NotFoundError|none)$/.test(n)) session.nomic = true;
+  if (cv !== c) return; c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; c.late = n === 'slow'; c.trouble = troubleOf(err); if (steady() && session && /^(NotAllowedError|SecurityError|NotFoundError|none)$/.test(n)) session.nomic = true;
   renderPanel();
+}
+// The way out when the phone itself is stuck: the page opens again, on the same phrase.  Nothing is lost, since the day is saved after every phrase.
+function reopen() {
+  try { sessionStorage.setItem('pron-back', JSON.stringify({ at: Date.now(), l: LANG, s: view.name === 'card' ? session : null })); } catch (e) {}
+  stopAll(); if (cv) addTime(); if (LOG) save('meta', LOG); setTimeout(function () { location.reload(); }, 200);
+}
+function comeBack() {   // after a reopening: the practice he was in, on the same phrase
+  var b = null; try { b = JSON.parse(sessionStorage.getItem('pron-back') || 'null'); sessionStorage.removeItem('pron-back'); } catch (e) {}
+  if (!b || !b.s || Date.now() - b.at > 60000 || !Array.isArray(b.s.ids) || !CARDS.has(b.s.ids[b.s.pos]) || LIST.indexOf(b.l) < 0) return Promise.resolve(false);
+  setLang(b.l); return loadLog().then(function () { session = b.s; session.nomic = false; showCard(); cv.back = true; renderPanel(); return true; });
 }
 // ---------- his voice, as loud as the speaker's ----------
 // The mic is open with the phone's automatic volume off, so it can't cut his voice in and out (see MIC), and a take comes out far quieter than the speaker
 // it is played after.  So the app plays a copy: without the rumble under a voice, turned up until its loud parts match the speaker's, and starting just
 // before his first sound.  What is saved, timed and sent to Claude stays as the mic heard it.
-var COPIES = new Map();
 function wavOf(x, sr) {
   var n = x.length, b = new ArrayBuffer(44 + 2 * n), v = new DataView(b), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }, i;
   w(0, 'RIFF'); v.setUint32(4, 36 + 2 * n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, 2 * n, true);
   for (i = 0; i < n; i++) v.setInt16(44 + 2 * i, Math.max(-1, Math.min(1, x[i])) * 32767, true);
-  return new Blob([b], { type: 'audio/wav' });
+  return { buf: b, type: 'audio/wav' };
 }
 function louder(ab, hi) {   // hi: how loud the speaker's loud parts are
   var x = ab.getChannelData(0).slice(), sr = ab.sampleRate, i, k = Math.tan(Math.PI * 80 / sr), q = 1 / (1 + Math.SQRT2 * k + k * k), a1 = 2 * (k * k - 1) * q, a2 = (1 - Math.SQRT2 * k + k * k) * q, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
@@ -1057,27 +1128,20 @@ function louder(ab, hi) {   // hi: how loud the speaker's loud parts are
   var a = Math.max(0, Math.floor((s.a - 0.15) * sr)), b = Math.min(x.length, Math.ceil((s.b + 0.3) * sr)), g = Math.max(0.5, Math.min(60, (hi || 0.2) / (v.hi || 1))), out = x.slice(a, b), m;
   for (i = 0; i < out.length; i++) { m = out[i] * g; out[i] = Math.abs(m) < 0.7 ? m : (m < 0 ? -1 : 1) * (0.7 + 0.28 * Math.tanh((Math.abs(m) - 0.7) / 0.28)); }   // the peaks are rounded off
   for (i = 0, m = Math.min(out.length, Math.round(sr * 0.01)); i < m; i++) { out[i] *= i / m; out[out.length - 1 - i] *= i / m; }
-  return { blob: wavOf(out, sr), off: a / sr };
+  return { clip: wavOf(out, sr), off: a / sr };
 }
-function playCopy(blob, hi) {   // { url, off }: what to play for one of his takes.  One that can't be read in two seconds is played as it is.
-  if (!COPIES.has(blob)) {
-    var made = Promise.race([decodeBlob(blob, 44100).then(function (ab) { return louder(ab, hi); }).catch(function () { return null; }), rest(2000)]).then(function (c) { return made.now = { url: URL.createObjectURL(c ? c.blob : blob), off: c ? c.off : 0 }; }); COPIES.set(blob, made);
-    if (COPIES.size > 8) { var old = COPIES.keys().next().value; COPIES.get(old).then(function (c) { URL.revokeObjectURL(c.url); }); COPIES.delete(old); }
-  }
-  return COPIES.get(blob);
+function playCopy(clip, hi) {   // { clip, off }: what to play for one of his takes.  One that can't be read in two seconds is played as it is.
+  if (!clip.copy) clip.copy = Promise.race([decodeClip(clip, 44100).then(function (ab) { return louder(ab, hi); }).catch(function () { return null; }), rest(2000)]).then(function (c) { return clip.now = c || { clip: clip, off: 0 }; });
+  return clip.copy;
 }
-function playHim(blob, hi, o) {   // a take, at a speaker's volume.  The player is woken inside the tap, since the copy can take a moment.
-  var my = token, copy = playCopy(blob, hi); if (copy.now) return playEl(pB, copy.now.url, 1, Object.assign({ off: copy.now.off }, o || {}));
-  return Promise.all([copy, unlock(pB, SILENT)]).then(function (r) { return my === token ? playEl(pB, r[0].url, 1, Object.assign({ off: r[0].off }, o || {})) : false; });
+function playHim(clip, hi, o) {   // a take, at a speaker's volume.  The player is woken inside the tap, since the copy can take a moment.
+  var my = token; if (clip.now) return playEl(pB, clip.now.clip, 1, Object.assign({ off: clip.now.off }, o || {}));
+  return Promise.all([playCopy(clip, hi), wake(pB)]).then(function (r) { return my === token ? playEl(pB, r[0].clip, 1, Object.assign({ off: r[0].off }, o || {})) : false; });
 }
-async function saveRec(id, blob) {
-  try {
-    var buf = await blob.arrayBuffer(), t = dayStr();
-    var first = await get('recs', id + '|first');
-    if (!first) await put('recs', { k: id + '|first', buf: buf, type: blob.type, date: t });
-    await put('recs', { k: id + '|last', buf: buf, type: blob.type, date: t, ts: Date.now() });
-    STALE.sent = STALE.voice = true;
-  } catch (e) {}
+function saveRec(id, clip) {
+  var t = dayStr(), r = { buf: clip.buf, type: clip.type, date: t }; STALE.sent = STALE.voice = true;
+  save('recs', Object.assign({ k: id + '|last', ts: Date.now() }, r));
+  return get('recs', id + '|first').then(function (f) { if (!f) return save('recs', Object.assign({ k: id + '|first' }, r)); }, function () {});
 }
 // A test run through iPhone Mirroring at 1:45 a.m. on Dec 9, 2026 saved one silent recording, because mirroring turns
 // the iPhone's microphone off.  Remove what was saved in those two minutes, once.  Nothing else matches the window.
@@ -1104,10 +1168,10 @@ async function dropMirrorTest() {
 // finds voiced, against 58% before, and agrees with Praat within a twelfth of a semitone (median).  Each line is drawn in
 // semitones around the speaker's own middle pitch, so a man's voice and a woman's line up, and each is stretched from
 // its first voiced moment to its last, so the two shapes can be compared.  It runs on the device; nothing is sent.
-function decodeBlob(blob, rate) {
-  return blob.arrayBuffer().then(function (buf) {
-    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OAC(1, rate || 16000, rate || 16000);
-    return new Promise(function (res, rej) { var p = ctx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
+function decodeClip(clip, rate) {
+  return new Promise(function (res, rej) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OAC(1, rate || 16000, rate || 16000), p;
+    p = ctx.decodeAudioData(clip.buf.slice(0), res, rej); if (p && p.then) p.then(res, rej);   // a copy, since reading it uses it up
   });
 }
 function voicePitch(x, s, w, sr, lo, hi, nsdf) {   // McLeod's pitch method on x[s..s+w), searching only the lags a voice can have
@@ -1228,18 +1292,18 @@ function edgesOf(e, hi, gate) {   // a voice starts and stops where a tenth of a
   for (i = b + 1, q = 0; i < e.length && q < 8; i++) { if (e[i] >= low) { b = i; q = 0; } else q++; }
   return [a, b];
 }
-function lookAt(blob, tune) { return decodeBlob(blob).then(function (ab) { return { s: shapeOf(ab), t: tune ? pitchTrack(ab) : null, len: ab.duration }; }); }
+function lookAt(clip, tune) { return decodeClip(clip).then(function (ab) { return { s: shapeOf(ab), t: tune ? pitchTrack(ab) : null, len: ab.duration }; }); }
 function readModel(c) {   // the speaker's voice, once for each card: its shape, its length, and its tune where the card is about that
-  if (!c.modelRead) c.modelRead = !c.card.audio ? Promise.resolve(null) : lookAt(bufBlob(c.card.audio), tuneCard(c.card)).then(function (m) {
+  if (!c.modelRead) c.modelRead = !c.card.audio ? Promise.resolve(null) : lookAt(c.card.audio, tuneCard(c.card)).then(function (m) {
     c.modelLen = c.modelLen || m.len; if (!c.wave || !c.wave.m) c.wave = Object.assign({}, c.wave, { m: m.s }); if (m.t && !c.mel) c.mel = { m: m.t }; return m;
   }).catch(function () { return null; });
   return c.modelRead;
 }
 function readVoices(c) {   // after a recording: the shape of the model (once per phrase) and of the new one, and the tune where the card is about it
   if (!c || !c.mine) return Promise.resolve();
-  var mineBlob = c.mine.blob, tune = tuneCard(c.card);
-  return Promise.all([readModel(c), lookAt(mineBlob, tune).catch(function () { return null; })]).then(function (r) { return playCopy(mineBlob, r[0] && r[0].s ? r[0].s.hi : 0).then(function () { return r; }); }).then(function (r) {
-    if (cv !== c || !c.mine || c.mine.blob !== mineBlob) return;
+  var clip = c.mine, tune = tuneCard(c.card);
+  return Promise.all([readModel(c), lookAt(clip, tune).catch(function () { return null; })]).then(function (r) { return playCopy(clip, r[0] && r[0].s ? r[0].s.hi : 0).then(function () { return r; }); }).then(function (r) {
+    if (cv !== c || c.mine !== clip) return;
     var m = r[0], y = r[1];
     c.wave = { m: m && m.s, y: y && y.s }; c.silent = !!(y && (!y.s || y.s.hi < 0.0007 || y.s.hi < 1.9 * y.s.lo));
     if (tune && m && y && m.t && y.t) c.mel = { m: m.t, y: y.t };
@@ -1272,7 +1336,7 @@ function paintHead(t) {   // how far the voice now playing has got
   for (i = 0; i < el.children.length; i++) el.children[i].classList.toggle('on', i <= at);
 }
 function modelHi() { return cv && cv.wave && cv.wave.m ? cv.wave.m.hi : 0; }
-function playMine(quiet) { stopAll(); setPlaying('mine'); return playHim(cv.mine.blob, modelHi(), { quiet: quiet }).then(function (ok) { if (ok) setPlaying(null); return ok; }); }
+function playMine(quiet) { stopAll(); setPlaying('mine'); return playHim(cv.mine, modelHi(), { quiet: quiet }).then(function (ok) { if (ok) setPlaying(null); return ok; }); }
 function playBoth(c) {   // the model, then him.  On the steady screen it is him first, so he knows at once that the recording worked, and the speaker last, so the right sound is the one he leaves with
   var w = c.wave || {}, long = w.m && w.y && w.m.b - w.m.a + w.y.b - w.y.a > 14; if (c.silent || (long && !steady())) return;
   if (steady()) {
@@ -1793,7 +1857,6 @@ window.addEventListener('scroll', function () { CLK.act = Date.now(); }, { captu
 function cleanupCard() {
   if (!cv) return;
   abortRec();
-  [cv.modelUrl, cv.mine && cv.mine.url].concat(cv.pieces || []).forEach(function (u) { if (u) URL.revokeObjectURL(u); });
   cv = null;
 }
 function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lang', l); } catch (e) {} }
@@ -1860,8 +1923,18 @@ function held() {   // the button the keyboard is on, so a redraw of Stats or Se
   var a = document.activeElement, d = a && a.dataset; if (!d || !d.act || !a.matches(':focus-visible')) return '';
   return a.tagName + ['act', 'go', 'l', 'k', 'd', 'id', 'tag', 'key'].map(function (k) { return d[k] === undefined ? '' : '[data-' + k + '="' + CSS.escape(d[k]) + '"]'; }).join('');
 }
-async function render() {   // when two are asked for at once, only the later one draws
-  var me = ++DRAW;
+function render() { return draw().then(null, lost); }
+function lost(e) {   // the page couldn't be drawn, which means the storage is out of reach.  The app opens itself again, once, and otherwise says so with a button to try.
+  noteFail('page ' + (e && (e.name + ' ' + e.message)));
+  if (!onceMore()) $('#app').innerHTML = stuckHtml('Pronounce lost its place', 'Your practice is saved. Tap the button to go on.');
+}
+function onceMore() {
+  try { if (Date.now() - (Number(sessionStorage.getItem('pron-again')) || 0) < 60000) return false; sessionStorage.setItem('pron-again', Date.now()); } catch (e) { return false; }
+  location.reload(); return true;
+}
+function stuckHtml(says, more) { return '<div class="screen"><main class="scroll"><h1>Pronounce</h1><section class="card boxed"><p class="lead">' + says + '</p><p>' + more + '</p><button class="btn fill" data-act="reopen">Open it again</button></section></main></div>'; }
+async function draw() {   // when two are asked for at once, only the later one draws
+  var me = ++DRAW; if (view.name !== 'card') setTimeout(function () { if (me === DRAW && $('.bar') && view.name !== 'ear') $('#app').innerHTML = '<div class="screen"><main class="scroll wait"><p class="lead">One moment…</p></main></div>'; }, 700);   // he has left the card, and nothing on it works any more
   if (!langCount(LANG)) { var has = LIST.filter(function (l) { return langCount(l); }); if (has.length) setLang(has[0]); }   // a device without this language's lessons
   var own = view.name === 'card' || view.name === 'ear' || view.name === 'more';   // the screens that need only the open language's day
   if (view.name === 'home' && CARDS.size && CHOSEN !== dayStr()) { await chooseLang(); if (syncState !== 'busy') CHOSEN = dayStr(); }   // a new day, or the first lessons on this device: open on what today holds
@@ -2319,10 +2392,10 @@ function thenCard() {
 function allThree() { return RUN === token ? ic('stop', 19) + 'Stop' : playMark(19) + 'Play all three'; }
 function paintAll3() { var b = $('.all3'), h = b && allThree(); if (b && b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } }   // the button says what a tap will do now
 function clockOfTakes(s) { return !s ? 0 : Math.max.apply(null, ['f', 'y', 'm'].map(function (k) { return s[k] ? s[k].e.length : 0; })); }
-async function takeBlobs(id) {
+async function takeClips(id) {
   var c = CARDS.get(id), f = await get('recs', id + '|first'), y = await get('recs', id + '|last');
-  function mine(r) { return r && r.buf ? new Blob([r.buf], { type: r.type }) : null; }
-  return { f: mine(f), y: mine(y), m: c && c.audio ? bufBlob(c.audio) : null };
+  function mine(r) { return r && r.buf ? { buf: r.buf, type: r.type } : null; }
+  return { f: mine(f), y: mine(y), m: c && c.audio || null };
 }
 var SKETCH = { id: '', done: null };   // the phrase whose clips are being read now
 function drawThen() {
@@ -2332,9 +2405,9 @@ function drawThen() {
 }
 async function sketch(id) {   // reads the three clips and lets their waves grow into shape
   var el;
-  function look(b) { return !b ? null : decodeBlob(b).then(shapeOf).catch(function () { return null; }); }
+  function look(b) { return !b ? null : decodeClip(b).then(shapeOf).catch(function () { return null; }); }
   try {
-    var b = await takeBlobs(id), s = { f: await look(b.f), y: await look(b.y), m: await look(b.m) }, w = clockOfTakes(s);
+    var b = await takeClips(id), s = { f: await look(b.f), y: await look(b.y), m: await look(b.m) }, w = clockOfTakes(s);
     el = $('.ch[data-id]'); if (!el || el.dataset.id !== id) return;   // he has flipped on
     SHAPES = {}; SHAPES[id] = s;
     el.querySelectorAll('.bars').forEach(function (x) { barsOf(s[x.dataset.w], w, TAKEBARS).forEach(function (v, i) { x.children[i].style.height = barTall(v); x.children[i].classList.toggle('gap', v < 0); }); });
@@ -2353,11 +2426,11 @@ async function playTakes() {   // his first take, his latest one and the native 
   var el = $('.ch[data-id]'), id = el && el.dataset.id, on = RUN === token; if (!id) return;
   stopAll(); if (on) return;   // a second tap stops it
   var my = RUN = token, ready = prime(); paintAll3();
-  var b = await takeBlobs(id), list = ['f', 'y', 'm'].filter(function (k) { return b[k]; }); await ready;
+  var b = await takeClips(id), list = ['f', 'y', 'm'].filter(function (k) { return b[k]; }); await ready;
   await Promise.race([drawThen(), rest(1500)]);   // once they are measured, the silence at the end of a take can be left out
   for (var i = 0; i < list.length && my === token; i++) {
-    var k = list[i], x = (SHAPES[id] || {})[k], hi = ((SHAPES[id] || {}).m || {}).hi, u = k === 'm' ? { url: URL.createObjectURL(b[k]), off: 0 } : await playCopy(b[k], hi); if (my !== token) break; setPlaying('h' + k + id);
-    var ok = await playEl(k === 'm' ? pA : pB, u.url, 1, { off: u.off, end: k === 'm' && x ? x.b + .25 : 0 }); if (k === 'm') URL.revokeObjectURL(u.url); if (!ok) break;
+    var k = list[i], x = (SHAPES[id] || {})[k], hi = ((SHAPES[id] || {}).m || {}).hi, u = k === 'm' ? { clip: b[k], off: 0 } : await playCopy(b[k], hi); if (my !== token) break; setPlaying('h' + k + id);
+    var ok = await playEl(k === 'm' ? pA : pB, u.clip, 1, { off: u.off, end: k === 'm' && x ? x.b + .25 : 0 }); if (!ok) break;
     setPlaying(null); await rest(320);
   }
   if (RUN === my) { RUN = -1; paintAll3(); }
@@ -2565,8 +2638,8 @@ function vHearing() {
 }
 function playClip(x, mark) {   // one clip from the listening set, outside a round
   stopAll(); setPlaying(mark);
-  var my = token, un = unlock(pA, SILENT);
-  fetch(x.audio).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { var u = URL.createObjectURL(b); return un.then(function () { return my === token ? playEl(pA, u, 1) : false; }).then(function (ok) { URL.revokeObjectURL(u); if (ok) setPlaying(null); }); })
+  var my = token; wake(pA);
+  getClip(x).then(function (c) { if (my === token) return playEl(pA, c, 1).then(function (ok) { if (ok) setPlaying(null); }); })
     .catch(function () { if (my === token) { setPlaying(null); toast('That clip needs a connection.'); } });
 }
 
@@ -2708,29 +2781,20 @@ function earRound(then) {
 }
 // Each clip is played from a copy in memory.  Played straight from its address, an iPhone asks for it in pieces, and
 // offline the service worker can only answer with the whole file, which Safari refuses to play.
+function getClip(x) {   // one clip of the listening set
+  return fetch(x.audio).then(function (resp) { if (!resp.ok || !/audio|mpeg/.test(resp.headers.get('content-type') || '')) throw new Error('status ' + resp.status); return resp.arrayBuffer(); }).then(function (b) { return { buf: b, type: 'audio/mpeg' }; });
+}
 function earFetch(x) {
   var r = ER; if (!r) return Promise.resolve(null);
-  if (!r.wait[x.id]) r.wait[x.id] = fetch(x.audio).then(function (resp) { if (!resp.ok || !/audio|mpeg/.test(resp.headers.get('content-type') || '')) throw new Error('status ' + resp.status); return resp.blob(); })
-    .then(function (b) { var u = URL.createObjectURL(b); r.ready[x.id] = u; return u; })
-    .catch(function () { delete r.wait[x.id]; return null; });
+  if (!r.wait[x.id]) r.wait[x.id] = getClip(x).then(function (c) { r.ready[x.id] = c; return c; }).catch(function () { delete r.wait[x.id]; return null; });
   return r.wait[x.id];
 }
-function earDrop() { if (ER) Object.keys(ER.ready).forEach(function (k) { URL.revokeObjectURL(ER.ready[k]); }); }
-function playEar(rate) {
-  var x = ER && ER.items[ER.pos]; if (!x) return;
-  stopAll(); setPlaying(rate && rate < 1 ? 'ear-slow' : 'ear');
-  function done(ok) { if (ok) setPlaying(null); }
-  if (ER.ready[x.id]) { playEl(pA, ER.ready[x.id], rate || 1).then(done); return; }
-  var my = token, un = unlock(pA, SILENT);   // still loading: wake the player inside the tap, then play when it arrives
-  earFetch(x).then(function (u) {
-    un.then(function () { return my === token ? playEl(pA, u || x.audio, rate || 1) : false; }).then(done);
-  });
-}
+function playEar(rate) { playEarItem(ER && ER.items[ER.pos], rate, rate && rate < 1 ? 'ear-slow' : 'ear'); }
 function earBank(k) {   // the first k answers of this round go into the day, whether he finished it or stopped
   var prev = LOG.ear || { n: 0, right: 0 }, had = ER.items.slice(0, k);
   function each(kind) { var n = had.filter(function (x) { return x.k === kind; }).length, p = prev[kind] || [0, 0]; return [p[0] + n - ER.misses[kind], p[1] + n]; }   // each kind of R: how many heard right, of how many
   LOG.ear = { n: prev.n + k, right: prev.right + ER.right, hum: each('hum'), air: each('air') }; logTime();
-  put('meta', LOG).catch(function () {});
+  save('meta', LOG);
 }
 function earSentence(x) {
   var a = x.r[0], b = x.r[1], s = x.fr;
@@ -2750,8 +2814,8 @@ function playEarItem(x, rate, tag) {
   stopAll(); setPlaying(tag);
   function done(ok) { if (ok) setPlaying(null); }
   if (ER.ready[x.id]) { playEl(pA, ER.ready[x.id], rate || 1).then(done); return; }
-  var my = token, un = unlock(pA, SILENT);
-  earFetch(x).then(function (u) { un.then(function () { return my === token ? playEl(pA, u || x.audio, rate || 1) : false; }).then(done); });
+  var my = token; wake(pA);   // still loading: the player is woken inside the tap, and plays when the clip arrives
+  earFetch(x).then(function (c) { if (my === token) playEl(pA, c || x.audio, rate || 1).then(done); });
 }
 function earWord(x) { var a = x.r[0], s = x.fr, i = a, j = a; while (i > 0 && /[\wÀ-ÿ]/.test(s[i - 1])) i--; while (j < s.length && /[\wÀ-ÿ]/.test(s[j])) j++; return s.slice(i, j); }
 function earContrast(x) {   // one clip of the other kind, the same speaker when there is one
@@ -2765,7 +2829,7 @@ function earContrast(x) {   // one clip of the other kind, the same speaker when
   return y || null;
 }
 function egBtn(x) { return x ? '<button data-act="ear-demo" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '" lang="fr">' + ic('play', 14) + esc(earWord(x)) + '</button>' : ''; }
-function startEar(then, more) { earDrop(); earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
+function startEar(then, more) { earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
 function playBar(pos, total, act, label, half, segs) {   // the way out, a segment for each phrase, and the clock.  segs: how each one stands, when that isn't just the ones before and after
   var out = '', i;
   if (segs && total <= 18) out = segs.map(function (x) { return '<i class="' + x + '"></i>'; }).join('');
@@ -2998,19 +3062,22 @@ function vSteady() {
     '<button class="mic" data-act="rec"><span class="ci"></span><kbd>space</kbd></button>' +
     '<button class="side on" data-act="skip" data-key="ArrowRight"><span class="ci"></span><span></span><kbd>→</kbd></button></div></footer></div>';
 }
+function askText() { return IOS ? 'If your phone asks, tap Allow.' : 'If your browser asks, click Allow.'; }
+function wayOut(o) { return '<button class="like" data-act="' + o.act + '">' + o.label + '</button>'; }   // a button in place of the small line
 function nowOf(c) {   // what is going on, and the one thing to do next: the state, the line, and the small line under it
   var k = c.card, who = voiceName(k), him = who === 'Native' ? 'the native speaker' : who === 'Computer' ? 'the computer voice' : who, more = fuller(k), rule = k.kind === 'rule', off = micOff();
-  if (ASK) return ASK.asked ? ['ask', 'Tap Allow.', 'Then you can hear yourself.'] : ['ask', 'One moment.', ''];
-  if (c.phase === 'opening') return ['opening', 'One moment.', c.asked ? 'If your phone asks, tap Allow.' : ''];
+  if (c.phase === 'opening') return c.asked ? ['opening', 'Waiting for the mic.', askText()] : ['opening', 'One moment.', ''];
   if (c.phase === 'recording') return c.quiet ? ['recording', 'I can’t hear you yet.', 'Get closer and say it again.'] : ['recording', 'Say it now.', 'Tap when you’re done.'];
   if (PLAYING === 'mine' || (c.hold === 'mine' && !PLAYING)) return ['playing', 'This is you.', ''];
   if (PLAYING === 'first') return ['playing', 'This is your first try.', c.first ? cap(niceDate(c.first.date)) : ''];
   if (PLAYING === 'listen' || PLAYING === 'slow' || c.starting) return ['playing', c.mine ? 'This is ' + him + '.' : who === 'Native' || who === 'Computer' ? 'Listen.' : 'Listen to ' + who + '.', !more ? '' : rule ? 'The words are inside longer phrases.' : 'It’s inside a longer sentence.'];
   if (/^bit/.test(PLAYING || '')) return ['playing', 'From here to the end.', 'Say it out loud, then tap the part before it.'];
-  if (c.trouble) return ['trouble', c.trouble[0] + '.', c.trouble[1]];
+  if (c.trouble) return ['trouble', c.trouble[0] + '.', c.trouble[2] ? wayOut(c.trouble[2]) : c.trouble[1]];
+  if (c.ready) return ['turn', 'The mic is on now.', 'Tap it and say it.'];
   if (c.phase === 'recorded' && c.silent) return ['silent', 'I couldn’t hear you.', 'Get closer, tap the mic and say it.'];
   if (c.fresh) return ['got', 'Got it.', ''];
   if (c.mine) return ['said', c.mel && c.mel.m && c.mel.y ? 'Do the two lines match?' : 'Say it again, or go on.', session.mode === 'daily' || isHard(k) ? '<button class="like" data-act="grade" data-g="again" data-key="m">More like this</button>' : ''];
+  if (!c.heard && c.back) return ['turn', 'Here you are again.', 'Tap ▶ to listen, or the mic.'];
   if (!c.heard) return ['hear', 'Listen first.', 'Tap ▶ next to ' + (who === 'Native' || who === 'Computer' ? '“' + who + '.”' : who + '.')];
   if (off) return ['turn', 'Say it out loud.', 'Then tap ' + (onward(c).label) + '.'];
   if (isDone(k.id)) return ['turn', 'You’ve said this one.', 'Say it again, or go on.'];
@@ -3029,7 +3096,7 @@ function tuneSvg(k) {   // the rise and fall of a voice in place of its waves, o
 }
 function paintNow() {
   var el = $('#panel'), c = cv; if (!el || !c || !el.classList.contains('put')) return;
-  var n = nowOf(c), busy = n[0] === 'opening' || n[0] === 'recording' || n[0] === 'ask', on = onward(c), off = micOff();
+  var n = nowOf(c), busy = n[0] === 'opening' || n[0] === 'recording', on = onward(c), off = micOff();
   el.dataset.state = n[0];
   fresh1($('.now', el), n[1] + '|' + n[2], function (x) { x.children[0].textContent = n[1]; x.children[1].innerHTML = n[2]; });
   ['m', 'y'].forEach(function (k) {
@@ -3037,13 +3104,13 @@ function paintNow() {
     fresh1(line, svg || 'bars', function (x) { x.innerHTML = svg || barsHtml(k); });
   });
   if (n[0] === 'opening') paintLive(); else if (!busy && !(c.fresh && !(c.wave && c.wave.y))) paintWaves();
-  $('.vo.m .hear', el).disabled = $('.vo.m .pip', el).disabled = busy;
-  $('.vo.y .hear', el).disabled = busy || !c.mine || !!c.silent;
-  var f = $('.vo.y .pip', el); f.hidden = !c.first; f.disabled = busy;
+  // listening and the mic are never switched off, whatever else is going on (until 2.6 they were, while the phone was asking about the mic)
+  $('.vo.y .hear', el).classList.toggle('none', !c.mine || !!c.silent);
+  $('.vo.y .pip', el).hidden = !c.first;
   var b = $('.keys .back', el); b.disabled = session.pos < 1;
   var mic = $('.keys .mic', el), look = n[0] === 'recording' ? 'stop' : off ? 'micoff' : 'mic';
   fresh1(mic, look, function (x) { x.querySelector('.ci').innerHTML = ic(look, 38); x.setAttribute('aria-label', look === 'stop' ? 'Stop recording' : off ? 'Turn the mic on and record' : 'Record yourself'); });
-  mic.classList.toggle('off', off && look !== 'stop'); mic.disabled = n[0] === 'ask';
+  mic.classList.toggle('off', off && look !== 'stop');
   if (n[0] !== 'recording') mic.style.removeProperty('--lv');
   fresh1($('.keys .on', el), on.act + on.label, function (x) {
     x.dataset.act = on.act; if (on.act === 'grade') x.dataset.g = 'good'; else delete x.dataset.g;
@@ -3076,8 +3143,9 @@ function renderPanel() {
   var c = cv.card, done = isDone(c.id), daily = session.mode === 'daily' || isHard(c), h = '', who = !c.audio || c.voice === 'computer' ? 'Computer' : c.voice !== 'real' && langOf(c) === 'fr' ? teacherOf(c) : 'Native';   // whose voice it is: his teacher’s, another native speaker’s, or a machine’s
   var end = !session.ids.slice(session.pos + 1).some(function (id) { return id !== c.id && !isDone(id); });
   var on = main(done || !daily ? 'next' : 'grade', end ? 'check' : 'next', end ? (session.mode === 'daily' ? 'Finish' : 'Done') : 'Next phrase', { data: done || !daily ? '' : ' data-g="good"' }), again = daily ? side('grade', 'more', 'More of this', { data: ' data-g="again"', key: 'm' }) : side();
+  var wrong = !cv.trouble ? '' : '<p class="hint say"><b>' + cv.trouble[0] + '.</b>' + (cv.trouble[2] ? wayOut(cv.trouble[2]) : cv.trouble[1]) + '</p>';
   if (cv.phase === 'opening') {
-    h = stepsHtml(2, 'Getting the mic ready') + ctl(side(), main('cancel', 'mic', cv.asked ? 'If your phone asks, tap Allow' : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready. Tap to cancel.' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
+    h = stepsHtml(2, 'Getting the mic ready') + ctl(side(), main('rec', 'mic', cv.asked ? askText().slice(0, -1) : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.phase === 'recording') {
     h = stepsHtml(2, 'Say it now') + liveHtml() + ctl(side(), main('rec', 'stop', 'Tap when you’re done', { cls: 'y on', aria: 'Stop recording' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.pieces && !cv.built) h = buildHtml();
@@ -3085,17 +3153,17 @@ function renderPanel() {
     h = stepsHtml(2) + '<p class="hint say"><b>I couldn’t hear you.</b>Get a little closer and say it again.</p>' + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('redo', 'mic', 'Try again', { cls: 'y' }), side('nomic', 'next', 'No mic')) + navHtml();
   } else if (cv.phase === 'recorded') {
     var tune = melodyHtml();   // where the card is about the tune, its line takes the place of the waves
-    h = stepsHtml(3) + (tune ? '<p class="hint">Same shape?</p>' + tune : '') + '<div class="waves' + (tune ? ' pair' : '') + (who === 'Computer' ? ' cpu' : '') + '"><button class="wave m" data-act="listen" data-play="listen"><span class="pi">' + ic('play', 18) + '</span><em>' + who + '</em>' + barsHtml('m') + '</button><button class="wave y" data-act="mine" data-play="mine"><span class="pi">' + ic('play', 18) + '</span><em>You</em>' + barsHtml('y') + '</button></div>' +
+    h = stepsHtml(3) + wrong + (tune ? '<p class="hint">Same shape?</p>' + tune : '') + '<div class="waves' + (tune ? ' pair' : '') + (who === 'Computer' ? ' cpu' : '') + '"><button class="wave m" data-act="listen" data-play="listen"><span class="pi">' + ic('play', 18) + '</span><em>' + who + '</em>' + barsHtml('m') + '</button><button class="wave y" data-act="mine" data-play="mine"><span class="pi">' + ic('play', 18) + '</span><em>You</em>' + barsHtml('y') + '</button></div>' +
       ctl(side('redo', 'mic', 'Redo', { cls: 'y', key: 'r' }), on, again) + navHtml(cv.first ? quietLink('first', 'Your first try, ' + esc(niceDate(cv.first.date)), ' data-play="first"') : '', { on: true });
   } else if (!cv.heard) {
     var says = c.kind === 'rule' && c.heard ? c.heard.replace(/ · /g, c.voice === 'real' ? ' ' : ', ') : c.kind !== 'rule' && bare(c.tts) !== bare(plain(c.prompt)) && langOf(c) !== 'fa' ? c.tts : '';
     if (bare(says) === bare(plain(c.examples || c.prompt))) says = '';   // the card already shows it
     var src = !c.audio ? 'Your phone’s own voice' : says ? 'You’ll hear “' + says + '”' : c.voice === 'computer' ? 'Read by a computer voice' : '';
-    h = stepsHtml(1) + (src ? '<p class="hint">' + esc(src) + '</p>' : '') + ctl(side('slow', 'slow', 'Slower', { play: 'slow', key: 's' }), main('listen', 'play', 'Listen', { play: 'listen' }), cv.skip ? side('rung-start', 'plus', 'Build it up') : side()) + navHtml();
+    h = stepsHtml(1) + (wrong || (src ? '<p class="hint">' + esc(src) + '</p>' : '')) + ctl(side('slow', 'slow', 'Slower', { play: 'slow', key: 's' }), main('listen', 'play', 'Listen', { play: 'listen' }), cv.skip ? side('rung-start', 'plus', 'Build it up') : session.nomic ? side() : side('rec', 'mic', 'Say it', { cls: 'y', key: 'r' })) + navHtml();
   } else if (session.nomic) {
     h = stepsHtml(2, 'Say it out loud') + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), on, again) + navHtml(quietLink('usemic', 'Use the mic'));
   } else {
-    h = stepsHtml(2) + (cv.trouble ? '<p class="hint say"><b>' + cv.trouble[0] + '.</b>' + cv.trouble[1] + '</p>' : '') +
+    h = stepsHtml(2) + wrong +
       ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('rec', 'mic', cv.trouble ? 'Try again' : 'Tap, then say it', { cls: 'y', aria: 'Record yourself' }), side('slow', 'slow', 'Slower', { play: 'slow', key: 's' })) + navHtml(quietLink('nomic', 'No mic'));
   }
   el.innerHTML = h;
@@ -3118,13 +3186,13 @@ function fitPicture() {   // the picture shrinks, down to a point, so the card a
 }
 window.addEventListener('resize', fitPicture);
 window.addEventListener('pagehide', function () { abortRec(); });
-function showCard() {
+function showCard() {   // all of it in one go, inside the tap that opened it, so the phone lets the phrase play and there is no moment with an old card on the screen
+  if (!LOG || LOG.k !== logKey()) { loadLog().then(showCard, lost); return; }   // the day turned over in the middle of a practice
   stopAll(); cleanupCard();
   var c = CARDS.get(session.ids[session.pos]);
   if (!c) { goOn(); return; }
   var me = cv = { card: c, phase: 'idle', started: Date.now(), heard: false, wave: null };
-  if (c.audio) me.modelUrl = URL.createObjectURL(bufBlob(c.audio));
-  if (c.build && c.build.length > 1 && c.audio) { me.pieces = c.build.map(function (b) { return URL.createObjectURL(bufBlob(b.audio)); }); me.rung = 0; me.built = false; }
+  if (c.build && c.build.length > 1 && c.audio) { me.pieces = c.build.map(function (b) { return b.audio; }); me.rung = 0; me.built = false; }
   var was = ST.get(c.id), before = !!was && !!was.lastDate && was.lastDate < dayStr();
   if (isHard(c)) {
     if (!was) { var all = hardWords(); me.pill = 'Hard word ' + (all.filter(function (x) { return ST.has(x.id); }).length + 1) + ' of ' + all.length; }
@@ -3133,16 +3201,20 @@ function showCard() {
   }
   if (session.skips[c.id] && !isDone(c.id)) me.pill = 'You skipped this one';
   var note = NOTES.by[c.id]; if (!me.pill && note && note.verdict === 'good') me.pill = 'Sounded right, ' + niceDate(note.date);
-  if (MICERR) { me.trouble = troubleOf(MICERR); MICERR = null; if (steady()) session.nomic = true; }   // he said no to the mic before this card was up
-  view = { name: 'card' }; me.starting = steady() && auto() && !!c.audio;   // starting: the phrase is about to play by itself
-  render().then(function () { return primed; }).then(function () { return ASK ? ASK.done : micIdle(); }).then(function () {
-    if (cv !== me) return; me.starting = false; readModel(me).then(function () { if (cv === me && steady()) paintNow(); });
-    if (auto() && c.audio && !PLAYING && me.phase === 'idle' && !me.heard && !document.hidden) { if (me.pieces && !me.built && !steady()) playRung(true); else heardAfter(false, 'listen', true); } else if (steady()) paintNow();
-  });
+  view = { name: 'card' }; DRAW++; me.starting = auto() && !!c.audio && !document.hidden;   // starting: the phrase is about to play by itself
+  drawCard();
+  function begin() { if (cv !== me || !me.starting) return; me.starting = false; if (me.pieces && !me.built && !steady()) playRung(true); else heardAfter(false, 'listen', true); }
+  if (GETS.length) micIdle().then(begin); else begin();
+  readModel(me).then(function () { if (cv === me && steady()) paintNow(); });
   get('recs', c.id + '|first').then(function (f) {
     if (cv !== me || !f || f.date >= dayStr()) return;
-    me.first = { blob: new Blob([f.buf], { type: f.type }), date: f.date };
+    me.first = { buf: f.buf, type: f.type, date: f.date }; if (steady()) paintNow();
   }).catch(function () {});
+}
+function drawCard() {
+  var d = document.documentElement; d.setAttribute('data-lang', LANG); d.classList.remove('paper');
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = FIELD[LANG][i]; });
+  $('#app').className = 'sing'; SUNG = view; $('#app').innerHTML = vCard(); renderPanel(); fitPicture(); markPlaying();
 }
 function startSession(mode, ids, tag, from) {   // from: the screen to go back to when extra practice is over
   if (!ids.length) { toast('Nothing to practice here yet.'); return; }
@@ -3164,7 +3236,7 @@ function dealt() {   // this phrase has been said or skipped: line up what is le
 function goOn() {   // the next phrase he hasn't said
   var s = session, i = s.pos + 1; while (i < s.ids.length && (isDone(s.ids[i]) || (s.out[s.ids[i]] && i >= s.far))) i++;
   if (i < s.ids.length) { s.pos = i; showCard(); return; }
-  put('meta', LOG).catch(function () {});
+  save('meta', LOG);
   if (s.mode === 'daily') go(LOG.grades.length ? 'done' : 'home'); else if (s.from) go(s.from); else { go('home'); toast('Extra practice finished.'); }
 }
 function skipped() { return LOG && LOG.fin && LOG.skip ? left().filter(function (id) { return LOG.skip[id]; }) : []; }   // the phrases of today that he skipped and hasn't said since
@@ -3174,8 +3246,8 @@ function addTime() { logTime();
   LOG.seconds = (LOG.seconds || 0) + Math.min(180, (Date.now() - cv.started) / 1000); } }
 function playModel(slow, name, quiet) {
   var c = cv.card; stopAll(); setPlaying(name);
-  var p = c.audio ? playEl(pA, cv.modelUrl, slow ? 0.72 : 1, { quiet: quiet }) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
-  return p.then(function (ok) { if (ok) { setPlaying(null); if (cv && cv.card === c && c.audio && isFinite(pA.duration)) cv.modelLen = pA.duration; } return ok; });   // modelLen: how long the phrase takes the speaker, so a recording knows how long to wait
+  var p = c.audio ? playEl(pA, c.audio, slow ? 0.72 : 1, { quiet: quiet }) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
+  return p.then(function (ok) { if (ok) { setPlaying(null); if (cv && cv.card === c && c.audio && isFinite(pA.el.duration)) cv.modelLen = pA.el.duration; } return ok; });   // modelLen: how long the phrase takes the speaker, so a recording knows how long to wait
 }
 function playRung(quiet) {   // one piece of a long word; once it has sounded, the big button adds the next
   var c = cv; stopAll(); setPlaying('rung');
@@ -3186,25 +3258,22 @@ function playStored(id, which, name) {
   var c = CARDS.get(id); if (!c) return;
   if (which === 'model') {
     if (!c.audio) { speak(c.tts, 0.95, c.lang).then(function (ok) { if (ok) setPlaying(null); }); return; }
-    var u = URL.createObjectURL(bufBlob(c.audio));
-    playEl(pA, u, 1).then(function (ok) { URL.revokeObjectURL(u); if (ok) setPlaying(null); });
+    playEl(pA, c.audio, 1).then(function (ok) { if (ok) setPlaying(null); });
     return;
   }
   // wake the player inside the tap, then swap in the stored recording once it has been read
-  var my = token, un = unlock(pB, SILENT);
+  var my = token; wake(pB);
   get('recs', id + (which === 'first' ? '|first' : '|last')).then(function (r) {
     if (my !== token) return;
     if (!r) { setPlaying(null); toast('No recording of this phrase yet.'); return; }
-    return Promise.all([playCopy(new Blob([r.buf], { type: r.type }), 0), un]).then(function (x) { return my === token ? playEl(pB, x[0].url, 1, { off: x[0].off }) : false; }).then(function () { if (my === token) setPlaying(null); });
-  }).catch(function () { setPlaying(null); });
+    return playCopy({ buf: r.buf, type: r.type }, 0).then(function (x) { return my === token ? playEl(pB, x.clip, 1, { off: x.off }) : false; }).then(function (ok) { if (ok) setPlaying(null); });
+  }).catch(function () { if (my === token) { setPlaying(null); toast('That didn’t play. Tap it again.'); } });
 }
 function heardAfter(slow, name, quiet) {   // Listen becomes Your turn once the model has played through
   var c = cv, first = !c.heard && c.phase === 'idle';
-  function adv() { if (cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } }
-  if (first && !quiet) setTimeout(adv, 12000);
-  playModel(slow, name, quiet).then(function (ok) { if (ok || !quiet) adv(); });
+  c.trouble = null;
+  playModel(slow, name, quiet).then(function (ok) { if (ok && cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } });
 }
-function ready() { askMic(); return prime(); }   // inside the tap that starts a practice: the mic first, then the players
 function openLang(l) { if (LANGS[l] && l !== LANG && langCount(l)) setLang(l); }   // a button that belongs to one language opens it first
 async function beginDay() {   // the listening minute when it is due, then the phrases
   await loadLog();
@@ -3240,11 +3309,11 @@ var actions = {
     function last(x) { return String(x.s && x.s.lastDate || ''); }
     list = list.filter(function (x) { return x.note; }).concat(list.filter(function (x) { return !x.note; }).sort(function (a, b) { return last(a).localeCompare(last(b)); })).slice(0, 5);
     if (!list.length) return;
-    ready(); extra(l, function (from) { startSession('drill', list.map(function (x) { return x.id; }), null, from); });
+    prime(); extra(l, function (from) { startSession('drill', list.map(function (x) { return x.id; }), null, from); });
   },
   'more-rows': function (el) { OPENED[el.dataset.key] = !OPENED[el.dataset.key]; keepPlace(); },
-  'word-go': function (el) { var id = el.dataset.id, c = CARDS.get(id); if (!c) return; ready(); extra(langOf(c), function (from) { startSession('drill', [id], null, from); }); },
-  'sound-go': function (el) { var tag = el.dataset.tag; ready(); extra(tagLang(tag), function (from) { drill(tag, from); }); },
+  'word-go': function (el) { var id = el.dataset.id, c = CARDS.get(id); if (!c) return; prime(); extra(langOf(c), function (from) { startSession('drill', [id], null, from); }); },
+  'sound-go': function (el) { var tag = el.dataset.tag; prime(); extra(tagLang(tag), function (from) { drill(tag, from); }); },
   clip: function (el) { var x = earItem(el.dataset.id); if (!x) return; if (PLAYING === el.dataset.play) stopAll(); else playClip(x, el.dataset.play); },
   'ear-extra': function () { prime(); extra('fr', function (from) { startEar('home', true); ER.from = from; }); },   // a listening round from the Listening page
   'sync-now': function () { sync(true); },
@@ -3276,26 +3345,26 @@ var actions = {
   },
   'lang-go': function (el) {   // straight from one language's last phrase into the other's practice
     var l = LANGS[el.dataset.l] ? el.dataset.l : 'fr'; if (!langCount(l)) return;
-    ready(); setLang(l); stopAll(); cleanupCard(); session = null; beginDay();
+    prime(); setLang(l); stopAll(); cleanupCard(); session = null; beginDay();
   },
   swap: function (el) { var l = el.dataset.l || LANG; openLang(l); setSwap(l); LOG = null; toast('Today is a ' + LANGS[l].name + ' day now.'); render(); },
-  anyway: function (el) { var l = el.dataset.l || LANG; ready(); openLang(l); loadLog().then(function () { LOG.anyway = true; LOG.plan = null; return put('meta', LOG); }).then(function () { LOG = null; return beginDay(); }).catch(function () { render(); }); },   // a day off gets a plan, and it starts
+  anyway: function (el) { var l = el.dataset.l || LANG; prime(); openLang(l); loadLog().then(function () { LOG.anyway = true; LOG.plan = null; return put('meta', LOG); }).then(function () { LOG = null; return beginDay(); }).catch(function () { render(); }); },   // a day off gets a plan, and it starts
   clock: function () {
     if (Date.now() - CLK.ask < 3000) { CLK.ask = 0; var o = clockOf(LANG); o.past = clockTotal(o); o.s = 0; o.told = 0; clockSave(LANG, o); toast('The clock is back to 0:00.'); }
     else CLK.ask = Date.now();
     paintClock();
     setTimeout(paintClock, 3100);
   },
-  'try-new': function () { SETTINGS.steady = true; put('meta', SETTINGS).catch(function () {}); actions.play({ dataset: { l: LANG } }); },
+  'try-new': function () { SETTINGS.steady = true; save('meta', SETTINGS); actions.play({ dataset: { l: LANG } }); },
   steady: function () { SETTINGS.steady = !steady(); put('meta', SETTINGS).then(keepPlace); },
   usemics: function () { SETTINGS.mic = SETTINGS.mic === false; put('meta', SETTINGS).then(keepPlace); },
-  start: function (el) { ready(); openLang(el && el.dataset ? el.dataset.l : ''); beginDay(); },
+  start: function (el) { prime(); openLang(el && el.dataset ? el.dataset.l : ''); beginDay(); },
   'ear-play': function () { playEar(1); },
   'ear-demo': function (el) { playEarItem(earItem(el.dataset.id), 1, 'eg' + el.dataset.id); },
   'ear-cmp': function () { var x = ER && ER.items[ER.pos], y = x && earContrast(x); if (y) playEarItem(y, 1, 'eg' + y.id); },
   'ear-guide': function () { if (!ER) return; stopAll(); ER.guide = true; ER.mid = true; render(); },
   'ear-guide-done': function () { if (!ER) return; stopAll(); ER.guide = false; ER.mid = false; render(); if (!ER.ans) playEar(); },
-  'ear-guide-off': function () { EAR.guideOff = !EAR.guideOff; put('meta', EAR).catch(function () {}); render(); },
+  'ear-guide-off': function () { EAR.guideOff = !EAR.guideOff; save('meta', EAR); render(); },
   'ear-slow': function () { playEar(0.75); },
   'ear-ans': function (el) {
     if (!ER || ER.ans) return;
@@ -3310,7 +3379,7 @@ var actions = {
       }
     }
     EAR.items[x.id] = { n: (s.n || 0) + 1, wrong: right ? 0 : (s.wrong || 0) + 1, last: dayStr() };
-    put('meta', EAR).catch(function () {});
+    save('meta', EAR);
     render();
   },
   'ear-next': function () {
@@ -3325,28 +3394,28 @@ var actions = {
   'ear-exit': function () {
     stopAll();
     if (ER && !ER.done && (ER.pos > 0 || ER.ans)) earBank(ER.pos + (ER.ans ? 1 : 0));
-    else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; logTime(); put('meta', LOG).catch(function () {}); }
-    var back = ER && ER.from || 'home'; earDrop(); ER = null; go(back);
+    else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; logTime(); save('meta', LOG); }
+    var back = ER && ER.from || 'home'; ER = null; go(back);
   },
   'ear-last': function () { prime(); startEar('done'); ER.from = 'done'; },   // the listening minute, once the day's phrases are said
-  'ear-go': function () { ready(); earDrop(); ER = null; startSession('daily', left()); },
+  'ear-go': function () { prime(); ER = null; startSession('daily', left()); },
   'ear-more': function () { var then = ER ? ER.then : 'home', from = ER && ER.from; startEar(left().length ? then : 'home', true); ER.from = from; },
-  'more-new': function (el) { ready(); openLang(el.dataset.l || ''); loadLog().then(function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); render(); return; } LOG.plan = LOG.plan.concat(p.ids); return put('meta', LOG).then(beginDay); }); },
-  'drill-tag': function (el) { ready(); drill(el.dataset.tag); },
+  'more-new': function (el) { prime(); openLang(el.dataset.l || ''); loadLog().then(function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); render(); return; } LOG.plan = LOG.plan.concat(p.ids); return put('meta', LOG).then(beginDay); }); },
+  'drill-tag': function (el) { prime(); drill(el.dataset.tag); },
   back: function () { if (!session || session.pos < 1) return; prime(); addTime(); session.pos--; showCard(); },
   skip: function () {
     var s = session, id = cv.card.id; prime(); addTime(); stopAll(); if (isDone(id)) { goOn(); return; }
     var n = s.skips[id] = (s.skips[id] || 0) + 1, more = toCome().some(function (x) { return x !== id; });
     if (n > 1 || !more) s.out[id] = 1; else if (!steady() || !s.told) { s.told = 1; toast('You’ll get it again at the end.'); }
-    if (s.mode === 'daily') { LOG.plan = LOG.plan.filter(function (x) { return x !== id; }).concat(id); (LOG.skip = LOG.skip || {})[id] = 1; put('meta', LOG).catch(function () {}); }
+    if (s.mode === 'daily') { LOG.plan = LOG.plan.filter(function (x) { return x !== id; }).concat(id); (LOG.skip = LOG.skip || {})[id] = 1; save('meta', LOG); }
     else s.todo = s.todo.filter(function (x) { return x !== id; }).concat(id);
     dealt();
   },
-  'skipped-go': function () { ready(); loadLog().then(function () { var ids = skipped(); if (ids.length) startSession('daily', ids.concat(left().filter(function (id) { return ids.indexOf(id) < 0; }))); }); },
-  cancel: function () { var c = cv; abortRec(); if (!c) return; c.phase = c.mine ? 'recorded' : 'idle'; c.heard = true; c.trouble = null; renderPanel(); },
-  exit: function () { var s = session, t = $('#toast'); if (t) t.classList.remove('show'); addTime(); put('meta', LOG).catch(function () {}); go(s && s.from ? s.from : 'home'); },
+  'skipped-go': function () { prime(); loadLog().then(function () { var ids = skipped(); if (ids.length) startSession('daily', ids.concat(left().filter(function (id) { return ids.indexOf(id) < 0; }))); }); },
+  cancel: function () { abortRec(); cv.trouble = null; renderPanel(); },
+  exit: function () { var s = session, t = $('#toast'); if (t) t.classList.remove('show'); addTime(); save('meta', LOG); go(s && s.from ? s.from : 'home'); },
   marks: function () { cv.allMarks = !cv.allMarks; redrawCard(); },
-  listen: function () { if (cv.trouble && steady()) cv.trouble = null; heardAfter(false, 'listen'); },
+  listen: function () { heardAfter(false, 'listen'); },
   'rung-play': function () { playRung(false); },
   'rung-next': function () {
     if (cv.rung < cv.card.build.length - 1) { cv.rung++; renderPanel(); playRung(false); return; }
@@ -3355,37 +3424,36 @@ var actions = {
   'rung-skip': function () { stopAll(); cv.built = true; renderPanel(); if (auto()) heardAfter(false, 'listen'); },
   'rung-start': function () { stopAll(); cv.skip = cv.built = cv.rungHeard = false; cv.rung = 0; renderPanel(); playRung(false); },
   word: function () { var c = cv; stopAll(); setPlaying('word'); playEl(pA, c.pieces[c.pieces.length - 1], 1).then(function (ok) { if (ok && cv === c) setPlaying(null); }); },
-  slow: function () { if (cv.trouble && steady()) cv.trouble = null; heardAfter(true, 'slow'); },
-  rec: function () {   // the mic: record, stop, or never mind.  A second tap right after the first is the same tap.
+  slow: function () { heardAfter(true, 'slow'); },
+  rec: function () {   // the mic: record, stop, or never mind.  A second tap right after the first is the same tap, and while the mic is opening he is only impatient (until 2.6 that tap called it off)
     var t = Date.now(), r = REC;
-    if (cv.phase === 'recording') { if (!r || t - r.hot > 350) stopRec(); return; }
-    if (cv.phase === 'opening') { if (r && t - r.at > 700) actions.cancel(); return; }
-    if (session.nomic || SETTINGS.mic === false) { session.nomic = false; if (SETTINGS.mic === false) { SETTINGS.mic = true; put('meta', SETTINGS).catch(function () {}); } }
+    if (cv.phase === 'recording') { if (!r || t - r.hot > 500) stopRec(); return; }
+    if (cv.phase === 'opening') { if (r && t - r.at > 4000) actions.cancel(); return; }
+    if (session.nomic || SETTINGS.mic === false) { session.nomic = false; if (SETTINGS.mic === false) { SETTINGS.mic = true; save('meta', SETTINGS); } }
     startRec(); prime();
   },
   bit: function (el) { var c = cv, u = c.pieces && c.pieces[Number(el.dataset.i)]; if (!u) return; stopAll(); c.trouble = null; setPlaying(el.dataset.play); playEl(pA, u, 1).then(function (ok) { if (ok && cv === c) { c.heard = true; setPlaying(null); } }); },   // one piece of a long word
   redo: function () { cv.phase = 'idle'; cv.heard = true; startRec(); prime(); },
-  mine: function () { playMine(); },
-  first: function () { stopAll(); setPlaying('first'); playHim(cv.first.blob, modelHi()).then(function (ok) { if (ok) setPlaying(null); }); },
+  mine: function () { if (cv.mine) { cv.trouble = null; playMine(); } else if (cv.phase === 'idle') { stopAll(); cv.trouble = ['Nothing of yours yet', 'Tap the mic and say it.']; renderPanel(); } },
+  reopen: function () { reopen(); },
+  first: function () { stopAll(); setPlaying('first'); playHim(cv.first, modelHi()).then(function (ok) { if (ok) setPlaying(null); }); },
   nomic: function () { stopAll(); session.nomic = true; cv.trouble = null; if (cv.phase === 'recorded') cv.phase = 'idle'; cv.heard = true; renderPanel(); },   // for the rest of this practice he says it out loud, without recording
   usemic: function () { session.nomic = false; renderPanel(); },
   grade: function (el) {
     var c = cv.card, id = c.id, g = el.dataset.g, s = session; prime(); addTime(); stopAll();
     var n = g === 'again' ? (s.again[id] = (s.again[id] || 0) + 1) : 0;
-    applyGrade(id, g, s.mode !== 'daily').then(function () {
-      if (g === 'again' && (n > 1 || s.mode !== 'daily')) toast('You’ll get it again next time.');
-      if (s.mode !== 'daily') { s.said[id] = 1; s.todo = s.todo.filter(function (x) { return x !== id; }); dealt(); return; }
-      if (n === 1) {   // not yet, the first time: a different phrase with the same sound comes next, and this one returns at the end
-        LOG.plan = LOG.plan.filter(function (x) { return x !== id; }); LOG.fin = LOG.fin.filter(function (x) { return x !== id; });
-        var sib = !isHard(c) && (LOG.extra || 0) < 2 ? sibling(c) : null, rest = left();
-        toast(sib ? 'Another one like it is next.' : 'You’ll get it once more today.');
-        if (sib) { LOG.extra = (LOG.extra || 0) + 1; LOG.plan.splice(rest.length ? LOG.plan.indexOf(rest[0]) : LOG.plan.length, 0, sib.id); }
-        LOG.plan.push(id);
-      } else if (LOG.fin.indexOf(id) < 0) LOG.fin.push(id);
-      if (LOG.skip) delete LOG.skip[id];
-      put('meta', LOG).catch(function () {});
-      dealt();
-    });
+    applyGrade(id, g, s.mode !== 'daily');
+    if (g === 'again' && (n > 1 || s.mode !== 'daily')) toast('You’ll get it again next time.');
+    if (s.mode !== 'daily') { s.said[id] = 1; s.todo = s.todo.filter(function (x) { return x !== id; }); dealt(); return; }
+    if (n === 1) {   // not yet, the first time: a different phrase with the same sound comes next, and this one returns at the end
+      LOG.plan = LOG.plan.filter(function (x) { return x !== id; }); LOG.fin = LOG.fin.filter(function (x) { return x !== id; });
+      var sib = !isHard(c) && (LOG.extra || 0) < 2 ? sibling(c) : null, still = left();
+      toast(sib ? 'Another one like it is next.' : 'You’ll get it once more today.');
+      if (sib) { LOG.extra = (LOG.extra || 0) + 1; LOG.plan.splice(still.length ? LOG.plan.indexOf(still[0]) : LOG.plan.length, 0, sib.id); }
+      LOG.plan.push(id);
+    } else if (LOG.fin.indexOf(id) < 0) LOG.fin.push(id);
+    if (LOG.skip) delete LOG.skip[id];
+    save('meta', LOG); dealt();
   },
   next: function () {
     var s = session, id = cv.card.id; prime(); addTime(); stopAll(); if (isDone(id)) { goOn(); return; }
@@ -3400,11 +3468,15 @@ function keepPlace() { var sc = $('.scroll'), top = sc ? sc.scrollTop : 0; retur
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
-  // a recording that has just stopped by itself: this tap was meant for the stop button, which was there a moment ago
-  if (Date.now() - STOPPED < 800 && /^(rec|redo|grade|next|skip)$/.test(el.dataset.act)) return;
-  var fn = actions[el.dataset.act];
-  if (fn) fn(el);
+  var act = el.dataset.act, fn = actions[act]; if (!fn) return;
+  // a recording that has just stopped: this tap was meant for the stop button, which was there a moment ago, or is the second half of a double tap
+  if (Date.now() - STOPPED < 800 && (steady() ? act === 'rec' : /^(rec|redo|grade|next|skip)$/.test(act))) return;
+  if (cv && Date.now() - cv.started < 400 && /^(skip|next|grade|back)$/.test(act)) return;   // and a card that has just opened isn't skipped by the tap that opened it
+  if (REC && /^(listen|slow|mine|first|bit|word)$/.test(act)) abortRec();   // he would rather listen: the recording is let go
+  if (ONCARD.test(act) && (!cv || !session)) { render(); return; }   // a button of a card that is already gone: the page he is on is drawn, and the tap does no more
+  fn(el);
 });
+var ONCARD = /^(back|skip|next|grade|marks|listen|slow|rec|redo|mine|first|bit|word|cancel|nomic|usemic|rung-\w+)$/;
 // On the Mac the buttons have keys: space for the big one, a letter for the others (shown under each), Escape to stop.
 document.addEventListener('keydown', function (e) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -3417,16 +3489,18 @@ document.addEventListener('keydown', function (e) {
 });
 $('#file').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; if (f) handleFile(f); });
 var CHOSEN = '';
-document.addEventListener('visibilitychange', async function () {
-  if (document.hidden) { stopAll(); if (cv && cv.phase === 'recording') stopRec('hidden'); else if (cv && cv.phase === 'opening' && REC && REC.stream) { actions.cancel(); } return; }
+var AWAY = 0;   // when the app went out of sight
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { AWAY = Date.now(); stopAll(); if (cv && cv.phase === 'recording') stopRec('hidden'); else if (cv && cv.phase === 'opening' && REC && REC.stream) actions.cancel(); return; }
   CLK.act = Date.now(); DIRTY = true;
+  if (AWAY && Date.now() - AWAY > 3000 && !REC) { remake(pA); remake(pB); pA.bad = pB.bad = 0; }   // whatever the phone has done to the players meanwhile, his next tap starts with new ones
   if (view.name !== 'card') render();
   sync(false);
 });
 
 async function init() {
   try {
-    db = await openDB();
+    await dbLine(); await payBack();
     (await getAll('cards')).forEach(function (c) { CARDS.set(c.id, c); });
     (await getAll('state')).forEach(function (s) { ST.set(s.id, s); });
     var m = await get('meta', 'packs'); PACKS = m ? m.list : []; rebuildLabels();
@@ -3443,23 +3517,22 @@ async function init() {
     if (SYNC.schema !== 3) { SYNC.done = []; SYNC.schema = 3; }   // lessons gained diagrams and short cues: load them again once
     await loadDevice();
   } catch (e) {
-    $('#app').innerHTML = '<div class="screen"><main class="scroll"><h1>Pronounce</h1><section class="card empty"><p>This browser won’t let the app save anything. Open it in a normal Safari or Chrome window.</p></section></main></div>';
+    if (!onceMore()) $('#app').innerHTML = stuckHtml('Pronounce can’t reach its saved phrases', 'Tap the button to try again. In a private window, open it in a normal one instead.');
     return;
   }
   audioMode('playback');
   try { var dg = await get('meta', 'diag'); if (dg && dg.list) DIAG = dg.list; var tk = await get('meta', 'takes'); if (tk && tk.list) TAKES = tk.list; } catch (e) {}
-  try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (q) { MICKNOWN = q.state; q.onchange = function () { MICKNOWN = q.state; }; }, function () {}); } catch (e) {}   // a browser that remembers his yes isn't asked again
   await dropMirrorTest();
   if (window.speechSynthesis) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); }; }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
   await loadPace();
   if (CARDS.size) { await chooseLang(); CHOSEN = dayStr(); }
-  await render();
+  if (!(await comeBack())) await render();
   sync(false);
   loadEar();
 }
-window.__pron = { set: function (k, v) { SETTINGS[k] = v; return put('meta', SETTINGS).then(render); }, takes: function () { return TAKES.slice(); }, line: function () { return cv && steady() ? nowOf(cv) : null; }, fit: function (t) { return [phSize(t), tidy(esc(t))]; }, esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, numbers: function () { countAll(); return JSON.parse(JSON.stringify(STATS)); }, voice: function () { return VOICE; }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { var ids = [].concat(id).filter(function (x) { return CARDS.has(x); }); if (!ids.length) return false; startSession('drill', ids); return true; }, run: function () { return session && { mode: session.mode, ids: session.ids.slice(), pos: session.pos, far: session.far, out: Object.keys(session.out), fin: LOG.fin.slice(), left: left(), grades: LOG.grades.slice(), skipped: skipped() }; }, log: function () { return JSON.parse(JSON.stringify(LOG)); }, copy: async function () { var c = await playCopy(cv.mine.blob, modelHi()), ab = await decodeBlob(await (await fetch(c.url)).blob(), 44100); return { copy: loudOf(ab).hi, model: modelHi(), raw: cv.wave.y.hi, off: c.off, sec: ab.duration }; }, langs: function () { return LIST.slice(); }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, id: cv && cv.card ? cv.card.id : null, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.phase !== 'idle' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { set: function (k, v) { SETTINGS[k] = v; return put('meta', SETTINGS).then(render); }, takes: function () { return TAKES.slice(); }, line: function () { return cv && steady() ? nowOf(cv) : null; }, fit: function (t) { return [phSize(t), tidy(esc(t))]; }, esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [pA, pB].map(function (p) { return !p.el.paused && !p.el.ended && !p.el.muted; }); }, players: function () { return [pA, pB].map(function (p) { return [p.job, p.bad, p.woke, p.el.src.slice(0, 22), p.el.currentTime]; }); }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, numbers: function () { countAll(); return JSON.parse(JSON.stringify(STATS)); }, voice: function () { return VOICE; }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { var ids = [].concat(id).filter(function (x) { return CARDS.has(x); }); if (!ids.length) return false; startSession('drill', ids); return true; }, run: function () { return session && { mode: session.mode, ids: session.ids.slice(), pos: session.pos, far: session.far, out: Object.keys(session.out), fin: LOG.fin.slice(), left: left(), grades: LOG.grades.slice(), skipped: skipped() }; }, log: function () { return JSON.parse(JSON.stringify(LOG)); }, copy: async function () { var c = await playCopy(cv.mine, modelHi()), ab = await decodeClip(c.clip, 44100); return { copy: loudOf(ab).hi, model: modelHi(), raw: cv.wave.y.hi, off: c.off, sec: ab.duration }; }, langs: function () { return LIST.slice(); }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, id: cv && cv.card ? cv.card.id : null, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.phase !== 'idle' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
