@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <title>Pronounce</title>
-<script>try{var l=localStorage.getItem('pron-lang');if(/^(fr|es|fa)$/.test(l))document.documentElement.setAttribute('data-lang',l)}catch(e){}document.documentElement.className='paper'</script>
+<script>try{var l=localStorage.getItem('pron-lang');if(/^(fr|es)$/.test(l)||(l==='fa'&&localStorage.getItem('pron-fa')))document.documentElement.setAttribute('data-lang',l)}catch(e){}document.documentElement.className='paper'</script>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -153,7 +153,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 /* practice */
 .bar{flex:none;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 16px 6px}
-.segs{flex:1;display:flex;gap:4px;height:8px}.segs i{flex:1;border-radius:4px;background:var(--track)}.segs i.was{background:var(--c)}.segs i.on{background:linear-gradient(90deg,var(--c) 50%,var(--track) 50%)}
+.segs{flex:1;display:flex;gap:4px;height:8px}.segs i{flex:1;border-radius:4px;background:var(--track)}.segs i.was{background:var(--c)}.segs i.on{background:linear-gradient(90deg,var(--c) 50%,var(--track) 50%)}.segs i.gap{background:none;box-shadow:inset 0 0 0 2px var(--m)}
 .clock{flex:none;min-height:44px;min-width:60px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:17px;font-weight:600;color:var(--soft)}
 .clock span,.clock{border-radius:16px}.clock.done{color:var(--ok)}.clock.ask{color:var(--miss)}
 .stage{gap:14px;padding-top:6px;padding-bottom:14px;text-align:center;justify-content:safe center}.stage.bare{gap:24px}.bare .prompt{font-size:42px}.bare .prompt.long{font-size:36px}.bare .prompt.longer{font-size:31px}.bare .prompt.rule{font-size:30px}.bare .say{gap:12px}.bare .mean{font-size:20px}
@@ -164,23 +164,15 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .prompt.rule{font-family:var(--ui);font-size:27px;font-weight:650;line-height:1.16;letter-spacing:-.008em}
 .examples .focus{color:var(--d)}.examples{font-size:23px;font-weight:500;line-height:1.3;text-wrap:balance}
 .focus{color:var(--b)}.fk{letter-spacing:.09em}
-.resp{font-size:18px;line-height:1.35;color:var(--soft)}.resp b{color:var(--ink);font-weight:650}
+/* how it sounds, spelled out: the line he reads as he says it, so it is dark and easy to read, with the part the card is about in the language's color */
+.resp{font-size:21px;line-height:1.3;color:var(--ink);word-spacing:.14em;text-wrap:balance}.resp.long{font-size:19px}.resp b{color:var(--b);font-weight:650}
 .ar{display:inline-block;width:.74em;height:.74em;vertical-align:-.03em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nz{font-size:.66em;vertical-align:.5em;line-height:0}
-.respl{display:flex;align-items:center;justify-content:center;gap:9px}
-.qm{position:relative;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--d);font-size:15px;font-weight:650;line-height:26px;text-align:center;flex:none}.qm::after{content:"";position:absolute;inset:-10px}
+.qm{position:relative;display:inline-block;vertical-align:.08em;margin-left:.18em;word-spacing:0;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--d);font-size:15px;font-weight:650;line-height:26px;text-align:center;flex:none}.qm::after{content:"";position:absolute;inset:-10px}
 .key{display:flex;flex-direction:column;gap:7px;padding:22px 18px 10px;font-size:18px;line-height:1.3;color:var(--ink)}
 .qm[aria-expanded="true"]{background:var(--c);color:#fff}
 .mean{font-size:18px;color:var(--soft);text-wrap:balance}
 .script{font-family:Vazirmatn,"Geeza Pro",Tahoma,sans-serif;font-size:22px;line-height:1.5;color:var(--soft)}
-/* claps: one tile for each, the loud one filled */
-.claps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;align-items:center}
-.claps span{display:flex;gap:3px;align-items:center}
-.claps i{font:600 19px/1 var(--say);padding:7px 9px 8px;border-radius:10px;background:var(--chip);color:var(--ink)}
-.claps i.loud{background:var(--c);color:#fff;font-size:22px;padding:8px 11px 9px}
-.claps.many i{font-size:17.5px;padding:7px 6px 8px}.claps.many i.loud{font-size:20px;padding:8px 9px 9px}
-.claps button{display:flex;align-items:center;gap:8px}
-.claps .pi{width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--b);display:grid;place-items:center}
 .look{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .tip{font-size:22px;font-weight:600;line-height:1.32;text-wrap:balance;padding:14px 18px 18px}
 .tip:first-child{padding:32px 22px 34px;font-size:26px}
@@ -204,7 +196,13 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .plates figcaption{padding:10px 10px 2px;font-size:17px;line-height:1.25;font-weight:550;text-wrap:balance}
 .plates b,.liprow b{display:block;font-size:21px;font-weight:650;line-height:1.15;color:var(--b);margin-bottom:2px}
 .liprow{display:flex;padding:20px 6px 4px}.liprow figure{flex:1}.liprow svg{width:100%;max-width:92px;margin:0 auto 6px}.liprow figcaption{font-size:16px;font-weight:550;line-height:1.2}
-.said .pill{display:none}.stage.tight{gap:9px}.tight.said .mean{display:none}.tight .liprow{padding-top:12px}.tight .liprow svg{max-width:60px;margin-bottom:3px}.tight .tip{padding-top:9px;padding-bottom:12px}
+.nopic :is(.pic,.plates,.liprow){display:none}.said .pill{display:none}.stage.tight{gap:9px}.tight.said .mean{display:none}.tight .liprow{padding-top:12px}.tight .liprow svg{max-width:60px;margin-bottom:3px}.tight .tip{padding-top:9px;padding-bottom:12px}
+/* the three steps, with the one he is on filled in: his own turn is plum, like his voice */
+.steps{display:flex;justify-content:center;gap:4px;margin:0;padding:0;list-style:none;font-size:15.5px;line-height:20px;font-weight:600;color:var(--faint);white-space:nowrap}
+.steps li{display:flex;align-items:center;gap:7px;padding:4px 12px 5px 5px;border-radius:15px}.steps i{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--q);font-style:normal;font-size:13.5px;line-height:1;font-weight:700}
+.steps .was{color:var(--soft)}.steps .was i{background:var(--p);color:var(--d)}.steps .on{background:var(--q);color:var(--d)}.steps .on i{background:var(--c);color:#fff}.steps .on.y{background:var(--you-q);color:var(--you-d)}.steps .on.y i{background:var(--you)}
+/* the foot of the panel: back on the left, past this one on the right */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:-2px -4px -4px}.panel .nav .link{display:flex;align-items:center;gap:2px;min-height:44px;margin:0;padding:4px 10px}.nav>:first-child{justify-self:start}.nav>:last-child{justify-self:end}
 /* the three buttons: the big one in the middle is always the next thing to do */
 .panel{flex:none;background:var(--card);border-radius:32px 32px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 10px);width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .ctl{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:start}
@@ -212,14 +210,15 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .ci{display:grid;place-items:center;border-radius:50%;transition:transform .12s,box-shadow .12s}
 .ctl button:active .ci{transform:scale(.95)}
 .ctl .main .ci{width:86px;height:86px;background:var(--c);color:#fff}
-.ctl .main{min-width:132px;font-size:18px;font-weight:650;gap:11px}
+.ctl>span:empty{min-width:0}.ctl .main{min-width:132px;max-width:200px;font-size:18px;font-weight:650;gap:10px;text-wrap:balance}
 .ctl .main.y .ci{background:var(--you)}
 .ctl .side .ci{width:56px;height:56px;margin-top:15px;background:var(--q);color:var(--d)}
 .ctl .side.y .ci{background:var(--you-q);color:var(--you-d)}
 .ctl .playing .ci{box-shadow:0 0 0 6px var(--p);animation:beat 1.1s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 11px var(--p)}}
-.ctl .main.on .ci{box-shadow:0 0 0 calc(4px + var(--lv,0)*13px) var(--you-p);transition:box-shadow .07s linear}
+.ctl .main.on .ci{animation:beat3 1.3s ease-in-out infinite}@keyframes beat3{0%,100%{box-shadow:0 0 0 5px var(--you-p)}50%{box-shadow:0 0 0 11px var(--you-p)}}
+.ctl .main.wait .ci{position:relative;opacity:.8}.ctl .main.wait .ci::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--you-p);border-top-color:var(--you);animation:turn .9s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
 .ctl kbd{display:none}
-.panel .link{margin:-4px 0 -6px;min-height:40px}.panel .link.up{margin:-6px 0 2px}.panel .hint.low{min-height:30px;padding-top:2px}.panel .hint{font-size:16px;line-height:1.3;color:var(--soft);text-align:center;text-wrap:balance}
+.panel .link{margin:-4px 0 -6px;min-height:40px}.panel .link.up{margin:-6px 0 2px}.panel .hint{font-size:16px;line-height:1.3;color:var(--soft);text-align:center;text-wrap:balance}.panel .hint.say{font-size:17px;color:var(--ink)}.hint.say b{display:block;font-weight:650;color:var(--you-d)}
 .ladder{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 4px}
 .rung{font-size:19px;line-height:1.3;color:var(--faint)}.rung.on{font-size:33px;line-height:1.2;font-weight:600;color:var(--ink)}.rung.on b{color:var(--b);font-weight:650}.rung b{font-weight:inherit}
 /* two real voices: the model above, him below, on one clock */
@@ -231,6 +230,8 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .cpu .wave em{width:74px}.bars{flex:1;height:36px;display:flex;align-items:center;gap:1.5px}.bars i{flex:1;border-radius:2px;background:currentColor;min-height:3px;transition:height .25s}
 .bars i.gap{background:none}.wave.playing .bars i{opacity:.28}.wave.playing .bars i.on{opacity:1}
 .wave.playing .pi{box-shadow:0 0 0 3px currentColor}
+/* his voice as it comes in */
+.live{position:relative;padding-left:18px}.live .bars i{opacity:.32;transition:height .1s linear}.live .bars i.on{opacity:1}.live .can{position:absolute;inset:0 0 0 62px;display:grid;place-items:center;border-radius:25px;background:var(--you-q);font-size:16.5px;font-weight:600;color:var(--you-d)}.live .can:empty{display:none}
 .waves.pair{flex-direction:row}.pair .wave{justify-content:center}.pair .bars{display:none}.pair .wave em{width:auto}
 .melody{background:var(--f3);border-radius:22px;padding:6px 10px}.melody svg{width:100%;height:84px}
 .melody .mid{stroke:#C3C8D8;stroke-width:1;stroke-dasharray:3 5}.melody .ml,.melody .yl{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.melody .ml{stroke:var(--b)}.melody .yl{stroke:var(--you)}
@@ -277,11 +278,10 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
  .bar{max-width:1240px;padding:20px 36px 8px;gap:18px}.segs{height:9px}
  .stage{max-width:1240px;display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-content:safe center;align-items:center;gap:20px 44px;padding:10px 36px 24px;flex:1}
  .stage.solo{grid-template-columns:minmax(0,780px);justify-content:center}
- .stage .say{gap:14px}.prompt,.bare .prompt{font-size:52px}.prompt.long,.bare .prompt.long{font-size:44px}.prompt.longer,.bare .prompt.longer{font-size:38px}.prompt.rule,.bare .prompt.rule{font-size:36px}.examples{font-size:29px}.mean,.bare .mean{font-size:21px}.resp{font-size:21px}
+ .stage .say{gap:14px}.prompt,.bare .prompt{font-size:52px}.prompt.long,.bare .prompt.long{font-size:44px}.prompt.longer,.bare .prompt.longer{font-size:38px}.prompt.rule,.bare .prompt.rule{font-size:36px}.examples{font-size:29px}.mean,.bare .mean{font-size:21px}.resp{font-size:27px}.resp.long{font-size:24px}.steps{font-size:17px}
  .stage .look{border-radius:34px}.tip{font-size:26px;padding:18px 26px 24px}.tip:first-child{font-size:31px;padding:44px 34px 48px}
  .stage .look{grid-column:2;grid-row:1}.tip.from{font-size:23px}.stage.solo>*{grid-column:1!important;grid-row:auto!important}
  .panel{max-width:620px;padding:18px 28px 22px;border-radius:34px 34px 0 0}
- .claps i{font-size:23px;padding:8px 12px 10px}.claps i.loud{font-size:27px;padding:10px 14px 12px}
  .ear{display:flex;flex-direction:column}.two{flex-direction:row}.two section{flex:1;padding:28px 20px}
 }
 @media (max-width:599px) and (max-height:600px){.week{margin-top:9px}.week h1{font-size:24px;line-height:28px}.wk{margin-top:7px}.wk i{gap:4px}.next{padding:5px 0 7px}.hm b{font-size:40px}.start{margin-top:3px}.start .big{height:82px}html{--ds:57px}.go1{margin-top:3px}.three{padding-top:8px}.three svg{height:32px}.three strong{margin-top:2px}.pills{margin-top:8px}.lp{min-height:46px}}
@@ -382,15 +382,19 @@ function ic(name, size) { return '<svg aria-hidden="true" width="' + (size || 20
 
 // ---------- storage ----------
 var db, CARDS = new Map(), ST = new Map(), PACKS = [], TAGLABELS = {}, SETTINGS = { k: 'settings', newPerDay: 5, perDay: 10, mins: { fr: 6, es: 2, fa: 6 } }, SOUNDS = { k: 'sounds', tags: {} }, NOTES = { k: 'notes', by: {} }, NEWRECS = 0, NEWBY = {}, SHIFT = 0, LOG = null, SYNC = { k: 'sync', key: null, done: [], last: 0 }, syncState = 'idle';
-// Three practices share the app: French (the teachers' lessons), Spanish and Farsi (common trouble spots for an
+// Dec 24, 2026, at his word: “The pronunciation app is useless for farsi.  Make the focus on French with a little Spanish.”  So LIST holds the
+// languages he practices, French first, and Farsi is on it only once it is turned back on in Settings.  ALL is every language with something
+// saved: the days he practiced Farsi still count in his days in a row, and its phrases, progress and recordings stay on the device.
+// Each practice is separate: French (the teachers' lessons), Spanish and Farsi (common trouble spots for an
 // English speaker).  Each has its own phrases, sound schedule, day plan, clock, row of days and color.  Spanish sound tags
 // start with “es-” and Farsi ones with “fa-”, so the schedules never mix.  Only one is open at a time.  Farsi cards show
 // the transliteration as the phrase and the Persian script under it, because he understands Farsi but can't read the script.
-var LIST = ['fr', 'es', 'fa'], LANG = 'fr', LANGS = {
+var ALL = ['fr', 'es', 'fa'], LIST = ['fr', 'es'], LANG = 'fr', LANGS = {
   fr: { name: 'French', speaker: 'A French speaker', speakers: 'French speakers', log: 'log:', tag: 'fr' },
   es: { name: 'Spanish', speaker: 'A Spanish speaker', speakers: 'Spanish speakers', log: 'log-es:', tag: 'es' },
   fa: { name: 'Farsi', speaker: 'A Farsi speaker', speakers: 'Farsi speakers', log: 'log-fa:', tag: 'fa-Latn' }
 };
+function setList() { LIST = SETTINGS.fa ? ALL.slice() : ['fr', 'es']; try { localStorage.setItem('pron-fa', SETTINGS.fa ? '1' : ''); } catch (e) {} }
 function langOf(c) { var l = String(c && c.lang || '').toLowerCase(); return /^es/.test(l) ? 'es' : /^fa/.test(l) ? 'fa' : 'fr'; }
 function langTag(c) { return LANGS[langOf(c)].tag; }
 function isMine(c) { return !!c && langOf(c) === LANG; }
@@ -426,7 +430,7 @@ function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k)
 function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
 
 // ---------- dates and schedule ----------
-var PLAN_V = 8;   // raised whenever the planner changes, so a day not yet begun is planned again
+var PLAN_V = 9;   // raised whenever the planner changes, so a day not yet begun is planned again
 function fmt(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 function dayStr() { return fmt(new Date(Date.now() + SHIFT * 864e5 - 4 * 3600e3)); }   // the day turns over at 4 a.m.
 function addDays(ds, n) { var p = ds.split('-').map(Number); return fmt(new Date(p[0], p[1] - 1, p[2] + n)); }
@@ -620,11 +624,11 @@ function perDayFor(l) {
   var budget = minsFor(l) * 60 - (l === 'fr' ? 60 : 0);
   return Math.min(30, Math.max(l === 'es' ? 2 : 4, Math.round(budget / pace(l))));
 }
-// The week.  Spanish comes every other day, counted from ES_FROM (Dec 10, 2026) and again from ES_BACK, at his word:
-// “Maybe every other day for spanish - i don't want to increase the time so much.”  From SPLIT_FROM, French and Farsi share the other slot, at his word
-// “right now it is too much french”: French on Sunday, Monday, Wednesday and Friday, Farsi on Tuesday, Thursday and
-// Saturday, six minutes each.  Before then French came every day.  Daily counts the same days.  On a day off a language
-// plans nothing unless he asks for it (“Practice anyway”), and the app opens on a language that has practice today.
+// The week.  French comes every day and leads, since Dec 24, 2026 (FA_OFF, see LIST).  Spanish comes every other day, counted from ES_FROM
+// (Dec 10, 2026) and again from ES_BACK, at his word: “Maybe every other day for spanish - i don't want to increase the time so much.”
+// From SPLIT_FROM until FA_OFF, French and Farsi shared the week, at his word “right now it is too much french”: French on Sunday, Monday,
+// Wednesday and Friday, Farsi on Tuesday, Thursday and Saturday.  With Farsi turned back on they share it that way again.  On a day off a
+// language plans nothing unless he asks for it (“Practice anyway”), and the app opens on a language that has practice today.
 // Spanish was paused on Dec 12, 2026, at his word (“Take pronounce out of Spanish for now”).  On Dec 18 he asked for the r
 // in Spanish as well, in a smaller dose than French, and said “Bring it back yeah.”  So from ES_BACK it
 // comes every other day again, about two minutes each time, on the r alone.  Daily counts the same days.  To pause it
@@ -632,7 +636,7 @@ function perDayFor(l) {
 var ES_PAUSED = '2026-12-12', ES_BACK = '2026-12-20';
 function esPaused(ds) { ds = ds || dayStr(); return !!ES_PAUSED && ds >= ES_PAUSED && !(ES_BACK && ds >= ES_BACK); }
 function esSoon() { return esPaused() && !!ES_BACK; }   // paused, with the day it comes back already set
-var ES_FROM = '2026-12-10', SPLIT_FROM = '2026-12-10', FR_DAYS = [0, 1, 3, 5], FA_DAYS = [2, 4, 6];
+var ES_FROM = '2026-12-10', SPLIT_FROM = '2026-12-10', FA_OFF = '2026-12-24', FR_DAYS = [0, 1, 3, 5], FA_DAYS = [2, 4, 6];
 function dayNum(ds) { var p = ds.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }
 function weekday(ds) { return ((dayNum(ds) + 4) % 7 + 7) % 7; }   // 0 is Sunday (Jan 1, 1970 was a Thursday)
 function spanishDay(ds) { ds = ds || dayStr(); return ds >= ES_FROM && !esPaused(ds) && (dayNum(ds) - dayNum(ES_BACK && ds >= ES_BACK ? ES_BACK : ES_FROM)) % 2 === 0; }
@@ -652,9 +656,9 @@ function setSwap(l, ds) {
 function practiceDay(l, ds) {
   ds = ds || dayStr(); l = l || LANG;
   if (l === 'es') return spanishDay(ds);
-  var sw = swapOf(ds); if (sw) return l === sw;
-  if (l === 'fa') return ds >= SPLIT_FROM && FA_DAYS.indexOf(weekday(ds)) >= 0;
-  return ds < SPLIT_FROM || FR_DAYS.indexOf(weekday(ds)) >= 0;
+  var split = ds < FA_OFF || !!SETTINGS.fa, sw = split ? swapOf(ds) : ''; if (sw) return l === sw;   // split: French and Farsi share the week
+  if (l === 'fa') return split && ds >= SPLIT_FROM && FA_DAYS.indexOf(weekday(ds)) >= 0;
+  return !split || ds < SPLIT_FROM || FR_DAYS.indexOf(weekday(ds)) >= 0;
 }
 function nextDay(l) { var d = dayStr(); for (var i = 0; i < 14; i++) { d = addDays(d, 1); if (practiceDay(l, d)) break; } return d; }
 function whenNext(l) {   // “tomorrow”, or a weekday
@@ -750,7 +754,7 @@ function stopAll() {
   setPlaying(null);
 }
 var NOW = null;   // what is playing: the element, and where to stop it when the rest is silence
-function playEl(p, url, rate, o) {   // o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds
+function playEl(p, url, rate, o) {   // o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds; o.off: the seconds left out at the start of a copy
   var my = token; o = o || {};
   function fail(why) { if (my !== token) return; if (o.quiet) setPlaying(null); else playFail(why); }
   return new Promise(function (res) {
@@ -762,7 +766,7 @@ function playEl(p, url, rate, o) {   // o.quiet: started by the app, so say noth
     try { p.preservesPitch = true; p.webkitPreservesPitch = true; } catch (e) {}
     p.defaultPlaybackRate = rate || 1; p.playbackRate = rate || 1;
     try { p.currentTime = 0; } catch (e) {}
-    NOW = { p: p, end: o.end || 0 }; follow();
+    NOW = { p: p, end: o.end || 0, off: o.off || 0 }; follow();
     var pr = p.play();
     if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fail(e && e.name || 'play'); res(false); });
   });
@@ -773,7 +777,7 @@ function follow() {   // while a clip plays, light its wave up to where it is, a
   (function step() {
     if (!NOW || NOW.p.ended || (NOW.p.paused && NOW.p.currentTime > 0)) { following = false; paintHead(0); return; }
     if (NOW.end && NOW.p.currentTime >= NOW.end) { var p = NOW.p, f = p.onended; following = false; try { p.pause(); } catch (e) {} paintHead(0); if (f) f(); return; }
-    paintHead(NOW.p.currentTime);
+    paintHead(NOW.p.currentTime + NOW.off);
     requestAnimationFrame(step);
   })();
 }
@@ -864,74 +868,128 @@ function openMic() {
     }, function () { return s; });
   });
 }
-// While he records, the ring around the button follows his voice, and the recording stops by itself about a second and a half
-// after he does.  Speech is whatever stands clearly above the room's own noise.  If the level can't be read, nothing stops by
-// itself and he taps the button, as before.
-var AC = null, MET = null;
+// While he records, his voice draws itself above the button, and the recording stops by itself a second and a half after he does.  He can always stop
+// it with a tap, and the button says so.  Dec 24, 2026: “The recordings are also so broke you don’t know what to do.”  Until 2.4 the screen said “It
+// stops when you do,” and with a quiet voice it never did: a voice had to pass a fixed level, the mic is open with the phone's automatic volume off, and in
+// a test a take at a tenth of the usual loudness ran the full 25 seconds and then played back too quiet to make out.  Now a voice is whatever stands clearly
+// above the room, however quiet, a recording ends soon after the phrase should have, one with nothing in it says so and offers another try, and he hears
+// himself as loud as the speaker (playCopy).
+var AC = null, MET = null, LIVE = [], LIVEBARS = 46;
 function wakeMeter() {   // must run inside the tap
-  if (!auto()) return;
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') { var r = AC.resume(); if (r && r.catch) r.catch(function () {}); } } catch (e) { AC = null; }
 }
+function longest(c) { var m = c.modelLen || 0; return Math.min(25, Math.max(7, 3 * m + 3)); }   // how long a recording may run, next to the model's length
 function startMeter(s, c) {
-  stopMeter(); if (!auto()) return; if (!AC) { tapHint(); return; }
+  stopMeter(); LIVE = []; if (!AC) return;
   try {
-    var src = AC.createMediaStreamSource(s), an = AC.createAnalyser(), all = [], peak = 0, said = 0, last = 0, t0 = Date.now(), hang = c.card.kind === 'rule' ? 2.4 : 1.4; an.fftSize = 2048; src.connect(an);
+    var src = AC.createMediaStreamSource(s), an = AC.createAnalyser(), all = [], peak = 0, said = 0, from = 0, last = 0, t0 = Date.now(), slot = 0, top = 0, m = c.modelLen || 0; an.fftSize = 2048; src.connect(an);
     var fl = an.getFloatTimeDomainData ? new Float32Array(an.fftSize) : null, by = fl ? null : new Uint8Array(an.fftSize);
     MET = { src: src, timer: setInterval(function () {
       var sum = 0, i, n = an.fftSize, t = (Date.now() - t0) / 1000;
       if (fl) { an.getFloatTimeDomainData(fl); for (i = 0; i < n; i++) sum += fl[i] * fl[i]; } else { an.getByteTimeDomainData(by); for (i = 0; i < n; i++) { var x = (by[i] - 128) / 128; sum += x * x; } }
-      var v = Math.sqrt(sum / n), b = $('.ctl .main.on .ci');
-      if (b) b.style.setProperty('--lv', Math.min(1, Math.sqrt(v / 0.14)).toFixed(3));
-      if (t < 0.25 || v < 1e-5) { if (t > 3 && !all.length) tapHint(); return; }
+      var v = Math.sqrt(sum / n);
+      if (t < 0.2 || v < 1e-6) return;   // the first moment is the mic opening.  A level of nothing at all can't be read here, so it says nothing about him.
       all.push(v); peak = Math.max(peak, v);
-      var room = all.slice().sort(function (p, q) { return p - q; })[Math.floor(all.length * 0.15)];
-      if (v > Math.max(room * 2.8, peak * 0.15, 0.005)) { said += 0.05; last = t; }
-      if (said >= 0.3 && t - last > hang) stopRec();
+      var room = all.slice().sort(function (p, q) { return p - q; })[Math.floor(all.length * 0.15)], on = v > Math.max(room * 2.6, peak * 0.12, 0.0007);
+      if (on) { said += 0.05; from = from || t; last = t; }
+      top = Math.max(top, on ? v : v * 0.6); if (t - slot >= 0.1) { slot = t; LIVE.push(Math.min(1, Math.pow(top / Math.max(peak, room * 4, 0.002), 0.75))); top = 0; paintLive(); }
+      if (said >= 0.3) c.quiet = false; else if (t > 3.5) quiet(c);
+      // a short stop in the middle of a phrase is a breath, so it waits longer while he has said less than the phrase holds
+      if (auto() && said >= 0.3 && t - last > (c.card.kind === 'rule' || last - from < m * 0.6 ? 2.4 : 1.4)) stopRec();
     }, 50) };
-  } catch (e) { MET = null; tapHint(); }
+  } catch (e) { MET = null; }
 }
-function tapHint() { var h = $('.panel .hint.low'); if (h && cv && cv.phase === 'recording') h.textContent = 'Tap when you’ve said it'; }   // the level can’t be read here, so it can’t tell when he stops
+function quiet(c) { if (c.quiet || cv !== c || c.phase !== 'recording') return; c.quiet = true; var l = $('.live .can'); if (l) l.textContent = 'I can’t hear you yet'; }
+function liveHtml() { return '<div class="wave y live"><em>You</em><span class="bars" data-k="live" aria-hidden="true">' + new Array(LIVEBARS).fill('<i style="height:8%"></i>').join('') + '</span><span class="can" role="status"></span></div>'; }
+function paintLive() {   // his voice as it comes in, a line for each tenth of a second, moving along once it fills the row
+  var el = $('.live .bars'); if (!el) return; var list = LIVE.slice(-LIVEBARS), i; for (i = 0; i < el.children.length; i++) { el.children[i].style.height = barTall(i < list.length ? list[i] : 0); el.children[i].classList.toggle('on', i < list.length); }
+  var l = $('.live .can'); if (l && cv && !cv.quiet && l.textContent) l.textContent = '';
+}
 function stopMeter() { if (!MET) return; clearInterval(MET.timer); try { MET.src.disconnect(); } catch (e) {} MET = null; try { if (AC && AC.suspend) AC.suspend().catch(function () {}); } catch (e) {} }
-function releaseMic() { stopMeter(); if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; clearInterval(recTimer); recTimer = null; audioMode('playback'); }
+function releaseMic() { stopMeter(); if (stream) stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); stream = null; clearInterval(recTimer); recTimer = null; audioMode('playback'); }
 function abortRec() { if (rec) { rec.onstop = null; try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} } rec = null; releaseMic(); }
+function micTrouble(c, err) {   // what went wrong stays on the card, with a way on
+  abortRec(); audioMode('playback'); if (cv !== c) return;
+  var n = err && err.name || '', app = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  c.phase = 'idle'; c.heard = true;
+  c.trouble = n === 'NotAllowedError' || n === 'SecurityError' ? ['Your mic is blocked', app ? 'Close Pronounce, open it again and tap Allow.' : 'Allow the microphone for this page in your browser’s settings, then try again.']
+    : n === 'NotFoundError' ? ['There’s no mic here', 'Plug one in, or go on without it.']
+    : n === 'none' ? ['This browser can’t record', 'Open Pronounce in Safari or Chrome, or go on without the mic.']
+    : ['The mic didn’t start', 'Another app may be using it. Close that app and try again.'];
+  DIAG.push({ at: new Date().toISOString(), id: c.card.id, why: ('mic ' + n + ' ' + (err && err.message || '')).slice(0, 120) }); if (DIAG.length > 40) DIAG.shift(); put('meta', { k: 'diag', list: DIAG }).catch(function () {});
+  renderPanel();
+}
 function startRec() {
-  var c = cv; if (!c) return;
-  stopAll();
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('This browser can’t record. Open the app in Safari or Chrome.'); return; }
+  var c = cv; if (!c || c.phase === 'opening' || c.phase === 'recording') return;
+  stopAll(); c.trouble = null; c.quiet = false;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { micTrouble(c, { name: 'none' }); return; }
   audioMode('play-and-record'); wakeMeter();
+  c.phase = 'opening'; c.asked = false; renderPanel();   // the mic takes a moment to open on a phone, and what he says before then would be lost
+  setTimeout(function () { if (cv === c && c.phase === 'opening') { c.asked = true; renderPanel(); } }, 1500);
   openMic().then(function (s) {
-    if (cv !== c) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+    if (cv !== c || c.phase !== 'opening') { s.getTracks().forEach(function (t) { t.stop(); }); if (cv === c && c.phase !== 'recording') audioMode('playback'); return; }
     stream = s;
-    var type = pickType();
+    var type = pickType(), over = false;
     rec = type ? new MediaRecorder(s, { mimeType: type }) : new MediaRecorder(s);
     chunks = [];
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = function () {
+    rec.onerror = function (e) { if (!over) { over = true; micTrouble(c, e.error || e); } };
+    c.finish = rec.onstop = function () {
+      if (over) return; over = true; c.finish = null;
       var t = (rec && rec.mimeType) || type || 'audio/mp4';
       var blob = new Blob(chunks, { type: t });
       rec = null; releaseMic();
       if (cv !== c) return;
-      if (!blob.size) { c.phase = 'idle'; renderPanel(); toast('The recording came back empty. Try again.'); return; }
+      if (!blob.size) { micTrouble(c, { name: 'empty' }); return; }
       if (c.mine) URL.revokeObjectURL(c.mine.url);
       c.mine = { blob: blob, url: URL.createObjectURL(blob) }; c.wave = null; c.mel = c.mel ? { m: c.mel.m } : null; c.silent = false;
       c.phase = 'recorded'; renderPanel();
-      saveRec(c.card.id, blob);
       var read = readVoices(c);
-      if (auto()) Promise.race([read, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () { setTimeout(function () { if (cv === c && c.phase === 'recorded' && c.mine && c.mine.blob === blob && !PLAYING && !document.hidden) playBoth(c); }, 380); });
+      Promise.race([read, rest(3000)]).then(function () { if (!(c.mine && c.mine.blob === blob && c.silent)) saveRec(c.card.id, blob); });   // a take with nothing in it doesn't replace a good one
+      Promise.race([read, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { setTimeout(function () { if (auto() && cv === c && c.phase === 'recorded' && c.mine && c.mine.blob === blob && !PLAYING && !document.hidden) playBoth(c); }, 380); });
     };
+    s.getAudioTracks().forEach(function (t) { t.onended = function () { stopRec(); }; });   // a call, or headphones taken out
     rec.start();
     recStart = Date.now(); c.phase = 'recording'; renderPanel(); startMeter(s, c);
-    recTimer = setInterval(function () {
-      var s = Math.floor((Date.now() - recStart) / 1000), el = $('#rectime');
-      if (el) el.textContent = '0:' + String(s).padStart(2, '0');
-      if (s >= 25) stopRec();
-    }, 250);
-  }).catch(function (err) {
-    audioMode('playback');
-    toast(err && err.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it in your browser’s settings for this site.' : 'The microphone didn’t start. Try again.');
-  });
+    recTimer = setInterval(function () { if ((Date.now() - recStart) / 1000 >= longest(c)) stopRec(); }, 250);
+  }).catch(function (err) { micTrouble(c, err); });
 }
-function stopRec() { if (rec && rec.state === 'recording') rec.stop(); }
+function stopRec() {
+  if (!rec || rec.state !== 'recording') return;
+  var r = rec, c = cv; try { r.stop(); } catch (e) {}
+  setTimeout(function () { if (rec === r && c && cv === c && c.finish) c.finish(); }, 2500);   // some phones never say that they have stopped
+}
+// ---------- his voice, as loud as the speaker's ----------
+// The mic is open with the phone's automatic volume off, so it can't cut his voice in and out (see MIC), and a take comes out far quieter than the speaker
+// it is played after.  So the app plays a copy: without the rumble under a voice, turned up until its loud parts match the speaker's, and starting just
+// before his first sound.  What is saved, timed and sent to Claude stays as the mic heard it.
+var COPIES = new Map();
+function wavOf(x, sr) {
+  var n = x.length, b = new ArrayBuffer(44 + 2 * n), v = new DataView(b), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }, i;
+  w(0, 'RIFF'); v.setUint32(4, 36 + 2 * n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, 2 * n, true);
+  for (i = 0; i < n; i++) v.setInt16(44 + 2 * i, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return new Blob([b], { type: 'audio/wav' });
+}
+function louder(ab, hi) {   // hi: how loud the speaker's loud parts are
+  var x = ab.getChannelData(0).slice(), sr = ab.sampleRate, i, k = Math.tan(Math.PI * 80 / sr), q = 1 / (1 + Math.SQRT2 * k + k * k), a1 = 2 * (k * k - 1) * q, a2 = (1 - Math.SQRT2 * k + k * k) * q, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (i = 0; i < x.length; i++) { var y = q * (x[i] - 2 * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = y; x[i] = y; }   // out goes what lies under 80 Hz
+  var ch = { getChannelData: function () { return x; }, sampleRate: sr }, v = loudOf(ch), s = shapeOf(ch); if (!v || !s) return null;
+  var a = Math.max(0, Math.floor((s.a - 0.15) * sr)), b = Math.min(x.length, Math.ceil((s.b + 0.3) * sr)), g = Math.max(0.5, Math.min(60, (hi || 0.2) / (v.hi || 1))), out = x.slice(a, b), m;
+  for (i = 0; i < out.length; i++) { m = out[i] * g; out[i] = Math.abs(m) < 0.7 ? m : (m < 0 ? -1 : 1) * (0.7 + 0.28 * Math.tanh((Math.abs(m) - 0.7) / 0.28)); }   // the peaks are rounded off
+  for (i = 0, m = Math.min(out.length, Math.round(sr * 0.01)); i < m; i++) { out[i] *= i / m; out[out.length - 1 - i] *= i / m; }
+  return { blob: wavOf(out, sr), off: a / sr };
+}
+function playCopy(blob, hi) {   // { url, off }: what to play for one of his takes.  One that can't be read in two seconds is played as it is.
+  if (!COPIES.has(blob)) {
+    COPIES.set(blob, Promise.race([decodeBlob(blob, 44100).then(function (ab) { return louder(ab, hi); }).catch(function () { return null; }), rest(2000)]).then(function (c) { return { url: URL.createObjectURL(c ? c.blob : blob), off: c ? c.off : 0 }; }));
+    if (COPIES.size > 8) { var old = COPIES.keys().next().value; COPIES.get(old).then(function (c) { URL.revokeObjectURL(c.url); }); COPIES.delete(old); }
+  }
+  return COPIES.get(blob);
+}
+function playHim(blob, hi, o) {   // a take, at a speaker's volume.  The player is woken inside the tap, since the copy can take a moment.
+  var my = token, un = unlock(pB, SILENT);
+  return Promise.all([playCopy(blob, hi), un]).then(function (r) { return my === token ? playEl(pB, r[0].url, 1, Object.assign({ off: r[0].off }, o || {})) : false; });
+}
 async function saveRec(id, blob) {
   try {
     var buf = await blob.arrayBuffer(), t = dayStr();
@@ -966,9 +1024,9 @@ async function dropMirrorTest() {
 // finds voiced, against 58% before, and agrees with Praat within a twelfth of a semitone (median).  Each line is drawn in
 // semitones around the speaker's own middle pitch, so a man's voice and a woman's line up, and each is stretched from
 // its first voiced moment to its last, so the two shapes can be compared.  It runs on the device; nothing is sent.
-function decodeBlob(blob) {
+function decodeBlob(blob, rate) {
   return blob.arrayBuffer().then(function (buf) {
-    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OAC(1, 16000, 16000);
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new OAC(1, rate || 16000, rate || 16000);
     return new Promise(function (res, rej) { var p = ctx.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
   });
 }
@@ -1072,7 +1130,7 @@ function melodyHtml() {
 function shapeOf(ab) {
   var v = loudOf(ab); if (!v) return null;
   var at = edgesOf(v.e, v.hi, Math.min(0.3, Math.max(0.025, v.lo / (v.hi || 1) * 3)));
-  return { a: at[0] * 0.02, b: (at[1] + 1) * 0.02, e: v.e.slice(at[0], at[1] + 1), hi: v.hi };
+  return { a: at[0] * 0.02, b: (at[1] + 1) * 0.02, e: v.e.slice(at[0], at[1] + 1), hi: v.hi, lo: v.lo };
 }
 function loudOf(ab) {   // every 20 ms of a clip, how loud its loudest part is (hi), and the room behind it (lo)
   var x = ab.getChannelData(0), w = Math.round(ab.sampleRate * 0.02), e = [], i, k, s;
@@ -1095,10 +1153,10 @@ function readVoices(c) {   // after a recording: the shape of the model (once pe
   var mineBlob = c.mine.blob, tune = c.card.kind === 'phrase' && c.card.tags.some(function (x) { return /(^|-)intonation$/.test(x); });
   function look(blob) { return decodeBlob(blob).then(function (ab) { return { s: shapeOf(ab), t: tune ? pitchTrack(ab) : null }; }); }
   var model = c.modelRead || (c.modelRead = c.card.audio ? look(bufBlob(c.card.audio)).catch(function () { return null; }) : Promise.resolve(null));
-  return Promise.all([model, look(mineBlob).catch(function () { return null; })]).then(function (r) {
+  return Promise.all([model, look(mineBlob).catch(function () { return null; })]).then(function (r) { return playCopy(mineBlob, r[0] && r[0].s ? r[0].s.hi : 0).then(function () { return r; }); }).then(function (r) {
     if (cv !== c || !c.mine || c.mine.blob !== mineBlob) return;
     var m = r[0], y = r[1];
-    c.wave = { m: m && m.s, y: y && y.s }; c.silent = !!(y && (!y.s || y.s.hi < 0.0015));
+    c.wave = { m: m && m.s, y: y && y.s }; c.silent = !!(y && (!y.s || y.s.hi < 0.0007 || y.s.hi < 1.9 * y.s.lo));
     if (tune && m && y && m.t && y.t) c.mel = { m: m.t, y: y.t };
     if (c.phase !== 'recorded') return;
     if (c.silent || melodyHtml()) renderPanel(); else paintWaves();
@@ -1128,7 +1186,8 @@ function paintHead(t) {   // how far the voice now playing has got
   var len = Math.max(w.m ? w.m.e.length : 0, w.y ? w.y.e.length : 0) * 0.02, at = (t - s.a) / len * BARS, i;
   for (i = 0; i < el.children.length; i++) el.children[i].classList.toggle('on', i <= at);
 }
-function playMine(quiet) { stopAll(); setPlaying('mine'); var y = cv.wave && cv.wave.y; return playEl(pB, cv.mine.url, 1, { quiet: quiet, end: y ? y.b + 0.25 : 0 }).then(function (ok) { if (ok) setPlaying(null); return ok; }); }
+function modelHi() { return cv && cv.wave && cv.wave.m ? cv.wave.m.hi : 0; }
+function playMine(quiet) { stopAll(); setPlaying('mine'); return playHim(cv.mine.blob, modelHi(), { quiet: quiet }).then(function (ok) { if (ok) setPlaying(null); return ok; }); }
 function playBoth(c) {   // the model, then him
   var w = c.wave || {}; if (c.silent || (w.m && w.y && w.m.b - w.m.a + w.y.b - w.y.a > 14)) return;
   playModel(false, 'listen', true).then(function (ok) {
@@ -1201,7 +1260,7 @@ async function importBackup(b) {
   var here = {}, logs = []; (await getAll('meta')).forEach(function (m) { here[m.k] = m; });
   (b.logs || []).forEach(function (l) { if (l && /^log(-es|-fa)?:/.test(l.k)) logs.push(dayBoth(here[l.k], l)); });
   await putMany('meta', logs);
-  LIST.forEach(function (l) {   // today's clock goes on from what the two of them add up to
+  ALL.forEach(function (l) {   // today's clock goes on from what the two of them add up to
     var m = logs.filter(function (x) { return x.k === logKey(l); })[0], o = clockOf(l), more = m ? (m.time || m.seconds || 0) - clockTotal(o) : 0;
     if (more > 0) { o.past = (o.past || 0) + more; clockSave(l, o); }
   });
@@ -1277,7 +1336,7 @@ function dataBytes(uri) { var b = atob(String(uri).split(',')[1] || ''), u = new
 async function newRecs() {   // recordings Claude has not been sent yet, newest first
   var sent = ((await get('meta', 'sent')) || {}).at || {}, all = await getAll('recs');
   MINE = new Set(all.filter(function (r) { return /\|last$/.test(r.k) && r.buf; }).map(function (r) { return r.k.slice(0, -5); }));
-  return all.filter(function (r) { var id = r.k.slice(0, -5); return /\|last$/.test(r.k) && CARDS.has(id) && r.buf && sent[id] !== (r.ts || r.date); })
+  return all.filter(function (r) { var id = r.k.slice(0, -5); return /\|last$/.test(r.k) && CARDS.has(id) && LIST.indexOf(langOf(CARDS.get(id))) >= 0 && r.buf && sent[id] !== (r.ts || r.date); })
     .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || String(b.date).localeCompare(String(a.date)); });
 }
 async function countNew() {   // how many he could send, and how many of them in each language
@@ -1327,7 +1386,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.3.0', DEVICE = null;
+var APP_V = '2.4.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1640,7 +1699,7 @@ window.addEventListener('scroll', function () { CLK.act = Date.now(); }, { captu
 function cleanupCard() {
   if (!cv) return;
   abortRec();
-  [cv.modelUrl, cv.mine && cv.mine.url, cv.first && cv.first.url].concat(cv.pieces || []).forEach(function (u) { if (u) URL.revokeObjectURL(u); });
+  [cv.modelUrl, cv.mine && cv.mine.url].concat(cv.pieces || []).forEach(function (u) { if (u) URL.revokeObjectURL(u); });
   cv = null;
 }
 function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lang', l); } catch (e) {} }
@@ -1649,13 +1708,13 @@ function setLang(l) { LANG = l; LOG = null; try { localStorage.setItem('pron-lan
 var LASTIDS = {};   // the phrases of the last practice in each language
 async function loadWeek() {   // every day on record, and the days each language was practiced
   var all = await getAll('meta'); WEEKS = {}; LOGS = {};
-  LIST.forEach(function (l) { WEEKS[l] = new Set(); LOGS[l] = {}; });
-  all.forEach(function (m) { if (m.k === 'speed') SPEED = m.by || {}; LIST.forEach(function (l) { if (!logRe(l).test(m.k)) return; var d = m.k.slice(m.k.indexOf(':') + 1); LOGS[l][d] = m; }); });
-  var clocks = clockAll(); LIST.forEach(function (l) {
+  ALL.forEach(function (l) { WEEKS[l] = new Set(); LOGS[l] = {}; });
+  all.forEach(function (m) { if (m.k === 'speed') SPEED = m.by || {}; ALL.forEach(function (l) { if (!logRe(l).test(m.k)) return; var d = m.k.slice(m.k.indexOf(':') + 1); LOGS[l][d] = m; }); });
+  var clocks = clockAll(); ALL.forEach(function (l) {
     var o = clocks[l], m = o && o.day && o.day <= dayStr() ? LOGS[l][o.day] : null; if (m && bankInto(m, o) && o.day < dayStr()) put('meta', m).catch(function () {});   // today's is only counted here, since the practice screens save it themselves
     Object.keys(LOGS[l]).forEach(function (d) { if (worked(LOGS[l][d])) WEEKS[l].add(d); });
   });
-  LASTIDS = {}; LIST.forEach(function (l) { var last = null; all.forEach(function (m) { if (logRe(l).test(m.k) && m.grades && m.grades.length && (!last || m.k > last.k)) last = m; }); if (last) LASTIDS[l] = Array.from(new Set(last.grades.map(function (g) { return g.id; }))); });
+  LASTIDS = {}; ALL.forEach(function (l) { var last = null; all.forEach(function (m) { if (logRe(l).test(m.k) && m.grades && m.grades.length && (!last || m.k > last.k)) last = m; }); if (last) LASTIDS[l] = Array.from(new Set(last.grades.map(function (g) { return g.id; }))); });
 }
 function dayInfo() {   // the open language's day in a few numbers.  state: go (practice left), done (finished, or the full minutes are in), off
   var cards = left().map(function (id) { return CARDS.get(id); }), n = cards.length, hard = cards.filter(isHard), words = hardWords(), full = clockDone(LANG);
@@ -1673,16 +1732,14 @@ async function loadDays() {   // plans each language's day and sums it up.  The 
   for (var j = 0; j < save.length; j++) await put('meta', save[j]);
   if (save.length) await put('meta', SOUNDS);
 }
-// The order of the day: languages with practice today first, the one practiced longest ago leading, then the days off.  It is
-// worked out from the days before today, so it doesn't change while he practices.
+// The order of the day: languages with practice today first, French leading, then the days off.
 function dayOrder() {
-  var t = dayStr();
-  function before(l) { var b = ''; (WEEKS[l] || new Set()).forEach(function (d) { if (d < t && d > b) b = d; }); return b; }
-  return LIST.filter(function (l) { return SUM[l]; }).sort(function (a, b) { return (SUM[a].state === 'off' ? 1 : 0) - (SUM[b].state === 'off' ? 1 : 0) || before(a).localeCompare(before(b)) || LIST.indexOf(a) - LIST.indexOf(b); });
+  return LIST.filter(function (l) { return SUM[l]; }).sort(function (a, b) { return (SUM[a].state === 'off' ? 1 : 0) - (SUM[b].state === 'off' ? 1 : 0) || LIST.indexOf(a) - LIST.indexOf(b); });
 }
 function nextUp() { return dayOrder().filter(function (l) { return l !== LANG && SUM[l].state === 'go'; })[0] || ''; }   // another language that still has practice today, or ''
+function askedLang() { var m = /^#(fr|es|fa)(-day)?$/.exec(location.hash || ''); return m && LIST.indexOf(m[1]) < 0 ? null : m; }   // the language a link asks for, if he practices it
 async function chooseLang() {   // open on the first language with something left today
-  var asked = /^#(fr|es|fa)(-day)?$/.exec(location.hash || '');
+  var asked = askedLang();
   if (asked && asked[2] && asked[1] !== 'es') setSwap(asked[1]);   // Daily says the day is this language's
   var have = LIST.filter(function (l) { return langCount(l); });
   if (!have.length) { LANG = 'fr'; return; }
@@ -1691,7 +1748,7 @@ async function chooseLang() {   // open on the first language with something lef
   await loadWeek(); await loadDays(); setLang(homeLang());
 }
 window.addEventListener('hashchange', function () {
-  var m = /^#(fr|es|fa)(-day)?$/.exec(location.hash || ''); if (!m) return;
+  var m = askedLang(); if (!m) return;
   if (m[2] && m[1] !== 'es') { setSwap(m[1]); LOG = null; }
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   if (langCount(m[1]) && view.name !== 'card' && view.name !== 'ear') { ASKED = m[1]; CHOSEN = dayStr(); go('home'); }
@@ -1805,7 +1862,7 @@ function secsOn(l, d) {   // a day's practice, by the clock on the practice scre
 function asMins(s) { return s > 0 ? Math.max(1, Math.round(s / 60)) : 0; }
 function minsOn(l, d) { return asMins(secsOn(l, d)); }   // every total is a sum of these, so a week is what its days add up to
 function monday(d) { return addDays(d, -((weekday(d) + 6) % 7)); }
-function firstDay(list) { var f = ''; (list || LIST).forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (d) { if (!f || d < f) f = d; }); }); return f; }   // the first day he practiced anything
+function firstDay(list) { var f = ''; (list || ALL).forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (d) { if (!f || d < f) f = d; }); }); return f; }   // the first day he practiced anything
 function weekOf(l, mon) {   // a week from its Monday: minutes practiced, and minutes planned
   var t = dayStr(), o = { mins: 0, plan: 0 };
   for (var i = 0; i < 7; i++) { var d = addDays(mon, i); if (d <= t) o.mins += minsOn(l, d); if (practiceDay(l, d)) o.plan += minsFor(l); }
@@ -1820,7 +1877,7 @@ function weekly(l) {   // his minutes in a week: the average of the last three f
   return { n: Math.max(1, Math.round(sum / full.length)), kind: full.length === 1 ? 'last' : 'avg' };
 }
 function streak() {   // days in a row with some practice in any language.  Today counts once it has begun.
-  var any = new Set(), d = dayStr(), n = 0; LIST.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (x) { any.add(x); }); });
+  var any = new Set(), d = dayStr(), n = 0; ALL.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (x) { any.add(x); }); });
   if (!any.has(d)) d = addDays(d, -1);
   while (any.has(d)) { n++; d = addDays(d, -1); }
   return n;
@@ -2051,7 +2108,7 @@ function homeLang() {   // the language on the big button: the one Daily asked f
 
 // ---------- his week ----------
 var FIVE = [.46, .8, 1, .72, .42];   // a day is five lines, like a word said once
-function practiced(d) { return LIST.some(function (l) { return !!WEEKS[l] && WEEKS[l].has(d); }); }
+function practiced(d) { return ALL.some(function (l) { return !!WEEKS[l] && WEEKS[l].has(d); }); }
 function todayPart() {   // how much of today's practice is behind him, in every language that has some today
   var all = 0, did = 0; LIST.forEach(function (l) { var s = SUM[l]; if (!s || s.state === 'off') return; all += s.goal; did += s.state === 'done' ? s.goal : Math.min(s.goal, Math.max(s.secs / 60, s.goal * s.did / Math.max(1, s.did + s.n))); });
   return all ? Math.min(1, did / all) : practiced(dayStr()) ? 1 : 0;
@@ -2060,7 +2117,7 @@ function weekHtml() {   // a practiced day stands up in the colors of its langua
   var t = dayStr(), mon = monday(t), part = todayPart(), says = [], names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var out = names.map(function (name, i) {
     var d = addDays(mon, i), now = d === t, plan = now ? dayOrder().filter(function (l) { return SUM[l].state !== 'off'; }).map(function (l) { return [l, SUM[l].goal]; }) : [];
-    var did = LIST.filter(function (l) { return WEEKS[l] && WEEKS[l].has(d); }).map(function (l) { return [l, Math.max(1, secsOn(l, d))]; });
+    var did = ALL.filter(function (l) { return WEEKS[l] && WEEKS[l].has(d); }).map(function (l) { return [l, Math.max(1, secsOn(l, d))]; });
     var who = plan.length ? shareOut(plan, 5) : did.length ? shareOut(did, 5) : [], lit = !now ? 5 : part >= 1 ? 5 : part > 0 ? Math.max(1, Math.min(4, Math.round(5 * part))) : 0;
     if (did.length || now) says.push(name + (now && lit < 5 ? ', today, ' + (lit ? 'under way' : 'not started') : ', practiced'));
     return '<i class="' + (now ? 'now' : did.length ? 'on' : d < t ? 'gone' : '') + '">' + vsvg(30, 36, FIVE.map(function (v, j) { return who.length ? vl(2 + j * 6.5, 18, v * 34, 4, 'l-' + who[j] + (j < lit ? ' on' : ' off'), i * 2 + j) : vl(2 + j * 6.5, 18, 4, 4, 'nil', 0); }).join('')) + '<b>' + name.charAt(0) + '</b></i>';
@@ -2079,7 +2136,7 @@ function waveHtml() {
 }
 function nowHtml() {   // how long, of what, and the button
   var l = LANG, s = SUM[l], name = LANGS[l].name, big, of, icon = 'play', says, plain = '', on = s.state === 'go' && begun(l);   // plain: what the button does, in English, for a voice that reads the screen
-  if (s.state === 'done') { big = 'All done'; of = mins(LIST.reduce(function (n, l) { return n + minsOn(l, dayStr()); }, 0)) + ' today'; icon = s.n ? 'play' : 'plus'; says = s.n ? s.n + ' more' : 'Do 5 more'; }
+  if (s.state === 'done') { big = 'All done'; of = mins(ALL.reduce(function (n, l) { return n + minsOn(l, dayStr()); }, 0)) + ' today'; icon = s.n ? 'play' : 'plus'; says = s.n ? s.n + ' more' : 'Do 5 more'; }
   else if (s.state === 'off') { big = 'Day off'; of = 'nothing planned today'; says = 'Practice ' + name + ' anyway'; }
   else { big = mins(minsLeft(l)); of = 'of ' + name + (on ? ' left' : ' today'); says = LETSGO[l][on ? 1 : 0]; plain = on ? 'Keep going' : 'Start ' + name; }
   return '<section class="next' + (s.state === 'go' ? '' : ' calm') + '"><p class="hm"><b>' + big + '</b>' + of + '</p><button class="start" data-act="play" data-l="' + l + '"' + (plain ? ' aria-label="' + plain + '"' : '') + '>' + waveHtml() + emblem(l) + '<span class="disc">' + (icon === 'play' ? playMark(44) : ic(icon, 46)) + '</span><span class="go1">' + says + '</span><kbd>space</kbd></button></section>';
@@ -2200,8 +2257,8 @@ async function playTakes() {   // his first take, his latest one and the native 
   var b = await takeBlobs(id), list = ['f', 'y', 'm'].filter(function (k) { return b[k]; }); await ready;
   await Promise.race([drawThen(), rest(1500)]);   // once they are measured, the silence at the end of a take can be left out
   for (var i = 0; i < list.length && my === token; i++) {
-    var k = list[i], u = URL.createObjectURL(b[k]), x = (SHAPES[id] || {})[k]; setPlaying('h' + k + id);
-    var ok = await playEl(k === 'm' ? pA : pB, u, 1, { end: x ? x.b + .25 : 0 }); URL.revokeObjectURL(u); if (!ok) break;
+    var k = list[i], x = (SHAPES[id] || {})[k], hi = ((SHAPES[id] || {}).m || {}).hi, u = k === 'm' ? { url: URL.createObjectURL(b[k]), off: 0 } : await playCopy(b[k], hi); if (my !== token) break; setPlaying('h' + k + id);
+    var ok = await playEl(k === 'm' ? pA : pB, u.url, 1, { off: u.off, end: k === 'm' && x ? x.b + .25 : 0 }); if (k === 'm') URL.revokeObjectURL(u.url); if (!ok) break;
     setPlaying(null); await rest(320);
   }
   if (RUN === my) { RUN = -1; paintAll3(); }
@@ -2610,9 +2667,10 @@ function earContrast(x) {   // one clip of the other kind, the same speaker when
 }
 function egBtn(x) { return x ? '<button data-act="ear-demo" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '" lang="fr">' + ic('play', 14) + esc(earWord(x)) + '</button>' : ''; }
 function startEar(then, more) { earDrop(); earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
-function playBar(pos, total, act, label, half) {   // the way out, a segment for each phrase, and the clock
+function playBar(pos, total, act, label, half, segs) {   // the way out, a segment for each phrase, and the clock.  segs: how each one stands, when that isn't just the ones before and after
   var out = '', i;
-  if (total <= 18) for (i = 0; i < total; i++) out += '<i class="' + (i < pos ? 'was' : i === pos && half ? 'on' : '') + '"></i>';
+  if (segs && total <= 18) out = segs.map(function (x) { return '<i class="' + x + '"></i>'; }).join('');
+  else if (total <= 18) for (i = 0; i < total; i++) out += '<i class="' + (i < pos ? 'was' : i === pos && half ? 'on' : '') + '"></i>';
   else out = '<i style="flex:' + pos + '" class="was"></i><i style="flex:' + (total - pos) + '"></i>';
   return '<header class="bar"><button class="round" data-act="' + act + '" aria-label="' + label + '">' + ic('x', 22) + '</button><div class="segs" role="img" aria-label="' + Math.min(pos + 1, total) + ' of ' + total + '">' + out + '</div>' + clockHtml() + '</header>';
 }
@@ -2668,6 +2726,7 @@ function voicesHtml() {
   var by = {}, common = false, machine = false, page = { 'CC BY-NC 4.0': 'by-nc/4.0/', 'CC BY-SA 4.0': 'by-sa/4.0/', 'CC BY-NC-ND 3.0': 'by-nc-nd/3.0/' };
   function add(name, lic) { (by[lic] = by[lic] || new Set()).add(name); }
   CARDS.forEach(function (c) {
+    if (LIST.indexOf(langOf(c)) < 0) return;
     if (c.voice === 'computer' || (c.build && c.build.length && c.buildVoice === 'computer')) machine = true;
     if (/Common Voice/.test(c.credit || '')) { common = true; return; }
     var name = readBy(c.credit), lic = /(CC BY[^,]*)$/.exec(c.credit || '');
@@ -2682,7 +2741,7 @@ function voicesHtml() {
 function howItWorks(l) {   // what a day holds, in a few short lines
   var keep = LANG, out; LANG = l;
   var n = hardCount(), about = 'about ' + phrases(perDayFor(l));
-  if (l === 'fr') out = ['One minute of listening, then ' + about + '.', 'Most are from ' + (teacherName() === 'Your teachers' ? 'your teachers’' : teacherName() + '’s') + ' lessons. One is a hard word, from a list of ' + n + '.'];
+  if (l === 'fr') out = ['Every day: one minute of listening, then ' + about + '.', 'Most are from ' + (teacherName() === 'Your teachers' ? 'your teachers’' : teacherName() + '’s') + ' lessons. One is a hard word, from a list of ' + n + '.'];
   else out = [cap(about) + '.', (l === 'fa' ? 'Two are hard words' : 'One is a hard word') + ', from a list of ' + n + '.', justR(l) ? 'It’s just the r for now.' : 'The sounds an English ear misses most come first.'];
   LANG = keep;
   return out;
@@ -2698,9 +2757,9 @@ function lessonsHtml(l) {
 function vMore() {   // what he may want to change is on the page, and everything else is a line that opens
   var have = LIST.filter(function (l) { return langCount(l); });
   if (!SYNC.connected && syncState !== 'busy') return page('Settings', deviceBox() + '<section class="card boxed"><h2>Backup</h2>' + backupHtml() + '</section>');
-  var days = { fr: 'Sunday, Monday, Wednesday, Friday', es: 'Every other day', fa: 'Tuesday, Thursday, Saturday' };
+  var days = { fr: SETTINGS.fa ? 'Sunday, Monday, Wednesday, Friday' : 'Every day', es: 'Every other day', fa: 'Tuesday, Thursday, Saturday' };
   var mins = '<section class="card"><h2>Minutes a day</h2>' + have.map(function (l) {
-    return '<div class="set l-' + l + '"><div><b>' + LANGS[l].name + '</b><span>' + (l === 'es' && esPaused() && !esSoon() ? 'Paused for now' : days[l]) + (l === 'fa' ? '. Daily doesn’t count these yet.' : '') + '</span></div><span class="stepper"><button data-act="mn" data-l="' + l + '" data-d="-1" aria-label="Fewer minutes of ' + LANGS[l].name + '">−</button><b>' + minsFor(l) + '</b><button data-act="mn" data-l="' + l + '" data-d="1" aria-label="More minutes of ' + LANGS[l].name + '">+</button></span></div>';
+    return '<div class="set l-' + l + '"><div><b>' + LANGS[l].name + '</b><span>' + (l === 'es' && esPaused() && !esSoon() ? 'Paused for now' : days[l]) + '</span></div><span class="stepper"><button data-act="mn" data-l="' + l + '" data-d="-1" aria-label="Fewer minutes of ' + LANGS[l].name + '">−</button><b>' + minsFor(l) + '</b><button data-act="mn" data-l="' + l + '" data-d="1" aria-label="More minutes of ' + LANGS[l].name + '">+</button></span></div>';
   }).join('') + '</section>';
   function sw(act, on, title, sub) { return '<div class="set"><div><b>' + title + '</b><span>' + sub + '</span></div><button class="sw" role="switch" aria-checked="' + !!on + '" aria-label="' + title + '" data-act="' + act + '"></button></div>'; }
   var hand = '<section class="card"><h2>While you practice</h2>' + sw('auto', auto(), 'Fewer taps', 'Each phrase plays when it opens. Recording stops when you stop talking, then plays you both back.') +
@@ -2711,6 +2770,7 @@ function vMore() {   // what he may want to change is on the page, and everythin
     line('voices', 'Who reads the phrases', '', voicesHtml),
     line('new', 'New lessons', '', function () { return '<p class="small">They appear by themselves after your classes. ' + esc(SYNC.last ? 'Last checked ' + new Date(SYNC.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '') + '</p><button class="btn tint" data-act="sync-now"' + (syncState === 'busy' ? ' disabled' : '') + '>' + (syncState === 'busy' ? 'Checking…' : 'Check now') + '</button>'; }),
     MINE.size && line('recs', 'Your recordings', NEWRECS ? NEWRECS + ' new' : '', function () { return '<p class="small">' + (!NEWRECS ? 'Claude has all of them. New ones stay' : (NEWRECS === 1 ? 'One is new since the last time you sent them. It stays' : NEWRECS + ' are new since the last time you sent them. They stay')) + ' on this device until you send ' + (NEWRECS === 1 ? 'it' : 'them') + '.</p>' + (NEWRECS ? '<button class="btn tint" data-act="send-recs">Send to Claude</button>' : ''); }),
+    langCount('fa') && line('fa', 'Farsi', SETTINGS.fa ? 'On' : 'Off', function () { return SETTINGS.fa ? '<p class="small">Farsi has Tuesday, Thursday and Saturday, and French has the other days.</p><button class="btn tint" data-act="fa">Turn Farsi off</button>' : '<p class="small">Your Farsi phrases and recordings are kept here, out of the way.</p><button class="btn tint" data-act="fa">Turn Farsi back on</button>'; }),
     line('backup', 'Backup', '', backupHtml),
     line('code', 'This device’s code', '', function () { return '<p class="small">Claude uses it to connect the device.</p>' + codeBlock(); })]);
   return page('Settings', '<div class="sides"><div class="col">' + mins + hand + '</div><div class="col">' + linesHtml(list) + '<p class="small ver">Version ' + APP_V + '</p></div></div>');
@@ -2730,7 +2790,10 @@ function vDone() {   // what he did, what he got down, and his week
   ids.forEach(function (id) { if (isHard(CARDS.get(id))) return; CARDS.get(id).tags.forEach(function (t) { var o = tags.get(t) || { tag: t, n: 0, ok: 0 }; o.n++; if (!missed.has(id) && final.get(id) !== 'hard') o.ok++; tags.set(t, o); }); });
   var worst = Array.from(tags.values()).filter(function (o) { return o.ok < o.n && cardsForTag(o.tag).filter(function (c) { return ST.has(c.id); }).length >= 3; }).sort(function (a, b) { return (a.ok / a.n) - (b.ok / b.n) || b.n - a.n; })[0];
   var h = '<section class="finish"><p class="hm"><b>' + WELL[LANG] + '</b>' + phrases(ids.length) + ' of ' + LANGS[LANG].name + ' in ' + mins(Math.max(1, asMins(clockAllDay(LANG) || LOG.time || LOG.seconds || 0))) + '</p><div class="start">' + waveHtml() + emblem(LANG) + '<span class="disc">' + ic('check', 46) + '</span></div></section>' + (STATS[LANG] ? newCard() : '') + '<section class="run"><h2>' + sayStreak() + '</h2>' + weekHtml() + '</section>';
-  var foot = then ? ctl(side('tab', 'x', 'Not now', { data: ' data-go="home" data-l="' + then + '"' }), main('lang-go', 'play', 'Now ' + LANGS[then].name, { cls: 'l-' + then, data: ' data-l="' + then + '"', under: minsFor(then) + ' min' }), side())
+  var skip = skipped(), k = skip.length;   // the ones he skipped come first, then the other language
+  if (k) h = h.replace('<section class="run">', '<section class="down"><h2>You skipped ' + (k === 1 ? 'one phrase' : inWords(k) + ' phrases') + '</h2><div class="names">' + skip.slice(0, 4).map(function (id) { var c = CARDS.get(id); return '<i' + langAttr(c) + '>' + tidy(esc(plain(c.prompt))) + '</i>'; }).join('') + (k > 4 ? '<i class="and">and ' + (k - 4) + ' more</i>' : '') + '</div></section><section class="run">');
+  var foot = k ? ctl(side('tab', 'x', 'Not now', { data: ' data-go="home"' }), main('skipped-go', 'play', k === 1 ? 'Say it now' : 'Say them now'), then ? side('lang-go', 'next', LANGS[then].name, { cls: 'l-' + then, data: ' data-l="' + then + '"' }) : sendSide())
+    : then ? ctl(side('tab', 'x', 'Not now', { data: ' data-go="home" data-l="' + then + '"' }), main('lang-go', 'play', 'Now ' + LANGS[then].name, { cls: 'l-' + then, data: ' data-l="' + then + '"', under: minsFor(then) + ' min' }), side())
     : (worst ? '<button class="link up" data-act="drill-tag" data-tag="' + esc(worst.tag) + '">A few more minutes on ' + esc(soundName(worst.tag)) + '</button>' : '') + ctl(side(), main('tab', 'check', 'Done', { data: ' data-go="home"' }), sendSide());
   return '<div class="screen"><main class="scroll donepage">' + h + '</main><footer class="panel">' + foot + '</footer></div>';
 }
@@ -2748,59 +2811,17 @@ function marksOf(c) {
   add(/ⁿ/, 'ⁿ goes out your nose.'); add(/zh/, 'zh is “shh” with a hum.'); add(/R/, 'A big R gargles and hums.'); add(/r/, 'A small r is just air.');
   return out;
 }
-function bits(html) {   // marked-up text split at its spaces, each word with its own mark, and whether it has one
-  var out = [], open = '', cur = '', marked = false;
-  function end() { if (plain(cur)) out.push({ h: cur + (open ? '</' + /^<(\w+)/.exec(open)[1] + '>' : ''), m: marked }); cur = open; marked = false; }
-  String(html).split(/(<[^>]*>|[ \u00a0]+)/).forEach(function (x) {
-    if (!x) return;
-    if (/^[ \u00a0]+$/.test(x)) end();
-    else if (x[0] === '<') { cur += x; open = x[1] === '/' ? '' : x; }
-    else { cur += x; if (open) marked = true; }
-  });
-  end();
-  return out;
-}
-// A phrase shows only the part it is about: the bold words in French, and in Spanish and Farsi the words with blue letters.
-function shortResp(c) {
-  var all = bits(c.respelling), on;
-  if (c.kind === 'rule') return null;
-  if (langOf(c) === 'fr') on = all.map(function (x) { return x.m; });
-  else { var p = bits(c.prompt); if (p.length !== all.length) return null; on = p.map(function (x) { return x.m; }); }
-  var n = on.filter(Boolean).length; if (!n || n === all.length) return null;
-  var out = '', gap = false;
-  all.forEach(function (x, i) { if (!on[i]) { gap = !!out; return; } out += (out ? (gap ? ' … ' : ' ') : '') + x.h; gap = false; });
-  return out.replace(/[,;:|]((?:<[^>]*>)*)$/, '$1');
-}
 function nasal(html) { return html.replace(/ⁿ/g, '<span class="nz">n</span>'); }   // the little n, drawn the same on every device
-// Spanish and Farsi: the words the phrase is about as claps, one tile for each, the loud one filled.  The phrase itself is already spelled as it sounds, so
-// writing it out again under the phrase said nothing new.
-function clapsHtml(c) {
-  if (langOf(c) === 'fr' || c.kind === 'rule' || !c.respelling) return '';
-  var all = bits(c.respelling), p = bits(c.prompt); if (p.length !== all.length) return '';
-  var words = all.filter(function (x, i) { return p[i].m; }).map(function (x) {
-    return x.h.replace(/<b>(.*?)<\/b>/g, function (m, t) { return t.split(/([·-])/).map(function (u) { return /^[·-]?$/.test(u) ? u : '\u0001' + u; }).join(''); }).replace(/<[^>]*>/g, '').split(/[·-]/).map(function (t) { return { t: t.replace(/[.,;:!?¿¡؟،|]/g, ''), loud: t.indexOf('\u0001') >= 0 }; }).map(function (o) { o.t = o.t.replace(/\u0001/g, ''); return o; }).filter(function (o) { return o.t; });
-  });
-  words.forEach(function (w) {   // the linking -e takes the last sound of the word with it: shoghl-e is shogh·le
-    var k = w.length - 1, m = k > 0 && /^e$/.test(w[k].t) && /(sh|gh|kh|ch|zh|[^aeiouâ])$/i.exec(w[k - 1].t);
-    if (m && m.index > 0) { w[k].t = m[1] + w[k].t; w[k - 1].t = w[k - 1].t.slice(0, m.index); }
-  });
-  var n0 = NOTES.by[c.id], tip = beatsIn(n0 && n0.verdict !== 'good' ? n0.text : (c.steps || [])[0]);   // a word the line below already splits into claps isn't split twice
-  words = words.filter(function (w) { return w.length > 1 && tip.indexOf(bare(w.map(function (o) { return o.t; }).join(''))) < 0; });
-  var out = [], n = 0; words.forEach(function (w) { if (n + w.length <= 8) { out.push(w); n += w.length; } });
-  if (!out.length) return '';
-  var tiles = out.map(function (w) { return '<span>' + w.map(function (o) { return '<i' + (o.loud ? ' class="loud"' : '') + '>' + tidy(o.t) + '</i>'; }).join('') + '</span>'; }).join('');
-  return '<div class="claps' + (out.some(function (w) { return w.length > 6; }) ? ' many' : '') + '" role="img" aria-label="' + esc(out.map(function (w) { return w.map(function (o) { return o.loud ? plain(o.t).toUpperCase() : plain(o.t); }).join('-'); }).join(', ')) + '">' + tiles + '</div>';
-}
+// How the whole phrase sounds, spelled out, with the part it is about in bold.  Dec 24, 2026: “What happened also on the phonetic spellings.  Those were
+// very helpful in helping me pronounce.”  From Dec 19 until then a French phrase showed only the part in bold, and a Spanish one its claps as tiles.
 function respHtml(c) {
-  if (!c.respelling || (c.kind === 'rule' && (c.mouth || []).some(poseLabel))) return { line: '', q: '' };   // on a rule card the pictures say it
-  var fr = langOf(c) === 'fr', says = marksOf(c), short = cv.allMarks ? null : shortResp(c), q = says.length ? '<button class="qm" data-act="marks" aria-label="What these letters mean" aria-expanded="' + !!cv.allMarks + '">?</button>' : '';
-  var line = fr || cv.allMarks || c.kind === 'rule' ? '<p class="resp">' + nasal(tidy(short || c.respelling)) + '</p>' : clapsHtml(c);
-  return { line: line ? '<div class="respl">' + line + q + '</div>' : '', q: line ? '' : q };   // q: the “?” when there is no line for it to stand beside
+  if (!c.respelling) return '';
+  var says = marksOf(c), n = plain(c.respelling).length;
+  return '<p class="resp' + (n > 46 ? ' long' : '') + '">' + nasal(tidy(c.respelling)) + (says.length ? '\u00a0<button class="qm" data-act="marks" aria-label="What these letters mean" aria-expanded="' + !!cv.allMarks + '">?</button>' : '') + '</p>';
 }
 function redrawCard() { var sc = $('.stage'), top = sc ? sc.scrollTop : 0; $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.stage'); if (s2) s2.scrollTop = top; }
 // Dec 19, 2026, at Bardia’s word: “very simple, explain it like I’m five.  Long explanations will not do.”  So a card says one
 // short thing about the phrase and shows a picture of the mouth.  There is nothing longer behind it.
-function beatsIn(html) { return (String(html || '').match(/<b>[^<]*·[^<]*<\/b>/g) || []).map(function (x) { return bare(plain(x)); }); }
 function beats(html) { return html.replace(/<b>([^<]*·[^<]*)<\/b>\.?/g, function (m, t) { return '<b class="beats">' + t.split('·').map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</b>'; }); }   // syllables glued into one chain
 function howHtml(c) {   // the “?” swaps the picture for what the letters mean, and back
   var poses = (c.mouth || []).filter(poseLabel), line = lineHtml(c), key = cv.allMarks ? marksOf(c) : [];
@@ -2810,44 +2831,66 @@ function promptSize(c) {   // a long phrase, or a hard word with its label above
   var n = plain(c.prompt).replace(/\ufeff/g, '').length;
   return n > 42 ? ' longer' : n > 30 || (cv.pill && n > 22) ? ' long' : '';
 }
+function cardBar() {   // each phrase of the practice once, in the order he met it: said, skipped, the one on the screen, and still to come
+  var all = session.ids.filter(function (id, i, a) { return a.indexOf(id) === i; }), now = cv.card.id, did = all.filter(isDone).length;
+  return playBar(did, all.length, 'exit', 'Stop for now', true, all.map(function (id) { return id === now ? 'on' : isDone(id) ? 'was' : session.ids.indexOf(id) < session.far ? 'gap' : ''; }));
+}
 function vCard() {
   var c = cv.card, rule = c.kind === 'rule', mean = meaning(c) || (rule || (c.steps || []).length ? '' : c.hint), r = respHtml(c);
-  return '<div class="screen">' + playBar(session.pos, session.ids.length, 'exit', 'Stop for now', true) + '<main class="scroll stage' + ((c.mouth || []).some(poseLabel) ? '' : ' bare') + '"><section class="say">' +
+  return '<div class="screen">' + cardBar() + '<main class="scroll stage' + ((c.mouth || []).some(poseLabel) ? '' : ' bare') + '"><section class="say">' +
     (cv.pill ? '<p class="pill">' + cv.pill + '</p>' : '') +
-    '<p class="prompt' + (rule ? ' rule"' : promptSize(c) + '" lang="' + langTag(c) + '"') + '>' + tidy(c.prompt) + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + tidy(c.examples) + '</p>' : '') + (c.script && cv.allMarks ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + r.line +
-    (mean || r.q ? '<div class="respl"><p class="mean">' + esc(cap(mean)) + '</p>' + r.q + '</div>' : '') + '</section>' + howHtml(c) + '</main><footer class="panel" id="panel"></footer></div>';
+    '<p class="prompt' + (rule ? ' rule"' : promptSize(c) + '" lang="' + langTag(c) + '"') + '>' + tidy(c.prompt) + '</p>' + (c.examples ? '<p class="examples" lang="' + langTag(c) + '">' + tidy(c.examples) + '</p>' : '') + (c.script && cv.allMarks ? '<p class="script" lang="fa" dir="rtl">' + esc(c.script) + '</p>' : '') + r +
+    (mean ? '<p class="mean">' + esc(cap(mean)) + '</p>' : '') + '</section>' + howHtml(c) + '</main><footer class="panel" id="panel"></footer></div>';
 }
 function buildHtml() {   // the long word, from its end: hear a piece, say it, add the next
   var c = cv.card, k = cv.rung, last = k === c.build.length - 1;
   return '<div class="ladder" lang="' + langTag(c) + '">' + c.build.slice(0, k + 1).map(function (b, i) { return '<p class="rung' + (i === k ? ' on' : '') + '">' + nasal(b.r) + '</p>'; }).join('') + '</div><p class="hint">' + (k ? 'One more piece in front. Say it.' : 'Say the last piece out loud.' + (c.buildVoice === 'computer' ? ' (Computer voice)' : '')) + '</p>' +
-    ctl(cv.rungHeard ? side('rung-play', 'play', 'Again', { play: 'rung', key: 'a' }) : side(), cv.rungHeard ? main('rung-next', last ? 'next' : 'plus', last ? 'Whole phrase' : 'Add a piece') : main('rung-play', 'play', 'Hear it', { play: 'rung' }), side('rung-skip', 'skip', 'Skip'));
+    ctl(cv.rungHeard ? side('rung-play', 'play', 'Again', { play: 'rung', key: 'a' }) : side(), cv.rungHeard ? main('rung-next', last ? 'next' : 'plus', last ? 'Whole phrase' : 'Add a piece') : main('rung-play', 'play', 'Hear it', { play: 'rung' }), side('rung-skip', 'skip', 'Whole phrase')) + navHtml();
 }
+// The three steps, always in the same place, with the one he is on filled in, so it is plain what comes next (2.4).
+function stepsHtml(k, says) {   // says: the words for this step, when they are more than its name
+  var all = session.nomic ? ['Listen', 'Say it'] : ['Listen', 'Say it', 'Compare'];
+  return '<ol class="steps" aria-label="Step ' + k + ' of ' + all.length + '">' + all.map(function (x, i) { var n = i + 1; return '<li class="' + (n < k ? 'was' : n === k ? 'on' + (n === 2 ? ' y' : '') : '') + '"' + (n === k ? ' aria-current="step"' : '') + '><i>' + (n < k ? ic('check', 13) : n) + '</i>' + (n === k && says || x) + '</li>'; }).join('') + '</ol>';
+}
+// The foot of the panel: the phrase before on the left, and a way past this one on the right.
+function navHtml(mid, o) {
+  o = o || {}; var done = isDone(cv.card.id), last = !session.ids.slice(session.pos + 1).some(function (id) { return !isDone(id); });
+  return '<div class="nav">' + (session.pos > 0 ? '<button class="link" data-act="back" data-key="ArrowLeft" aria-label="Back to the phrase before">' + ic('back', 19) + 'Back</button>' : '<span></span>') + (mid || '<span></span>') +
+    (o.on ? '<span></span>' : done ? '<button class="link" data-act="next" data-key="ArrowRight">' + (last ? 'Done' : 'Next') + ic('chev', 19) + '</button>' : '<button class="link" data-act="skip" data-key="ArrowRight">Skip' + ic('chev', 19) + '</button>') + '</div>';
+}
+function quietLink(act, label, more) { return '<button class="link quiet" data-act="' + act + '"' + (more || '') + '>' + label + '</button>'; }
 function renderPanel() {
   var el = $('#panel'); if (!el || !cv) return;
-  var c = cv.card, daily = session.mode === 'daily' || isHard(c), end = session.pos + 1 >= session.ids.length, h = '', model = !c.audio || c.voice === 'computer' ? 'Computer' : c.voice !== 'real' && langOf(c) === 'fr' ? 'Lesson' : 'Model';   // whose voice it is: his teacher’s, another native speaker’s, or a machine’s
-  var on = main(daily ? 'grade' : 'next', end ? 'check' : 'next', end ? (session.mode === 'daily' ? 'Finish' : 'Done') : 'Next phrase', { data: daily ? ' data-g="good"' : '' }), again = daily ? side('grade', 'more', 'More of this', { data: ' data-g="again"', key: 'm' }) : side();
-  if (cv.pieces && !cv.built && cv.phase === 'idle') h = buildHtml();
-  else if (cv.phase === 'recorded') {
+  var c = cv.card, done = isDone(c.id), daily = session.mode === 'daily' || isHard(c), h = '', who = !c.audio || c.voice === 'computer' ? 'Computer' : c.voice !== 'real' && langOf(c) === 'fr' ? teacherOf(c) : 'Native';   // whose voice it is: his teacher’s, another native speaker’s, or a machine’s
+  var end = !session.ids.slice(session.pos + 1).some(function (id) { return id !== c.id && !isDone(id); });
+  var on = main(done || !daily ? 'next' : 'grade', end ? 'check' : 'next', end ? (session.mode === 'daily' ? 'Finish' : 'Done') : 'Next phrase', { data: done || !daily ? '' : ' data-g="good"' }), again = daily ? side('grade', 'more', 'More of this', { data: ' data-g="again"', key: 'm' }) : side();
+  if (cv.phase === 'opening') {
+    h = stepsHtml(2, 'Getting the mic ready') + ctl(side(), main('cancel', 'mic', cv.asked ? 'If your phone asks, tap Allow' : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready. Tap to cancel.' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
+  } else if (cv.phase === 'recording') {
+    h = stepsHtml(2, 'Say it now') + liveHtml() + ctl(side(), main('rec', 'stop', 'Tap when you’re done', { cls: 'y on', aria: 'Stop recording' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
+  } else if (cv.pieces && !cv.built) h = buildHtml();
+  else if (cv.phase === 'recorded' && cv.silent) {
+    h = stepsHtml(2) + '<p class="hint say"><b>I couldn’t hear you.</b>Get a little closer and say it again.</p>' + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('redo', 'mic', 'Try again', { cls: 'y' }), side('nomic', 'next', 'No mic')) + navHtml();
+  } else if (cv.phase === 'recorded') {
     var tune = melodyHtml();   // where the card is about the tune, its line takes the place of the waves
-    h = (tune ? '<p class="hint">Same shape?</p>' + tune : '') + '<div class="waves' + (tune ? ' pair' : '') + (model === 'Computer' ? ' cpu' : '') + '"><button class="wave m" data-act="listen" data-play="listen"><span class="pi">' + ic('play', 18) + '</span><em>' + model + '</em>' + barsHtml('m') + '</button><button class="wave y" data-act="mine" data-play="mine"><span class="pi">' + ic('play', 18) + '</span><em>You</em>' + (cv.silent ? '<span>That one came out silent</span>' : barsHtml('y')) + '</button></div>' +
-      (cv.first ? '<button class="link quiet" data-act="first" data-play="first">Hear your first try, ' + esc(niceDate(cv.first.date)) + '</button>' : '') + ctl(side('redo', 'mic', 'Redo', { cls: 'y', key: 'r' }), on, again);
-  } else if (!cv.heard && cv.phase === 'idle' && !cv.showGrades) {
+    h = stepsHtml(3) + (tune ? '<p class="hint">Same shape?</p>' + tune : '') + '<div class="waves' + (tune ? ' pair' : '') + (who === 'Computer' ? ' cpu' : '') + '"><button class="wave m" data-act="listen" data-play="listen"><span class="pi">' + ic('play', 18) + '</span><em>' + who + '</em>' + barsHtml('m') + '</button><button class="wave y" data-act="mine" data-play="mine"><span class="pi">' + ic('play', 18) + '</span><em>You</em>' + barsHtml('y') + '</button></div>' +
+      ctl(side('redo', 'mic', 'Redo', { cls: 'y', key: 'r' }), on, again) + navHtml(cv.first ? quietLink('first', 'Your first try, ' + esc(niceDate(cv.first.date)), ' data-play="first"') : '', { on: true });
+  } else if (!cv.heard) {
     var says = c.kind === 'rule' && c.heard ? c.heard.replace(/ · /g, c.voice === 'real' ? ' ' : ', ') : c.kind !== 'rule' && bare(c.tts) !== bare(plain(c.prompt)) && langOf(c) !== 'fa' ? c.tts : '';
     if (bare(says) === bare(plain(c.examples || c.prompt))) says = '';   // the card already shows it
     var src = !c.audio ? 'Your phone’s own voice' : says ? 'You’ll hear “' + says + '”' : c.voice === 'computer' ? 'Read by a computer voice' : '';
-    h = (src ? '<p class="hint">' + esc(src) + '</p>' : '') + ctl(side('slow', 'slow', 'Slower', { play: 'slow', key: 's' }), main('listen', 'play', 'Listen', { play: 'listen' }), cv.skip ? side('rung-start', 'plus', 'Build it up') : side());
-  } else if (cv.showGrades && daily && cv.phase !== 'recording') {
-    h = '<p class="hint">Say it out loud, then go on.</p>' + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), on, again);
+    h = stepsHtml(1) + (src ? '<p class="hint">' + esc(src) + '</p>' : '') + ctl(side('slow', 'slow', 'Slower', { play: 'slow', key: 's' }), main('listen', 'play', 'Listen', { play: 'listen' }), cv.skip ? side('rung-start', 'plus', 'Build it up') : side()) + navHtml();
+  } else if (session.nomic) {
+    h = stepsHtml(2, 'Say it out loud') + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), on, again) + navHtml(quietLink('usemic', 'Use the mic'));
   } else {
-    var rec = cv.phase === 'recording';
-    h = rec ? ctl(side(), main('rec', 'stop', '<span id="rectime">0:00</span>', { cls: 'y on', aria: 'Stop recording' }), side()) + '<p class="hint low">' + (auto() ? 'It stops when you do' : 'Tap when you’ve said it') + '</p>'
-      : (cv.pieces ? '<button class="link up" data-act="word" data-play="word">Hear just the word</button>' : '') + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('rec', 'mic', 'Your turn', { cls: 'y', aria: 'Record yourself' }), side('slow', 'slow', 'Slower', { play: 'slow', key: 's' })) +
-        '<button class="link quiet" data-act="' + (daily ? 'nograde' : 'next') + '">' + (daily ? 'I can’t record now' : 'Skip this one') + '</button>';
+    h = stepsHtml(2) + (cv.trouble ? '<p class="hint say"><b>' + cv.trouble[0] + '.</b>' + cv.trouble[1] + '</p>' : '') +
+      ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('rec', 'mic', cv.trouble ? 'Try again' : 'Tap, then say it', { cls: 'y', aria: 'Record yourself' }), side('slow', 'slow', 'Slower', { play: 'slow', key: 's' })) + navHtml(quietLink('nomic', 'No mic'));
   }
   el.innerHTML = h;
   fitPicture();
   markPlaying();
 }
+function teacherOf(c) { var p = PACKS.filter(function (x) { return x.id === c.pack; })[0]; return esc((p && p.teacher || 'Lucas').split(' ')[0]); }
 function fitPicture() {   // the picture shrinks, down to a point, so the card and its buttons fit on one screen; then the text draws closer
   var sc = $('.stage'), all = Array.from(document.querySelectorAll('.look .face')); if (!sc) return;
   function over() { return sc.scrollHeight - sc.clientHeight; }
@@ -2857,14 +2900,14 @@ function fitPicture() {   // the picture shrinks, down to a point, so the card a
     if (o > 0) all.forEach(function (p) { p.style.height = Math.max(all.length > 1 ? 86 : innerHeight < 700 ? 112 : 132, h - o) + 'px'; });
     return over() > 0;
   }
-  sc.classList.remove('tight'); sc.classList.toggle('said', !!cv && cv.phase === 'recorded');
-  if (shrink()) { sc.classList.add('tight'); shrink(); }
+  sc.classList.remove('tight', 'nopic'); sc.classList.toggle('said', !!cv && cv.phase === 'recorded');
+  if (shrink()) { sc.classList.add('tight'); if (shrink() && cv && cv.phase !== 'idle') sc.classList.add('nopic'); }   // once he is speaking, the phrase and its line matter more than the picture
 }
 window.addEventListener('resize', fitPicture);
 function showCard() {
   stopAll(); cleanupCard();
   var c = CARDS.get(session.ids[session.pos]);
-  if (!c) { advance(); return; }
+  if (!c) { goOn(); return; }
   var me = cv = { card: c, phase: 'idle', started: Date.now(), heard: false, wave: null };
   if (c.audio) me.modelUrl = URL.createObjectURL(bufBlob(c.audio));
   if (c.build && c.build.length > 1 && c.audio) { me.pieces = c.build.map(function (b) { return URL.createObjectURL(bufBlob(b.audio)); }); me.rung = 0; me.built = false; }
@@ -2874,34 +2917,47 @@ function showCard() {
     else if (before) me.pill = 'Hard word, back from ' + niceDate(was.lastDate);
     if (me.pieces && before && !was.wx && was.last !== 'again') me.skip = me.built = true;   // a word that has come round again starts with the whole phrase
   }
+  if (session.skips[c.id] && !isDone(c.id)) me.pill = 'You skipped this one';
   var note = NOTES.by[c.id]; if (!me.pill && note && note.verdict === 'good') me.pill = 'Sounded right, ' + niceDate(note.date);
   view = { name: 'card' };
   render().then(function () { return primed; }).then(function () { if (cv === me && auto() && c.audio && !PLAYING && me.phase === 'idle' && !me.heard && !document.hidden) { if (me.pieces && !me.built) playRung(true); else heardAfter(false, 'listen', true); } });
   get('recs', c.id + '|first').then(function (f) {
     if (cv !== me || !f || f.date >= dayStr()) return;
-    me.first = { url: URL.createObjectURL(new Blob([f.buf], { type: f.type })), date: f.date };
+    me.first = { blob: new Blob([f.buf], { type: f.type }), date: f.date };
   }).catch(function () {});
 }
 function startSession(mode, ids, tag, from) {   // from: the screen to go back to when extra practice is over
   if (!ids.length) { toast('Nothing to practice here yet.'); return; }
-  session = { mode: mode, ids: ids.slice(), pos: 0, tag: tag, from: from || '' };
+  var had = mode === 'daily' ? LOG.fin.filter(function (id) { return CARDS.has(id) && ids.indexOf(id) < 0; }) : [];   // the ones he has said today stay behind him, so Back can reach them
+  session = { mode: mode, ids: had.concat(ids), pos: had.length, far: had.length, todo: ids.slice(), said: {}, skips: {}, out: {}, again: {}, tag: tag, from: from || '' };
   showCard();
 }
+// ---------- back, skip and next ----------
+// Dec 24, 2026: “On pronounce I also should be able to go back to one I skipped.”  Until then the only way past a phrase was “I can’t record now,” which counted
+// it as said, and there was no way back.  Now a skipped phrase gets no grade.  It comes round once more at the end, and if he skips it again it waits on the
+// finish page.  Back goes to the phrase before, said or skipped.  One he has already said counts once, however often he goes back to it.
+// session.ids: the phrases behind him, this one, and the ones still to come.  far: where the ones still to come begin.  out: skipped twice, so left for later.
+function isDone(id) { return !session ? false : session.mode === 'daily' ? !!LOG && LOG.fin.indexOf(id) >= 0 : !!session.said[id]; }
+function toCome() { return (session.mode === 'daily' ? left() : session.todo).filter(function (id) { return !session.out[id]; }); }
+function dealt() {   // this phrase has been said or skipped: line up what is left, and go on
+  if (session.pos >= session.far) session.far = session.pos + 1;
+  session.ids = session.ids.slice(0, session.far).concat(toCome()); goOn();
+}
+function goOn() {   // the next phrase he hasn't said
+  var s = session, i = s.pos + 1; while (i < s.ids.length && (isDone(s.ids[i]) || (s.out[s.ids[i]] && i >= s.far))) i++;
+  if (i < s.ids.length) { s.pos = i; showCard(); return; }
+  put('meta', LOG).catch(function () {});
+  if (s.mode === 'daily') go(LOG.grades.length ? 'done' : 'home'); else if (s.from) go(s.from); else { go('home'); toast('Extra practice finished.'); }
+}
+function skipped() { return LOG && LOG.fin && LOG.skip ? left().filter(function (id) { return LOG.skip[id]; }) : []; }   // the phrases of today that he skipped and hasn't said since
 function logTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.max(LOG.time || 0, Math.round(clockAllDay(LANG))); }   // the whole clock, listening and extra practice too, for the minutes on Stats
 function addTime() { logTime();
   if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
   LOG.seconds = (LOG.seconds || 0) + Math.min(180, (Date.now() - cv.started) / 1000); } }
-function advance() {
-  session.pos++;
-  if (session.pos < session.ids.length) { showCard(); return; }
-  var s = session;
-  put('meta', LOG).catch(function () {});
-  if (s.mode === 'daily') go('done'); else if (s.from) go(s.from); else { go('home'); toast('Extra practice finished.'); }
-}
 function playModel(slow, name, quiet) {
   var c = cv.card; stopAll(); setPlaying(name);
   var p = c.audio ? playEl(pA, cv.modelUrl, slow ? 0.72 : 1, { quiet: quiet }) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
-  return p.then(function (ok) { if (ok) setPlaying(null); return ok; });
+  return p.then(function (ok) { if (ok) { setPlaying(null); if (cv && cv.card === c && c.audio && isFinite(pA.duration)) cv.modelLen = pA.duration; } return ok; });   // modelLen: how long the phrase takes the speaker, so a recording knows how long to wait
 }
 function playRung(quiet) {   // one piece of a long word; once it has sounded, the big button adds the next
   var c = cv; stopAll(); setPlaying('rung');
@@ -2917,12 +2973,11 @@ function playStored(id, which, name) {
     return;
   }
   // wake the player inside the tap, then swap in the stored recording once it has been read
-  var my = token, un = unlock(pA, SILENT);
+  var my = token, un = unlock(pB, SILENT);
   get('recs', id + (which === 'first' ? '|first' : '|last')).then(function (r) {
     if (my !== token) return;
     if (!r) { setPlaying(null); toast('No recording of this phrase yet.'); return; }
-    var u2 = URL.createObjectURL(new Blob([r.buf], { type: r.type }));
-    un.then(function () { return my === token ? playEl(pA, u2, 1) : false; }).then(function () { URL.revokeObjectURL(u2); if (my === token) setPlaying(null); });
+    return Promise.all([playCopy(new Blob([r.buf], { type: r.type }), 0), un]).then(function (x) { return my === token ? playEl(pB, x[0].url, 1, { off: x[0].off }) : false; }).then(function () { if (my === token) setPlaying(null); });
   }).catch(function () { setPlaying(null); });
 }
 function heardAfter(slow, name, quiet) {   // Listen becomes Your turn once the model has played through
@@ -2996,6 +3051,10 @@ var actions = {
   auto: function () { SETTINGS.auto = !auto(); put('meta', SETTINGS).then(keepPlace); },
   guide: function () { EAR.guideOff = !EAR.guideOff; put('meta', EAR).then(keepPlace); },
   'es-all': function () { SETTINGS.esAll = !SETTINGS.esAll; put('meta', SETTINGS).then(function () { return replan('es'); }).then(keepPlace); },   // Spanish: just the r, or every sound again
+  fa: function () {   // Farsi, put away or brought back
+    SETTINGS.fa = !SETTINGS.fa; setList(); if (LIST.indexOf(LANG) < 0) setLang('fr'); LOG = null; DIRTY = true;
+    put('meta', SETTINGS).then(function () { return replan('fr'); }).then(keepPlace);
+  },
   'lang-go': function (el) {   // straight from one language's last phrase into the other's practice
     var l = LANGS[el.dataset.l] ? el.dataset.l : 'fr'; if (!langCount(l)) return;
     prime(); setLang(l); stopAll(); cleanupCard(); session = null; beginDay();
@@ -3051,6 +3110,17 @@ var actions = {
   'ear-more': function () { var then = ER ? ER.then : 'home', from = ER && ER.from; startEar(left().length ? then : 'home', true); ER.from = from; },
   'more-new': function (el) { prime(); openLang(el.dataset.l || ''); loadLog().then(function () { var p = pickCards(5, new Set(LOG.plan)); if (!p.ids.length) { toast('You’ve said every phrase there is today.'); render(); return; } LOG.plan = LOG.plan.concat(p.ids); return put('meta', LOG).then(beginDay); }); },
   'drill-tag': function (el) { prime(); drill(el.dataset.tag); },
+  back: function () { if (!session || session.pos < 1) return; prime(); addTime(); session.pos--; showCard(); },
+  skip: function () {
+    var s = session, id = cv.card.id; prime(); addTime(); stopAll(); if (isDone(id)) { goOn(); return; }
+    var n = s.skips[id] = (s.skips[id] || 0) + 1, more = toCome().some(function (x) { return x !== id; });
+    if (n > 1 || !more) s.out[id] = 1; else toast('You’ll get it again at the end.');
+    if (s.mode === 'daily') { LOG.plan = LOG.plan.filter(function (x) { return x !== id; }).concat(id); (LOG.skip = LOG.skip || {})[id] = 1; put('meta', LOG).catch(function () {}); }
+    else s.todo = s.todo.filter(function (x) { return x !== id; }).concat(id);
+    dealt();
+  },
+  'skipped-go': function () { prime(); loadLog().then(function () { var ids = skipped(); if (ids.length) startSession('daily', ids.concat(left().filter(function (id) { return ids.indexOf(id) < 0; }))); }); },
+  cancel: function () { var c = cv; abortRec(); if (!c) return; c.phase = 'idle'; c.heard = true; c.trouble = null; renderPanel(); },
   exit: function () { var s = session, t = $('#toast'); if (t) t.classList.remove('show'); addTime(); put('meta', LOG).catch(function () {}); go(s && s.from ? s.from : 'home'); },
   marks: function () { cv.allMarks = !cv.allMarks; redrawCard(); },
   listen: function () { heardAfter(false, 'listen'); },
@@ -3064,29 +3134,33 @@ var actions = {
   word: function () { var c = cv; stopAll(); setPlaying('word'); playEl(pA, c.pieces[c.pieces.length - 1], 1).then(function (ok) { if (ok && cv === c) setPlaying(null); }); },
   slow: function () { heardAfter(true, 'slow'); },
   rec: function () { if (cv.phase === 'recording') stopRec(); else { prime(); startRec(); } },
-  redo: function () { stopAll(); cv.phase = 'idle'; cv.heard = true; renderPanel(); startRec(); },
+  redo: function () { stopAll(); prime(); cv.phase = 'idle'; cv.heard = true; startRec(); },
   mine: function () { playMine(); },
-  first: function () { stopAll(); setPlaying('first'); playEl(pB, cv.first.url, 1).then(function (ok) { if (ok) setPlaying(null); }); },
-  nograde: function () { stopAll(); cv.showGrades = true; cv.heard = true; renderPanel(); },
+  first: function () { stopAll(); setPlaying('first'); playHim(cv.first.blob, modelHi()).then(function (ok) { if (ok) setPlaying(null); }); },
+  nomic: function () { stopAll(); session.nomic = true; cv.trouble = null; if (cv.phase === 'recorded') cv.phase = 'idle'; cv.heard = true; renderPanel(); },   // for the rest of this practice he says it out loud, without recording
+  usemic: function () { session.nomic = false; renderPanel(); },
   grade: function (el) {
-    var c = cv.card, id = c.id, g = el.dataset.g; prime(); addTime(); stopAll();
-    var a = session.again = session.again || {}, n = g === 'again' ? (a[id] = (a[id] || 0) + 1) : 0;
-    applyGrade(id, g, session.mode !== 'daily').then(function () {
-      if (g === 'again' && (n > 1 || session.mode !== 'daily')) toast('You’ll get it again next time.');
-      if (session.mode !== 'daily') { advance(); return; }
+    var c = cv.card, id = c.id, g = el.dataset.g, s = session; prime(); addTime(); stopAll();
+    var n = g === 'again' ? (s.again[id] = (s.again[id] || 0) + 1) : 0;
+    applyGrade(id, g, s.mode !== 'daily').then(function () {
+      if (g === 'again' && (n > 1 || s.mode !== 'daily')) toast('You’ll get it again next time.');
+      if (s.mode !== 'daily') { s.said[id] = 1; s.todo = s.todo.filter(function (x) { return x !== id; }); dealt(); return; }
       if (n === 1) {   // not yet, the first time: a different phrase with the same sound comes next, and this one returns at the end
-        var i = LOG.plan.indexOf(id); if (i >= 0) LOG.plan.splice(i, 1);
+        LOG.plan = LOG.plan.filter(function (x) { return x !== id; }); LOG.fin = LOG.fin.filter(function (x) { return x !== id; });
         var sib = !isHard(c) && (LOG.extra || 0) < 2 ? sibling(c) : null, rest = left();
         toast(sib ? 'Another one like it is next.' : 'You’ll get it once more today.');
         if (sib) { LOG.extra = (LOG.extra || 0) + 1; LOG.plan.splice(rest.length ? LOG.plan.indexOf(rest[0]) : LOG.plan.length, 0, sib.id); }
         LOG.plan.push(id);
       } else if (LOG.fin.indexOf(id) < 0) LOG.fin.push(id);
-      session.ids = session.ids.slice(0, session.pos + 1).concat(left());
+      if (LOG.skip) delete LOG.skip[id];
       put('meta', LOG).catch(function () {});
-      advance();
+      dealt();
     });
   },
-  next: function () { prime(); addTime(); advance(); },
+  next: function () {
+    var s = session, id = cv.card.id; prime(); addTime(); stopAll(); if (isDone(id)) { goOn(); return; }
+    s.said[id] = 1; s.todo = s.todo.filter(function (x) { return x !== id; }); dealt();
+  },
   'hard-first': function (el) { playStored(el.dataset.id, 'first', el.dataset.play); },
   'hard-model': function (el) { playStored(el.dataset.id, 'model', el.dataset.play); },
   'send-recs': function (el) { sendRecordings(el.dataset.l); },
@@ -3106,7 +3180,7 @@ document.addEventListener('keydown', function (e) {
   if (k === ' ' || k === 'Enter') { if (own) return; b = $('.ctl .main') || $('.earbtn') || $('.start') || $('.all3'); }
   else if (k === 'Escape') b = $('.bar .round') || $('.bk') || $('.st .who [data-go="home"]');
   else if (/^Arrow(Left|Right)$/.test(k) && isStat(view.name)) { if (view.name === 'changed' && $('.turn')) b = k === 'ArrowLeft' ? $('.turn') : $('.fh .turn:last-child'); else { e.preventDefault(); beside(k === 'ArrowLeft' ? -1 : 1); return; } }
-  else b = document.querySelector('.panel [data-key="' + (/^[a-z0-9]$/.test(k) ? k : '') + '"]');
+  else b = document.querySelector('.panel [data-key="' + (/^([a-z0-9]|Arrow(Left|Right))$/.test(k) ? k : '') + '"]');
   if (b) { e.preventDefault(); b.click(); }
 });
 $('#file').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; if (f) handleFile(f); });
@@ -3126,6 +3200,7 @@ async function init() {
     var m = await get('meta', 'packs'); PACKS = m ? m.list : []; rebuildLabels();
     var st = await get('meta', 'settings'); if (st) SETTINGS = st;
     if (!SETTINGS.perDay) SETTINGS.perDay = 10;
+    setList();
     if (!SETTINGS.mins || typeof SETTINGS.mins !== 'object') SETTINGS.mins = { fr: 6, es: 2, fa: 6 };
     if (!SETTINGS.esR) { SETTINGS.esR = 1; SETTINGS.mins.es = 2; await put('meta', SETTINGS); }   // once, Dec 18, 2026: Spanish is back for the r alone, two minutes
     var so = await get('meta', 'sounds'); if (so && so.tags) SOUNDS = so;
@@ -3151,7 +3226,7 @@ async function init() {
   sync(false);
   loadEar();
 }
-window.__pron = { fit: function (t) { return [phSize(t), tidy(esc(t))]; }, esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, numbers: function () { countAll(); return JSON.parse(JSON.stringify(STATS)); }, voice: function () { return VOICE; }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { if (!CARDS.has(id)) return false; session = { mode: 'drill', ids: [id], pos: 0 }; showCard(); return true; }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, id: cv && cv.card ? cv.card.id : null, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.showGrades || cv.phase === 'recording' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
+window.__pron = { fit: function (t) { return [phSize(t), tidy(esc(t))]; }, esday: function (d) { return [spanishDay(d), nextDay('es')]; }, day: function (l, d) { return [practiceDay(l, d), nextDay(l), whenNext(l)]; }, lang: function (l) { setLang(l); view = { name: 'home' }; return render(); }, clock: function (l) { return clockOf(l || LANG); }, melody: function () { return cv && cv.mel ? { m: (cv.mel.m || []).filter(Boolean).length, y: (cv.mel.y || []).filter(Boolean).length } : null; }, ear: function () { return { er: ER && { pos: ER.pos, n: ER.items.length, done: !!ER.done, ans: ER.ans }, log: LOG && LOG.ear || null, stats: Object.keys(EAR.items).length }; }, playing: function () { return [!pA.paused && !pA.ended, !pB.paused && !pB.ended]; }, voice: function (id) { var c = CARDS.get(id); return c ? [c.voice, !!c.audio] : null; }, notes: function (d) { return importNotes(d).then(function (n) { render(); return n; }); }, grade: function (g) { if (cv) actions.grade({ dataset: { g: g } }); }, start: function () { actions.start(); }, sum: function () { return JSON.parse(JSON.stringify(SUM)); }, numbers: function () { countAll(); return JSON.parse(JSON.stringify(STATS)); }, voice: function () { return VOICE; }, order: function () { return dayOrder(); }, wave: function () { return cv && cv.wave ? { m: !!cv.wave.m, y: !!cv.wave.y, ys: cv.wave.y ? [cv.wave.y.a, cv.wave.y.b, cv.wave.y.hi] : null, silent: !!cv.silent } : null; }, auto: function (v) { SETTINGS.auto = !!v; return put('meta', SETTINGS); }, shift: function (n) { SHIFT = n; LOG = null; return render(); }, plan: function () { return left().map(function (id) { var c = CARDS.get(id); return [tierOf(c), c.tags.join('+'), plain(c.prompt).slice(0, 28), ST.has(id) ? 'seen' : 'new', c.id]; }); }, sounds: function () { return JSON.parse(JSON.stringify(SOUNDS.tags)); }, open: function (id) { var ids = [].concat(id).filter(function (x) { return CARDS.has(x); }); if (!ids.length) return false; startSession('drill', ids); return true; }, run: function () { return session && { mode: session.mode, ids: session.ids.slice(), pos: session.pos, far: session.far, out: Object.keys(session.out), fin: LOG.fin.slice(), left: left(), grades: LOG.grades.slice(), skipped: skipped() }; }, log: function () { return JSON.parse(JSON.stringify(LOG)); }, copy: async function () { var c = await playCopy(cv.mine.blob, modelHi()), ab = await decodeBlob(await (await fetch(c.url)).blob(), 44100); return { copy: loudOf(ab).hi, model: modelHi(), raw: cv.wave.y.hi, off: c.off, sec: ab.duration }; }, langs: function () { return LIST.slice(); }, state: function () { return { cards: CARDS.size, seen: ST.size, view: view.name, id: cv && cv.card ? cv.card.id : null, phase: cv && cv.phase, step: cv ? (cv.phase === 'recorded' ? 3 : cv.heard || cv.phase !== 'idle' ? 2 : 1) : 0, connected: !!SYNC.connected, sync: syncState, done: SYNC.done.slice(), device: DEVICE && deviceCode().join(' ') }; } };
 init();
 })();
 </script>
