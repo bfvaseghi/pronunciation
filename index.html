@@ -266,8 +266,13 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .earfb{width:100%;background:var(--card);border-radius:28px;padding:20px 18px;display:flex;flex-direction:column;align-items:center;gap:7px}
 .earfb .v{font-size:20px;font-weight:650;color:var(--ok);display:flex;align-items:center;gap:7px}.earfb.bad .v{color:var(--miss)}
 .earsent{font-size:30px;line-height:1.15;font-weight:550;text-wrap:balance}
-.cmp{display:flex;align-items:center;gap:11px;margin-top:8px;padding:7px 18px 7px 7px;border-radius:26px;background:var(--q);color:var(--d);font-weight:600;font-size:16px;line-height:1.2;text-align:left}.cmp.air{background:var(--air);color:var(--airc)}
-.cmp .pi{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}.cmp em{display:block;font:500 18px/1.2 var(--say);color:var(--ink)}
+.two .ltr{font:550 46px/1 var(--say);letter-spacing:.02em}.two .sm{font-size:17px;line-height:1.35}
+.prs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.prs h2{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:21px;color:var(--d);margin-bottom:4px}.prs h2.air{color:var(--airc)}.prs h2 .d{width:46px}
+.prs button{min-height:66px;border-radius:24px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:11px;font:550 28px var(--say);color:var(--ink)}.prs button svg{color:var(--b);flex:none}.prs button.air svg{color:var(--airc)}.prs button.playing{box-shadow:0 0 0 3px var(--b)}.prs button.air.playing{box-shadow:0 0 0 3px var(--airc)}.prs u{text-decoration:none;font-weight:700;color:var(--b)}.prs .air u{color:var(--airc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.big.rule{display:grid;gap:3px;font-size:21px}.big.rule span{display:block}
+.bz{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.bz h1{text-wrap:balance}.bz .bs{font-size:19px;line-height:1.35;min-height:52px;text-wrap:balance}.bzs{width:100%;background:var(--card);border-radius:28px;padding:18px 16px 16px;display:grid;gap:8px;justify-items:center}.bzs svg{width:100%;height:112px;overflow:visible}.bzs path{fill:none;stroke:var(--dash);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.bzs.hum path{stroke:var(--b)}.bzs.air path,.bzs .a{stroke:var(--airc);stroke-width:3.4}.bzs .h{stroke:var(--b)}.bzs path{vector-effect:non-scaling-stroke}.bzs b{font-size:23px;font-weight:650;min-height:30px;color:var(--soft)}.bzs.hum b{color:var(--d)}.bzs.air b{color:var(--airc)}
+.bzc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.bzc i{font-style:normal;min-height:48px;border-radius:18px;background:var(--glass);display:grid;place-items:center;align-content:center;font-size:15px;font-weight:600;line-height:1.15;color:var(--soft);padding:4px}.bzc i.on{background:var(--card);color:var(--d);box-shadow:0 0 0 2px var(--b)}.bzc i.got{color:var(--ok);background:var(--card)}
+.rr{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:2px}.rr button{min-height:62px;border-radius:22px;background:var(--q);color:var(--d);display:flex;align-items:center;justify-content:center;gap:9px;text-align:left;line-height:1.15}.rr button.air{background:var(--air);color:var(--airc)}.rr b{font:600 20px/1.1 var(--say);color:var(--ink);display:block}.rr span span{font-size:15px;font-weight:600}.rr .playing{box-shadow:0 0 0 3px currentColor}.earfb .from{margin-top:9px;font-size:16px;color:var(--soft)}
 .two{display:flex;flex-direction:column;gap:12px;width:100%}.two section{border-radius:28px;padding:20px 18px;background:var(--card);display:flex;flex-direction:column;gap:11px;align-items:center;color:var(--d)}.two section.air{color:var(--airc)}
 .two h2{font-size:23px;display:flex;gap:9px;align-items:center}.two p{color:var(--ink);text-wrap:balance}
 .trio{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.air .trio button{background:var(--air)}.trio button{min-height:48px;padding:0 16px;border-radius:24px;background:var(--q);display:flex;align-items:center;gap:7px;font:600 19px var(--say)}.trio .playing{box-shadow:0 0 0 3px currentColor}
@@ -275,7 +280,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 /* the end of a practice */
 .finish{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 0 0}.finish .earb{width:196px;margin-bottom:4px}.scr{font-size:21px;line-height:1.2;font-weight:600;color:var(--soft)}.scr b{font-size:40px;font-weight:650;color:var(--ink)}
-.two h2 .d{width:44px}.earans .d{width:46px}
+.two h2 .d{width:44px}.earans .d{width:46px}@media (max-height:700px){.two section{padding:14px;gap:8px}.two .ltr{font-size:38px}.prs button{min-height:54px;font-size:25px}.bzs svg{height:78px}.bz{gap:10px}}
 .donepage{max-width:none;gap:0;padding-inline:0;overflow-x:hidden}.donepage .hm b{font-size:clamp(38px,11.6vw,50px);margin-bottom:4px}.donepage .start{margin-top:14px;cursor:default}.donepage .disc{transform:none!important}.donepage>.down,.donepage>.run{width:calc(100% - 2*var(--pad));max-width:520px;margin-inline:auto}.run{margin-top:26px;padding-top:21px;border-top:1px solid var(--line)}
 
 /* lists */
@@ -1543,7 +1548,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.5.0', DEVICE = null;
+var APP_V = '2.6.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -2627,7 +2632,7 @@ function roundsHtml(all) {   // every day he listened, as tall as what he heard 
   return '<div class="rounds">' + vsvg(353, 84, out) + '<p style="width:' + r1(100 * ((list.length - 1) * step + th) / 353) + '%"><span>' + shortDate(list[0].d) + '</span><span>' + (list.length < 3 ? '' : list[list.length - 1].d === dayStr() ? 'Today' : shortDate(list[list.length - 1].d)) + '</span></p></div>';
 }
 function vHearing() {
-  var all = rounds(), e = earNow(), go = EARSET ? '<button class="go" data-act="ear-extra">' + ic('ear', 20) + 'Listen to 8' + (all.length ? ' more' : '') + '</button>' : '';
+  var all = rounds(), e = earNow(), go = EARSET ? '<button class="go" data-act="ear-extra">' + ic('ear', 20) + 'Listen to 8' + (all.length ? ' more' : '') + '</button><button class="link" style="display:block;margin:6px auto 0" data-act="two-open">What’s the difference?</button>' : '';
   if (!e) return statPage('listening', sayEar(e), '<div class="ers"><div class="er hum">' + dFork() + '<div><p><b>One hums</b></p></div></div><div class="er air">' + dBreath() + '<div><p><b>One is just air</b></p></div></div></div>' + cap2('Each French day opens with a minute of listening, and how often you’re right shows up here.') + go);
   var hum = earKind('hum'), air = earKind('air'), both = hum.n > 4 && air.n > 4;
   var fooled = EARSET ? Object.keys(EAR.items).filter(function (id) { return EAR.items[id].wrong && earItem(id); }).sort(function (a, b) { return EAR.items[b].wrong - EAR.items[a].wrong || String(EAR.items[b].last).localeCompare(String(EAR.items[a].last)); }).map(earItem) : [], few = wide() ? 14 : 10, some = OPENED.fooled || fooled.length <= few + 2 ? fooled : fooled.slice(0, few);
@@ -2736,6 +2741,7 @@ function loadEar() {
   return fetch('ear/r.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || d.format !== 'pron-ear-1' || !Array.isArray(d.items)) return;
     var ok = d.items.filter(function (x) { return x && (x.k === 'hum' || x.k === 'air') && typeof x.fr === 'string' && /^ear\/r\/[\w-]+\.mp3$/.test(x.audio || '') && Array.isArray(x.r); });
+    ok.forEach(function (x) { if (!/^ear\/cut\/[\w-]+\.mp3$/.test(x.cut || '')) x.cut = ''; });
     if (!ok.length) return;
     var was = !!EARSET; EARSET = { items: ok };
     if (!was && (view.name === 'home' || view.name === 'listening')) render();
@@ -2743,11 +2749,11 @@ function loadEar() {
     var mark = 'pron-ear-cached', tag = APP_V + '|' + (d.made || '') + '|' + ok.length, had = '';
     try { had = localStorage.getItem(mark) || ''; } catch (e) {}
     if (had !== tag && navigator.onLine !== false && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
-      var pending = ok.length, good = 0;   // marked done only when every clip came back, so an early close tries again
-      ok.forEach(function (x, i) {
+      var files = twoFiles().concat(ok.map(function (x) { return x.audio; }), ok.map(function (x) { return x.cut; }).filter(Boolean)), pending = files.length, good = 0;   // marked done only when every clip came back, so an early close tries again
+      files.forEach(function (f, i) {
         setTimeout(function () {
-          fetch(x.audio).then(function (r) { if (r.status === 200) good++; }).catch(function () {}).then(function () {
-            if (--pending === 0 && good === ok.length) { try { localStorage.setItem(mark, tag); } catch (e) {} }
+          fetch(f).then(function (r) { if (r.status === 200) good++; }).catch(function () {}).then(function () {
+            if (--pending === 0 && good === files.length) { try { localStorage.setItem(mark, tag); } catch (e) {} }
           });
         }, 2000 + i * 200);
       });
@@ -2756,7 +2762,7 @@ function loadEar() {
 }
 function earDue() { return LANG === 'fr' && !!EARSET && !(LOG && LOG.ear) && left().length > 0; }
 function earPick(kind, n, used, spk, words) {
-  var t = dayStr(), st = EAR.items, list = EARSET.items.filter(function (x) { return x.k === kind && !used.has(x.id); });
+  var t = dayStr(), st = EAR.items, list = EARSET.items.filter(function (x) { return x.k === kind && x.cut && !used.has(x.id); });
   list.forEach(function (x) { x._r = Math.random(); });
   function rank(x) { var s = st[x.id]; return !s ? 1 : s.wrong && s.last < t ? 0 : 2; }   // missed before first, then never heard, then the rest
   list.sort(function (a, b) { var sa = st[a.id], sb = st[b.id]; return rank(a) - rank(b) || String(sa ? sa.last : '').localeCompare(String(sb ? sb.last : '')) || a._r - b._r; });
@@ -2777,7 +2783,7 @@ function earRound(then) {
     if (!s.some(function (x, i) { return i > 1 && x.k === s[i - 1].k && x.k === s[i - 2].k; })) { best = s; break; }
   }
   ER = { items: best, pos: 0, ans: null, right: 0, extra: 0, then: then, used: used, misses: { hum: 0, air: 0 }, wait: {}, ready: {} };
-  best.forEach(earFetch);   // load the round ahead, so each clip plays at once and the round works offline
+  best.forEach(function (x) { earFetch(x); earFetch(cutOf(x)); });   // load the round ahead, so each clip plays at once and the round works offline
 }
 // Each clip is played from a copy in memory.  Played straight from its address, an iPhone asks for it in pieces, and
 // offline the service worker can only answer with the whole file, which Safari refuses to play.
@@ -2800,14 +2806,20 @@ function earSentence(x) {
   var a = x.r[0], b = x.r[1], s = x.fr;
   return esc(s.slice(0, a)) + '<span class="focus">' + esc(s.slice(a, b)) + '</span>' + esc(s.slice(b));
 }
-function earWhy(x) {   // why this R hums or not, in a few words; the blue letters are the R and any consonant right before it
+function earWhy(x) {   // why this R hums or not: it copies the letter before it.  The blue letters are the R and any consonant right before it
   var l = x.fr.slice(x.r[0], x.r[1]).toLowerCase().replace(/r[^]*$/, '').slice(-1).toUpperCase();
-  if (x.k === 'air') return l ? 'It comes right after ' + (l === 'F' ? 'an F' : 'a ' + l) + '.' : 'You can’t sing it.';
-  return l ? 'The ' + l + ' hums, so the R hums too.' : 'You could sing it.';
+  if (x.k === 'air') return l ? 'The ' + l + ' is just air, so the R is too.' : 'No hum in it.';
+  return l ? 'The ' + l + ' hums, so the R hums too.' : 'No P, T, C or F right before it, so it hums.';
 }
-// ---------- how to tell the two R's apart (Dec 10, 2026, at Bardia’s request) ----------
-// He kept mixing the two up, so a round opens with both, each in a few words and three clips (shorter still since Dec 19).
-var EAR_PAIRS = [['351700', '334394'], ['262691', '104504'], ['472731', '472998']];   // hum, air — same speaker each time
+// ---------- the two R's, a step at a time (Dec 25, 2026) ----------
+// Bardia, for the third time: “I still don't understand the difference between hummed and airy r.”  What he had was two descriptions and six words that
+// had nothing in common.  So the lesson starts from two sounds he already makes, V and F, which differ in the same one way; plays pairs of words that rhyme,
+// whole and then from the R on, where it can be heard; gives him the rule that settles it (the R copies the letter before it); and has him make both while
+// the screen shows whether his throat hums.  The recordings are cut and nothing else: no voice is stretched or made up.
+var TWO = [['vrai', 'frais'], ['droit', 'trois'], ['gris', 'prix']];   // hums, just air.  One speaker says both words of a pair.
+function twoItem(id) { return { id: 'p-' + id, audio: 'ear/pairs/' + id + '.mp3' }; }
+function twoFiles() { var out = []; TWO.forEach(function (p) { p.forEach(function (w) { out.push(twoItem(w).audio, twoItem(w + '-r').audio); }); }); return out; }
+function cutOf(x) { return { id: x.id + '-r', audio: x.cut }; }   // the same clip from the R on, said twice
 function earItem(id) { return EARSET && EARSET.items.find(function (x) { return x.id === id; }); }
 function playEarItem(x, rate, tag) {
   if (!x || !ER) return;
@@ -2821,15 +2833,18 @@ function earWord(x) { var a = x.r[0], s = x.fr, i = a, j = a; while (i > 0 && /[
 function earContrast(x) {   // one clip of the other kind, the same speaker when there is one
   if (!ER.cmp) ER.cmp = {};
   if (ER.cmp[x.id] !== undefined) return ER.cmp[x.id] ? earItem(ER.cmp[x.id]) : null;
-  var other = x.k === 'hum' ? 'air' : 'hum', pool = EARSET.items.filter(function (y) { return y.k === other && y.speaker === x.speaker; });
-  if (!pool.length) pool = EARSET.items.filter(function (y) { return y.k === other; });
+  var other = x.k === 'hum' ? 'air' : 'hum', pool = EARSET.items.filter(function (y) { return y.k === other && y.cut && y.speaker === x.speaker; });
+  if (!pool.length) pool = EARSET.items.filter(function (y) { return y.k === other && y.cut; });
   var y = pool[Math.floor(Math.random() * pool.length)];
   ER.cmp[x.id] = y ? y.id : '';
-  if (y) earFetch(y);
+  if (y) earFetch(cutOf(y));
   return y || null;
 }
-function egBtn(x) { return x ? '<button data-act="ear-demo" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '" lang="fr">' + ic('play', 14) + esc(earWord(x)) + '</button>' : ''; }
-function startEar(then, more) { earRound(then); ER.guide = !more && !EAR.guideOff; EAR_PAIRS.forEach(function (p) { p.forEach(function (id) { var x = earItem(id); if (x) earFetch(x); }); }); view = { name: 'ear' }; if (!ER.guide) playEar(); render(); }
+function startEar(then, more, how) {   // how: 'all' opens the lesson.  The first round ever opens it too, and later ones a reminder of the rule, unless he turned that off.
+  buzzStop(); earRound(then); ER.guide = how || (more ? '' : !EAR.two ? 'all' : EAR.guideOff ? '' : 'rule'); ER.step = ER.guide === 'rule' ? 2 : 0;
+  if (ER.guide) loadTwo(); view = { name: 'ear' }; if (!ER.guide) playEar(); render();
+}
+function loadTwo() { TWO.forEach(function (p) { p.forEach(function (w) { earFetch(twoItem(w)); earFetch(twoItem(w + '-r')); }); }); }
 function playBar(pos, total, act, label, half, segs) {   // the way out, a segment for each phrase, and the clock.  segs: how each one stands, when that isn't just the ones before and after
   var out = '', i;
   if (segs && total <= 18) out = segs.map(function (x) { return '<i class="' + x + '"></i>'; }).join('');
@@ -2842,13 +2857,97 @@ function side(act, icon, label, o) { o = o || {}; return act ? '<button class="s
 function main(act, icon, label, o) { o = o || {}; return '<button class="main' + (o.cls ? ' ' + o.cls : '') + '" data-act="' + act + '"' + (o.data || '') + (o.play ? ' data-play="' + o.play + '"' : '') + (o.aria ? ' aria-label="' + o.aria + '"' : '') + '><span class="ci">' + ic(icon, 38) + '</span><span>' + label + '</span>' + (o.under ? '<em>' + o.under + '</em>' : '') + '<kbd>space</kbd></button>'; }
 function ctl(a, b, c) { return '<div class="ctl">' + a + b + c + '</div>'; }
 
+function twoBtn(id, label) { return '<button data-act="ear-two" data-id="' + id + '" data-play="egp-' + id + '"' + (label ? '' : ' lang="fr"') + '>' + ic('play', 14) + (label || id) + '</button>'; }
+function twoCard(kind, head, line, btns) { return '<section class="' + kind + '"><h2>' + (kind === 'hum' ? dFork() : dBreath()) + head + '</h2>' + line + (btns ? '<div class="trio">' + btns + '</div>' : '') + '</section>'; }
 function vEarGuide() {
-  var pairs = EAR_PAIRS.map(function (p) { return [earItem(p[0]), earItem(p[1])]; }).filter(function (p) { return p[0] && p[1]; });
-  return '<div class="screen">' + playBar(0, ER.items.length, 'ear-exit', 'Stop the warm-up') + '<main class="scroll stage solo"><h1>Two French R’s</h1><div class="two">' +
-    '<section class="hum"><h2>' + dFork() + 'One hums</h2><p>A gargle with a song in it. Your throat buzzes.</p><div class="trio">' + pairs.map(function (p) { return egBtn(p[0]); }).join('') + '</div></section>' +
-    '<section class="air"><h2>' + dBreath() + 'One is just air</h2><p>A gargle in a whisper. No buzz.</p><div class="trio">' + pairs.map(function (p) { return egBtn(p[1]); }).join('') + '</div></section></div>' +
-    '<p class="big">Can you sing it? Then it hums.</p></main><footer class="panel">' + ctl(side(), main('ear-guide-done', 'play', ER.mid ? 'Back to it' : 'Start'), side()) +
-    (ER.mid ? '' : '<button class="link quiet" data-act="ear-guide-off">' + (EAR.guideOff ? 'Show this every time' : 'Skip this next time') + '</button>') + '</footer></div>';
+  var rule = ER.guide === 'rule', n = ER.step, body, foot, out = ER.mid ? 'Back to it' : 'Start';
+  if (n === 0) body = '<h1>Two sounds you already make</h1><p class="big">Hand on your throat. Hold each one.</p><div class="two">' +
+    twoCard('hum', 'V hums', '<p class="ltr">vvvv</p><p>Your throat buzzes.</p>') + twoCard('air', 'F is just air', '<p class="ltr">ffff</p><p>Nothing buzzes.</p>') + '</div>';
+  else if (n === 1) body = '<h1>The French R does both</h1><div class="two">' +
+    twoCard('hum', 'This R hums', '<p>Like V. Like <b>gh</b> in Farsi <b>ghazâ</b>.</p>', twoBtn('vrai') + twoBtn('vrai-r', 'From the R')) + twoCard('air', 'This R is just air', '<p>Like F. Like <b>kh</b> in Farsi <b>khub</b>.</p>', twoBtn('frais') + twoBtn('frais-r', 'From the R')) + '</div><p class="big">They sound almost the same. Your throat can tell them apart.</p>';
+  else if (n === 2) body = '<h1>The R copies the letter before it</h1><div class="prs"><h2>' + dFork() + 'Hums</h2><h2 class="air">' + dBreath() + 'Just air</h2>' + TWO.map(function (p) {
+    return p.map(function (w, i) { return '<button class="' + (i ? 'air' : 'hum') + '" lang="fr" data-act="ear-two" data-id="' + w + '" data-play="egp-' + w + '">' + ic('play', 15) + '<span><u>' + w.charAt(0) + '</u>' + w.slice(1) + '</span></button>'; }).join(''); }).join('') + '</div><p class="big rule"><span>P, T, C or F before it? Just air.</span><span>If not, it hums.</span></p>';
+  else body = buzzHtml();
+  if (rule) foot = ctl(side('two-first', 'back', 'Explain it'), main('ear-guide-done', 'play', out), side()) + '<button class="link quiet" data-act="ear-guide-off">Don’t show this every time</button>';
+  else if (n < 3) foot = ctl(n ? side('two-back', 'back', 'Back') : side(), main('two-next', 'next', 'Next'), side('ear-guide-done', 'skip', 'Skip'));
+  else foot = buzzFoot(out);
+  return '<div class="screen">' + playBar(rule ? 0 : n, rule ? 1 : 4, 'ear-exit', 'Stop the warm-up', true) + '<main class="scroll stage solo">' + body + '</main><footer class="panel">' + foot + '</footer></div>';
+}
+
+// ---------- does his throat hum? ----------
+// He holds four sounds, and the screen draws what the mic hears: a smooth wave when there is a voice in it, rough little scratches when there is only air.
+// It is McLeod's pitch method again (voicePitch), asked one thing: does this sound repeat itself the way a voice does?  It can't tell an R from an “ah,” so it
+// never says that an R was good.  Nothing is recorded or kept.  The mic is open only while he does this, and nothing plays meanwhile.
+var BZ = null, BUZZ = [
+  { chip: 'vvvv', want: 'hum', h: 'Hold “vvvv”', p: 'Feel it buzz.' },
+  { chip: 'ffff', want: 'air', h: 'Now “ffff”', p: 'Same mouth. No buzz.' },
+  { chip: 'R that hums', want: 'hum', h: 'Now gargle, and hum', p: 'Say “ahh.” Then lift the back of your tongue.' },
+  { chip: 'R that’s air', want: 'air', h: 'Now whisper that gargle', p: 'Your mouth stays put. Turn the hum off.' }];
+function buzzHtml() {
+  var b = BZ, i = b ? b.i : 0, done = i >= BUZZ.length, on = b && b.on, x = BUZZ[Math.min(i, 3)];
+  var h = done ? 'That’s the whole difference' : on || b && b.err ? x.h : 'Now you try', p = done ? 'Same gargle. You turned the hum on, then off.' : b && b.err ? '<b>' + b.err[0] + '.</b> ' + b.err[1] : on ? x.p : 'Hold four sounds, one at a time. The line shows if you hum.';
+  if (micOff() || !micThere()) return '<div class="bz"><h1>Now you try</h1><p class="bs">Hand on your throat.</p></div><div class="two">' + twoCard('hum', 'Gargle, and hum', '<p>Say “ahh.” Then lift the back of your tongue. It buzzes.</p>') + twoCard('air', 'Whisper that gargle', '<p>Your mouth stays put. The buzz stops.</p>') + '</div>';
+  return '<div class="bz"><h1>' + h + '</h1><p class="bs">' + p + '</p><div class="bzs"><svg viewBox="0 0 320 112" preserveAspectRatio="none" aria-hidden="true">' + (done ? '<g transform="scale(.47 1)"><path class="h" d="' + buzzPath('hum', .7, 0) + '"/></g><g transform="translate(169 0) scale(.47 1)"><path class="a" d="' + buzzPath('air', .6, 0) + '"/></g>' : '<path d="' + buzzPath('', 0, 0) + '"/>') + '</svg><b role="status">' + (done ? 'You made both' : on ? b.stream ? 'Go ahead' : b.asked ? askText() : 'One moment' : '') + '</b></div><div class="bzc">' +
+    BUZZ.map(function (q, k) { return '<i class="' + (k < i ? 'got' : k === i && on ? 'on' : '') + '">' + (k < i ? ic('check', 17) : '') + q.chip + '</i>'; }).join('') + '</div></div>';
+}
+function buzzFoot(out) {
+  var done = BZ && BZ.i >= BUZZ.length, on = BZ && BZ.on, no = micOff() || !micThere();
+  if (done || no) return ctl(side('two-back', 'back', 'Back'), ER.only ? main('ear-exit', 'check', 'Done') : main('ear-guide-done', 'next', ER.mid ? out : 'Next'), ER.only ? side('ear-guide-done', 'ear', 'Listen to 8') : no ? side() : side('buzz', 'redo', 'Again'));
+  return ctl(side('two-back', 'back', 'Back'), on ? main('buzz-stop', 'stop', 'Stop') : main('buzz', 'mic', BZ && BZ.err ? 'Try again' : 'Start'), ER.only ? side('ear-exit', 'x', 'Done') : side('ear-guide-done', 'skip', 'Skip'));
+}
+function buzzPath(kind, amp, t) {   // across 0..320, around the middle: a wave for a hum, scratches for air, a flat line for quiet
+  var d = '', i, n = kind === 'air' ? 80 : 64, x, y;
+  for (i = 0; i <= n; i++) { x = 4 + 312 * i / n; var e = Math.sin(Math.PI * i / n); y = 56 + (kind === 'hum' ? Math.sin(i * .62 + t) * (16 + 32 * amp) * Math.pow(e, .5) : kind === 'air' ? (Math.random() * 2 - 1) * (7 + 15 * amp) * Math.pow(e, .5) : 0); d += (i ? 'L' : 'M') + r1(x) + ' ' + r1(y); }
+  return d;
+}
+function buzzStart() {
+  if (BZ && BZ.on || REC) return; if (deadMic()) { reopen(); return; }
+  stopAll(); var b = BZ = { on: true, i: 0, timers: [], at: Date.now(), log: { id: 'two-rs' } }, got = getMic();   // before anything else in this tap
+  if (LATE) { try { b.ac = new (window.AudioContext || window.webkitAudioContext)(); if (b.ac.resume) b.ac.resume().catch(function () {}); } catch (e) {} }
+  render(); function wait(ms, fn) { b.timers.push(setTimeout(function () { if (BZ === b && b.on && !b.stream) fn(); }, ms)); }
+  wait(900, function () { b.asked = true; render(); }); wait(12000, function () { buzzFail(b, { name: 'slow' }); });   // as in startRec
+  got.then(ownMic).then(function (s) {
+    if (BZ !== b || !b.on) { shutTracks(s); backToPlay(); return; }
+    b.stream = s; var t = s.getAudioTracks()[0]; if (t) t.onended = function () { if (BZ === b && b.on) buzzFail(b, { name: 'ended' }); };
+    render(); buzzListen(b);
+  }).catch(function (e) { if (BZ === b && b.on) buzzFail(b, e); else backToPlay(); });
+}
+function buzzFail(b, e) { try { e.fast = Date.now() - b.at < 600; } catch (x) {} b.err = troubleOf(e); b.log.err = e && e.name; b.on = false; shutMic(b); keepTake(b.log); render(); }
+function buzzStop() { var b = BZ; BZ = null; if (b && b.on) { b.on = false; shutMic(b); } }   // he stopped, went on or left
+function buzzHear(x, sr, nsdf) {   // how loud a moment is, and how much it repeats itself (0 to 1)
+  var y = new Float32Array(x.length >> 1), i, m = 0, e = 0; for (i = 0; i < y.length; i++) { y[i] = (x[2 * i] + x[2 * i + 1]) / 2; m += y[i]; } m /= y.length;
+  for (i = 0; i < y.length; i++) { y[i] -= m; } for (i = 0; i < x.length; i++) e += (x[i] - m) * (x[i] - m);
+  return [Math.sqrt(e / x.length), voicePitch(y, 0, y.length, sr / 2, 75, 420, nsdf)[1]];
+}
+function buzzStep(b, v, c) {   // one moment, twenty a second.  Returns what he is doing now: 'hum', 'air' or ''
+  b.all.push(v); if (b.all.length > 160) b.all.shift(); b.peak = Math.max((b.peak || 0) * .995, v);
+  var room = b.room = Math.min(b.room || 1, b.all.slice().sort(function (p, q) { return p - q; })[Math.floor(b.all.length * .12)]) * 1.002, on = v > Math.max(room * 1.9, 0.0004);
+  b.last.push(!on ? '' : c >= .62 ? 'hum' : c < .5 ? 'air' : '?'); if (b.last.length > 6) b.last.shift();
+  var n = { hum: 0, air: 0, '': 0, '?': 0 }; b.last.forEach(function (k) { n[k]++; });
+  return n.hum >= 4 ? 'hum' : n.air >= 4 ? 'air' : n[''] >= 3 ? '' : b.now || '';
+}
+function buzzListen(b) {
+  try {
+    var ac = b.ac = b.ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && ac.resume) { var w = ac.resume(); if (w && w.catch) w.catch(function () {}); }
+    var src = ac.createMediaStreamSource(b.stream), hp = ac.createBiquadFilter(), an = ac.createAnalyser(); hp.type = 'highpass'; hp.frequency.value = 85; an.fftSize = 2048; src.connect(hp); hp.connect(an);   // breath on the mic is mostly rumble
+    var x = new Float32Array(an.fftSize), nsdf = new Float32Array(an.fftSize), T = Date.now(), any = T; b.all = []; b.last = []; b.held = b.off = 0;
+    b.meter = setInterval(function () {
+      if (BZ !== b || !b.on) { clearInterval(b.meter); return; }
+      an.getFloatTimeDomainData(x); var h = buzzHear(x, ac.sampleRate, nsdf), now = Date.now(); if (now - T < 250) { b.all.push(h[0]); return; }   // the first moment is the room
+      b.now = buzzStep(b, h[0], h[1]); if (b.now) any = CLK.act = now;
+      var q = BUZZ[b.i]; if (b.now === q.want) { b.held += .05; b.off = 0; } else if (!b.now) { if (b.last.length > 5) b.tail = false; } else if (!b.tail) { b.off += .05; b.held = Math.max(0, b.held - .05); }
+      buzzPaint(b, q, Math.min(1, h[0] / (b.peak || 1)), now - any > 5000);
+      if (b.held >= .8) { b.held = b.off = 0; b.last = []; b.now = ''; b.tail = true; b.i++; if (b.i >= BUZZ.length) { b.on = false; b.log.why = 'done'; shutMic(b); keepTake(b.log); } render(); }
+      else if (now - any > 25000) { b.log.why = 'quiet'; keepTake(b.log); buzzStop(); render(); }
+    }, 50);
+    b.timers.push(setTimeout(function () { if (BZ === b && b.on && ac.state !== 'running') { LATE = true; buzzFail(b, { name: 'asleep' }); } }, 1500));
+  } catch (e) { buzzFail(b, e); }
+}
+function buzzPaint(b, q, amp, quiet) {
+  var el = $('.bzs'); if (!el) return; el.className = 'bzs ' + b.now; el.firstChild.firstChild.setAttribute('d', buzzPath(b.now, amp, Date.now() / 90));
+  if (b.tail && b.now !== q.want) { el.lastChild.textContent = ''; return; }
+  var say = b.now === q.want ? (b.now === 'hum' ? 'Yes, it hums' : 'Yes, just air') : b.now && b.off > .5 ? (b.now === 'hum' ? 'It hums. Whisper it.' : 'Just air. Now hum it.') : b.now ? (b.now === 'hum' ? 'It hums' : 'Just air') : quiet ? 'I can’t hear you yet' : '';
+  var t = el.lastChild; if (t.textContent !== say && (say || Date.now() - (b.said || 0) > 700)) { t.textContent = say; b.said = Date.now(); }
 }
 function vEar() {
   if (ER.guide) return vEarGuide();
@@ -2859,10 +2958,10 @@ function vEar() {
       ctl(side('ear-more', 'more', '8 more'), toPhrases ? main('ear-go', 'next', 'Your phrases') : main('ear-exit', 'check', 'Done'), side()) + '</footer></div>';
   }
   var x = ER.items[ER.pos], h = head + '<main class="scroll stage solo"><section class="say ear">';
-  if (!ER.ans) return h + '<h1>Does the R hum?</h1><button class="earbtn" data-act="ear-play" data-play="ear" aria-label="Play it again">' + ic('play', 58) + '</button></section></main><footer class="panel"><div class="earans"><button class="hum" data-act="ear-ans" data-k="hum" data-key="1">' + dFork() + 'It hums<small>You could sing it</small></button><button class="air" data-act="ear-ans" data-k="air" data-key="2">' + dBreath() + 'Just air<small>Only a whisper</small></button></div><button class="link quiet" data-act="ear-guide">Show me the two R’s</button></footer></div>';
+  if (!ER.ans) return h + '<h1>Does the R hum?</h1><button class="earbtn" data-act="ear-play" data-play="ear" aria-label="Play it again">' + ic('play', 58) + '</button>' + (x.cut ? '<button class="pip" data-act="ear-r" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '-r">Hear it from the R on</button>' : '') + '</section></main><footer class="panel"><div class="earans"><button class="hum" data-act="ear-ans" data-k="hum" data-key="1">' + dFork() + 'It hums<small>like vvvv</small></button><button class="air" data-act="ear-ans" data-k="air" data-key="2">' + dBreath() + 'Just air<small>like ffff</small></button></div><button class="link quiet" data-act="ear-guide">Show me the two R’s</button></footer></div>';
   var right = ER.ans === x.k, y = earContrast(x);
   return h + '<div class="earfb ' + (right ? 'ok' : 'bad') + '"><p class="v">' + (right ? ic('check', 24) : '') + (right ? 'Yes. ' : 'Not quite. ') + (x.k === 'hum' ? 'It hums.' : 'It’s just air.') + '</p><p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="mean">' + esc(cap(x.en)) + '</p>' : '') + '<p>' + earWhy(x) + '</p>' +
-    (y ? '<button class="cmp ' + y.k + '" data-act="ear-cmp" data-play="eg' + esc(y.id) + '"><span class="pi">' + ic('play', 17) + '</span><span>' + (y.k === 'hum' ? 'Now one that hums' : 'Now one that’s air') + '<em lang="fr">' + earSentence(y) + '</em></span></button>' : '') + '</div></section></main><footer class="panel">' +
+    (y && x.cut ? '<p class="from">Hear one of each, from the R on</p><div class="rr">' + (x.k === 'hum' ? [x, y] : [y, x]).map(function (z) { return '<button class="' + z.k + '" data-act="ear-r" data-id="' + esc(z.id) + '" data-play="eg' + esc(z.id) + '-r">' + ic('play', 16) + '<span><b lang="fr">' + esc(earWord(z)) + '</b><span>' + (z.k === 'hum' ? 'hums' : 'just air') + '</span></span></button>'; }).join('') + '</div>' : '') + '</div></section></main><footer class="panel">' +
     ctl(side('ear-play', 'play', 'Again', { play: 'ear', key: 'a' }), main('ear-next', ER.pos + 1 < n ? 'next' : 'check', ER.pos + 1 < n ? 'Next' : 'See how you did'), side('ear-slow', 'slow', 'Slower', { play: 'ear-slow', key: 's' })) + '</footer></div>';
 }
 
@@ -2926,7 +3025,7 @@ function vMore() {   // what he may want to change is on the page, and everythin
   }).join('') + '</section>';
   function sw(act, on, title, sub) { return '<div class="set"><div><b>' + title + '</b><span>' + sub + '</span></div><button class="sw" role="switch" aria-checked="' + !!on + '" aria-label="' + title + '" data-act="' + act + '"></button></div>'; }
   var hand = '<section class="card"><h2>While you practice</h2>' + sw('steady', steady(), 'New practice screen', 'The same on every phrase. Off, you get the old one.') + (steady() ? sw('usemics', SETTINGS.mic !== false, 'Record yourself', 'Off, you just say each phrase out loud.') : '') + sw('auto', auto(), 'Fewer taps', 'Each phrase plays when it opens. Recording stops when you stop talking, then plays you both back.') +
-    (langCount('fr') ? sw('guide', !EAR.guideOff, 'Show the two French R’s', 'A short reminder before the listening minute.') : '') +
+    (langCount('fr') ? sw('guide', !EAR.guideOff, 'Show the two French R’s', 'The rule on one screen, before the listening minute.') : '') +
     (langCount('es') ? sw('es-all', SETTINGS.esAll, 'All the Spanish sounds', 'Off, Spanish is just the r.') : '') + '</section>';
   var list = have.map(function (l) { return line('in-' + l, 'What’s in ' + LANGS[l].name, '', function () { return '<ul class="plain l-' + l + '">' + howItWorks(l).map(function (x) { return '<li>' + tidy(x) + '</li>'; }).join('') + '</ul><div>' + lessonsHtml(l) + '</div>'; }); }).concat([
     line('back', 'When things come back', '', function () { return '<ul class="plain"><li>A hard word comes back in about a week, then two, then five, then every three months.</li><li>A sound you ask for more of comes back sooner.</li><li>You’ve learned one when you’ve said it well for about a week, with no “More of this” in between.</li><li>A day counts as done when its minutes are in, even with phrases left. Tap the clock twice to start it over.</li></ul>'; }),
@@ -3185,7 +3284,7 @@ function fitPicture() {   // the picture shrinks, down to a point, so the card a
   if (shrink()) { sc.classList.add('tight'); if (shrink() && cv && cv.phase !== 'idle') sc.classList.add('nopic'); }   // once he is speaking, the phrase and its line matter more than the picture
 }
 window.addEventListener('resize', fitPicture);
-window.addEventListener('pagehide', function () { abortRec(); });
+window.addEventListener('pagehide', function () { abortRec(); buzzStop(); });
 function showCard() {   // all of it in one go, inside the tap that opened it, so the phone lets the phrase play and there is no moment with an old card on the screen
   if (!LOG || LOG.k !== logKey()) { loadLog().then(showCard, lost); return; }   // the day turned over in the middle of a practice
   stopAll(); cleanupCard();
@@ -3360,11 +3459,20 @@ var actions = {
   usemics: function () { SETTINGS.mic = SETTINGS.mic === false; put('meta', SETTINGS).then(keepPlace); },
   start: function (el) { prime(); openLang(el && el.dataset ? el.dataset.l : ''); beginDay(); },
   'ear-play': function () { playEar(1); },
-  'ear-demo': function (el) { playEarItem(earItem(el.dataset.id), 1, 'eg' + el.dataset.id); },
-  'ear-cmp': function () { var x = ER && ER.items[ER.pos], y = x && earContrast(x); if (y) playEarItem(y, 1, 'eg' + y.id); },
-  'ear-guide': function () { if (!ER) return; stopAll(); ER.guide = true; ER.mid = true; render(); },
-  'ear-guide-done': function () { if (!ER) return; stopAll(); ER.guide = false; ER.mid = false; render(); if (!ER.ans) playEar(); },
-  'ear-guide-off': function () { EAR.guideOff = !EAR.guideOff; save('meta', EAR); render(); },
+  'ear-two': function (el) { playEarItem(twoItem(el.dataset.id), 1, 'egp-' + el.dataset.id); },
+  'ear-r': function (el) { var x = earItem(el.dataset.id); if (x && x.cut) playEarItem(cutOf(x), 1, 'eg' + x.id + '-r'); },
+  'ear-guide': function () { if (!ER) return; stopAll(); loadTwo(); ER.guide = 'all'; ER.step = 0; ER.mid = true; render(); },
+  'ear-guide-done': function () {
+    if (!ER) return; stopAll(); buzzStop(); if (ER.guide === 'all' && !EAR.two) { EAR.two = dayStr(); save('meta', EAR); }
+    ER.guide = ''; ER.mid = ER.only = false; render(); if (!ER.ans) playEar();
+  },
+  'ear-guide-off': function () { EAR.guideOff = true; save('meta', EAR); toast('It’s under “Show me the two R’s.”'); actions['ear-guide-done'](); },
+  'two-first': function () { if (!ER) return; stopAll(); ER.guide = 'all'; ER.step = 0; render(); },
+  'two-next': function () { if (!ER) return; stopAll(); ER.step = Math.min(3, ER.step + 1); if (ER.step === 3 && !EAR.two) { EAR.two = dayStr(); save('meta', EAR); } render(); },
+  'two-back': function () { if (!ER) return; stopAll(); buzzStop(); ER.step = Math.max(0, ER.step - 1); render(); },
+  'two-open': function () { prime(); extra('fr', function (from) { startEar('home', true, 'all'); ER.from = from; ER.only = true; render(); }); },   // the lesson by itself, from the French R page
+  buzz: function () { if (ER) buzzStart(); },
+  'buzz-stop': function () { buzzStop(); render(); },
   'ear-slow': function () { playEar(0.75); },
   'ear-ans': function (el) {
     if (!ER || ER.ans) return;
@@ -3375,7 +3483,7 @@ var actions = {
       ER.misses[x.k]++;
       if (ER.extra < 2) {   // one more of the same kind, in another voice, at the end of the round
         var more = earPick(x.k, 1, ER.used, (function () { var o = {}; o[x.speaker] = 99; return o; })(), new Set([x.w]));
-        if (more.length) { ER.items.push(more[0]); ER.extra++; earFetch(more[0]); }
+        if (more.length) { ER.items.push(more[0]); ER.extra++; earFetch(more[0]); earFetch(cutOf(more[0])); }
       }
     }
     EAR.items[x.id] = { n: (s.n || 0) + 1, wrong: right ? 0 : (s.wrong || 0) + 1, last: dayStr() };
@@ -3392,7 +3500,7 @@ var actions = {
     render();
   },
   'ear-exit': function () {
-    stopAll();
+    stopAll(); buzzStop();
     if (ER && !ER.done && (ER.pos > 0 || ER.ans)) earBank(ER.pos + (ER.ans ? 1 : 0));
     else if (ER && !ER.done && !LOG.ear && !ER.from) { LOG.ear = { n: 0, right: 0, skipped: true }; logTime(); save('meta', LOG); }
     var back = ER && ER.from || 'home'; ER = null; go(back);
@@ -3491,7 +3599,7 @@ $('#file').addEventListener('change', function (e) { var f = e.target.files && e
 var CHOSEN = '';
 var AWAY = 0;   // when the app went out of sight
 document.addEventListener('visibilitychange', function () {
-  if (document.hidden) { AWAY = Date.now(); stopAll(); if (cv && cv.phase === 'recording') stopRec('hidden'); else if (cv && cv.phase === 'opening' && REC && REC.stream) actions.cancel(); return; }
+  if (document.hidden) { AWAY = Date.now(); stopAll(); buzzStop(); if (cv && cv.phase === 'recording') stopRec('hidden'); else if (cv && cv.phase === 'opening' && REC && REC.stream) actions.cancel(); return; }
   CLK.act = Date.now(); DIRTY = true;
   if (AWAY && Date.now() - AWAY > 3000 && !REC) { remake(pA); remake(pB); pA.bad = pB.bad = 0; }   // whatever the phone has done to the players meanwhile, his next tap starts with new ones
   if (view.name !== 'card') render();
