@@ -1,6 +1,6 @@
 {
 "format": "pron-ear-1",
-"made": "2026-12-09",
+"made": "2026-12-25",
 "title": "Humming or breathy R?",
 "credit": "Recordings and sentences from Tatoeba (tatoeba.org) under the licence shown on each item; trimmed and loudness-matched.",
 "items": [
@@ -18,7 +18,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/181433",
-"audio": "ear/r/12612.mp3"
+"audio": "ear/r/12612.mp3",
+"cut": "ear/cut/12612.mp3"
 },
 {
 "id": "472876",
@@ -34,7 +35,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/3640827",
-"audio": "ear/r/472876.mp3"
+"audio": "ear/r/472876.mp3",
+"cut": "ear/cut/472876.mp3"
 },
 {
 "id": "1098052",
@@ -50,7 +52,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/9945171",
-"audio": "ear/r/1098052.mp3"
+"audio": "ear/r/1098052.mp3",
+"cut": "ear/cut/1098052.mp3"
 },
 {
 "id": "474394",
@@ -82,7 +85,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/5058663",
-"audio": "ear/r/474834.mp3"
+"audio": "ear/r/474834.mp3",
+"cut": "ear/cut/474834.mp3"
 },
 {
 "id": "472595",
@@ -98,7 +102,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/8745",
-"audio": "ear/r/472595.mp3"
+"audio": "ear/r/472595.mp3",
+"cut": "ear/cut/472595.mp3"
 },
 {
 "id": "472999",
@@ -114,7 +119,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/5298161",
-"audio": "ear/r/472999.mp3"
+"audio": "ear/r/472999.mp3",
+"cut": "ear/cut/472999.mp3"
 },
 {
 "id": "1092631",
@@ -130,7 +136,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/8267435",
-"audio": "ear/r/1092631.mp3"
+"audio": "ear/r/1092631.mp3",
+"cut": "ear/cut/1092631.mp3"
 },
 {
 "id": "472998",
@@ -146,7 +153,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/5298158",
-"audio": "ear/r/472998.mp3"
+"audio": "ear/r/472998.mp3",
+"cut": "ear/cut/472998.mp3"
 },
 {
 "id": "351700",
@@ -162,7 +170,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5381091",
-"audio": "ear/r/351700.mp3"
+"audio": "ear/r/351700.mp3",
+"cut": "ear/cut/351700.mp3"
 },
 {
 "id": "1093577",
@@ -178,7 +187,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7414795",
-"audio": "ear/r/1093577.mp3"
+"audio": "ear/r/1093577.mp3",
+"cut": "ear/cut/1093577.mp3"
 },
 {
 "id": "1093497",
@@ -194,7 +204,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/10270824",
-"audio": "ear/r/1093497.mp3"
+"audio": "ear/r/1093497.mp3",
+"cut": "ear/cut/1093497.mp3"
 },
 {
 "id": "69302",
@@ -210,7 +221,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1312667",
-"audio": "ear/r/69302.mp3"
+"audio": "ear/r/69302.mp3",
+"cut": "ear/cut/69302.mp3"
 },
 {
 "id": "104504",
@@ -226,7 +238,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2190250",
-"audio": "ear/r/104504.mp3"
+"audio": "ear/r/104504.mp3",
+"cut": "ear/cut/104504.mp3"
 },
 {
 "id": "473743",
@@ -242,7 +255,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/1776457",
-"audio": "ear/r/473743.mp3"
+"audio": "ear/r/473743.mp3",
+"cut": "ear/cut/473743.mp3"
 },
 {
 "id": "139353",
@@ -258,7 +272,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2460119",
-"audio": "ear/r/139353.mp3"
+"audio": "ear/r/139353.mp3",
+"cut": "ear/cut/139353.mp3"
 },
 {
 "id": "473008",
@@ -274,7 +289,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/5576225",
-"audio": "ear/r/473008.mp3"
+"audio": "ear/r/473008.mp3",
+"cut": "ear/cut/473008.mp3"
 },
 {
 "id": "91561",
@@ -290,7 +306,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1996210",
-"audio": "ear/r/91561.mp3"
+"audio": "ear/r/91561.mp3",
+"cut": "ear/cut/91561.mp3"
 },
 {
 "id": "472731",
@@ -306,7 +323,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/1485923",
-"audio": "ear/r/472731.mp3"
+"audio": "ear/r/472731.mp3",
+"cut": "ear/cut/472731.mp3"
 },
 {
 "id": "166010",
@@ -322,7 +340,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2766174",
-"audio": "ear/r/166010.mp3"
+"audio": "ear/r/166010.mp3",
+"cut": "ear/cut/166010.mp3"
 },
 {
 "id": "474912",
@@ -354,7 +373,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/488750",
-"audio": "ear/r/472649.mp3"
+"audio": "ear/r/472649.mp3",
+"cut": "ear/cut/472649.mp3"
 },
 {
 "id": "473796",
@@ -370,7 +390,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113327",
-"audio": "ear/r/473796.mp3"
+"audio": "ear/r/473796.mp3",
+"cut": "ear/cut/473796.mp3"
 },
 {
 "id": "473795",
@@ -386,7 +407,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113326",
-"audio": "ear/r/473795.mp3"
+"audio": "ear/r/473795.mp3",
+"cut": "ear/cut/473795.mp3"
 },
 {
 "id": "1097946",
@@ -402,7 +424,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11171612",
-"audio": "ear/r/1097946.mp3"
+"audio": "ear/r/1097946.mp3",
+"cut": "ear/cut/1097946.mp3"
 },
 {
 "id": "1092653",
@@ -418,7 +441,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7092208",
-"audio": "ear/r/1092653.mp3"
+"audio": "ear/r/1092653.mp3",
+"cut": "ear/cut/1092653.mp3"
 },
 {
 "id": "1102969",
@@ -434,7 +458,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11146331",
-"audio": "ear/r/1102969.mp3"
+"audio": "ear/r/1102969.mp3",
+"cut": "ear/cut/1102969.mp3"
 },
 {
 "id": "269866",
@@ -450,7 +475,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4767866",
-"audio": "ear/r/269866.mp3"
+"audio": "ear/r/269866.mp3",
+"cut": "ear/cut/269866.mp3"
 },
 {
 "id": "12621",
@@ -466,7 +492,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/181681",
-"audio": "ear/r/12621.mp3"
+"audio": "ear/r/12621.mp3",
+"cut": "ear/cut/12621.mp3"
 },
 {
 "id": "68851",
@@ -498,7 +525,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7412083",
-"audio": "ear/r/1093586.mp3"
+"audio": "ear/r/1093586.mp3",
+"cut": "ear/cut/1093586.mp3"
 },
 {
 "id": "473798",
@@ -514,7 +542,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113329",
-"audio": "ear/r/473798.mp3"
+"audio": "ear/r/473798.mp3",
+"cut": "ear/cut/473798.mp3"
 },
 {
 "id": "1098071",
@@ -530,7 +559,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/10968777",
-"audio": "ear/r/1098071.mp3"
+"audio": "ear/r/1098071.mp3",
+"cut": "ear/cut/1098071.mp3"
 },
 {
 "id": "67875",
@@ -546,7 +576,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1228658",
-"audio": "ear/r/67875.mp3"
+"audio": "ear/r/67875.mp3",
+"cut": "ear/cut/67875.mp3"
 },
 {
 "id": "1092984",
@@ -562,7 +593,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/6553689",
-"audio": "ear/r/1092984.mp3"
+"audio": "ear/r/1092984.mp3",
+"cut": "ear/cut/1092984.mp3"
 },
 {
 "id": "351729",
@@ -578,7 +610,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5405971",
-"audio": "ear/r/351729.mp3"
+"audio": "ear/r/351729.mp3",
+"cut": "ear/cut/351729.mp3"
 },
 {
 "id": "12502",
@@ -594,7 +627,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/136017",
-"audio": "ear/r/12502.mp3"
+"audio": "ear/r/12502.mp3",
+"cut": "ear/cut/12502.mp3"
 },
 {
 "id": "474959",
@@ -610,7 +644,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/6471970",
-"audio": "ear/r/474959.mp3"
+"audio": "ear/r/474959.mp3",
+"cut": "ear/cut/474959.mp3"
 },
 {
 "id": "473797",
@@ -626,7 +661,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113328",
-"audio": "ear/r/473797.mp3"
+"audio": "ear/r/473797.mp3",
+"cut": "ear/cut/473797.mp3"
 },
 {
 "id": "263774",
@@ -642,7 +678,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4655485",
-"audio": "ear/r/263774.mp3"
+"audio": "ear/r/263774.mp3",
+"cut": "ear/cut/263774.mp3"
 },
 {
 "id": "139455",
@@ -658,7 +695,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2464960",
-"audio": "ear/r/139455.mp3"
+"audio": "ear/r/139455.mp3",
+"cut": "ear/cut/139455.mp3"
 },
 {
 "id": "473746",
@@ -674,7 +712,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/1803452",
-"audio": "ear/r/473746.mp3"
+"audio": "ear/r/473746.mp3",
+"cut": "ear/cut/473746.mp3"
 },
 {
 "id": "269280",
@@ -690,7 +729,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4729383",
-"audio": "ear/r/269280.mp3"
+"audio": "ear/r/269280.mp3",
+"cut": "ear/cut/269280.mp3"
 },
 {
 "id": "1095621",
@@ -706,7 +746,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/10713319",
-"audio": "ear/r/1095621.mp3"
+"audio": "ear/r/1095621.mp3",
+"cut": "ear/cut/1095621.mp3"
 },
 {
 "id": "1093626",
@@ -722,7 +763,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11153411",
-"audio": "ear/r/1093626.mp3"
+"audio": "ear/r/1093626.mp3",
+"cut": "ear/cut/1093626.mp3"
 },
 {
 "id": "1095532",
@@ -754,7 +796,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/6154217",
-"audio": "ear/r/1092998.mp3"
+"audio": "ear/r/1092998.mp3",
+"cut": "ear/cut/1092998.mp3"
 },
 {
 "id": "334196",
@@ -770,7 +813,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/333598",
-"audio": "ear/r/334196.mp3"
+"audio": "ear/r/334196.mp3",
+"cut": "ear/cut/334196.mp3"
 },
 {
 "id": "1651",
@@ -786,7 +830,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/3484",
-"audio": "ear/r/1651.mp3"
+"audio": "ear/r/1651.mp3",
+"cut": "ear/cut/1651.mp3"
 },
 {
 "id": "249684",
@@ -802,7 +847,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4210247",
-"audio": "ear/r/249684.mp3"
+"audio": "ear/r/249684.mp3",
+"cut": "ear/cut/249684.mp3"
 },
 {
 "id": "334118",
@@ -818,7 +864,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5441347",
-"audio": "ear/r/334118.mp3"
+"audio": "ear/r/334118.mp3",
+"cut": "ear/cut/334118.mp3"
 },
 {
 "id": "262691",
@@ -834,7 +881,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4563841",
-"audio": "ear/r/262691.mp3"
+"audio": "ear/r/262691.mp3",
+"cut": "ear/cut/262691.mp3"
 },
 {
 "id": "351730",
@@ -850,7 +898,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5405973",
-"audio": "ear/r/351730.mp3"
+"audio": "ear/r/351730.mp3",
+"cut": "ear/cut/351730.mp3"
 },
 {
 "id": "473770",
@@ -866,7 +915,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113291",
-"audio": "ear/r/473770.mp3"
+"audio": "ear/r/473770.mp3",
+"cut": "ear/cut/473770.mp3"
 },
 {
 "id": "473771",
@@ -882,7 +932,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113292",
-"audio": "ear/r/473771.mp3"
+"audio": "ear/r/473771.mp3",
+"cut": "ear/cut/473771.mp3"
 },
 {
 "id": "1102912",
@@ -898,7 +949,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/10984397",
-"audio": "ear/r/1102912.mp3"
+"audio": "ear/r/1102912.mp3",
+"cut": "ear/cut/1102912.mp3"
 },
 {
 "id": "66029",
@@ -914,7 +966,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1158419",
-"audio": "ear/r/66029.mp3"
+"audio": "ear/r/66029.mp3",
+"cut": "ear/cut/66029.mp3"
 },
 {
 "id": "262973",
@@ -930,7 +983,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4591917",
-"audio": "ear/r/262973.mp3"
+"audio": "ear/r/262973.mp3",
+"cut": "ear/cut/262973.mp3"
 },
 {
 "id": "351707",
@@ -946,7 +1000,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5386550",
-"audio": "ear/r/351707.mp3"
+"audio": "ear/r/351707.mp3",
+"cut": "ear/cut/351707.mp3"
 },
 {
 "id": "69336",
@@ -962,7 +1017,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1313549",
-"audio": "ear/r/69336.mp3"
+"audio": "ear/r/69336.mp3",
+"cut": "ear/cut/69336.mp3"
 },
 {
 "id": "1092520",
@@ -994,7 +1050,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11218020",
-"audio": "ear/r/1097763.mp3"
+"audio": "ear/r/1097763.mp3",
+"cut": "ear/cut/1097763.mp3"
 },
 {
 "id": "104515",
@@ -1010,7 +1067,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2190360",
-"audio": "ear/r/104515.mp3"
+"audio": "ear/r/104515.mp3",
+"cut": "ear/cut/104515.mp3"
 },
 {
 "id": "12628",
@@ -1026,7 +1084,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/181983",
-"audio": "ear/r/12628.mp3"
+"audio": "ear/r/12628.mp3",
+"cut": "ear/cut/12628.mp3"
 },
 {
 "id": "152091",
@@ -1042,7 +1101,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2572825",
-"audio": "ear/r/152091.mp3"
+"audio": "ear/r/152091.mp3",
+"cut": "ear/cut/152091.mp3"
 },
 {
 "id": "472931",
@@ -1058,7 +1118,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/4682001",
-"audio": "ear/r/472931.mp3"
+"audio": "ear/r/472931.mp3",
+"cut": "ear/cut/472931.mp3"
 },
 {
 "id": "81726",
@@ -1074,7 +1135,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1850037",
-"audio": "ear/r/81726.mp3"
+"audio": "ear/r/81726.mp3",
+"cut": "ear/cut/81726.mp3"
 },
 {
 "id": "1093499",
@@ -1090,7 +1152,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7412080",
-"audio": "ear/r/1093499.mp3"
+"audio": "ear/r/1093499.mp3",
+"cut": "ear/cut/1093499.mp3"
 },
 {
 "id": "2655",
@@ -1106,7 +1169,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/13083",
-"audio": "ear/r/2655.mp3"
+"audio": "ear/r/2655.mp3",
+"cut": "ear/cut/2655.mp3"
 },
 {
 "id": "220658",
@@ -1138,7 +1202,8 @@
 "speaker": "vlecomte",
 "license": "CC BY-SA 4.0",
 "src": "https://tatoeba.org/sentences/show/2113330",
-"audio": "ear/r/473799.mp3"
+"audio": "ear/r/473799.mp3",
+"cut": "ear/cut/473799.mp3"
 },
 {
 "id": "1092963",
@@ -1154,7 +1219,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/6152356",
-"audio": "ear/r/1092963.mp3"
+"audio": "ear/r/1092963.mp3",
+"cut": "ear/cut/1092963.mp3"
 },
 {
 "id": "123130",
@@ -1170,7 +1236,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2285488",
-"audio": "ear/r/123130.mp3"
+"audio": "ear/r/123130.mp3",
+"cut": "ear/cut/123130.mp3"
 },
 {
 "id": "269986",
@@ -1186,7 +1253,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4777434",
-"audio": "ear/r/269986.mp3"
+"audio": "ear/r/269986.mp3",
+"cut": "ear/cut/269986.mp3"
 },
 {
 "id": "167056",
@@ -1202,7 +1270,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2809974",
-"audio": "ear/r/167056.mp3"
+"audio": "ear/r/167056.mp3",
+"cut": "ear/cut/167056.mp3"
 },
 {
 "id": "263751",
@@ -1218,7 +1287,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4653394",
-"audio": "ear/r/263751.mp3"
+"audio": "ear/r/263751.mp3",
+"cut": "ear/cut/263751.mp3"
 },
 {
 "id": "262338",
@@ -1234,7 +1304,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4533898",
-"audio": "ear/r/262338.mp3"
+"audio": "ear/r/262338.mp3",
+"cut": "ear/cut/262338.mp3"
 },
 {
 "id": "66629",
@@ -1266,7 +1337,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1489257",
-"audio": "ear/r/73212.mp3"
+"audio": "ear/r/73212.mp3",
+"cut": "ear/cut/73212.mp3"
 },
 {
 "id": "351762",
@@ -1282,7 +1354,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5626904",
-"audio": "ear/r/351762.mp3"
+"audio": "ear/r/351762.mp3",
+"cut": "ear/cut/351762.mp3"
 },
 {
 "id": "1093663",
@@ -1314,7 +1387,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/511298",
-"audio": "ear/r/38545.mp3"
+"audio": "ear/r/38545.mp3",
+"cut": "ear/cut/38545.mp3"
 },
 {
 "id": "262339",
@@ -1330,7 +1404,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4533899",
-"audio": "ear/r/262339.mp3"
+"audio": "ear/r/262339.mp3",
+"cut": "ear/cut/262339.mp3"
 },
 {
 "id": "40360",
@@ -1362,7 +1437,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5724241",
-"audio": "ear/r/334124.mp3"
+"audio": "ear/r/334124.mp3",
+"cut": "ear/cut/334124.mp3"
 },
 {
 "id": "91563",
@@ -1378,7 +1454,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1996241",
-"audio": "ear/r/91563.mp3"
+"audio": "ear/r/91563.mp3",
+"cut": "ear/cut/91563.mp3"
 },
 {
 "id": "262340",
@@ -1394,7 +1471,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4533902",
-"audio": "ear/r/262340.mp3"
+"audio": "ear/r/262340.mp3",
+"cut": "ear/cut/262340.mp3"
 },
 {
 "id": "334122",
@@ -1410,7 +1488,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5724239",
-"audio": "ear/r/334122.mp3"
+"audio": "ear/r/334122.mp3",
+"cut": "ear/cut/334122.mp3"
 },
 {
 "id": "25332",
@@ -1426,7 +1505,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/330177",
-"audio": "ear/r/25332.mp3"
+"audio": "ear/r/25332.mp3",
+"cut": "ear/cut/25332.mp3"
 },
 {
 "id": "1092599",
@@ -1442,7 +1522,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7837086",
-"audio": "ear/r/1092599.mp3"
+"audio": "ear/r/1092599.mp3",
+"cut": "ear/cut/1092599.mp3"
 },
 {
 "id": "351818",
@@ -1458,7 +1539,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5959442",
-"audio": "ear/r/351818.mp3"
+"audio": "ear/r/351818.mp3",
+"cut": "ear/cut/351818.mp3"
 },
 {
 "id": "102288",
@@ -1490,7 +1572,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5927018",
-"audio": "ear/r/351811.mp3"
+"audio": "ear/r/351811.mp3",
+"cut": "ear/cut/351811.mp3"
 },
 {
 "id": "44186",
@@ -1506,7 +1589,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/728003",
-"audio": "ear/r/44186.mp3"
+"audio": "ear/r/44186.mp3",
+"cut": "ear/cut/44186.mp3"
 },
 {
 "id": "72404",
@@ -1522,7 +1606,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1448115",
-"audio": "ear/r/72404.mp3"
+"audio": "ear/r/72404.mp3",
+"cut": "ear/cut/72404.mp3"
 },
 {
 "id": "102285",
@@ -1538,7 +1623,8 @@
 "speaker": "sacredceltic",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2109497",
-"audio": "ear/r/102285.mp3"
+"audio": "ear/r/102285.mp3",
+"cut": "ear/cut/102285.mp3"
 },
 {
 "id": "1097833",
@@ -1554,7 +1640,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7411751",
-"audio": "ear/r/1097833.mp3"
+"audio": "ear/r/1097833.mp3",
+"cut": "ear/cut/1097833.mp3"
 },
 {
 "id": "268889",
@@ -1586,7 +1673,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7411790",
-"audio": "ear/r/1095647.mp3"
+"audio": "ear/r/1095647.mp3",
+"cut": "ear/cut/1095647.mp3"
 },
 {
 "id": "334394",
@@ -1602,7 +1690,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4272541",
-"audio": "ear/r/334394.mp3"
+"audio": "ear/r/334394.mp3",
+"cut": "ear/cut/334394.mp3"
 },
 {
 "id": "351819",
@@ -1618,7 +1707,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5959443",
-"audio": "ear/r/351819.mp3"
+"audio": "ear/r/351819.mp3",
+"cut": "ear/cut/351819.mp3"
 },
 {
 "id": "262330",
@@ -1634,7 +1724,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4533874",
-"audio": "ear/r/262330.mp3"
+"audio": "ear/r/262330.mp3",
+"cut": "ear/cut/262330.mp3"
 },
 {
 "id": "351698",
@@ -1650,7 +1741,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5377557",
-"audio": "ear/r/351698.mp3"
+"audio": "ear/r/351698.mp3",
+"cut": "ear/cut/351698.mp3"
 },
 {
 "id": "194188",
@@ -1682,7 +1774,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5386551",
-"audio": "ear/r/351708.mp3"
+"audio": "ear/r/351708.mp3",
+"cut": "ear/cut/351708.mp3"
 },
 {
 "id": "12409",
@@ -1698,7 +1791,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/133600",
-"audio": "ear/r/12409.mp3"
+"audio": "ear/r/12409.mp3",
+"cut": "ear/cut/12409.mp3"
 },
 {
 "id": "12462",
@@ -1714,7 +1808,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/135423",
-"audio": "ear/r/12462.mp3"
+"audio": "ear/r/12462.mp3",
+"cut": "ear/cut/12462.mp3"
 },
 {
 "id": "222082",
@@ -1730,7 +1825,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/3693582",
-"audio": "ear/r/222082.mp3"
+"audio": "ear/r/222082.mp3",
+"cut": "ear/cut/222082.mp3"
 },
 {
 "id": "1092515",
@@ -1746,7 +1842,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/8781258",
-"audio": "ear/r/1092515.mp3"
+"audio": "ear/r/1092515.mp3",
+"cut": "ear/cut/1092515.mp3"
 },
 {
 "id": "269985",
@@ -1794,7 +1891,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/3221841",
-"audio": "ear/r/194341.mp3"
+"audio": "ear/r/194341.mp3",
+"cut": "ear/cut/194341.mp3"
 },
 {
 "id": "1093495",
@@ -1810,7 +1908,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/7412094",
-"audio": "ear/r/1093495.mp3"
+"audio": "ear/r/1093495.mp3",
+"cut": "ear/cut/1093495.mp3"
 },
 {
 "id": "1092511",
@@ -1826,7 +1925,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/8361219",
-"audio": "ear/r/1092511.mp3"
+"audio": "ear/r/1092511.mp3",
+"cut": "ear/cut/1092511.mp3"
 },
 {
 "id": "65366",
@@ -1842,7 +1942,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1140750",
-"audio": "ear/r/65366.mp3"
+"audio": "ear/r/65366.mp3",
+"cut": "ear/cut/65366.mp3"
 },
 {
 "id": "351763",
@@ -1858,7 +1959,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5626906",
-"audio": "ear/r/351763.mp3"
+"audio": "ear/r/351763.mp3",
+"cut": "ear/cut/351763.mp3"
 },
 {
 "id": "1097901",
@@ -1890,7 +1992,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/8412095",
-"audio": "ear/r/1093509.mp3"
+"audio": "ear/r/1093509.mp3",
+"cut": "ear/cut/1093509.mp3"
 },
 {
 "id": "334126",
@@ -1906,7 +2009,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5724244",
-"audio": "ear/r/334126.mp3"
+"audio": "ear/r/334126.mp3",
+"cut": "ear/cut/334126.mp3"
 },
 {
 "id": "351670",
@@ -1922,7 +2026,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5326435",
-"audio": "ear/r/351670.mp3"
+"audio": "ear/r/351670.mp3",
+"cut": "ear/cut/351670.mp3"
 },
 {
 "id": "1092569",
@@ -1938,7 +2043,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11454628",
-"audio": "ear/r/1092569.mp3"
+"audio": "ear/r/1092569.mp3",
+"cut": "ear/cut/1092569.mp3"
 },
 {
 "id": "334356",
@@ -1954,7 +2060,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2817380",
-"audio": "ear/r/334356.mp3"
+"audio": "ear/r/334356.mp3",
+"cut": "ear/cut/334356.mp3"
 },
 {
 "id": "334362",
@@ -1970,7 +2077,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/3081621",
-"audio": "ear/r/334362.mp3"
+"audio": "ear/r/334362.mp3",
+"cut": "ear/cut/334362.mp3"
 },
 {
 "id": "1093669",
@@ -1986,7 +2094,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/9987176",
-"audio": "ear/r/1093669.mp3"
+"audio": "ear/r/1093669.mp3",
+"cut": "ear/cut/1093669.mp3"
 },
 {
 "id": "334176",
@@ -2002,7 +2111,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/128458",
-"audio": "ear/r/334176.mp3"
+"audio": "ear/r/334176.mp3",
+"cut": "ear/cut/334176.mp3"
 },
 {
 "id": "1095523",
@@ -2018,7 +2128,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11153882",
-"audio": "ear/r/1095523.mp3"
+"audio": "ear/r/1095523.mp3",
+"cut": "ear/cut/1095523.mp3"
 },
 {
 "id": "1092433",
@@ -2034,7 +2145,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/11583326",
-"audio": "ear/r/1092433.mp3"
+"audio": "ear/r/1092433.mp3",
+"cut": "ear/cut/1092433.mp3"
 },
 {
 "id": "334128",
@@ -2050,7 +2162,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5724246",
-"audio": "ear/r/334128.mp3"
+"audio": "ear/r/334128.mp3",
+"cut": "ear/cut/334128.mp3"
 },
 {
 "id": "334187",
@@ -2066,7 +2179,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/139224",
-"audio": "ear/r/334187.mp3"
+"audio": "ear/r/334187.mp3",
+"cut": "ear/cut/334187.mp3"
 },
 {
 "id": "351789",
@@ -2082,7 +2196,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5803809",
-"audio": "ear/r/351789.mp3"
+"audio": "ear/r/351789.mp3",
+"cut": "ear/cut/351789.mp3"
 },
 {
 "id": "1102710",
@@ -2098,7 +2213,8 @@
 "speaker": "Adrien_FR",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/10074674",
-"audio": "ear/r/1102710.mp3"
+"audio": "ear/r/1102710.mp3",
+"cut": "ear/cut/1102710.mp3"
 },
 {
 "id": "351794",
@@ -2114,7 +2230,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5820607",
-"audio": "ear/r/351794.mp3"
+"audio": "ear/r/351794.mp3",
+"cut": "ear/cut/351794.mp3"
 },
 {
 "id": "351728",
@@ -2130,7 +2247,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5405969",
-"audio": "ear/r/351728.mp3"
+"audio": "ear/r/351728.mp3",
+"cut": "ear/cut/351728.mp3"
 },
 {
 "id": "334160",
@@ -2146,7 +2264,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/14262",
-"audio": "ear/r/334160.mp3"
+"audio": "ear/r/334160.mp3",
+"cut": "ear/cut/334160.mp3"
 },
 {
 "id": "334312",
@@ -2162,7 +2281,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1760067",
-"audio": "ear/r/334312.mp3"
+"audio": "ear/r/334312.mp3",
+"cut": "ear/cut/334312.mp3"
 },
 {
 "id": "334313",
@@ -2178,7 +2298,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1784052",
-"audio": "ear/r/334313.mp3"
+"audio": "ear/r/334313.mp3",
+"cut": "ear/cut/334313.mp3"
 },
 {
 "id": "218285",
@@ -2194,7 +2315,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/3577613",
-"audio": "ear/r/218285.mp3"
+"audio": "ear/r/218285.mp3",
+"cut": "ear/cut/218285.mp3"
 },
 {
 "id": "334142",
@@ -2226,7 +2348,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5752767",
-"audio": "ear/r/351782.mp3"
+"audio": "ear/r/351782.mp3",
+"cut": "ear/cut/351782.mp3"
 },
 {
 "id": "351795",
@@ -2242,7 +2365,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5820608",
-"audio": "ear/r/351795.mp3"
+"audio": "ear/r/351795.mp3",
+"cut": "ear/cut/351795.mp3"
 },
 {
 "id": "169669",
@@ -2258,7 +2382,8 @@
 "speaker": "Phoenix",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2887867",
-"audio": "ear/r/169669.mp3"
+"audio": "ear/r/169669.mp3",
+"cut": "ear/cut/169669.mp3"
 },
 {
 "id": "351697",
@@ -2274,7 +2399,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5375605",
-"audio": "ear/r/351697.mp3"
+"audio": "ear/r/351697.mp3",
+"cut": "ear/cut/351697.mp3"
 },
 {
 "id": "351754",
@@ -2290,7 +2416,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5579294",
-"audio": "ear/r/351754.mp3"
+"audio": "ear/r/351754.mp3",
+"cut": "ear/cut/351754.mp3"
 },
 {
 "id": "351820",
@@ -2322,7 +2449,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5959446",
-"audio": "ear/r/351821.mp3"
+"audio": "ear/r/351821.mp3",
+"cut": "ear/cut/351821.mp3"
 },
 {
 "id": "334353",
@@ -2338,7 +2466,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2780604",
-"audio": "ear/r/334353.mp3"
+"audio": "ear/r/334353.mp3",
+"cut": "ear/cut/334353.mp3"
 },
 {
 "id": "334643",
@@ -2354,7 +2483,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5803674",
-"audio": "ear/r/334643.mp3"
+"audio": "ear/r/334643.mp3",
+"cut": "ear/cut/334643.mp3"
 },
 {
 "id": "351796",
@@ -2370,7 +2500,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5820609",
-"audio": "ear/r/351796.mp3"
+"audio": "ear/r/351796.mp3",
+"cut": "ear/cut/351796.mp3"
 },
 {
 "id": "334409",
@@ -2386,7 +2517,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4682026",
-"audio": "ear/r/334409.mp3"
+"audio": "ear/r/334409.mp3",
+"cut": "ear/cut/334409.mp3"
 },
 {
 "id": "351669",
@@ -2418,7 +2550,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4862680",
-"audio": "ear/r/653727.mp3"
+"audio": "ear/r/653727.mp3",
+"cut": "ear/cut/653727.mp3"
 },
 {
 "id": "351822",
@@ -2434,7 +2567,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5959447",
-"audio": "ear/r/351822.mp3"
+"audio": "ear/r/351822.mp3",
+"cut": "ear/cut/351822.mp3"
 },
 {
 "id": "334170",
@@ -2450,7 +2584,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/15735",
-"audio": "ear/r/334170.mp3"
+"audio": "ear/r/334170.mp3",
+"cut": "ear/cut/334170.mp3"
 },
 {
 "id": "653671",
@@ -2466,7 +2601,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1517454",
-"audio": "ear/r/653671.mp3"
+"audio": "ear/r/653671.mp3",
+"cut": "ear/cut/653671.mp3"
 },
 {
 "id": "351758",
@@ -2482,7 +2618,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5579368",
-"audio": "ear/r/351758.mp3"
+"audio": "ear/r/351758.mp3",
+"cut": "ear/cut/351758.mp3"
 },
 {
 "id": "351668",
@@ -2514,7 +2651,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1216915",
-"audio": "ear/r/334290.mp3"
+"audio": "ear/r/334290.mp3",
+"cut": "ear/cut/334290.mp3"
 },
 {
 "id": "334275",
@@ -2530,7 +2668,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1112264",
-"audio": "ear/r/334275.mp3"
+"audio": "ear/r/334275.mp3",
+"cut": "ear/cut/334275.mp3"
 },
 {
 "id": "351676",
@@ -2546,7 +2685,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5350936",
-"audio": "ear/r/351676.mp3"
+"audio": "ear/r/351676.mp3",
+"cut": "ear/cut/351676.mp3"
 },
 {
 "id": "653725",
@@ -2562,7 +2702,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/4779644",
-"audio": "ear/r/653725.mp3"
+"audio": "ear/r/653725.mp3",
+"cut": "ear/cut/653725.mp3"
 },
 {
 "id": "334495",
@@ -2594,7 +2735,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/2920095",
-"audio": "ear/r/334358.mp3"
+"audio": "ear/r/334358.mp3",
+"cut": "ear/cut/334358.mp3"
 },
 {
 "id": "653684",
@@ -2610,7 +2752,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/1991324",
-"audio": "ear/r/653684.mp3"
+"audio": "ear/r/653684.mp3",
+"cut": "ear/cut/653684.mp3"
 },
 {
 "id": "334709",
@@ -2626,7 +2769,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/6219296",
-"audio": "ear/r/334709.mp3"
+"audio": "ear/r/334709.mp3",
+"cut": "ear/cut/334709.mp3"
 },
 {
 "id": "334636",
@@ -2642,7 +2786,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5750430",
-"audio": "ear/r/334636.mp3"
+"audio": "ear/r/334636.mp3",
+"cut": "ear/cut/334636.mp3"
 },
 {
 "id": "334159",
@@ -2658,7 +2803,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/13811",
-"audio": "ear/r/334159.mp3"
+"audio": "ear/r/334159.mp3",
+"cut": "ear/cut/334159.mp3"
 },
 {
 "id": "351817",
@@ -2674,7 +2820,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5945554",
-"audio": "ear/r/351817.mp3"
+"audio": "ear/r/351817.mp3",
+"cut": "ear/cut/351817.mp3"
 },
 {
 "id": "334666",
@@ -2690,7 +2837,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5865600",
-"audio": "ear/r/334666.mp3"
+"audio": "ear/r/334666.mp3",
+"cut": "ear/cut/334666.mp3"
 },
 {
 "id": "334665",
@@ -2706,7 +2854,8 @@
 "speaker": "Aiji",
 "license": "CC BY-NC 4.0",
 "src": "https://tatoeba.org/sentences/show/5857604",
-"audio": "ear/r/334665.mp3"
+"audio": "ear/r/334665.mp3",
+"cut": "ear/cut/334665.mp3"
 }
 ]
 }

@@ -171,3 +171,14 @@ Each clip is a recording from Tatoeba (https://tatoeba.org), trimmed of silence 
 - `ear/r/351817.mp3`: “Les fantômes sont-ils réels ?” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5945554
 - `ear/r/334666.mp3`: “Tom est beau et charismatique.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5865600
 - `ear/r/334665.mp3`: “Tout est différent maintenant.” recorded by Aiji (CC BY-NC 4.0), https://tatoeba.org/sentences/show/5857604
+
+`ear/cut/` holds the same recordings, each cut to start at its R and played twice, under the same licences as the clips above.
+
+The word pairs in `ear/pairs/` are single words cut from these recordings; the files ending in `-r` start at the R and are played twice:
+
+- `vrai`: from “Je sais que c'est vrai.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/audio/download/249937
+- `frais`: from “Il fait frais aujourd'hui.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/audio/download/2261
+- `droit`: from “Va tout droit.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/audio/download/2679
+- `trois`: from “J'ai trois sœurs.” recorded by Phoenix (CC BY-NC 4.0), https://tatoeba.org/audio/download/214553
+- `gris`: from “Mes cheveux sont gris.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/audio/download/1095609
+- `prix`: from “Les prix sont trop élevés.” recorded by Adrien_FR (CC BY-NC 4.0), https://tatoeba.org/audio/download/1102942
