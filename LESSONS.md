@@ -150,7 +150,7 @@ Each card:
 | `order` | the order new cards are introduced (1, 2, 3 …); put rules before the phrases that use them |
 | `category` | the sound, in a few words (“Linking words”) |
 | `prompt` | what's shown large: the phrase, or the rule's headline in plain words (“une has an n, un doesn’t”). A full sentence starts with a capital and ends with a period. Mark the target letters with `<span class="focus">…</span>`; on a hard word, mark the whole word, because the home screen and the list take it from there |
-| `examples` | rules only: the example words, with the same focus marks |
+| `examples` | rules only: the example words, with the same focus marks, split by “ · ”, and by “vs.” between two groups the rule sets against each other. `respelling` has to follow them word for word with the same splits, because the new practice screen puts each word over its own sounds (`pairsOf`). If the two don't line up it falls back to one long line |
 | `tts` | exactly what should be heard. Phrases: the phrase. Rules: the example words separated by commas. This is also what `add_audio.py` looks for in the recording. |
 | `respelling` | how the whole phrase sounds, spelled for an English reader. The app shows all of it, with the part in `<b>` in the language’s color. A “?” after it puts what the letters mean in place of the picture until he taps it again. Write it with the target part (French) or the loud claps (Spanish) in `<b>`: `bRa·vô, <b>sè·tün</b> trè bèl pro·fè·syohⁿ`. In French, spell every sound the same way in every lesson: `uh` the e of le, `œ` the eu of peur, `ø` the eu of peu, `ü` the u of tu, `oo` ou, `zh` j, `é è ô` as in French, and `ehⁿ ahⁿ ohⁿ uhⁿ` the nose vowels. A capital `R` hums; a small `r` is the breathy one, after p, t, k or f. The app writes those meanings itself. It draws `↗` and `↘`, voice up and voice down, as small arrows |
 | `ipa` | optional: IPA between slashes. Not shown |
@@ -175,7 +175,7 @@ Write English in American spelling with curly quotes. Look at `lesson-fr-julien-
 
 ## The Anki deck (Dec 24, 2026)
 
-Bardia, that evening: “Make the focus on French with a little Spanish. And integrate it into Anki please.” So the same phrases also live in his Anki, in a deck of their own called 🎙️ Pronounce. Anki is where he practices a sound every day. Pronounce is where he records himself and compares, because a card on the iPhone can’t use the microphone.
+Bardia, that evening: “Make the focus on French with a little Spanish. And integrate it into Anki please.” Claude built a deck of the same phrases, 🎙️ Pronounce, and when he saw it he said: “no the app is better.” **So the app is the home of his pronunciation practice, Daily's step keeps pointing at it, and the deck is a spare.** Don't rebuild it after a lesson and don't send it again unless he asks. What follows is for that day.
 
 `python3 tools/anki_deck.py LESSONS_DIR Pronounce.apkg` builds it. LESSONS_DIR is a private folder holding the `lesson-*.json` files, `anki-only-fr-r-more.json` and `anki-sounds.json`, all kept in the Drive folder above. The card’s look and script are in `tools/anki/`, and the mouth pictures come straight out of `index.html`.
 

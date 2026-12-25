@@ -102,7 +102,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .emb{grid-area:1/1;align-self:center;width:calc(var(--ds)*1.447);height:calc(var(--ds)*1.447);margin:calc(var(--ds)*-.724) 0;fill:var(--ring);transition:transform .12s}.emb .ln{fill:none;stroke:var(--ring);stroke-width:4.5;stroke-linejoin:round}@media (max-width:1079px) and (max-height:799px){.big .n8{display:none}}
 .go1{grid-area:2/1;margin-top:10px;font-size:20px;line-height:25px;font-weight:650}.start kbd{display:none}
 .three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr) minmax(0,1.13fr);gap:4px;padding-top:clamp(12px,2vh,22px);border-top:1px solid var(--line)}.three.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.three button{display:flex;flex-direction:column;align-items:center;text-align:center}.three svg{width:82px;height:44px}.three b{font-weight:inherit}.three strong{margin-top:7px;font-size:20px;line-height:25px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}.three span{font-size:15.5px;line-height:19px;color:var(--soft);text-wrap:balance}
-.pills{display:flex;gap:10px;margin-top:clamp(12px,2vh,22px)}.lp{flex:1;display:flex;align-items:center;gap:11px;min-height:54px;padding:0 14px 1px 18px;border-radius:27px;background:var(--q);color:var(--d);font-size:16.5px;line-height:20px;font-weight:600}.lp em{display:block;font-style:normal;font-size:14.5px;line-height:17px;font-weight:500}
+.pills{display:flex;gap:10px;margin-top:clamp(12px,2vh,22px)}.tabn{margin:13px auto 0;max-width:300px;text-align:center;font-size:14px;line-height:19px;color:var(--soft)}.lp{flex:1;display:flex;align-items:center;gap:11px;min-height:54px;padding:0 14px 1px 18px;border-radius:27px;background:var(--q);color:var(--d);font-size:16.5px;line-height:20px;font-weight:600}.lp em{display:block;font-style:normal;font-size:14.5px;line-height:17px;font-weight:500}
 
 /* Stats: small pictures at the top, one for each page, and under them the language, one sentence and one drawing */
 .st .hd{border-bottom:1px solid var(--line)}.itabs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;max-width:640px;margin:11px auto 0;padding:0 calc(var(--pad) - 9px)}.itabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 0 12px;font-size:12.5px;line-height:15px;font-weight:500;color:var(--soft);white-space:nowrap}.itabs svg{width:29px;height:29px;fill:none;stroke:var(--faint);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.itabs .f{fill:var(--faint);stroke:none}
@@ -895,6 +895,7 @@ function ownId(v) { try { if (v !== undefined) localStorage.setItem('pron-mic', 
 function micThere() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
 function micOff() { return SETTINGS.mic === false || !!(session && session.nomic); }   // he says the phrases out loud without recording
 function homeApp() { return !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }
+function phoneTab() { return /iPhone/.test(navigator.userAgent) && !homeApp(); }   // Safari on the phone, which is where Daily's small arrow opens this: a link can't open an app on the Home Screen, and each of the two keeps its own practice
 function shutTracks(s) { if (s) s.getTracks().forEach(function (t) { t.onended = t.onmute = null; try { t.stop(); } catch (e) {} }); }
 function getMic() {   // one request, and in a tap it has to be the first one.  A bare deviceId is only a wish.
   var id = ownId(), c = id ? Object.assign({ deviceId: id }, MIC) : MIC;
@@ -1578,7 +1579,8 @@ function codeBlock() {
   return '<p class="devcode" id="devcode">' + rows.join('<br>') + '</p>';
 }
 function deviceBox() {
-  return '<section class="card boxed"><p class="lead">This device isn’t connected yet</p><p>Show Claude this screen, and it will connect the device.</p>' + codeBlock() + '<button class="btn fill" data-act="sync-now">Check again</button></section>';
+  var tab = phoneTab();
+  return '<section class="card boxed"><p class="lead">' + (tab ? 'Safari isn’t connected yet' : 'This device isn’t connected yet') + '</p><p>' + (tab ? 'Your lessons are in Pronounce on your Home Screen. To open them in Safari too, show Claude this screen once.' : 'Show Claude this screen, and it will connect the device.') + '</p>' + codeBlock() + '<button class="btn fill" data-act="sync-now">Check again</button></section>';
 }
 
 // ---------- mouth pictures ----------
@@ -2258,9 +2260,13 @@ function miniSpeed(l) {
   return mini('voice', vsvg(82, 44, talkLines(them, 11, 20, 6, 3.7, 'l-' + l + ' on') + talkLines(me, 33, 20, 6, 3.7, 'me')), o ? cap(w[1]) : 'How fast?', o ? w[2] + ' native speakers' : !VOICE && MINE.size ? 'Timing your recordings' : 'Record a few phrases to see');
 }
 function newPill() { return '<button class="lp new" data-act="try-new">' + ic('mic', 21) + '<span>New practice<em>Try it</em></span></button>'; }   // the new practice screen, until he has tried it
+function tabNote() {   // in Safari on the phone, until he has practiced there on three days: why his numbers differ from the ones on his Home Screen
+  var any = new Set(); ALL.forEach(function (l) { (WEEKS[l] || new Set()).forEach(function (x) { any.add(x); }); });
+  return phoneTab() && any.size < 3 ? '<p class="tabn">Safari keeps its own progress, apart from Pronounce on your Home Screen.</p>' : '';
+}
 function vOpening() {
   var rest = LIST.filter(function (l) { return SUM[l] && l !== LANG; }), three = [miniLearned(LANG), LANG === 'fr' ? miniEar() : miniTime(LANG), miniSpeed(LANG)].filter(Boolean);
-  return '<div class="screen open"><div class="hd">' + tabsHtml('home') + '</div><main class="scroll"><button class="week" data-act="tab" data-go="time" aria-label="Your practice, day by day"><h1>' + sayStreak() + '</h1>' + weekHtml() + '</button>' + nowHtml() + '<div class="foot"><div class="three n' + three.length + '">' + three.join('') + '</div>' + (rest.length || SETTINGS.steady === undefined ? '<div class="pills">' + rest.map(langPill).join('') + (SETTINGS.steady === undefined ? newPill() : '') + '</div>' : '') + '</div></main></div>';
+  return '<div class="screen open"><div class="hd">' + tabsHtml('home') + '</div><main class="scroll"><button class="week" data-act="tab" data-go="time" aria-label="Your practice, day by day"><h1>' + sayStreak() + '</h1>' + weekHtml() + '</button>' + nowHtml() + '<div class="foot"><div class="three n' + three.length + '">' + three.join('') + '</div>' + (rest.length || SETTINGS.steady === undefined ? '<div class="pills">' + rest.map(langPill).join('') + (SETTINGS.steady === undefined ? newPill() : '') + '</div>' : '') + tabNote() + '</div></main></div>';
 }
 // ---------- the Stats tab ----------
 // He asked for these by name (Dec 23, 2026): his minutes a day, the sounds he has down, the ones that give him the most trouble, how he hears
