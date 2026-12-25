@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+*.apkg
+anki-sounds.json
+lesson-*.json

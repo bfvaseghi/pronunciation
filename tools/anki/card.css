@@ -1,0 +1,112 @@
+/* The Anki deck “Pronounce” (Dec 24, 2026).  The same look as Bardia’s French and Spanish word cards: the color of the language with its pattern
+   running through it, the thing to remember in a band with a patterned border, the language in Newsreader and English in Jost. */
+@font-face { font-family: "PrSay"; font-weight: 400 700; font-display: block; src: url("_pronounce-say.woff2") format("woff2"); }
+@font-face { font-family: "PrUi"; font-weight: 400 700; font-display: block; src: url("_pronounce-ui.woff2") format("woff2"); }
+
+.card {
+  --sheet: #ffffff; --ink: #171922; --soft: #555b6c;
+  --ui: "PrUi", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --say: "PrSay", "Iowan Old Style", Palatino, Georgia, serif;
+  --skin: #F6D6C9; --hollow: #C77F86; --tongue: #F59DB4; --lip: #DB5F82; --in: #64173A; --tooth: #fff;
+  --slot: rgba(255,255,255,.2);
+  margin: 0; padding: 0; max-width: none; text-align: center;
+  font: 400 19px/1.4 var(--ui); font-variant-numeric: lining-nums;
+  color: var(--ink); background: var(--sheet);
+  -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+}
+.nightMode.card, .night_mode.card, .nightMode .card, .night_mode .card {
+  --sheet: #1f2026; --ink: #f3f4f8; --soft: #b4b8c6;
+  --skin: #88635A; --hollow: #5F353E; --tongue: #E08BA4; --lip: #C9506F; --in: #3A0B20; --tooth: #F6F0EE;
+}
+.card:has(.pr.fr) { --field: #2d5ad8; --mark: #2450c8; --tint: #e4ebff; --tile: #cddaff; --tone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cpath transform='translate(56 83) scale(1.5)' d='M0 -40C6.500 -31 7.500 -22 3.200 -12.500H-3.200C-7.500 -22 -6.500 -31 0 -40ZM4.600 -12.500C5.200 -21 10 -28.500 16 -27C21.500 -25.500 21.500 -18 16.500 -16.500C17 -19.500 15 -21 12.800 -19.500C10.600 -18 9.900 -15.500 9.700 -12.500ZM-4.600 -12.500C-5.200 -21 -10 -28.500 -16 -27C-21.500 -25.500 -21.500 -18 -16.500 -16.500C-17 -19.500 -15 -21 -12.800 -19.500C-10.600 -18 -9.900 -15.500 -9.700 -12.500ZM-10.500 -10.500H10.500V-7.500H-10.500ZM-3 -5.500H3L5.500 1L0 4L-5.500 1Z' fill='%23fff' fill-opacity='0.17'/%3E%3Cpath transform='translate(0 27) scale(1.5)' d='M0 -40C6.500 -31 7.500 -22 3.200 -12.500H-3.200C-7.500 -22 -6.500 -31 0 -40ZM4.600 -12.500C5.200 -21 10 -28.500 16 -27C21.500 -25.500 21.500 -18 16.500 -16.500C17 -19.500 15 -21 12.800 -19.500C10.600 -18 9.900 -15.500 9.700 -12.500ZM-4.600 -12.500C-5.200 -21 -10 -28.500 -16 -27C-21.500 -25.500 -21.500 -18 -16.500 -16.500C-17 -19.500 -15 -21 -12.800 -19.500C-10.600 -18 -9.900 -15.500 -9.700 -12.500ZM-10.500 -10.500H10.500V-7.500H-10.500ZM-3 -5.500H3L5.500 1L0 4L-5.500 1Z' fill='%23000' fill-opacity='0.11'/%3E%3Cpath transform='translate(112 27) scale(1.5)' d='M0 -40C6.500 -31 7.500 -22 3.200 -12.500H-3.200C-7.500 -22 -6.500 -31 0 -40ZM4.600 -12.500C5.200 -21 10 -28.500 16 -27C21.500 -25.500 21.500 -18 16.500 -16.500C17 -19.500 15 -21 12.800 -19.500C10.600 -18 9.900 -15.500 9.700 -12.500ZM-4.600 -12.500C-5.200 -21 -10 -28.500 -16 -27C-21.500 -25.500 -21.500 -18 -16.500 -16.500C-17 -19.500 -15 -21 -12.800 -19.500C-10.600 -18 -9.900 -15.500 -9.700 -12.500ZM-10.500 -10.500H10.500V-7.500H-10.500ZM-3 -5.500H3L5.500 1L0 4L-5.500 1Z' fill='%23000' fill-opacity='0.11'/%3E%3Cpath transform='translate(0 139) scale(1.5)' d='M0 -40C6.500 -31 7.500 -22 3.200 -12.500H-3.200C-7.500 -22 -6.500 -31 0 -40ZM4.600 -12.500C5.200 -21 10 -28.500 16 -27C21.500 -25.500 21.500 -18 16.500 -16.500C17 -19.500 15 -21 12.800 -19.500C10.600 -18 9.900 -15.500 9.700 -12.500ZM-4.600 -12.500C-5.200 -21 -10 -28.500 -16 -27C-21.500 -25.500 -21.500 -18 -16.500 -16.500C-17 -19.500 -15 -21 -12.800 -19.500C-10.600 -18 -9.900 -15.500 -9.700 -12.500ZM-10.500 -10.500H10.500V-7.500H-10.500ZM-3 -5.500H3L5.500 1L0 4L-5.500 1Z' fill='%23000' fill-opacity='0.11'/%3E%3Cpath transform='translate(112 139) scale(1.5)' d='M0 -40C6.500 -31 7.500 -22 3.200 -12.500H-3.200C-7.500 -22 -6.500 -31 0 -40ZM4.600 -12.500C5.200 -21 10 -28.500 16 -27C21.500 -25.500 21.500 -18 16.500 -16.500C17 -19.500 15 -21 12.800 -19.500C10.600 -18 9.900 -15.500 9.700 -12.500ZM-4.600 -12.500C-5.200 -21 -10 -28.500 -16 -27C-21.500 -25.500 -21.500 -18 -16.500 -16.500C-17 -19.500 -15 -21 -12.800 -19.500C-10.600 -18 -9.900 -15.500 -9.700 -12.500ZM-10.500 -10.500H10.500V-7.500H-10.500ZM-3 -5.500H3L5.500 1L0 4L-5.500 1Z' fill='%23000' fill-opacity='0.11'/%3E%3Cpath d='M0 50l6 6l-6 6l-6 -6ZM56 -6l6 6l-6 6l-6 -6ZM112 50l6 6l-6 6l-6 -6ZM56 106l6 6l-6 6l-6 -6Z' fill='%23fff' fill-opacity='0.17'/%3E%3C/svg%3E"); --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff7ea' d='M0 0h16v16H0Z'/%3E%3Cpath fill='%2317327f' d='M8 0L16 8L8 16L0 8Z'/%3E%3Cpath fill='%23fff7ea' d='M8 3.500L12.500 8L8 12.500L3.500 8Z'/%3E%3Cpath fill='%23d8302f' d='M8 5.800L10.200 8L8 10.200L5.800 8ZM0 0H2.200L0 2.200ZM16 0V2.200L13.800 0ZM0 16V13.800L2.200 16ZM16 16H13.800L16 13.800Z'/%3E%3C/svg%3E"); }
+.card:has(.pr.es) { --field: #d2451a; --mark: #c03a10; --tint: #fde7de; --tile: #fbcfbe; --tone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cpath d='M-34.32 0a34.32 34.32 0 1 0 68.64 0a34.32 34.32 0 1 0 -68.64 0ZM9.4,0Q21.6,8.7 31.2,0Q21.6,-8.7 9.4,0ZM6.6,6.6Q9.1,21.4 22.1,22.1Q21.4,9.1 6.6,6.6ZM0,9.4Q-8.7,21.6 0,31.2Q8.7,21.6 0,9.4ZM-6.6,6.6Q-21.4,9.1 -22.1,22.1Q-9.1,21.4 -6.6,6.6ZM-9.4,0Q-21.6,-8.7 -31.2,0Q-21.6,8.7 -9.4,0ZM-6.6,-6.6Q-9.1,-21.4 -22.1,-22.1Q-21.4,-9.1 -6.6,-6.6ZM0,-9.4Q8.7,-21.6 0,-31.2Q-8.7,-21.6 0,-9.4ZM6.6,-6.6Q21.4,-9.1 22.1,-22.1Q9.1,-21.4 6.6,-6.6Z' fill-rule='evenodd' fill='%23000' fill-opacity='0.075'/%3E%3Cpath d='M69.68 0a34.32 34.32 0 1 0 68.64 0a34.32 34.32 0 1 0 -68.64 0ZM113.4,0Q125.6,8.7 135.2,0Q125.6,-8.7 113.4,0ZM110.6,6.6Q113.1,21.4 126.1,22.1Q125.4,9.1 110.6,6.6ZM104,9.4Q95.3,21.6 104,31.2Q112.7,21.6 104,9.4ZM97.4,6.6Q82.6,9.1 81.9,22.1Q94.9,21.4 97.4,6.6ZM94.6,0Q82.4,-8.7 72.8,0Q82.4,8.7 94.6,0ZM97.4,-6.6Q94.9,-21.4 81.9,-22.1Q82.6,-9.1 97.4,-6.6ZM104,-9.4Q112.7,-21.6 104,-31.2Q95.3,-21.6 104,-9.4ZM110.6,-6.6Q125.4,-9.1 126.1,-22.1Q113.1,-21.4 110.6,-6.6Z' fill-rule='evenodd' fill='%23000' fill-opacity='0.075'/%3E%3Cpath d='M-34.32 104a34.32 34.32 0 1 0 68.64 0a34.32 34.32 0 1 0 -68.64 0ZM9.4,104Q21.6,112.7 31.2,104Q21.6,95.3 9.4,104ZM6.6,110.6Q9.1,125.4 22.1,126.1Q21.4,113.1 6.6,110.6ZM0,113.4Q-8.7,125.6 0,135.2Q8.7,125.6 0,113.4ZM-6.6,110.6Q-21.4,113.1 -22.1,126.1Q-9.1,125.4 -6.6,110.6ZM-9.4,104Q-21.6,95.3 -31.2,104Q-21.6,112.7 -9.4,104ZM-6.6,97.4Q-9.1,82.6 -22.1,81.9Q-21.4,94.9 -6.6,97.4ZM0,94.6Q8.7,82.4 0,72.8Q-8.7,82.4 0,94.6ZM6.6,97.4Q21.4,94.9 22.1,81.9Q9.1,82.6 6.6,97.4Z' fill-rule='evenodd' fill='%23000' fill-opacity='0.075'/%3E%3Cpath d='M69.68 104a34.32 34.32 0 1 0 68.64 0a34.32 34.32 0 1 0 -68.64 0ZM113.4,104Q125.6,112.7 135.2,104Q125.6,95.3 113.4,104ZM110.6,110.6Q113.1,125.4 126.1,126.1Q125.4,113.1 110.6,110.6ZM104,113.4Q95.3,125.6 104,135.2Q112.7,125.6 104,113.4ZM97.4,110.6Q82.6,113.1 81.9,126.1Q94.9,125.4 97.4,110.6ZM94.6,104Q82.4,95.3 72.8,104Q82.4,112.7 94.6,104ZM97.4,97.4Q94.9,82.6 81.9,81.9Q82.6,94.9 97.4,97.4ZM104,94.6Q112.7,82.4 104,72.8Q95.3,82.4 104,94.6ZM110.6,97.4Q125.4,94.9 126.1,81.9Q113.1,82.6 110.6,97.4Z' fill-rule='evenodd' fill='%23000' fill-opacity='0.075'/%3E%3Cpath d='M62.4,52Q80.5,63.4 94.6,52Q80.5,40.6 62.4,52ZM52,62.4Q40.6,80.5 52,94.6Q63.4,80.5 52,62.4ZM41.6,52Q23.5,40.6 9.4,52Q23.5,63.4 41.6,52ZM52,41.6Q63.4,23.5 52,9.4Q40.6,23.5 52,41.6Z' fill='%23fff' fill-opacity='0.07'/%3E%3Cpath d='M57.9,57.9Q57.6,80.4 77.7,77.7Q80.4,57.6 57.9,57.9ZM46.1,57.9Q23.6,57.6 26.3,77.7Q46.4,80.4 46.1,57.9ZM46.1,46.1Q46.4,23.6 26.3,26.3Q23.6,46.4 46.1,46.1ZM57.9,46.1Q80.4,46.4 77.7,26.3Q57.6,23.6 57.9,46.1Z' fill='%23fff' fill-opacity='0.13'/%3E%3C/svg%3E"); --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath fill='%23a92c0b' d='M0 0h32v16H0Z'/%3E%3Cpath fill='%23f6ad24' d='M4 12h24v4h-24ZM8 8h16v4h-16ZM12 4h8v4h-8Z'/%3E%3Cpath fill='%2312908b' d='M0 0h12v4h-12ZM20 0h12v4h-12ZM0 4h8v4h-8ZM24 4h8v4h-8ZM0 8h4v4h-4ZM28 8h4v4h-4Z'/%3E%3Cpath fill='%23a92c0b' d='M12 12h8v4h-8Z'/%3E%3C/svg%3E"); }
+.nightMode.card:has(.pr.fr), .night_mode.card:has(.pr.fr), .nightMode .card:has(.pr.fr), .night_mode .card:has(.pr.fr) { --field: #2743a4; --mark: #9db7ff; --tint: #2b3866; --tile: #3b4c88; }
+.nightMode.card:has(.pr.es), .night_mode.card:has(.pr.es), .nightMode .card:has(.pr.es), .night_mode .card:has(.pr.es) { --field: #8f3010; --mark: #ff9c75; --tint: #4a2a20; --tile: #6c3d2d; }
+.card:has(.pr.q) { background: var(--field); }
+/* on the Mac the color runs up behind Anki’s own menu, and the white is painted from where the answer begins */
+html:not(.mobile) .card:not(.mobile):has(.pr) { background: var(--field); }
+html:not(.mobile) .pr .cb { box-shadow: 0 100vh 0 100vh var(--sheet); }
+
+/* one phrase at a time; which one is up to the script, and without it the first */
+.pr .p { display: none; }
+.pr.js .p.on, .pr:not(.js) .p:first-child { display: block; }
+.pr audio, .q .cb { display: none; }
+
+/* the phrase, in the color */
+.ct { position: relative; z-index: 0; box-sizing: border-box; padding: 21px 22px 17px; background: var(--field); color: #fff; }
+.ct::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--field) 72%, transparent) 40%), var(--tone) center top; }
+.q .ct { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 34px 22px 9vh; }
+.q .ct::before { background: radial-gradient(ellipse 92% 34% at 50% 46%, var(--field) 46%, transparent 100%), var(--tone) center top; }
+html:not(.mobile) .card:not(.mobile) .ct::before { background: linear-gradient(var(--field) 4px, transparent 120px), radial-gradient(ellipse 62% 40% at 50% 46%, var(--field) 40%, transparent 100%), var(--tone) center top; }
+.ct > * { box-sizing: border-box; width: 100%; max-width: 40rem; margin-left: auto; margin-right: auto; }
+.ask { margin-bottom: 15px; font-size: 18px; line-height: 1.3; opacity: .92; }
+.w { font: 600 60px/1.08 var(--say); letter-spacing: -.012em; overflow-wrap: break-word; text-wrap: balance; }
+.w.z2 { font-size: 48px; line-height: 1.12; } .w.z3 { font-size: 40px; line-height: 1.16; } .w.z4 { font-size: 34px; line-height: 1.2; }
+.w b { font-weight: 600; border-radius: .16em; background: var(--slot); box-shadow: 0 0 0 .055em var(--slot); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.s { margin-top: 17px; font-size: 25px; line-height: 1.36; letter-spacing: .012em; color: rgba(255,255,255,.86); text-wrap: balance; }
+.s.long { font-size: 22px; } .s b { font-weight: 700; color: #fff; }
+.s i, .key i { font-style: normal; } .nz { font-size: .62em; vertical-align: .42em; line-height: 0; letter-spacing: 0; } .nb { white-space: nowrap; } .ch { display: inline-block; max-width: 100%; }
+.ar { display: inline-block; width: .78em; height: .78em; margin-left: .1em; vertical-align: -.02em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.e { margin-top: 13px; font-size: 18px; line-height: 1.34; opacity: .92; text-wrap: balance; }
+.a .w { font-size: 40px; } .a .w.z2 { font-size: 35px; } .a .w.z3 { font-size: 31px; } .a .w.z4 { font-size: 27px; }
+.a .s { margin-top: 9px; font-size: 21px; } .a .s.long { font-size: 19px; } .a .e { margin-top: 6px; font-size: 17px; }
+
+/* Anki on the Mac gives every button a shadow and a hover of its own */
+.pr button, .pr button:hover, .pr button:focus, .pr button:active { box-shadow: none !important; border: 0 !important; background-image: none !important; outline-offset: 3px; } .pr button:focus:not(:focus-visible) { outline: none; }
+
+/* the voice itself, drawn: loud where it is loud.  Tap it to hear it. */
+.voice { display: block; position: relative; height: 62px; margin-top: 26px; padding: 0; border: 0; background: none; color: #fff; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.voice svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+.voice .dim { opacity: .42; } .voice .lit { clip-path: inset(-6px 100% -6px -6px); } .a .voice .dim { opacity: .5; }
+.go { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; } .a .go { max-width: 25rem; margin-top: 13px; }
+.a .voice { flex: 1; min-width: 0; height: 46px; margin: 0; } .go button.voice, .go button.voice:active { min-height: 0; padding: 0; border-radius: 0; background: none; }
+.go button:not(.voice) { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; margin: 0; padding: 0 19px 1px 16px; border: 0; border-radius: 21px; background: var(--slot); color: #fff; font: 500 18px/1 var(--ui); -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.go button:not(.voice) svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .go button:not(.voice) svg.solid { fill: currentColor; stroke-width: 2; }
+.go button.round:not(.voice) { flex: none; justify-content: center; width: 44px; height: 44px; padding: 0 0 0 2px; border-radius: 50%; } .go button:not(.voice, .round) { flex: none; }
+.go button:not(.voice):hover, .qm:hover { background: rgba(255,255,255,.27); color: #fff; } .voice:hover { background: none; color: #fff; }
+.go button:not(.voice):active { background: rgba(255,255,255,.34); }
+.lost { display: none; margin-top: 12px; font-size: 17px; } .nosound .lost { display: block; } .nosound .go, .nosound .voice { display: none; }
+
+/* “?” says what the letters mean */
+.qm { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin: 0 0 0 4px; padding: 0; border: 0; border-radius: 50%; background: var(--slot); color: #fff; font: 600 16px/1 var(--ui); vertical-align: .08em; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.key { display: none; margin-top: 12px; font-size: 17px; line-height: 1.45; } .keyed .key { display: block; } .key div { padding: 1px 0; } .keyed .e { display: none; }
+
+/* what to do with your mouth, framed */
+.cb { background: var(--sheet); color: var(--ink); }
+.t { position: relative; box-sizing: border-box; padding: 27px 22px 29px; background: var(--tint); font-size: 28px; line-height: 1.24; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+.t::before, .t::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: var(--band) center / auto 14px repeat-x; }
+.t::before { top: 0; } .t::after { bottom: 0; transform: scaleY(-1); }
+.nightMode .t::before, .nightMode .t::after, .night_mode .t::before, .night_mode .t::after { filter: brightness(.82); }
+.t b { font-family: var(--say); font-weight: 650; color: var(--mark); letter-spacing: -.006em; }
+
+/* claps are tiles in a chain, as in Pronounce */
+.beats { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px; vertical-align: baseline; } .beats i { font-style: normal; padding: 0 .28em .04em; border-radius: .28em; background: var(--tile); }
+.beats i:first-child { border-radius: .5em .28em .28em .5em; padding-left: .36em; } .beats i:last-child { border-radius: .28em .5em .5em .28em; padding-right: .36em; }
+.bare .t { padding: 44px 22px 47px; font-size: 32px; }
+
+/* the mouth, the same pictures as in Pronounce */
+.look { box-sizing: border-box; max-width: 27rem; margin: 0 auto; }
+.look figure { margin: 0; } .face { display: block; width: 100%; height: auto; max-height: 31vh; }
+.f-skin { fill: var(--skin); } .f-air { fill: var(--hollow); } .f-tooth, .f-tooth2 { fill: var(--tooth); } .f-tongue { fill: var(--tongue); } .f-lip { fill: var(--lip); } .f-in { fill: var(--in); } .f-seam { fill: none; stroke: #64173A; stroke-width: 2; stroke-linecap: round; }
+.f-word { font: 600 16.5px var(--ui); fill: var(--ink); } .f-says { font: 650 21px var(--ui); fill: #64173A; } .f-says.big { font-size: 29px; } .f-what { font: 600 25px var(--say); fill: var(--mark); }
+.f-lead { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; } .f-dot { fill: var(--tooth); stroke: var(--mark); stroke-width: 4; } .f-halo { fill: var(--mark); opacity: .24; }
+.f-case { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; } .f-flow { fill: none; stroke: #2450c8; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+.f-hum { fill: none; stroke: var(--mark); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; } .f-hum.big { stroke-width: 5; }
+.f-up { fill: none; stroke: #64173A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .f-puff { fill: none; stroke: #8A90A2; stroke-width: 3.4; stroke-linecap: round; } .f-no { fill: none; stroke: #d8302f; stroke-width: 3; stroke-linecap: round; }
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding-top: 6px; } .plates figcaption { padding: 8px 10px 2px; font-size: 17px; line-height: 1.25; font-weight: 550; text-wrap: balance; }
+.liprow { display: flex; padding: 22px 6px 0; } .liprow figure { flex: 1; min-width: 0; } .liprow svg { display: block; width: 100%; max-width: 88px; margin: 0 auto 6px; } .liprow figcaption { font-size: 16px; line-height: 1.2; font-weight: 550; }
+.plates b, .liprow b { display: block; margin-bottom: 1px; font: 650 21px/1.15 var(--say); color: var(--mark); }
+
+/* how to judge it, in one line; and whose voice it is */
+.grade { box-sizing: border-box; max-width: 27rem; margin: 0 auto; padding: 15px 24px 0; font-size: 18px; line-height: 1.36; text-wrap: balance; } .grade b { font-weight: 650; }
+.c { box-sizing: border-box; max-width: 27rem; margin: 0 auto; padding: 6px 24px 16px; font-size: 15px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
+
+html:not(.mobile) .q .w { font-size: 68px; } html:not(.mobile) .q .w.z2 { font-size: 58px; } html:not(.mobile) .q .w.z3 { font-size: 50px; } html:not(.mobile) .q .w.z4 { font-size: 42px; }
+html:not(.mobile) .a .ct { padding-top: 34px; padding-bottom: 21px; } html:not(.mobile) .face { max-height: none; } html:not(.mobile) .t { padding-top: 31px; padding-bottom: 33px; } html:not(.mobile) .bare .t { padding-top: 44px; padding-bottom: 47px; } html:not(.mobile) .grade { padding-top: 20px; } html:not(.mobile) .c { padding: 9px 24px 26px; } html:not(.mobile) .a .w { font-size: 44px; } html:not(.mobile) .a .w.z3 { font-size: 38px; } html:not(.mobile) .a .w.z4 { font-size: 33px; }
+/* the Mac has room around the picture, so there it sits on a panel of its own */
+html:not(.mobile) .card:not(.mobile) .look { margin-top: 24px; padding: 0; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--tint) 42%, var(--sheet)); } html:not(.mobile) .card:not(.mobile) .plates { padding: 0 0 13px; } html:not(.mobile) .card:not(.mobile) .liprow { padding: 20px 8px 16px; }
+@media (max-height: 740px) {
+  html:not(.mobile) .a .ct { padding-top: 22px; padding-bottom: 17px; } html:not(.mobile) .t { padding-top: 26px; padding-bottom: 28px; } html:not(.mobile) .bare .t { padding-top: 40px; padding-bottom: 43px; }
+  html:not(.mobile) .card:not(.mobile) .look { max-width: 23.5rem; margin-top: 17px; } html:not(.mobile) .grade { padding-top: 15px; } html:not(.mobile) .c { padding: 6px 24px 14px; }
+}
+@media (max-height: 600px) { .a .ct { padding-top: 16px; } .t { padding-top: 26px; padding-bottom: 27px; font-size: 25px; } }
