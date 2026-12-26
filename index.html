@@ -49,7 +49,7 @@ html.paper[data-lang],.paper .l-fr,.paper .l-es,.paper .l-fa{--q:rgba(255,255,25
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}html{background:var(--top)}
 body{display:flex;flex-direction:column;height:100dvh;overscroll-behavior:none;overflow:hidden;background:linear-gradient(180deg,var(--f1) 0,var(--f2) 300px,var(--f3) 620px) var(--top);color:var(--ink);font:450 17px/1.4 var(--ui);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;touch-action:manipulation}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}button *{pointer-events:none}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 h1,h2,h3,p,ul,dl,figure{margin:0;padding:0}ul{list-style:none}svg{display:block;flex:none}[hidden]{display:none!important}
 a{color:var(--d);text-underline-offset:2px}
@@ -178,7 +178,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .tip:first-child{padding:32px 22px 34px;font-size:26px}
 .tip b{font-family:var(--say);font-weight:650;font-size:1.05em;color:var(--b)}
 .tip .beats{display:inline-flex;gap:2px;vertical-align:baseline;white-space:nowrap}
-.tip .beats i{font-style:normal;padding:0 7px 1px;border-radius:8px;background:var(--q)}
+.nb{white-space:nowrap}.tip .beats i{font-style:normal;padding:0 7px 1px;border-radius:8px;background:var(--q)}
 .tip .beats i:first-child{border-radius:14px 8px 8px 14px;padding-left:9px}.tip .beats i:last-child{border-radius:8px 14px 14px 8px;padding-right:9px}
 .tip.from{background:var(--you-q);font-size:20px;padding:11px 18px 15px}.tip.from:first-child{font-size:23px;padding:24px 22px 28px}
 .tip .by{display:block;margin:0;padding:0;border:0;font:650 15px/1.5 var(--ui);color:var(--you-d)}
@@ -202,7 +202,10 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .steps li{display:flex;align-items:center;gap:7px;padding:4px 12px 5px 5px;border-radius:15px}.steps i{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--q);font-style:normal;font-size:13.5px;line-height:1;font-weight:700}
 .steps .was{color:var(--soft)}.steps .was i{background:var(--p);color:var(--d)}.steps .on{background:var(--q);color:var(--d)}.steps .on i{background:var(--c);color:#fff}.steps .on.y{background:var(--you-q);color:var(--you-d)}.steps .on.y i{background:var(--you)}
 .held{justify-content:flex-start!important}@media (min-width:1080px){.held{justify-content:normal!important;align-content:start!important;align-items:start!important}.held.solo{justify-content:center!important}}
-.walk{gap:8px;padding-top:12px;padding-bottom:calc(max(env(safe-area-inset-bottom),6px) + 4px)}.walk .ctl{margin-top:auto}.walk .ctl .main{gap:8px}.walk .waves{gap:4px}.walk .wave{min-height:44px;padding:2px 16px 2px 4px}.walk .live{padding-left:18px}.walk .rung:not(.on){display:none}.walk .nav{min-height:36px;margin:-4px -4px -2px}.walk .nav .link{position:relative;min-height:36px}.walk .nav .link::after{content:"";position:absolute;inset:-5px 0 -6px}.last .mean{display:none}
+.walk .ctl{margin-top:auto}.walk .ctl .main{gap:8px}.walk .wave{min-height:44px;padding:2px 16px 2px 4px}.walk .live{padding-left:18px}.walk .rung:not(.on){display:none}.walk .nav{min-height:36px;margin:-4px -4px -2px}.walk .nav .link{position:relative;min-height:36px}.walk .nav .link::after{content:"";position:absolute;inset:-5px 0 -6px}
+/* comparing, on a phone: the two voices stand in the room the panel already has, and Back moves up beside the big button's name */
+@media (max-width:1079px){.panel.walk{gap:8px;padding-top:12px;padding-bottom:calc(max(env(safe-area-inset-bottom),6px) + 4px)}.walk .vos{gap:4px}.walk .vo{padding:0 4px 0 3px;border-radius:20px}.walk .hear{min-height:40px}.walk .hear .pi{width:36px;height:36px}.walk .hear .line,.walk .hear .bars,.walk .tune{height:30px}.walk .pip{min-height:32px}
+.walk.both .nav{margin-top:-26px;transform:translateY(4px);pointer-events:none}.walk.both .nav .link{min-height:36px;pointer-events:auto}.walk.both .nav .link::after{inset:0 0 -6px}}
 /* the foot of the panel: back on the left, past this one on the right */
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:-2px -4px -4px}.panel .nav .link{display:flex;align-items:center;gap:2px;min-height:44px;margin:0;padding:4px 10px}.nav>:first-child{justify-self:start}.nav>:last-child{justify-self:end}
 /* the three buttons: the big one in the middle is always the next thing to do */
@@ -224,7 +227,6 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .ladder{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 4px}
 .rung{font-size:19px;line-height:1.3;color:var(--faint)}.rung.on{font-size:33px;line-height:1.2;font-weight:600;color:var(--ink)}.rung.on b{color:var(--b);font-weight:650}.rung b{font-weight:inherit}
 /* two real voices: the model above, him below, on one clock */
-.waves{display:flex;flex-direction:column;gap:6px}
 .wave{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:5px 14px 5px 7px;border-radius:25px;background:var(--q);color:var(--b)}
 .wave.y{background:var(--you-q);color:var(--you)}
 .wave .pi{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
@@ -234,17 +236,14 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .wave.playing .pi{box-shadow:0 0 0 3px currentColor}
 /* his voice as it comes in */
 .live{position:relative;padding-left:18px}.live .bars i{opacity:.32;transition:height .1s linear}.live .bars i.on{opacity:1}.live .can{position:absolute;inset:0 0 0 62px;display:grid;place-items:center;border-radius:25px;background:var(--you-q);font-size:16.5px;font-weight:600;color:var(--you-d)}.live .can:empty{display:none}
-.waves.pair{flex-direction:row}.pair .wave{justify-content:center}.pair .bars{display:none}.pair .wave em{width:auto}
-.melody{background:var(--f3);border-radius:22px;padding:6px 10px}.melody svg{width:100%;height:84px}
-.melody .mid{stroke:#C3C8D8;stroke-width:1;stroke-dasharray:3 5}.melody .ml,.melody .yl{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.melody .ml{stroke:var(--b)}.melody .yl{stroke:var(--you)}
 /* the practice screen that stays put (2.5): the speaker's voice, his own under it, one line that says what to do, and Back, the mic and Next */
 .panel.put{gap:0;padding:11px 14px calc(env(safe-area-inset-bottom) + 6px)}
-.vos{display:flex;flex-direction:column;gap:6px}.vo{display:flex;align-items:center;gap:8px;padding:3px 6px 3px 4px;border-radius:25px;background:var(--q);color:var(--b)}.vo.y{background:var(--you-q);color:var(--you)}.vo.end{padding-right:20px}
+.vos{display:flex;flex-direction:column;gap:6px}.vo{display:flex;align-items:center;gap:8px;padding:3px 6px 3px 4px;border-radius:25px;background:var(--q);color:var(--b)}.vo.y{background:var(--you-q);color:var(--you)}.vo.end{padding-right:98px}
 .hear{flex:1;display:flex;align-items:center;gap:11px;min-height:43px;text-align:left}.hear .pi{width:41px;height:41px;border-radius:50%;background:var(--card);transition:box-shadow .15s}.hear em{flex:none;width:50px;font-style:normal;font-weight:600;font-size:16.5px;color:var(--d)}.vo.y em{color:var(--you-d)}.cpu .hear em{width:78px}.hear .line{flex:1;display:block;height:34px}.hear .bars{height:34px}
 .hear.none .pi{opacity:.5}.hear.none .bars i{opacity:.4}.hear.playing .pi{box-shadow:0 0 0 3px currentColor}.hear.playing .bars i{opacity:.28}.hear.playing .bars i.on{opacity:1}
 .put[data-state="recording"] .vo.y .bars i,.put[data-state="opening"] .vo.y .bars i{opacity:.32;transition:height .1s linear}.put[data-state="recording"] .vo.y .bars i.on{opacity:1}
 .tune{width:100%;height:34px;overflow:visible}.tune path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.pip{flex:none;min-height:38px;padding:0 13px 1px;border-radius:19px;background:var(--card);color:var(--d);font-size:15px;font-weight:600}.vo.y .pip{color:var(--you-d)}.pip.playing{box-shadow:0 0 0 2px currentColor}
+.pip{flex:none;min-width:84px;min-height:38px;padding:0 10px 1px;text-align:center;border-radius:19px;background:var(--card);color:var(--d);font-size:15px;font-weight:600}.vo.y .pip{color:var(--you-d)}.pip.playing{box-shadow:0 0 0 2px currentColor}
 .put .now{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;margin:9px 0 9px;text-align:center}.now .l1{font-size:23px;line-height:28px;font-weight:650;letter-spacing:-.01em}.now .l2{min-height:24px;font-size:16.5px;line-height:24px;color:var(--soft)}
 .put[data-state="recording"] .l1{color:var(--you-d)}.like{min-height:24px;padding:0 12px;font-weight:600;color:var(--d);position:relative}.like::after{content:"";position:absolute;inset:-9px 0 -7px}
 .keys{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}.keys kbd{display:none}
@@ -255,7 +254,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .put[data-state="opening"] .mic .ci::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--you-p);border-top-color:var(--you);animation:turn .9s linear infinite}
 .head{font-size:17.5px;line-height:1.25;font-weight:600;color:var(--d);text-wrap:balance}.stage.put{gap:13px}.stage.put.bare{gap:20px}.put.bare .prompt{font-size:40px}.put.bare .prompt.long{font-size:34px}.put.bare .prompt.longer{font-size:29px}
 .bits{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:0 10px 14px;color:var(--b)}.bits:first-child{padding-top:18px}.bits>svg{margin-right:6px}.bits button{min-height:40px;padding:0 10px 1px;border-radius:8px;background:var(--q);color:var(--d);font-size:18px;font-weight:550}.bits button:first-of-type{border-radius:20px 8px 8px 20px;padding-left:14px}.bits button:last-of-type{border-radius:8px 20px 20px 8px;padding-right:14px}.bits .playing,.bits .playing~button{background:var(--c);color:#fff}.tip+.bits{margin-top:-4px}.tip.from+.bits{margin-top:12px}
-.put.tight{gap:9px}.put.tight .prompt{font-size:34px}.put.tight .prompt.long{font-size:29px}.put.tight .prompt.longer{font-size:25px}.put.tight .resp{font-size:19px}.put.tight .resp.long{font-size:18px}.put.tight .say{gap:6px}.put.tight .tip{font-size:20px;padding:9px 16px 12px}.put.tight .bits{padding-bottom:12px}.put.tighter{gap:7px;padding-bottom:9px}.put.tighter .mean{font-size:16.5px}
+.put.tight{gap:9px}.put.tight .prompt{font-size:34px}.put.tight .prompt.long{font-size:29px}.put.tight .prompt.longer{font-size:25px}.put.tight .resp{font-size:19px}.put.tight .resp.long{font-size:18px}.put.tight .say{gap:6px}.put.tight .tip{font-size:20px;padding:9px 16px 12px}.put.tight .bits{padding-bottom:12px}.put.tighter{gap:7px;padding-bottom:12px}.put.tighter .mean{font-size:16.5px}
 .sets{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100%}.set1{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 24px}.set1 p{display:flex;flex-direction:column;align-items:center}.set1 p>b{font-size:33px;line-height:1.16;font-weight:550;letter-spacing:-.012em}.set1 p>span{font-size:20px;line-height:1.25;color:var(--ink);white-space:nowrap}.set1 p>span b{font-weight:650;color:var(--b)}.sets>i{font-style:normal;font-size:16px;line-height:18px;color:var(--soft)}.head .qm{font-size:15px;margin-left:.45em}
 .sets.many .set1{gap:7px 18px}.sets.many p>b{font-size:27px}.sets.many p>span{font-size:18px}.put.tight .set1 p>b{font-size:29px}.put.tight .set1 p>span{font-size:18.5px}.put.tight .sets.many p>b{font-size:24.5px}.put.tight .sets.many p>span{font-size:17px}
 /* the listening round */
@@ -274,7 +273,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .big.rule{display:grid;gap:3px;font-size:21px}.big.rule span{display:block}
 .bz{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.bz h1{text-wrap:balance}.bz .bs{font-size:19px;line-height:1.35;min-height:52px;text-wrap:balance}.bzs{width:100%;background:var(--card);border-radius:28px;padding:18px 16px 16px;display:grid;gap:8px;justify-items:center}.bzs svg{width:100%;height:112px;overflow:visible}.bzs path{fill:none;stroke:var(--dash);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.bzs.hum path{stroke:var(--b)}.bzs.air path,.bzs .a{stroke:var(--airc);stroke-width:3.4}.bzs .h{stroke:var(--b)}.bzs path{vector-effect:non-scaling-stroke}.bzs b{font-size:23px;font-weight:650;min-height:30px;color:var(--soft)}.bzs.hum b{color:var(--d)}.bzs.air b{color:var(--airc)}
 .bzc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.bzc i{font-style:normal;min-height:48px;border-radius:18px;background:var(--glass);display:grid;place-items:center;align-content:center;font-size:15px;font-weight:600;line-height:1.15;color:var(--soft);padding:4px}.bzc i.on{background:var(--card);color:var(--d);box-shadow:0 0 0 2px var(--b)}.bzc i.got{color:var(--ok);background:var(--card)}
-.rr{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:2px}.rr button{min-height:62px;border-radius:22px;background:var(--q);color:var(--d);display:flex;align-items:center;justify-content:center;gap:9px;text-align:left;line-height:1.15}.rr button.air{background:var(--air);color:var(--airc)}.rr b{font:600 20px/1.1 var(--say);color:var(--ink);display:block}.rr span span{font-size:15px;font-weight:600}.rr .playing{box-shadow:0 0 0 3px currentColor}.earfb .from{margin-top:9px;font-size:16px;color:var(--soft)}
+.rr{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:2px}.rr button{min-height:62px;border-radius:22px;background:var(--q);color:var(--d);display:flex;align-items:center;justify-content:center;gap:9px;text-align:left;line-height:1.15}.rr button.air{background:var(--air);color:var(--airc)}.rr b{font:600 20px/1.1 var(--say);color:var(--ink);display:block}.rr .w{font-size:16.5px}.rr span span{font-size:15px;font-weight:600}.rr .playing{box-shadow:0 0 0 3px currentColor}.earfb .from{margin-top:9px;font-size:16px;color:var(--soft)}
 .two{display:flex;flex-direction:column;gap:12px;width:100%}.two section{border-radius:28px;padding:20px 18px;background:var(--card);display:flex;flex-direction:column;gap:11px;align-items:center;color:var(--d)}.two section.air{color:var(--airc)}
 .two h2{font-size:23px;display:flex;gap:9px;align-items:center}.two p{color:var(--ink);text-wrap:balance}
 .trio{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.air .trio button{background:var(--air)}.trio button{min-height:48px;padding:0 16px;border-radius:24px;background:var(--q);display:flex;align-items:center;gap:7px;font:600 19px var(--say)}.trio .playing{box-shadow:0 0 0 3px currentColor}
@@ -298,7 +297,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 @media (max-width:379px){:root{--pad:16px}.week h1{font-size:27px;line-height:32px}.see h1{font-size:27px;line-height:32px}.itabs{padding:0 6px}.itabs button{font-size:12px}.itabs svg{width:27px;height:27px}.three strong{font-size:18.5px}.three span{font-size:15px;line-height:18px}.lp{padding:0 10px 1px 14px;gap:9px}.wks4 strong{font-size:18px}.ph{font-size:29px}.ph.long{font-size:25px}.ph.longer{font-size:22px}.fh{gap:6px}.days{grid-template-columns:repeat(7,36px)}.days i{height:36px}.er{gap:14px}.tro,.take{gap:14px}}
 @media (max-width:350px){.tabs .who{flex-basis:196px}.lsw button{gap:5px;font-size:16.5px}.mk{width:16px;height:16px}.ph{font-size:25px}.ph.long{font-size:21px}.ph.longer{font-size:18.5px}.itabs button{font-size:11px;letter-spacing:-.01em}.three strong{font-size:16.5px}.three span{font-size:14px;line-height:17px}.three svg{width:72px;height:39px}.hm{font-size:19px;line-height:24px}.lp{font-size:15.5px}.lp em{font-size:13.5px}.wks4 strong{font-size:16px}.wks4 span{font-size:13.5px}.pace em{font-size:21px}.days{grid-template-columns:repeat(7,33px)}.days i{height:33px;font-size:15.5px}.wks .rw{grid-template-columns:90px 1fr 52px;gap:9px;font-size:16px}.rw{grid-template-columns:58px 1fr auto;gap:10px;font-size:16px}.fold h2 button{font-size:17px;gap:8px}.ctl em{font-size:14px}.prompt{font-size:32px}.prompt.long{font-size:28px}.ctl button,.ctl>span{min-width:80px}}
-@media (max-height:700px){.panel.put{padding-top:9px}.vos{gap:5px}.vo{padding:3px 6px 3px 3px}.hear{min-height:40px}.hear .pi{width:38px;height:38px}.hear .line,.hear .bars,.tune{height:28px}.pip{min-height:34px}.put .now{min-height:48px;margin:7px 0 5px}.now .l1{font-size:21px;line-height:26px}.now .l2{min-height:22px;font-size:16px;line-height:22px}.like{min-height:22px}.keys .mic .ci{width:70px;height:70px}.keys .side .ci{width:48px;height:48px}.keys .side{gap:3px;font-size:15px;line-height:18px}.donepage .hm b{font-size:36px}.donepage>.down,.donepage>.run{margin-top:14px;padding-top:14px}.donepage .names i{min-height:35px;font-size:15.5px}html{--ds:74px}.start .big{height:108px}.hm{font-size:19px;line-height:23px}.hm b{font-size:44px}.week{margin-top:12px}.go1{margin-top:7px;font-size:19px}.three svg{height:38px}.three strong{margin-top:4px}.lp{min-height:48px}.ctl .main .ci{width:72px;height:72px}.ctl .side .ci{width:50px;height:50px;margin-top:11px}.panel{padding-top:10px;gap:7px}.stage,.stage.bare{gap:10px}.prompt{font-size:33px}.bare .prompt{font-size:36px}.bare .prompt.long{font-size:31px}.tip:first-child{font-size:23px;padding:18px 18px 20px}.tip{font-size:20px;padding:10px 16px 14px}.rung:not(.on){display:none}.wave{min-height:46px}.wave .pi{width:36px;height:36px}.melody svg{height:64px}.earbtn{width:112px;height:112px}}
+@media (max-height:700px){.panel.put{padding-top:9px}.vos{gap:5px}.vo{padding:3px 6px 3px 3px}.hear{min-height:40px}.hear .pi{width:38px;height:38px}.hear .line,.hear .bars,.tune{height:28px}.pip{min-height:34px}.put .now{min-height:48px;margin:7px 0 5px}.now .l1{font-size:21px;line-height:26px}.now .l2{min-height:22px;font-size:16px;line-height:22px}.like{min-height:22px}.keys .mic .ci{width:70px;height:70px}.keys .side .ci{width:48px;height:48px}.keys .side{gap:3px;font-size:15px;line-height:18px}.donepage .hm b{font-size:36px}.donepage>.down,.donepage>.run{margin-top:14px;padding-top:14px}.donepage .names i{min-height:35px;font-size:15.5px}html{--ds:74px}.start .big{height:108px}.hm{font-size:19px;line-height:23px}.hm b{font-size:44px}.week{margin-top:12px}.go1{margin-top:7px;font-size:19px}.three svg{height:38px}.three strong{margin-top:4px}.lp{min-height:48px}.ctl .main .ci{width:72px;height:72px}.ctl .side .ci{width:50px;height:50px;margin-top:11px}.panel{padding-top:10px;gap:7px}.stage,.stage.bare{gap:10px}.prompt{font-size:33px}.bare .prompt{font-size:36px}.bare .prompt.long{font-size:31px}.tip:first-child{font-size:23px;padding:18px 18px 20px}.tip{font-size:20px;padding:10px 16px 14px}.rung:not(.on){display:none}.wave{min-height:46px}.wave .pi{width:36px;height:36px}.earbtn{width:112px;height:112px}}
 
 /* on the Mac: practice in two columns, with keys for the buttons.  The pages for it are further down. */
 @media (min-width:1080px){
@@ -832,7 +831,7 @@ function give(p, clip, plain) {   // a sound for a player, at a new address.  pl
   var was = p.url, u = typeof clip === 'string' ? clip : plain ? 'data:' + (clip.type || 'audio/mpeg') + ';base64,' + bytesB64(new Uint8Array(clip.buf)) : URL.createObjectURL(bufBlob(clip));
   p.url = u.indexOf('blob:') === 0 ? u : ''; p.el.src = u; if (was) URL.revokeObjectURL(was);
 }
-function playEl(p, clip, rate, o) {   // true once it has played to its end.  o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds; o.off: the seconds left out at the start of a copy
+function playEl(p, clip, rate, o) {   // true once it has played to its end.  o.quiet: started by the app, so say nothing if the browser refuses; o.end: stop here, in seconds; o.off: the seconds left out at the start of a copy; o.spoken: asked again and again how far along it is, until it says the voice is over
   o = o || {}; abortRec(); audioMode('playback');   // the mic is never open while something plays
   if (p.bad && !o.quiet) remake(p);
   var my = token, job = ++p.job, el = p.el, tries = 0, began = false, over = false, at = 0, since = 0, watch = 0;
@@ -849,7 +848,7 @@ function playEl(p, clip, rate, o) {   // true once it has played to its end.  o.
         el.defaultPlaybackRate = rate || 1; el.playbackRate = rate || 1;
         el.onended = function () { done(true); };
         el.onerror = function () { if (n === tries) again('error ' + (el.error ? el.error.code : '')); };
-        NOW = { el: el, job: job, end: o.end || 0, off: o.off || 0, stop: function () { done(true); } }; follow();
+        NOW = { el: el, job: job, end: o.end || 0, off: o.off || 0, spoken: o.spoken, stop: function () { done(true); } }; follow();
         var pr = el.play();
         if (pr && pr.catch) pr.catch(function (e) {
           var name = e && e.name || 'play'; if (over || n !== tries) return;
@@ -876,7 +875,7 @@ function follow() {   // while a clip plays, light its wave up to where it is, a
   (function step() {
     if (!NOW || NOW.el.ended) { following = false; paintHead(0); return; }
     if (NOW.end && NOW.el.currentTime >= NOW.end) { var n = NOW; following = false; try { n.el.pause(); } catch (e) {} paintHead(0); n.stop(); return; }
-    paintHead(NOW.el.currentTime + NOW.off);
+    paintHead(NOW.el.currentTime + NOW.off); if (NOW.spoken && NOW.spoken(NOW.el.currentTime)) NOW.spoken = null;
     requestAnimationFrame(step);
   })();
 }
@@ -1270,13 +1269,6 @@ function melodyPath(track, span) {   // SVG path pieces across 0..300 × 0..96, 
   }
   return d;
 }
-function melodyHtml() {
-  var m = cv && cv.mel; if (!m || !m.m || !m.y || !cv.card.tags.some(function (x) { return /(^|-)intonation$/.test(x); })) return '';   // only where the tune is the point of the card
-  var rm = melodyRange(m.m), ry = melodyRange(m.y); if (!rm || !ry) return '';
-  var span = Math.max(4, Math.min(14, Math.max(rm.span, ry.span)));   // both lines on one scale, so a flat line looks flat
-  var pm = melodyPath(m.m, span), py = melodyPath(m.y, span); if (!pm || !py) return '';
-  return '<div class="melody"><svg viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="The model’s tune and yours"><line class="mid" x1="8" y1="48" x2="292" y2="48"/><path class="ml" d="' + pm + '" vector-effect="non-scaling-stroke"/><path class="yl" d="' + py + '" vector-effect="non-scaling-stroke"/></svg></div>';
-}
 // The shape of a voice: where it starts and stops, and how loud it is every 20 ms in between.
 function shapeOf(ab) {
   var v = loudOf(ab); if (!v) return null;
@@ -1315,7 +1307,7 @@ function readVoices(c) {   // after a recording: the shape of the model (once pe
     c.wave = { m: m && m.s, y: y && y.s }; c.silent = !!(y && (!y.s || y.s.hi < 0.0007 || y.s.hi < 1.9 * y.s.lo));
     if (tune && m && y && m.t && y.t) c.mel = { m: m.t, y: y.t };
     if (c.phase !== 'recorded') return;
-    if (c.silent || melodyHtml() || steady()) renderPanel(); else paintWaves();
+    if (c.silent || tuneCard(c.card) || steady()) renderPanel(); else paintWaves();
   }).catch(function () {});
 }
 var BARS = 46;
@@ -1550,7 +1542,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.7.1', DEVICE = null;
+var APP_V = '2.8.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1748,6 +1740,17 @@ function lipsFront(kind, cx, cy, s) {
   return out + '</g>';
 }
 lipsFront.n = 0;
+var WHOLE1 = [-100, 0, 420, 236], WHOLE2 = [-42, 6, 344, 226];   // all of the drawing: by itself, and as one of two side by side
+// A picture that has less height than it would like shows less of the nose and the neck and keeps its size.  Until 2.8 it was drawn smaller instead, off to one side, and on
+// his phone the words on it came down to 8 pixels on the hard words, the very phrases he needs it for.
+function crop(p) {
+  var sm = p.classList.contains('sm'), all = sm ? WHOLE2 : WHOLE1, a = sm ? 56 : 58, b = sm ? 206 : 214, h = Math.max(b - a, Math.min(all[3], all[2] * p.clientHeight / (p.clientWidth || 1))), k = (all[3] - h) / (all[3] - (b - a));   // a to b: from the nose passage to the throat, which always show.  k: 0 for all of it, 1 for no more than that
+  var y = all[1] + (a - all[1]) * k, v = p.querySelector('.f-v'), w = p.querySelector('.f-what'), l = p.querySelector('.f-l');
+  p.setAttribute('viewBox', [all[0], r1(y), all[2], r1(h)].join(' '));
+  if (v) v.setAttribute('transform', 'translate(0 ' + r1(Math.min(0, y + h - 230)) + ')');   // the throat's word and the picture's name stay inside
+  if (w) w.setAttribute('transform', 'translate(' + r1(Math.min(0, all[2] - h * p.clientWidth / (p.clientHeight || 1))) + ' ' + r1(y - 5 * k) + ')');   // and the name at the left edge
+  if (l) l.setAttribute('transform', 'translate(0 ' + r1(l.dataset.dy * k) + ')');
+}
 function faceSvg(id, opt) {   // opt.word: the letters of the phrase this picture is about; opt.small: no words, for two side by side
   opt = opt || {}; var o = POSES[id]; if (!o) return '';
   var w = opt.small ? {} : o.on || {}, s = '';
@@ -1791,14 +1794,14 @@ function faceSvg(id, opt) {   // opt.word: the letters of the phrase this pictur
     if (says) s += say(mid[0], mid[1], '“' + says[1] + '”', 'f-says', 'middle');
     if (w.back) s += '<path class="f-up" d="M' + P_([B[0] - 14, B[1] + 34]) + 'v-20m-7.4 7.4l7.4-7.4 7.4 7.4"/>';
     if (w.spot) { var hx = o.rub ? X(o.rub[0]) - 4 : B[0] + 1, hy = o.rub ? Y(o.rub[1]) + 5 : B[1] - 6; s += '<path class="f-lead" d="M' + P_([hx, hy, 249, 112]) + '"/>' + dot(hx, hy) + w.spot.split(' ').reduce(function (l, x) { if (l.length && (l[l.length - 1] + ' ' + x).length <= 8) l[l.length - 1] += ' ' + x; else l.push(x); return l; }, []).map(function (t, i) { return say(253, 113 + i * 17, t, 'f-word'); }).join(''); }
-    if (w.voice) s += '<path class="f-lead" d="M234 210L249 213.6"/>' + dot(234, 210, w.voice !== 'hum') + say(253, 219, w.voice, 'f-word') + (w.voice === 'hum' ? '<path class="f-hum" d="M290 214.4q2.8-7 5.6 0t5.6 0t5.6 0"/>' : '');
+    if (w.voice) s += '<g class="f-v"><path class="f-lead" d="M234 210L249 213.6"/>' + dot(234, 210, w.voice !== 'hum') + say(253, 219, w.voice, 'f-word') + (w.voice === 'hum' ? '<path class="f-hum" d="M290 214.4q2.8-7 5.6 0t5.6 0t5.6 0"/>' : '') + '</g>';
     if (w.nose) s += say(-88, w.tip ? 100 : 108, w.nose, 'f-word');
-    if (w.lips) { var ly2 = w.nose ? 156 : w.air ? 88 : 114; s += lipsFront(o.lips, -36, ly2, w.nose ? 1.16 : 1.42) + say(-36, ly2 + (w.nose ? 48 : 58), w.lips, 'f-word', 'middle'); }
+    if (w.lips) { var ly2 = w.nose ? 156 : w.air ? 88 : 114; s += '<g class="f-l" data-dy="' + (w.nose ? 0 : w.air ? 22 : 12) + '">' + lipsFront(o.lips, -36, ly2, w.nose ? 1.16 : 1.42) + say(-36, ly2 + (w.nose ? 48 : 58), w.lips, 'f-word', 'middle') + '</g>'; }
     if (w.tip) { var tx = tip[0] + (high ? 1 : 2), t2 = tip[1] + (high ? 1 : 0), ly = high ? 142 : 150 + J * .4, ex = 47 - Math.max(0, p); s += '<path class="f-lead" d="M' + P_([ex + 6, ly - 5.4, tx, t2]) + '"/>' + dot(tx, t2) + say(ex, ly, w.tip, 'f-word', 'end'); }
     if (w.air) { var ay = 198; s += say(-88, ay + 5.6, w.air, 'f-word') + '<path class="f-puff" d="M8 ' + (ay - 9) + 'q-12 9 0 18M-2 ' + (ay - 6) + 'q-8 6 0 12"/><path class="f-no" d="M-14 ' + (ay + 12) + 'L18 ' + (ay - 12) + '"/>'; }
-    if (opt.word) s += '<text class="f-what" x="310" y="32" text-anchor="end">' + esc(opt.word) + '</text>';
+    if (opt.word) s += '<text class="f-what" x="-84" y="34"' + (opt.word.length > 11 ? ' style="font-size:' + r1(25 * 11 / opt.word.length) + 'px"' : '') + '>' + esc(opt.word) + '</text>';
   }
-  return '<svg class="face" preserveAspectRatio="xMaxYMid meet" viewBox="' + (opt.small ? '-42 6 344 226' : '-100 0 420 236') + '" role="img" aria-label="' + esc(o.name.charAt(0).toUpperCase() + o.name.slice(1) + ': ' + o.say) + '">' + s + '</svg>';
+  return '<svg class="face' + (opt.small ? ' sm' : '') + '" preserveAspectRatio="xMaxYMid meet" viewBox="' + (opt.small ? WHOLE2 : WHOLE1).join(' ') + '" role="img" aria-label="' + esc(o.name.charAt(0).toUpperCase() + o.name.slice(1) + ': ' + o.say) + '">' + s + '</svg>';
 }
 
 // The pictures on a card: one big one, two small ones side by side, or a row of lips for three or four.
@@ -1814,6 +1817,7 @@ function poseLabel(entry) { var m = /^([a-z]+)(?::(.*))?$/.exec(entry), o = m &&
 
 // ---------- views ----------
 var view = { name: 'home' }, session = null, cv = null, toastTimer = null, WEEKS = {}, SUM = {}, STALE = { sent: true, voice: true };   // STALE: recordings have changed since they were last counted, or last timed
+function hush() { var t = $('#toast'); if (t) t.classList.remove('show'); }   // what it says is about a phrase he has left
 function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600); }
 var WIDE = window.matchMedia('(min-width:1080px)');   // the Mac layout
 function wide() { return WIDE.matches; }
@@ -1930,6 +1934,19 @@ function held() {   // the button the keyboard is on, so a redraw of Stats or Se
   var a = document.activeElement, d = a && a.dataset; if (!d || !d.act || !a.matches(':focus-visible')) return '';
   return a.tagName + ['act', 'go', 'l', 'k', 'd', 'id', 'tag', 'key'].map(function (k) { return d[k] === undefined ? '' : '[data-' + k + '="' + CSS.escape(d[k]) + '"]'; }).join('');
 }
+// A phone makes a tap only if the button the finger went down on is still there when the finger comes up.  A redraw in between puts a new button in its place, and the tap
+// does nothing at all (found Dec 25, 2026: “I click listen and it will not work”).  So nothing is redrawn under a finger: what is due is drawn right after the tap.
+var DOWN = 0, DUE = new Map();
+function fingerDown() { return DOWN > 0 && Date.now() - DOWN < 1500; }   // one that never comes up (a call, a swipe out of the app) isn't waited for
+function whenUp(key, fn) {   // true: a finger is down, and fn runs once it is up
+  if (!fingerDown()) { DUE.delete(key); return false; }
+  DUE.set(key, fn); setTimeout(function () { if (!fingerDown()) lifted(); }, 1550); return true;
+}
+function lifted() { DOWN = 0; var l = Array.from(DUE.values()); DUE.clear(); l.forEach(function (fn) { fn(); }); }
+document.addEventListener('pointerdown', function (e) { DOWN = e.target.closest && e.target.closest('button') ? Date.now() : 0; }, true);
+document.addEventListener('pointerup', function () { var d = DOWN; if (d) setTimeout(function () { if (DOWN === d) lifted(); }, 160); }, true);   // the tap itself comes a moment after the finger is up
+document.addEventListener('pointercancel', lifted, true);
+document.addEventListener('click', function () { DOWN = 0; if (DUE.size) setTimeout(lifted, 0); }, true);
 function render() { return draw().then(null, lost); }
 function lost(e) {   // the page couldn't be drawn, which means the storage is out of reach.  The app opens itself again, once, and otherwise says so with a button to try.
   noteFail('page ' + (e && (e.name + ' ' + e.message)));
@@ -1955,6 +1972,7 @@ async function draw() {   // when two are asked for at once, only the later one 
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = (paper ? PAPER : FIELD)[hue][i]; });
   if (view.name === 'done' && SUM[LANG]) { SUM[LANG].state = 'done'; DIRTY = true; }
   if (view.name !== 'card' && STALE.sent) { STALE.sent = false; await countNew(); }
+  if (fingerDown()) await new Promise(function (r) { if (!whenUp('page' + me, r)) r(); });
   if (me !== DRAW) return;
   if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   if (view.name === 'ear' && !ER) view = { name: 'home' };
@@ -2963,7 +2981,7 @@ function vEar() {
   if (!ER.ans) return h + '<h1>Does the R hum?</h1><button class="earbtn" data-act="ear-play" data-play="ear" aria-label="Play it again">' + ic('play', 58) + '</button>' + (x.cut ? '<button class="pip" data-act="ear-r" data-id="' + esc(x.id) + '" data-play="eg' + esc(x.id) + '-r">Hear it from the R on</button>' : '') + '</section></main><footer class="panel"><div class="earans"><button class="hum" data-act="ear-ans" data-k="hum" data-key="1">' + dFork() + 'It hums<small>like vvvv</small></button><button class="air" data-act="ear-ans" data-k="air" data-key="2">' + dBreath() + 'Just air<small>like ffff</small></button></div><button class="link quiet" data-act="ear-guide">Show me the two R’s</button></footer></div>';
   var right = ER.ans === x.k, y = earContrast(x);
   return h + '<div class="earfb ' + (right ? 'ok' : 'bad') + '"><p class="v">' + (right ? ic('check', 24) : '') + (right ? 'Yes. ' : 'Not quite. ') + (x.k === 'hum' ? 'It hums.' : 'It’s just air.') + '</p><p class="earsent" lang="fr">' + earSentence(x) + '</p>' + (x.en ? '<p class="mean">' + esc(cap(x.en)) + '</p>' : '') + '<p>' + earWhy(x) + '</p>' +
-    (y && x.cut ? '<p class="from">Hear one of each, from the R on</p><div class="rr">' + (x.k === 'hum' ? [x, y] : [y, x]).map(function (z) { return '<button class="' + z.k + '" data-act="ear-r" data-id="' + esc(z.id) + '" data-play="eg' + esc(z.id) + '-r">' + ic('play', 16) + '<span><b lang="fr">' + esc(earWord(z)) + '</b><span>' + (z.k === 'hum' ? 'hums' : 'just air') + '</span></span></button>'; }).join('') + '</div>' : '') + '</div></section></main><footer class="panel">' +
+    (y && x.cut ? '<p class="from">Hear one of each, from the R on</p><div class="rr">' + (x.k === 'hum' ? [x, y] : [y, x]).map(function (z) { return '<button class="' + z.k + '" data-act="ear-r" data-id="' + esc(z.id) + '" data-play="eg' + esc(z.id) + '-r">' + ic('play', 16) + '<span><b lang="fr"' + (earWord(z).length > 10 ? ' class="w"' : '') + '>' + esc(earWord(z)) + '</b><span>' + (z.k === 'hum' ? 'hums' : 'just air') + '</span></span></button>'; }).join('') + '</div>' : '') + '</div></section></main><footer class="panel">' +
     ctl(side('ear-play', 'play', 'Again', { play: 'ear', key: 'a' }), main('ear-next', ER.pos + 1 < n ? 'next' : 'check', ER.pos + 1 < n ? 'Next' : 'See how you did'), side('ear-slow', 'slow', 'Slower', { play: 'ear-slow', key: 's' })) + '</footer></div>';
 }
 
@@ -3089,7 +3107,7 @@ function respHtml(c) {
 function redrawCard() { var sc = $('.stage'), top = sc ? sc.scrollTop : 0; if (steady() && sc) { sc.outerHTML = stageHtml(); fitPicture(); markPlaying(); return; } $('#app').innerHTML = vCard(); renderPanel(); var s2 = $('.stage'); if (s2) s2.scrollTop = top; }
 // Dec 19, 2026, at Bardia’s word: “very simple, explain it like I’m five.  Long explanations will not do.”  So a card says one
 // short thing about the phrase and shows a picture of the mouth.  There is nothing longer behind it.
-function beats(html) { return html.replace(/<b>([^<]*·[^<]*)<\/b>\.?/g, function (m, t) { return '<b class="beats">' + t.split('·').map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</b>'; }); }   // syllables glued into one chain
+function beats(html) { return html.replace(/<b>([^<]*·[^<]*)<\/b>([.,;:!?]?)/g, function (m, t, p) { var b = '<b class="beats">' + t.split('·').map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</b>'; return p && p !== '.' ? '<span class="nb">' + b + p + '</span>' : b; }); }   // syllables glued into one chain, and a comma after them stays on their line
 function howHtml(c) {   // the “?” swaps the picture for what the letters mean, and back
   var poses = (c.mouth || []).filter(poseLabel), line = lineHtml(c), key = cv.allMarks ? marksOf(c) : [];
   return line || poses.length || key.length ? '<section class="look">' + (key.length ? '<ul class="key">' + key.map(function (m) { return '<li>' + nasal(m) + '</li>'; }).join('') + '</ul>' : picsHtml(poses, langTag(c))) + line + '</section>' : '';
@@ -3152,12 +3170,15 @@ function stageHtml() {
     (mean ? '<p class="mean">' + esc(cap(mean)) + '</p>' : '') + '</section>' +
     (line || poses.length || key.length || bits ? '<section class="look">' + (key.length ? '<ul class="key">' + key.map(function (m) { return '<li>' + nasal(m) + '</li>'; }).join('') + '</ul>' : picsHtml(poses, langTag(c)) + line + bits) + '</section>' : '') + '</main>';
 }
+// A voice on a line of its own: a button that plays it, its wave, and a smaller button at the end.  That end is kept free where there is no button, so
+// the two waves are always the same width and a pause in one stands right over the same moment in the other.
+function voice(k, name, act, say, key, end, line) { return '<div class="vo ' + k + (end ? '' : ' end') + '"><button class="hear" data-act="' + act + '" data-play="' + act + '" data-key="' + key + '" aria-label="' + say + '"><span class="pi">' + ic('play', 19) + '</span><em>' + name + '</em><span class="line" aria-hidden="true">' + (line || '') + '</span></button>' + end + '</div>'; }
+function pip(act, name, key, more) { return '<button class="pip" data-act="' + act + '" data-play="' + act + '" data-key="' + key + '"' + (more || '') + '>' + name + '</button>'; }
+function hearHim(who) { return 'Hear ' + (who === 'Native' ? 'the native speaker' : who === 'Computer' ? 'the computer voice' : who); }
 function vSteady() {
   var c = cv.card, who = voiceName(c);
-  function row(k, name, act, say, key, more) { return '<div class="vo ' + k + '"><button class="hear" data-act="' + act + '" data-play="' + act + '" data-key="' + key + '" aria-label="' + say + '"><span class="pi">' + ic('play', 19) + '</span><em>' + name + '</em><span class="line" aria-hidden="true"></span></button>' + more + '</div>'; }
   return '<div class="screen">' + cardBar() + stageHtml() + '<footer class="panel put" id="panel"><div class="vos' + (who === 'Computer' ? ' cpu' : '') + '">' +
-    row('m', who, 'listen', 'Hear ' + (who === 'Native' ? 'the native speaker' : who === 'Computer' ? 'the computer voice' : who), 'a', '<button class="pip" data-act="slow" data-play="slow" data-key="s">Slower</button>') +
-    row('y', 'You', 'mine', 'Hear yourself', 'y', '<button class="pip" data-act="first" data-play="first" data-key="f" hidden>First try</button>') + '</div>' +
+    voice('m', who, 'listen', hearHim(who), 'a', pip('slow', 'Slower', 's')) + voice('y', 'You', 'mine', 'Hear yourself', 'y', pip('first', 'First try', 'f', ' hidden')) + '</div>' +
     '<div class="now" role="status"><p class="l1"></p><p class="l2"></p></div>' +
     '<div class="keys"><button class="side back" data-act="back" data-key="ArrowLeft"><span class="ci">' + ic('back', 25) + '</span><span>Back</span><kbd>←</kbd></button>' +
     '<button class="mic" data-act="rec"><span class="ci"></span><kbd>space</kbd></button>' +
@@ -3219,12 +3240,17 @@ function paintNow() {
     x.classList.toggle('nx', on.go); x.children[0].innerHTML = ic(on.icon, on.go ? 27 : 23); x.children[1].textContent = on.label;
   });
 }
+function smaller(all, over, least) {   // the pictures give up height until everything fits, but not below this.  True: it still doesn't fit.
+  all.forEach(function (p) { p.style.height = ''; p.setAttribute('viewBox', (p.classList.contains('sm') ? WHOLE2 : WHOLE1).join(' ')); });
+  var o = over(), h = all.length ? all[0].getBoundingClientRect().height : 0; if (o > 0) all.forEach(function (p) { p.style.height = Math.max(least, h - o) + 'px'; });
+  all.forEach(crop); return over() > 0;
+}
 function fitSteady() {   // the picture shrinks, down to a point, so that the whole card stands on one screen.  It is measured when the card opens, and then nothing moves.
   var sc = $('.stage.put'), all = Array.from(document.querySelectorAll('.look .face')); if (!sc) return;
   function over() { return sc.scrollHeight - sc.clientHeight; }
-  function shrink(least) { all.forEach(function (p) { p.style.height = ''; }); var o = over(), h = all.length ? all[0].getBoundingClientRect().height : 0; if (o > 0) all.forEach(function (p) { p.style.height = Math.max(least, h - o) + 'px'; }); return over() > 0; }
+  function shrink(least) { return smaller(all, over, least); }
   sc.classList.remove('tight', 'tighter', 'nopic');
-  if (shrink(150)) { sc.classList.add('tight'); if (shrink(all.length > 1 ? 86 : 124)) { sc.classList.add('tighter'); if (shrink(all.length > 1 ? 80 : 112)) sc.classList.add('nopic'); } }   // smaller than that, the words on the picture can't be read
+  if (shrink(all.length > 1 ? 92 : 144)) { sc.classList.add('tight'); if (shrink(all.length > 1 ? 86 : 132)) { sc.classList.add('tighter'); if (shrink(all.length > 1 ? 80 : 116)) sc.classList.add('nopic'); } }   // smaller than that, the words on the picture can't be read
 }
 
 // ---------- the practice screen before that (2.4), until he has picked ----------
@@ -3241,22 +3267,24 @@ function navHtml(mid, o) {
 }
 function quietLink(act, label, more) { return '<button class="link quiet" data-act="' + act + '"' + (more || '') + '>' + label + '</button>'; }
 function renderPanel() {
-  var el = $('#panel'); if (!el || !cv) return; if (steady()) { paintNow(); return; }
+  var el = $('#panel'); if (!el || !cv) return; if (steady()) { paintNow(); return; } if (whenUp('panel', renderPanel)) return;
+  if (TURN.due) TURN = { at: Date.now(), acts: Array.from(el.querySelectorAll('.ctl > *')).map(function (b) { return b.dataset.act || ''; }) };   // what the three buttons were until now
   var c = cv.card, done = isDone(c.id), daily = session.mode === 'daily' || isHard(c), h = '', who = !c.audio || c.voice === 'computer' ? 'Computer' : c.voice !== 'real' && langOf(c) === 'fr' ? teacherOf(c) : 'Native';   // whose voice it is: his teacher’s, another native speaker’s, or a machine’s
   var end = !session.ids.slice(session.pos + 1).some(function (id) { return id !== c.id && !isDone(id); });
   var on = main(done || !daily ? 'next' : 'grade', end ? 'check' : 'next', end ? (session.mode === 'daily' ? 'Finish' : 'Done') : 'Next phrase', { data: done || !daily ? '' : ' data-g="good"' }), again = daily ? side('grade', 'more', 'More of this', { data: ' data-g="again"', key: 'm' }) : side();
   var wrong = !cv.trouble ? '' : '<p class="hint say"><b>' + cv.trouble[0] + '.</b>' + (cv.trouble[2] ? wayOut(cv.trouble[2]) : cv.trouble[1]) + '</p>';
   if (cv.phase === 'opening') {
-    h = stepsHtml(2) + ctl(side(), main('rec', 'mic', cv.asked ? askText().slice(0, -1) : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
+    h = stepsHtml(2) + (cv.asked ? '<p class="hint say"><b>Waiting for the mic.</b>' + askText() + '</p>' : '') + ctl(side(), main('rec', 'mic', 'One moment', { cls: 'y wait', aria: 'Getting the mic ready' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.phase === 'recording') {
     h = stepsHtml(2, 'Say it now') + liveHtml() + ctl(side(), main('rec', 'stop', 'Tap when you’re done', { cls: 'y on', aria: 'Stop recording' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.pieces && !cv.built) h = buildHtml();
   else if (cv.phase === 'recorded' && cv.silent) {
     h = stepsHtml(2) + '<p class="hint say"><b>I couldn’t hear you.</b>Get a little closer and say it again.</p>' + ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('redo', 'mic', 'Try again', { cls: 'y' }), side('nomic', 'next', 'No mic')) + navHtml();
   } else if (cv.phase === 'recorded') {
-    var tune = melodyHtml();   // where the card is about the tune, its line takes the place of the waves
-    h = stepsHtml(3) + wrong + (tune ? '<p class="hint">Same shape?</p>' + tune : '') + '<div class="waves' + (tune ? ' pair' : '') + (who === 'Computer' ? ' cpu' : '') + '"><button class="wave m" data-act="listen" data-play="listen"><span class="pi">' + ic('play', 18) + '</span><em>' + who + '</em>' + barsHtml('m') + '</button><button class="wave y" data-act="mine" data-play="mine"><span class="pi">' + ic('play', 18) + '</span><em>You</em>' + barsHtml('y') + '</button></div>' +
-      ctl(side('redo', 'mic', 'Redo', { cls: 'y', key: 'r' }), on, again) + navHtml(cv.first ? quietLink('first', 'Your first try, ' + esc(niceDate(cv.first.date)), ' data-play="first"') : '', { on: true });
+    var tune = tuneSvg('m') && tuneSvg('y');   // where the card is about the tune, the rise and fall of each voice takes the place of its wave
+    h = stepsHtml(3, tune ? 'Same shape?' : '') + wrong + '<div class="vos' + (who === 'Computer' ? ' cpu' : '') + '">' + voice('m', who, 'listen', hearHim(who), 'a', pip('slow', 'Slower', 's'), tune ? tuneSvg('m') : barsHtml('m')) +
+      voice('y', 'You', 'mine', 'Hear yourself', 'y', cv.first ? pip('first', 'First try', 'f', ' aria-label="Your first try, ' + esc(niceDate(cv.first.date)) + '"') : '', tune ? tuneSvg('y') : barsHtml('y')) + '</div>' +
+      ctl(side('redo', 'mic', 'Redo', { cls: 'y', key: 'r' }), on, again) + navHtml('', { on: true });
   } else if (!cv.heard) {
     var says = c.kind === 'rule' && c.heard ? c.heard.replace(/ · /g, c.voice === 'real' ? ' ' : ', ') : c.kind !== 'rule' && bare(c.tts) !== bare(plain(c.prompt)) && langOf(c) !== 'fa' ? c.tts : '';
     if (bare(says) === bare(plain(c.examples || c.prompt))) says = '';   // the card already shows it
@@ -3268,35 +3296,37 @@ function renderPanel() {
     h = stepsHtml(2) + wrong +
       ctl(side('listen', 'play', 'Again', { play: 'listen', key: 'a' }), main('rec', 'mic', cv.trouble ? 'Try again' : 'Tap, then say it', { cls: 'y', aria: 'Record yourself' }), side('slow', 'slow', 'Slower', { play: 'slow', key: 's' })) + navHtml(quietLink('nomic', 'No mic'));
   }
-  el.innerHTML = h;
+  el.classList.toggle('both', cv.phase === 'recorded' && !cv.silent && !(cv.pieces && !cv.built)); el.innerHTML = h;
   fitPicture();
   markPlaying();
 }
 function teacherOf(c) { var p = PACKS.filter(function (x) { return x.id === c.pack; })[0]; return esc((p && p.teacher || 'Lucas').split(' ')[0]); }
 // The older screen (Dec 25, 2026: “The spacing is off”).  Its panel had another height at every step, so the phrase moved up and down, the picture grew and shrank, and
-// sometimes went away in the middle of a phrase.  Now the panel is as tall from the start as it is while he records, and the first line stays where the card put it.  Only
-// the picture gives way a little, once, when his voice and the speaker's come in under it.
-var TALL = { k: '', h: 0, two: 0 };   // the height of the panel while he records, at this size of window, and with both voices in it
+// sometimes went away in the middle of a phrase.  Now the panel has one height from Listen to Compare, and what is above it stays exactly as it was when the card opened.
+// Only a message about the mic, when it is longer than its place, borrows a little from the picture while it is there.
+var TALL = { k: '', h: 0 };   // the height of the panel at this size of window: the most that recording or comparing needs
 function tallest(el) {
   var k = innerWidth + 'x' + innerHeight; if (TALL.k === k) return;
-  var t = el.cloneNode(false); t.removeAttribute('id'); t.style.cssText = 'position:absolute;visibility:hidden;left:0;width:' + el.offsetWidth + 'px';
-  function high(rows) { t.innerHTML = stepsHtml(2) + rows + ctl(side(), main('', 'stop', 'x'), side()) + '<div class="nav"><span></span>' + quietLink('', 'x') + '<span></span></div>'; return t.offsetHeight; }
-  el.parentNode.appendChild(t); TALL = { k: k, h: high(liveHtml()), two: high('<div class="waves"><div class="wave"></div><div class="wave"></div></div>') }; t.remove();
+  var t = document.createElement('footer'); t.style.cssText = 'position:absolute;visibility:hidden;left:0;width:' + el.offsetWidth + 'px'; el.parentNode.appendChild(t);
+  function high(cls, step, rows, icon) { t.className = 'panel walk' + cls; t.innerHTML = stepsHtml(step) + rows + ctl(side('', 'mic', 'x', { key: 'x' }), main('', icon, 'x'), side('', 'more', 'x', { key: 'x' })) + '<div class="nav"><button class="link">x</button><span></span><span></span></div>'; return t.offsetHeight; }
+  TALL = { k: k, h: Math.max(high('', 2, liveHtml(), 'stop'), high(' both', 3, '<div class="vos">' + voice('m', 'x', '', '', '', pip('', 'x', '')) + voice('y', 'x', '', '', '', '') + '</div>', 'next')) }; t.remove();
 }
 function fitPicture() {   // the picture shrinks, down to a point, so the card and its buttons fit on one screen
   if (steady()) { fitSteady(); return; }
   var sc = $('.stage'), el = $('#panel'), c = cv, all = Array.from(document.querySelectorAll('.look .face')), two = all.length > 1, k = innerWidth + 'x' + innerHeight + !!(c && c.allMarks); if (!sc || !el || !c) return;
   function over() { return sc.scrollHeight - sc.clientHeight; }
-  function shrink(least) { all.forEach(function (p) { p.style.height = ''; }); var o = over(), h = all.length ? all[0].getBoundingClientRect().height : 0; if (o > 0) all.forEach(function (p) { p.style.height = Math.max(least, h - o) + 'px'; }); return over() > 0; }
-  function fit() { sc.classList.remove('tight', 'last', 'nopic'); if (!shrink(two ? 86 : 140)) return; sc.classList.add('tight'); if (!shrink(two ? 80 : 112)) return; if (c.phase === 'recorded') { sc.classList.add('last'); if (!shrink(two ? 80 : 112)) return; } sc.classList.add('nopic'); }
-  tallest(el); var say = sc.firstElementChild, look = say.nextElementSibling;
+  function fit() { sc.classList.remove('tight', 'nopic'); if (!smaller(all, over, two ? 86 : 140)) return; sc.classList.add('tight'); if (smaller(all, over, two ? 80 : 112)) sc.classList.add('nopic'); }
+  tallest(el); el.style.minHeight = TALL.h + 'px'; var say = sc.firstElementChild, look = say.nextElementSibling;
   function hold(on) { sc.classList.toggle('held', on); sc.style.paddingTop = on ? c.top + 'px' : ''; say.style.marginTop = on && c.low ? c.low + 'px' : ''; }
-  if (c.fit !== k) {
-    c.fit = k; hold(false); el.style.minHeight = TALL.two + 'px'; fit(); if (sc.classList.contains('nopic')) { el.style.minHeight = TALL.h + 'px'; fit(); }   // no room for the picture once both voices are in: it stays until then
+  if (c.fit !== k) {   // a card that has just opened
+    c.fit = k; hold(false); fit();
     var t0 = sc.getBoundingClientRect().top - sc.scrollTop, a = say.getBoundingClientRect().top - t0, b = look ? look.getBoundingClientRect().top - t0 : a;
     c.top = Math.min(a, b); c.low = a - c.top;   // low: on a wide window the phrase stands beside the picture, and this much lower
+    hold(true); if (over() > 0) fit();
+    c.look = [sc.classList.contains('tight'), sc.classList.contains('nopic'), all.map(function (p) { return [p.style.height, p.getAttribute('viewBox')]; })]; return;
   }
-  el.style.minHeight = TALL.h + 'px'; hold(true); fit();
+  sc.classList.toggle('tight', c.look[0]); sc.classList.toggle('nopic', c.look[1]); all.forEach(function (p, i) { if (c.look[2][i]) { p.style.height = c.look[2][i][0]; p.setAttribute('viewBox', c.look[2][i][1]); } }); all.forEach(crop);
+  if (over() > 0) fit();
 }
 window.addEventListener('resize', fitPicture);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { if (view.name === 'card' && cv) { cv.fit = ''; fitPicture(); } });   // a letter of the phrase's own font can come in after the card has been measured
@@ -3351,7 +3381,7 @@ function dealt() {   // this phrase has been said or skipped: line up what is le
 function goOn() {   // the next phrase he hasn't said
   var s = session, i = s.pos + 1; while (i < s.ids.length && (isDone(s.ids[i]) || (s.out[s.ids[i]] && i >= s.far))) i++;
   if (i < s.ids.length) { s.pos = i; showCard(); return; }
-  save('meta', LOG);
+  save('meta', LOG); hush();
   if (s.mode === 'daily') go(LOG.grades.length ? 'done' : 'home'); else if (s.from) go(s.from); else { go('home'); toast('Extra practice finished.'); }
 }
 function skipped() { return LOG && LOG.fin && LOG.skip ? left().filter(function (id) { return LOG.skip[id]; }) : []; }   // the phrases of today that he skipped and hasn't said since
@@ -3359,10 +3389,12 @@ function logTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.max(LOG.time
 function addTime() { logTime();
   if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
   LOG.seconds = (LOG.seconds || 0) + Math.min(180, (Date.now() - cv.started) / 1000); } }
-function playModel(slow, name, quiet) {
-  var c = cv.card; stopAll(); setPlaying(name);
-  var p = c.audio ? playEl(pA, c.audio, slow ? 0.72 : 1, { quiet: quiet }) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
-  return p.then(function (ok) { if (ok) { setPlaying(null); if (cv && cv.card === c && c.audio && isFinite(pA.el.duration)) cv.modelLen = pA.el.duration; } return ok; });   // modelLen: how long the phrase takes the speaker, so a recording knows how long to wait
+function playModel(slow, name, quiet, then) {   // then: once the voice is over.  Most recordings go on for a quarter of a second after it, in silence, and until 2.8 he was kept waiting for that too
+  var me = cv, c = me.card, said = false; stopAll(); setPlaying(name);
+  function over() { if (said) return; said = true; setPlaying(null); if (then) then(); }
+  function spoken(t) { var w = me.wave && me.wave.m; if (!w || t < w.b + 0.05) return false; if (cv === me) over(); return true; }
+  var p = c.audio ? playEl(pA, c.audio, slow ? 0.72 : 1, { quiet: quiet, spoken: spoken }) : speak(c.tts, slow ? 0.6 : 0.95, c.lang);
+  return p.then(function (ok) { if (ok) { over(); if (cv && cv.card === c && c.audio && isFinite(pA.el.duration)) cv.modelLen = pA.el.duration; } return ok; });   // modelLen: how long the phrase takes the speaker, so a recording knows how long to wait
 }
 function playRung(quiet) {   // one piece of a long word; once it has sounded, the big button adds the next
   var c = cv; stopAll(); setPlaying('rung');
@@ -3387,11 +3419,11 @@ function playStored(id, which, name) {
 function heardAfter(slow, name, quiet) {   // Listen becomes Your turn once the model has played through
   var c = cv, first = !c.heard && c.phase === 'idle';
   c.trouble = null;
-  playModel(slow, name, quiet).then(function (ok) { if (ok && cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') turnPanel(); } });
+  playModel(slow, name, quiet, function () { if (cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') turnPanel(); } });
 }
 var TURN = { at: 0, acts: [] }, KEYED = false;   // KEYED: the click comes from a key, and a key means what it says, wherever its button stands
-function turnPanel() {   // the phrase has ended and the older screen's three buttons change by themselves.  A tap that lands right then was aimed at the button that stood there (found Dec 25, 2026: “Say it” became “Slower” under his thumb, and “Listen” became the mic).
-  TURN = { at: Date.now(), acts: Array.from(document.querySelectorAll('.walk .ctl > *')).map(function (b) { return b.dataset.act || ''; }) }; renderPanel();
+function turnPanel() {   // the voice is over and the older screen's three buttons change by themselves.  A tap on one at the side that lands right then was aimed at the button that stood there (found Dec 25, 2026: “Say it” became “Slower” under his thumb).  The big one is what it says: the mic comes next, and a finger that came down on Listen before that still gets Listen, since nothing is redrawn under it.
+  TURN.due = true; renderPanel();
 }
 function openLang(l) { if (LANGS[l] && l !== LANG && langCount(l)) setLang(l); }   // a button that belongs to one language opens it first
 async function beginDay() {   // the listening minute when it is due, then the phrases
@@ -3541,7 +3573,7 @@ var actions = {
   },
   'skipped-go': function () { prime(); loadLog().then(function () { var ids = skipped(); if (ids.length) startSession('daily', ids.concat(left().filter(function (id) { return ids.indexOf(id) < 0; }))); }); },
   cancel: function () { abortRec(); cv.trouble = null; renderPanel(); },
-  exit: function () { var s = session, t = $('#toast'); if (t) t.classList.remove('show'); addTime(); save('meta', LOG); go(s && s.from ? s.from : 'home'); },
+  exit: function () { var s = session; hush(); addTime(); save('meta', LOG); go(s && s.from ? s.from : 'home'); },
   marks: function () { cv.allMarks = !cv.allMarks; redrawCard(); },
   listen: function () { heardAfter(false, 'listen'); },
   'rung-play': function () { playRung(false); },
@@ -3597,7 +3629,7 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   var act = el.dataset.act, fn = actions[act]; if (!fn) return;
-  if (Date.now() - TURN.at < 300 && el.parentNode.className === 'ctl' && (!KEYED || el.classList.contains('main'))) { var was = TURN.acts[Array.from(el.parentNode.children).indexOf(el)]; if (actions[was]) { act = was; fn = actions[was]; } }
+  if (Date.now() - TURN.at < 300 && !KEYED && el.classList.contains('side') && el.parentNode.className === 'ctl') { var was = TURN.acts[Array.from(el.parentNode.children).indexOf(el)]; if (actions[was]) { act = was; fn = actions[was]; } }
   // a recording that has just stopped: this tap was meant for the stop button, which was there a moment ago, or is the second half of a double tap
   if (Date.now() - STOPPED < 800 && (steady() ? act === 'rec' : /^(rec|redo|grade|next|skip)$/.test(act))) return;
   if (cv && Date.now() - cv.started < 400 && /^(skip|next|grade|back)$/.test(act)) return;   // and a card that has just opened isn't skipped by the tap that opened it
