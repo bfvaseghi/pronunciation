@@ -49,7 +49,7 @@ html.paper[data-lang],.paper .l-fr,.paper .l-es,.paper .l-fa{--q:rgba(255,255,25
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}html{background:var(--top)}
 body{display:flex;flex-direction:column;height:100dvh;overscroll-behavior:none;overflow:hidden;background:linear-gradient(180deg,var(--f1) 0,var(--f2) 300px,var(--f3) 620px) var(--top);color:var(--ink);font:450 17px/1.4 var(--ui);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;touch-action:manipulation}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}button *{pointer-events:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}button *{pointer-events:none}button,.panel,.bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 h1,h2,h3,p,ul,dl,figure{margin:0;padding:0}ul{list-style:none}svg{display:block;flex:none}[hidden]{display:none!important}
 a{color:var(--d);text-underline-offset:2px}
@@ -202,7 +202,7 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .steps li{display:flex;align-items:center;gap:7px;padding:4px 12px 5px 5px;border-radius:15px}.steps i{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--q);font-style:normal;font-size:13.5px;line-height:1;font-weight:700}
 .steps .was{color:var(--soft)}.steps .was i{background:var(--p);color:var(--d)}.steps .on{background:var(--q);color:var(--d)}.steps .on i{background:var(--c);color:#fff}.steps .on.y{background:var(--you-q);color:var(--you-d)}.steps .on.y i{background:var(--you)}
 .held{justify-content:flex-start!important}@media (min-width:1080px){.held{justify-content:normal!important;align-content:start!important;align-items:start!important}.held.solo{justify-content:center!important}}
-.walk .ctl{margin-top:auto}.walk .ctl .main{gap:8px}.walk .wave{min-height:44px;padding:2px 16px 2px 4px}.walk .live{padding-left:18px}.walk .rung:not(.on){display:none}.walk .nav{min-height:36px;margin:-4px -4px -2px}.walk .nav .link{position:relative;min-height:36px}.walk .nav .link::after{content:"";position:absolute;inset:-5px 0 -6px}
+.walk .ctl{margin-top:auto}.walk .ctl .main{gap:8px}.walk .wave{min-height:44px;padding:2px 16px 2px 4px}.walk .live{padding-left:18px}.walk .rung:not(.on){display:none}.walk .nav{min-height:36px;margin:-4px -4px -2px}.walk .nav .link{position:relative;min-height:36px}.walk .nav .link::after{content:"";position:absolute;inset:0 0 -6px}
 /* comparing, on a phone: the two voices stand in the room the panel already has, and Back moves up beside the big button's name */
 @media (max-width:1079px){.panel.walk{gap:8px;padding-top:12px;padding-bottom:calc(max(env(safe-area-inset-bottom),6px) + 4px)}.walk .vos{gap:4px}.walk .vo{padding:0 4px 0 3px;border-radius:20px}.walk .hear{min-height:40px}.walk .hear .pi{width:36px;height:36px}.walk .hear .line,.walk .hear .bars,.walk .tune{height:30px}.walk .pip{min-height:32px}
 .walk.both .nav{margin-top:-26px;transform:translateY(4px);pointer-events:none}.walk.both .nav .link{min-height:36px;pointer-events:auto}.walk.both .nav .link::after{inset:0 0 -6px}}
@@ -249,6 +249,8 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .keys{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}.keys kbd{display:none}
 .keys .side{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:96px;font-size:16px;line-height:20px;font-weight:600;color:var(--d)}.keys .side .ci{width:56px;height:56px;background:var(--q);color:var(--d)}.keys .nx .ci{background:var(--c);color:#fff}.keys .side:disabled{opacity:.32}
 .keys button:active .ci{transform:scale(.95)}.keys .mic{padding:7px}.keys .mic .ci{position:relative;width:80px;height:80px;background:var(--you);color:#fff}.keys .mic.off .ci{background:var(--you-q);color:var(--you-d)}
+/* a thumb seldom lands in the middle, so the room around a button answers for it too */
+.keys>button,.ctl>button,.hear{position:relative}.keys>button::after,.ctl>button::after,.hear::after{content:"";position:absolute;inset:-6px -10px -12px}.keys .mic::after{inset:-9px -10px -16px}.ctl>button::after{inset:-4px -8px 0}.hear::after{inset:-3px 0 -3px -4px}.like{position:relative;z-index:1}
 .put[data-state="turn"] .mic:not(.off) .ci{animation:beat3 1.5s ease-in-out infinite}.put[data-state="hear"] .vo.m .pi{animation:beat4 1.3s ease-in-out infinite}
 .put[data-state="recording"] .mic .ci{box-shadow:0 0 0 calc(4px + var(--lv,0)*8px) var(--you-p);transition:box-shadow .12s linear}
 .put[data-state="opening"] .mic .ci::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--you-p);border-top-color:var(--you);animation:turn .9s linear infinite}
@@ -298,6 +300,8 @@ html[data-lang="fa"]{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 @media (max-width:379px){:root{--pad:16px}.week h1{font-size:27px;line-height:32px}.see h1{font-size:27px;line-height:32px}.itabs{padding:0 6px}.itabs button{font-size:12px}.itabs svg{width:27px;height:27px}.three strong{font-size:18.5px}.three span{font-size:15px;line-height:18px}.lp{padding:0 10px 1px 14px;gap:9px}.wks4 strong{font-size:18px}.ph{font-size:29px}.ph.long{font-size:25px}.ph.longer{font-size:22px}.fh{gap:6px}.days{grid-template-columns:repeat(7,36px)}.days i{height:36px}.er{gap:14px}.tro,.take{gap:14px}}
 @media (max-width:350px){.tabs .who{flex-basis:196px}.lsw button{gap:5px;font-size:16.5px}.mk{width:16px;height:16px}.ph{font-size:25px}.ph.long{font-size:21px}.ph.longer{font-size:18.5px}.itabs button{font-size:11px;letter-spacing:-.01em}.three strong{font-size:16.5px}.three span{font-size:14px;line-height:17px}.three svg{width:72px;height:39px}.hm{font-size:19px;line-height:24px}.lp{font-size:15.5px}.lp em{font-size:13.5px}.wks4 strong{font-size:16px}.wks4 span{font-size:13.5px}.pace em{font-size:21px}.days{grid-template-columns:repeat(7,33px)}.days i{height:33px;font-size:15.5px}.wks .rw{grid-template-columns:90px 1fr 52px;gap:9px;font-size:16px}.rw{grid-template-columns:58px 1fr auto;gap:10px;font-size:16px}.fold h2 button{font-size:17px;gap:8px}.ctl em{font-size:14px}.prompt{font-size:32px}.prompt.long{font-size:28px}.ctl button,.ctl>span{min-width:80px}}
 @media (max-height:700px){.panel.put{padding-top:9px}.vos{gap:5px}.vo{padding:3px 6px 3px 3px}.hear{min-height:40px}.hear .pi{width:38px;height:38px}.hear .line,.hear .bars,.tune{height:28px}.pip{min-height:34px}.put .now{min-height:48px;margin:7px 0 5px}.now .l1{font-size:21px;line-height:26px}.now .l2{min-height:22px;font-size:16px;line-height:22px}.like{min-height:22px}.keys .mic .ci{width:70px;height:70px}.keys .side .ci{width:48px;height:48px}.keys .side{gap:3px;font-size:15px;line-height:18px}.donepage .hm b{font-size:36px}.donepage>.down,.donepage>.run{margin-top:14px;padding-top:14px}.donepage .names i{min-height:35px;font-size:15.5px}html{--ds:74px}.start .big{height:108px}.hm{font-size:19px;line-height:23px}.hm b{font-size:44px}.week{margin-top:12px}.go1{margin-top:7px;font-size:19px}.three svg{height:38px}.three strong{margin-top:4px}.lp{min-height:48px}.ctl .main .ci{width:72px;height:72px}.ctl .side .ci{width:50px;height:50px;margin-top:11px}.panel{padding-top:10px;gap:7px}.stage,.stage.bare{gap:10px}.prompt{font-size:33px}.bare .prompt{font-size:36px}.bare .prompt.long{font-size:31px}.tip:first-child{font-size:23px;padding:18px 18px 20px}.tip{font-size:20px;padding:10px 16px 14px}.rung:not(.on){display:none}.wave{min-height:46px}.wave .pi{width:36px;height:36px}.earbtn{width:112px;height:112px}}
+/* a phone on its side: the phrase on the left and the buttons on the right, since they don't fit one above the other */
+@media (min-width:600px) and (max-width:1079px) and (max-height:480px){.screen:has(>#panel){display:grid;grid-template-columns:minmax(0,1fr) calc(min(48%,410px) + env(safe-area-inset-right));grid-template-rows:auto minmax(0,1fr);padding-left:env(safe-area-inset-left)}.screen>#panel{grid-column:2;grid-row:1/3;max-width:none;justify-content:center;border-radius:32px 0 0 0;padding-right:calc(env(safe-area-inset-right) + 14px)}.screen:has(>#panel)>.bar{max-width:none}.screen:has(>#panel)>.stage{padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}}
 
 /* on the Mac: practice in two columns, with keys for the buttons.  The pages for it are further down. */
 @media (min-width:1080px){
@@ -451,6 +455,15 @@ function dbLine() {
   if (!DBP) DBP = openDB().then(function (d) { DBP = null; db = d; d.onclose = function () { if (db === d) db = null; }; d.onversionchange = function () { dropLine(d); }; return d; }, function (e) { DBP = null; throw e; });
   return DBP;
 }
+// Pronounce can be open twice: each of Daily's links opens another tab on the Mac.  The two share one storage, and until 2.9 each went on with what it had read when it opened, so the
+// older one still showed today's minutes as left, and a phrase said there wrote over the whole practice he had done in the other (found Dec 26, 2026: 8 phrases became 1).  So what he
+// does leaves a mark, and a copy he comes back to that finds another's mark opens itself again, on what is really there.
+var ME = Math.random().toString(36).slice(2, 10), WROTE = '', OLD = false;   // WROTE: the mark that was there when this copy read the storage
+function lastMark() { try { return localStorage.getItem('pron-wrote') || ''; } catch (e) { return ''; } }
+function outOfDate() { var w = lastMark(); if (w && w !== WROTE && w.split(':')[0] !== ME) OLD = true; return OLD; }
+function leaveMark() { outOfDate(); try { localStorage.setItem('pron-wrote', ME + ':' + Date.now()); } catch (e) {} }
+function catchUp() { if (document.hidden || !outOfDate()) return false; location.reload(); return true; }
+window.addEventListener('focus', catchUp); window.addEventListener('pageshow', function (e) { if (e.persisted) catchUp(); });
 function dropLine(d) { if (db === d) db = null; try { d.close(); } catch (e) {} }
 function tx(store, mode, fn, n) {
   if (mode === 'readwrite') DIRTY = true;
@@ -481,9 +494,9 @@ async function payBack() {   // what was still to be saved when the app was last
 }
 function getAll(s) { return tx(s, 'readonly', function (o) { return o.getAll(); }); }
 function get(s, k) { return tx(s, 'readonly', function (o) { return o.get(k); }); }
-function put(s, v) { return tx(s, 'readwrite', function (o) { return o.put(v); }); }
+function put(s, v) { return tx(s, 'readwrite', function (o) { return o.put(v); }).then(function (r) { if (s === 'state' || (s === 'meta' && /^(log|sounds$|settings$|notes$|ear$|packs$)/.test(v.k))) leaveMark(); return r; }); }   // a mark for what he practices by, and not for the app's own notes
 function del(s, k) { return tx(s, 'readwrite', function (o) { return o.delete(k); }); }
-function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }); }
+function putMany(s, list) { return tx(s, 'readwrite', function (o) { list.forEach(function (v) { o.put(v); }); }).then(function (r) { if (list.length) leaveMark(); return r; }); }
 
 // ---------- dates and schedule ----------
 var PLAN_V = 9;   // raised whenever the planner changes, so a day not yet begun is planned again
@@ -741,11 +754,13 @@ function settle() {   // plans the open language's day when it needs one, in one
   }
   return false;
 }
+// A practice that is open keeps its plan.  Until 2.9 a new lesson, or notes from Claude, that came in while he was on the first phrase of the day took the day away from under it,
+// and then Next, Skip and the X did nothing at all (found Dec 26, 2026).
+function practicing() { return view.name === 'card' || view.name === 'ear'; }
 async function replan(l) {   // forget the plan of a day not yet begun, so the next look at it plans it again
   var k = logKey(l), g = LOG && LOG.k === k ? LOG : await get('meta', k);
-  if (!g || (g.fin || []).length || (g.grades || []).length) return;
-  g.plan = null; await put('meta', g);
-  if (LOG && LOG.k === k) LOG = null;
+  if (!g || (g.fin || []).length || (g.grades || []).length || (practicing() && LOG && LOG.k === k)) return;
+  g.plan = null; await put('meta', g);   // LOG itself stays, since he may have tapped Start meanwhile
 }
 function left() { return (LOG.plan || []).filter(function (id) { return CARDS.has(id) && LOG.fin.indexOf(id) < 0; }); }
 function sibling(c) {   // a different phrase with the same sound, for a second try right away
@@ -1021,33 +1036,49 @@ function record(r) {   // the mic is open: it records from here on, and he is to
 }
 function sayNow(r) {   // “Say it now”
   if (r.hot || r.stopping || REC !== r) return; r.hot = Date.now(); r.log.hot = r.hot - r.at; r.c.phase = 'recording'; renderPanel();
-  later(r, longest(r.c) * 1000, function () { stopRec('long'); });
+  later(r, longest(r.c) * 1000, function () { if (!r.ear || r.ear.v.length < 9) stopRec('long'); }); later(r, 30000, function () { stopRec('long'); });   // the first is for a phone whose level can't be read
 }
 // While he records, his voice draws itself, and the recording stops by itself a second and a half after he does.  He can always stop it with a tap, and the
 // button says so.  A voice is whatever stands clearly above the room, however quiet; a recording ends soon after the phrase should have, one with nothing in it
-// says so, and he hears himself as loud as the speaker (playCopy).
+// says so, and he hears himself as loud as the speaker (playCopy).  To try the rule on every phrase in every kind of room, run hear() over the clips.
+// Until 2.9 each sound was judged once, as it came in, against the quietest the mic had heard so far.  When he spoke right at “Say it now,” or a moment before it, that was his own
+// voice, so the app didn't hear him: it told him so, or went on recording for six more seconds (found Dec 26, 2026, with every phrase said by its own speaker: 63 of 155).
+// Now everything heard since the mic opened is weighed again with each new sound, and the room shows itself as soon as he stops.
+function newEar() { return { v: [], t: [], said: 0, from: 0, last: 0, loud: 0, bar: 1 }; }
+function hear(h, v, t, m, rule) {   // v: how loud it is at t.  m: how long the speaker talks.  It answers 'auto' (he has finished), 'long' (he should have), 'quiet' (nothing came), or ''.
+  h.v.push(v); h.t.push(t); var n = h.v.length, i, a, off, top, d; if (n < 6) return '';
+  var s = h.v.slice().sort(function (p, q) { return p - q; }), l = s.map(function (x) { return Math.log(Math.max(x, 1e-5)); }), sum = 0, low = 0, best = 0, cut = 0; for (i = 0; i < n; i++) sum += l[i];
+  for (i = 1; i < n; i++) { low += l[i - 1]; d = (sum - low) / (n - i) - low / i; d = d * d * i * (n - i); if (d > best) { best = d; cut = i; } }   // the place that parts the loud from the quiet most cleanly
+  var loud = h.loud = s[n - 1 - Math.max(3, Math.round(0.2 * (n - 1) / (t - h.t[0])))], room = h.room = s[Math.floor(cut * 0.5)];   // what he reaches for a fifth of a second, so a finger on the glass isn't taken for his voice
+  h.bar = Math.max(Math.min(Math.exp((l[cut - 1] + l[cut]) / 2), loud * 0.4), room * 1.6, loud * 0.1, 0.0007); h.said = h.from = h.last = 0;
+  if (loud > room * 1.9) for (i = 0; i < n; i++) {
+    if (h.v[i] <= h.bar) continue; a = off = i; top = 0;
+    while (i < n && i - off < 3) { if (h.v[i] > h.bar) { off = i; top = Math.max(top, h.v[i]); } i++; }   // a stretch of voice, over gaps of a tenth of a second
+    d = h.t[off] - (a ? h.t[a - 1] : h.t[0] - 0.05); i = off;
+    if (d < 0.14) continue; if (top > loud * 0.4) { if (!h.said) h.from = h.t[a]; h.said += d; h.last = h.t[off]; } else if (h.said && h.t[off] - h.from < m * 1.2) { h.said += d; h.last = h.t[off]; }   // before he starts, and past the length of the phrase, only something as loud as he is counts, and not the people behind him
+  }
+  h.sure = h.said >= Math.min(0.25, Math.max(0.15, m * 0.5)); if (!h.sure) return t > Math.max(7, m + 5) ? 'quiet' : '';
+  var part = h.last - h.from < m * 0.65;   // a short stop in the middle of a phrase is a breath, so it waits longer while he has said less than the phrase holds, and longest on a card that is a list of words
+  return t - h.last > (rule ? (part ? 3.4 : 2.1) : part ? 2.4 : 1.4) ? 'auto' : t - h.from > Math.min(24, Math.max(5, 2.4 * m + 2.6)) ? 'long' : '';
+}
 var LIVE = [], LIVEBARS = 46;
 function startMeter(r) {
-  LIVE = []; var c = r.c;
+  LIVE = []; var c = r.c, w0 = c.wave && c.wave.m, m = w0 ? w0.b - w0.a : (c.modelLen || 0) * 0.8;
   try {
     var ac = r.ac = r.ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && ac.resume) { var w = ac.resume(); if (w && w.catch) w.catch(function () {}); }
-    var src = ac.createMediaStreamSource(r.stream), an = ac.createAnalyser(), all = [], peak = 0, said = 0, from = 0, last = 0, slot = 0, top = 0, heard = 0, m = c.modelLen || 0; an.fftSize = 2048; src.connect(an);
+    var src = ac.createMediaStreamSource(r.stream), an = ac.createAnalyser(), h = r.ear = newEar(), slot = 0, top = 0, heard = 0, born = Date.now(); an.fftSize = 2048;
+    if (ac.createBiquadFilter) { var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 150; src.connect(hp); hp.connect(an); } else src.connect(an);   // a truck, a fan and a hand on the phone are mostly lower than that
     var fl = an.getFloatTimeDomainData ? new Float32Array(an.fftSize) : null, by = fl ? null : new Uint8Array(an.fftSize);
     r.meter = setInterval(function () {
       var sum = 0, i, n = an.fftSize;
       if (fl) { an.getFloatTimeDomainData(fl); for (i = 0; i < n; i++) sum += fl[i] * fl[i]; } else { an.getByteTimeDomainData(by); for (i = 0; i < n; i++) { var x = (by[i] - 128) / 128; sum += x * x; } }
-      var v = Math.sqrt(sum / n);
-      if (!r.hot) { if (v > 1e-6 && ++heard >= 2) sayNow(r); return; }   // the mic hears the room, so he can start
-      var t = (Date.now() - r.hot) / 1000, enough = t > Math.max(7, m + 5); if (v < 1e-6) { if (enough && ac.state === 'running' && said < 0.15) stopRec('quiet'); return; }   // a level of nothing at all can't be read here, so it says nothing about him
-      all.push(v); peak = Math.max(peak, v); r.log.peak = Math.round(peak * 1e5) / 1e5;
-      var room = all.slice().sort(function (p, q) { return p - q; })[Math.floor(all.length * 0.15)], on = v > Math.max(room * 2.6, peak * 0.12, 0.0007);
-      if (on) { said += 0.05; from = from || t; last = t; }
-      top = Math.max(top, on ? v : v * 0.6); if (t - slot >= 0.1) { slot = t; LIVE.push(Math.min(1, Math.pow(top / Math.max(peak, room * 4, 0.002), 0.75))); top = 0; paintLive(); }
-      r.log.said = Math.round(said * 100) / 100;
-      if (said >= 0.3) { if (c.quiet) { c.quiet = false; renderPanel(); } } else if (t > 3.5 && !c.quiet) { c.quiet = true; quietly(); }
-      if (enough && said < 0.15) stopRec('quiet');   // he hasn't said anything, and won't be kept waiting for the full time
-      // a short stop in the middle of a phrase is a breath, so it waits longer while he has said less than the phrase holds
-      if (auto() && said >= 0.3 && t - last > (c.card.kind === 'rule' || last - from < m * 0.6 ? 2.4 : 1.4)) stopRec('auto');
+      var v = Math.sqrt(sum / n), t = (Date.now() - (r.hot || Date.now())) / 1000; if (v > 1e-6) heard++;
+      if (!heard) { if (t > Math.max(7, m + 5) && ac.state === 'running') stopRec('quiet'); return; }   // a level of nothing at all can't be read here, so it says nothing about him
+      if (!r.hot) { h.v.push(v); h.t.push((Date.now() - born) / 1000 - 10); if (heard >= 2) { sayNow(r); var z = (Date.now() - born) / 1000 - 10; h.t = h.t.map(function (q) { return q - z; }); } return; }   // the mic hears the room, so he can start.  What came in before that counts too: he may have started already
+      var says = hear(h, v, t, m, c.card.kind === 'rule'); r.log.said = Math.round(h.said * 100) / 100; r.log.peak = Math.round(h.loud * 1e5) / 1e5; r.log.room = Math.round((h.room || 0) * 1e5) / 1e5;
+      top = Math.max(top, v > h.bar || h.bar === 1 ? v : v * 0.6); if (t - slot >= 0.1) { slot = t; LIVE.push(Math.min(1, Math.pow(top / Math.max(h.loud, (h.room || 0) * 4, 0.002), 0.75))); top = 0; paintLive(); }
+      if (h.sure) { if (c.quiet) { c.quiet = false; renderPanel(); } } else if (t > 3.5 && !c.quiet) { c.quiet = true; quietly(); }
+      if (says === 'quiet' || (says && auto())) stopRec(says);
     }, 50);
     later(r, 700, function () { r.log.ac = ac.state; if (ac.state !== 'running') LATE = true; });
   } catch (e) { r.log.ac = 'none'; }
@@ -1110,7 +1141,7 @@ function micTrouble(c, err) {   // what went wrong stays on the card, with a way
 // The way out when the phone itself is stuck: the page opens again, on the same phrase.  Nothing is lost, since the day is saved after every phrase.
 function reopen() {
   try { sessionStorage.setItem('pron-back', JSON.stringify({ at: Date.now(), l: LANG, s: view.name === 'card' ? session : null })); } catch (e) {}
-  stopAll(); if (cv) addTime(); if (LOG) save('meta', LOG); setTimeout(function () { location.reload(); }, 200);
+  stopAll(); if (cv) addTime(); if (LOG && !outOfDate()) save('meta', LOG); setTimeout(function () { location.reload(); }, 200);
 }
 function comeBack() {   // after a reopening: the practice he was in, on the same phrase
   var b = null; try { b = JSON.parse(sessionStorage.getItem('pron-back') || 'null'); sessionStorage.removeItem('pron-back'); } catch (e) {}
@@ -1127,10 +1158,15 @@ function wavOf(x, sr) {
   for (i = 0; i < n; i++) v.setInt16(44 + 2 * i, Math.max(-1, Math.min(1, x[i])) * 32767, true);
   return { buf: b, type: 'audio/wav' };
 }
+function above(hz, y, sr) {   // a copy of a sound without what lies under hz
+  var x = y.slice(), i, k = Math.tan(Math.PI * hz / sr), q = 1 / (1 + Math.SQRT2 * k + k * k), a1 = 2 * (k * k - 1) * q, a2 = (1 - Math.SQRT2 * k + k * k) * q, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (i = 0; i < x.length; i++) { var z = q * (x[i] - 2 * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = z; x[i] = z; }
+  return x;
+}
 function louder(ab, hi) {   // hi: how loud the speaker's loud parts are
-  var x = ab.getChannelData(0).slice(), sr = ab.sampleRate, i, k = Math.tan(Math.PI * 80 / sr), q = 1 / (1 + Math.SQRT2 * k + k * k), a1 = 2 * (k * k - 1) * q, a2 = (1 - Math.SQRT2 * k + k * k) * q, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-  for (i = 0; i < x.length; i++) { var y = q * (x[i] - 2 * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = y; x[i] = y; }   // out goes what lies under 80 Hz
-  var ch = { getChannelData: function () { return x; }, sampleRate: sr }, v = loudOf(ch), s = shapeOf(ch); if (!v || !s) return null;
+  var sr = ab.sampleRate, x = above(80, ab.getChannelData(0), sr), i;
+  var ch = { getChannelData: function () { return x; }, sampleRate: sr }, v = loudOf(ch, true), s = shapeOf(ch, true); if (!v || !s) return null;
+  v.knocks.forEach(function (n) { for (var w = Math.round(sr * 0.02), i = n[0] * w, z = i + w; i < z; i++) if (x[i]) x[i] *= n[1]; });   // turned up with his voice, his own finger on the glass would be a bang
   var a = Math.max(0, Math.floor((s.a - 0.15) * sr)), b = Math.min(x.length, Math.ceil((s.b + 0.3) * sr)), g = Math.max(0.5, Math.min(60, (hi || 0.2) / (v.hi || 1))), out = x.slice(a, b), m;
   for (i = 0; i < out.length; i++) { m = out[i] * g; out[i] = Math.abs(m) < 0.7 ? m : (m < 0 ? -1 : 1) * (0.7 + 0.28 * Math.tanh((Math.abs(m) - 0.7) / 0.28)); }   // the peaks are rounded off
   for (i = 0, m = Math.min(out.length, Math.round(sr * 0.01)); i < m; i++) { out[i] *= i / m; out[out.length - 1 - i] *= i / m; }
@@ -1145,8 +1181,8 @@ function playHim(clip, hi, o) {   // a take, at a speaker's volume.  The player 
   return Promise.all([playCopy(clip, hi), wake(pB)]).then(function (r) { return my === token ? playEl(pB, r[0].clip, 1, Object.assign({ off: r[0].off }, o || {})) : false; });
 }
 function saveRec(id, clip) {
-  var t = dayStr(), r = { buf: clip.buf, type: clip.type, date: t }; STALE.sent = STALE.voice = true;
-  save('recs', Object.assign({ k: id + '|last', ts: Date.now() }, r));
+  var t = dayStr(), now = Date.now(), r = { buf: clip.buf, type: clip.type, date: t }; STALE.sent = STALE.voice = true;
+  save('recs', Object.assign({ k: id + '|last', ts: now }, r)); haveRecs().then(function (at) { at[id] = now; return save('meta', { k: 'mine', at: at }); }).catch(function () {});
   return get('recs', id + '|first').then(function (f) { if (!f) return save('recs', Object.assign({ k: id + '|first' }, r)); }, function () {});
 }
 // A test run through iPhone Mirroring at 1:45 a.m. on Dec 9, 2026 saved one silent recording, because mirroring turns
@@ -1270,17 +1306,30 @@ function melodyPath(track, span) {   // SVG path pieces across 0..300 × 0..96, 
   return d;
 }
 // The shape of a voice: where it starts and stops, and how loud it is every 20 ms in between.
-function shapeOf(ab) {
-  var v = loudOf(ab); if (!v) return null;
+function shapeOf(ab, his) {
+  var v = loudOf(ab, his); if (!v) return null;
   var at = edgesOf(v.e, v.hi, Math.min(0.3, Math.max(0.025, v.lo / (v.hi || 1) * 3)));
   return { a: at[0] * 0.02, b: (at[1] + 1) * 0.02, e: v.e.slice(at[0], at[1] + 1), hi: v.hi, lo: v.lo };
 }
-function loudOf(ab) {   // every 20 ms of a clip, how loud its loudest part is (hi), and the room behind it (lo)
-  var x = ab.getChannelData(0), w = Math.round(ab.sampleRate * 0.02), e = [], i, k, s;
+function loudOf(ab, his) {   // every 20 ms of a clip, how loud its loudest part is (hi), and the room behind it (lo)
+  var x = above(120, ab.getChannelData(0), ab.sampleRate), w = Math.round(ab.sampleRate * 0.02), e = [], low = [], i, k, s, n;
   for (i = 0; i + w <= x.length; i += w) { s = 0; for (k = i; k < i + w; k++) s += x[k] * x[k]; e.push(Math.sqrt(s / w)); }
-  if (e.length < 5) return null;
-  var r = e.slice().sort(function (p, q) { return p - q; });
-  return { e: e, hi: r[Math.floor(r.length * 0.98)], lo: r[Math.floor(r.length * 0.1)] };
+  n = e.length; if (n < 5) return null; function up(p, q) { return p - q; }
+  for (i = 0; i + 5 <= n; i++) low.push(Math.min(e[i], e[i + 1], e[i + 2], e[i + 3], e[i + 4]));
+  var held = low.sort(up)[low.length - 1], knocks = his ? knocksIn(e, held * 1.25) : [], v = e.filter(function (q) { return q > 0.12 * held; }).sort(up);   // held: what is kept up for a tenth of a second.  A knock is shorter, and until 2.9 one made his voice look and sound small beside it
+  return { e: e, hi: Math.min(v[Math.floor(v.length * 0.973)] || 0, 2.5 * held), lo: e.slice().sort(up)[Math.floor(n * 0.1)], knocks: knocks };
+}
+function knocksIn(e, hi) {   // his finger on the glass: at the very start or end of a take, short, much louder than he is, and with quiet between it and his voice.  It is taken out of e.  → the places, and what is left of each
+  var n = e.length, out = [];
+  [[0, 1, Math.min(n, 18)], [n - 1, -1, Math.min(n, 22)]].forEach(function (z) {
+    var i = z[0], c = 0, d = z[1], top = 0, k, q = 0;
+    while (c < z[2] && e[i] < 0.12 * hi) { i += d; c++; } k = i;
+    while (c < z[2] && e[k] >= 0.12 * hi) { top = Math.max(top, e[k]); k += d; c++; }
+    if (top < 2.5 * hi || Math.abs(k - i) > 8) return;
+    while (q < 5 && e[k + q * d] < 0.12 * hi) q++; if (q < 5) return;   // his voice is right beside it, so it stays
+    for (i -= d; i !== k; i += d) if (e[i] > e[k]) { out.push([i, e[k] / e[i]]); e[i] = e[k]; }
+  });
+  return out;
 }
 function edgesOf(e, hi, gate) {   // a voice starts and stops where a tenth of a second is clearly loud, then reaches out over the quieter sounds that touch it, so a soft last sound counts and a click or a breath before the phrase doesn't
   var loud = Math.max(gate, 0.1) * hi, low = gate * hi, a = 0, b = e.length - 1, i, q;
@@ -1291,7 +1340,7 @@ function edgesOf(e, hi, gate) {   // a voice starts and stops where a tenth of a
   for (i = b + 1, q = 0; i < e.length && q < 8; i++) { if (e[i] >= low) { b = i; q = 0; } else q++; }
   return [a, b];
 }
-function lookAt(clip, tune) { return decodeClip(clip).then(function (ab) { return { s: shapeOf(ab), t: tune ? pitchTrack(ab) : null, len: ab.duration }; }); }
+function lookAt(clip, tune, his) { return decodeClip(clip).then(function (ab) { return { s: shapeOf(ab, his), t: tune ? pitchTrack(ab) : null, len: ab.duration }; }); }
 function readModel(c) {   // the speaker's voice, once for each card: its shape, its length, and its tune where the card is about that
   if (!c.modelRead) c.modelRead = !c.card.audio ? Promise.resolve(null) : lookAt(c.card.audio, tuneCard(c.card)).then(function (m) {
     c.modelLen = c.modelLen || m.len; if (!c.wave || !c.wave.m) c.wave = Object.assign({}, c.wave, { m: m.s }); if (m.t && !c.mel) c.mel = { m: m.t }; return m;
@@ -1301,7 +1350,7 @@ function readModel(c) {   // the speaker's voice, once for each card: its shape,
 function readVoices(c) {   // after a recording: the shape of the model (once per phrase) and of the new one, and the tune where the card is about it
   if (!c || !c.mine) return Promise.resolve();
   var clip = c.mine, tune = tuneCard(c.card);
-  return Promise.all([readModel(c), lookAt(clip, tune).catch(function () { return null; })]).then(function (r) { return playCopy(clip, r[0] && r[0].s ? r[0].s.hi : 0).then(function () { return r; }); }).then(function (r) {
+  return Promise.all([readModel(c), lookAt(clip, tune, true).catch(function () { return null; })]).then(function (r) { return playCopy(clip, r[0] && r[0].s ? r[0].s.hi : 0).then(function () { return r; }); }).then(function (r) {
     if (cv !== c || c.mine !== clip) return;
     var m = r[0], y = r[1];
     c.wave = { m: m && m.s, y: y && y.s }; c.silent = !!(y && (!y.s || y.s.hi < 0.0007 || y.s.hi < 1.9 * y.s.lo));
@@ -1421,7 +1470,7 @@ async function importBackup(b) {
     if (more > 0) { o.past = (o.past || 0) + more; clockSave(l, o); }
   });
   if (b.settings && typeof b.settings.perDay === 'number') { SETTINGS.perDay = Math.min(30, Math.max(4, b.settings.perDay)); await put('meta', SETTINGS); }
-  if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: b.settings.esR ? Number(b.settings.mins.es) || 2 : 2, fa: Number(b.settings.mins.fa) || 6 }; SETTINGS.esAll = !!b.settings.esAll; if (b.settings.auto === false) SETTINGS.auto = false; await put('meta', SETTINGS); }
+  if (b.settings && b.settings.mins && typeof b.settings.mins === 'object') { SETTINGS.mins = { fr: Number(b.settings.mins.fr) || 6, es: b.settings.esR ? Number(b.settings.mins.es) || 2 : 2, fa: Number(b.settings.mins.fa) || 6 }; SETTINGS.esAll = !!b.settings.esAll; if (b.settings.auto === false) SETTINGS.auto = false; if (b.settings.steady) SETTINGS.steady = true; await put('meta', SETTINGS); }
   if (b.sounds && typeof b.sounds === 'object') { Object.keys(b.sounds).forEach(function (t) { var x = b.sounds[t], had = SOUNDS.tags[t]; if (x && (!had || String(x.day || '') > String(had.day || '') || (String(x.day || '') === String(had.day || '') && (x.reps || 0) >= (had.reps || 0)))) SOUNDS.tags[t] = x; }); await put('meta', SOUNDS); }
   if (b.ear && typeof b.ear === 'object') { Object.keys(b.ear).forEach(function (id) { var had = EAR.items[id]; if (b.ear[id] && (!had || String(b.ear[id].last || '') > String(had.last || ''))) EAR.items[id] = b.ear[id]; }); await put('meta', EAR); }
   var recs = (Array.isArray(b.recs) ? b.recs : []).filter(function (r) { return r && /\|(first|last)$/.test(String(r.k)) && typeof r.b64 === 'string'; });
@@ -1431,7 +1480,7 @@ async function importBackup(b) {
   }
   if (b.notes && typeof b.notes === 'object') { Object.keys(b.notes).forEach(function (id) { if (!NOTES.by[id]) NOTES.by[id] = b.notes[id]; }); await put('meta', NOTES); }
   if (b.sent && typeof b.sent === 'object') { var se = (await get('meta', 'sent')) || { k: 'sent', at: {} }; Object.keys(b.sent).forEach(function (id) { se.at[id] = b.sent[id]; }); await put('meta', se); }
-  LOG = null; STALE.sent = STALE.voice = true; await loadLog();
+  LOG = HAVE = SPANS = null; await del('meta', 'mine'); await del('meta', 'times'); STALE.sent = STALE.voice = true; await loadLog();
   return states.length;
 }
 async function handleFile(file) {
@@ -1458,7 +1507,7 @@ async function exportBackup() {
   // new copy of the app (re-adding it to the home screen for a new icon) loses nothing.
   var recs = (await getAll('recs')).filter(function (r) { return r && r.buf; }).map(function (r) { return { k: r.k, type: r.type, date: r.date, ts: r.ts, b64: bytesB64(new Uint8Array(r.buf)) }; });
   var sent = all.filter(function (m) { return m.k === 'sent'; })[0];
-  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins, esR: 1, esAll: !!SETTINGS.esAll, auto: auto() }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {}, ear: EAR.items };
+  var data = { format: 'pron-backup-1', exported: new Date().toISOString(), settings: { perDay: SETTINGS.perDay, mins: SETTINGS.mins, esR: 1, esAll: !!SETTINGS.esAll, auto: auto(), steady: steady() }, sounds: SOUNDS.tags, state: Array.from(ST.values()), logs: all.filter(function (m) { return /^log(-es|-fa)?:/.test(m.k); }), recs: recs, notes: NOTES.by, sent: sent ? sent.at : {}, ear: EAR.items };
   var name = 'pronunciation-backup-' + dayStr() + '.json';
   var file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   try {
@@ -1489,18 +1538,31 @@ function zip(files) {   // a plain, uncompressed zip: [{ name, bytes }]
   return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), { type: 'application/zip' });
 }
 function dataBytes(uri) { var b = atob(String(uri).split(',')[1] || ''), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-async function newRecs() {   // recordings Claude has not been sent yet, newest first
-  var sent = ((await get('meta', 'sent')) || {}).at || {}, all = await getAll('recs');
-  MINE = new Set(all.filter(function (r) { return /\|last$/.test(r.k) && r.buf; }).map(function (r) { return r.k.slice(0, -5); }));
-  return all.filter(function (r) { var id = r.k.slice(0, -5); return /\|last$/.test(r.k) && CARDS.has(id) && LIST.indexOf(langOf(CARDS.get(id))) >= 0 && r.buf && sent[id] !== (r.ts || r.date); })
-    .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || String(b.date).localeCompare(String(a.date)); });
+// When each phrase was last recorded: { id: time }.  It is kept beside the recordings, because until 2.9 all of them were read to count the new ones, each time the app opened and at the end of
+// each practice, and that took longer with every one he made (0.6 s between the last “Next” and the finish page, with 400 of them on a slow phone).
+var HAVE = null;
+async function haveRecs() {
+  var ids = (await tx('recs', 'readonly', function (o) { return o.getAllKeys(); })).filter(function (k) { return /\|last$/.test(k); }).map(function (k) { return k.slice(0, -5); });
+  if (!HAVE) { var m = await get('meta', 'mine'); if (!HAVE) HAVE = m && m.at || {}; }
+  var at = HAVE, there = new Set(ids), miss = ids.filter(function (id) { return !at[id]; }), had = Object.keys(at).length;
+  function note(r) { if (r) at[r.k.slice(0, -5)] = r.buf ? r.ts || r.date : 'none'; }
+  if (miss.length > 12) (await getAll('recs')).forEach(function (r) { if (/\|last$/.test(r.k)) note(r); });
+  else for (var i = 0; i < miss.length; i++) note(await get('recs', miss[i] + '|last'));
+  Object.keys(at).forEach(function (id) { if (!there.has(id) && miss.indexOf(id) < 0) delete at[id]; });
+  if (miss.length || Object.keys(at).length !== had) await put('meta', { k: 'mine', at: at });
+  return at;
+}
+async function newRecs(l) {   // the phrases with a recording Claude has not been sent yet, the newest first
+  var at = await haveRecs(), sent = ((await get('meta', 'sent')) || {}).at || {}; MINE = new Set(Object.keys(at).filter(function (id) { return at[id] !== 'none'; }));
+  return Array.from(MINE).filter(function (id) { var c = CARDS.get(id); return c && LIST.indexOf(langOf(c)) >= 0 && (!l || langOf(c) === l) && sent[id] !== at[id]; })
+    .sort(function (a, b) { return (Number(at[b]) || 0) - (Number(at[a]) || 0) || String(at[b]).localeCompare(String(at[a])); });
 }
 async function countNew() {   // how many he could send, and how many of them in each language
-  var n = 0, by = {}; try { (await newRecs()).forEach(function (r) { var l = langOf(CARDS.get(r.k.slice(0, -5))); by[l] = (by[l] || 0) + 1; n++; }); } catch (e) { n = 0; by = {}; }
+  var n = 0, by = {}; try { (await newRecs()).forEach(function (id) { var l = langOf(CARDS.get(id)); by[l] = (by[l] || 0) + 1; n++; }); } catch (e) { n = 0; by = {}; }
   NEWRECS = n; NEWBY = by;
 }
 async function sendRecordings(l) {   // one language's from its own page, and everything from Settings or the finish screen
-  var list = (await newRecs()).filter(function (r) { return !l || langOf(CARDS.get(r.k.slice(0, -5))) === l; }).slice(0, 30);
+  var list = (await Promise.all((await newRecs(l)).slice(0, 30).map(function (id) { return get('recs', id + '|last'); }))).filter(function (r) { return r && r.buf; });
   if (!list.length) { toast('There are no new recordings to send.'); return; }
   var files = [], items = list.map(function (r, i) {
     var id = r.k.slice(0, -5), c = CARDS.get(id), st = ST.get(id) || {}, type = String(r.type || 'audio/mp4').split(';')[0];
@@ -1542,7 +1604,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.8.1', DEVICE = null;
+var APP_V = '2.9.0', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1589,6 +1651,7 @@ async function checkVersion() {
     if (!r.ok) return;
     var v = String((await r.json()).v);
     var tried = null; try { tried = sessionStorage.getItem('pron-reload'); } catch (e) {}
+    for (var i = 0; v !== APP_V && i < 25 && Date.now() - TAPPED < 900; i++) await rest(200);   // a tap may be on its way to something, and opening the new version would swallow it
     if (v !== APP_V && tried !== v && view.name !== 'card' && view.name !== 'done' && view.name !== 'ear') { try { sessionStorage.setItem('pron-reload', v); } catch (e) {} location.reload(); }
   } catch (e) {}
 }
@@ -1849,8 +1912,9 @@ function paintClock() {
   document.querySelectorAll('.clock').forEach(function (el) { var t = document.createElement('div'); t.innerHTML = clockHtml(); var n = t.firstChild; el.className = n.className; el.innerHTML = n.innerHTML; });
 }
 function clockTick() {
-  var now = Date.now(), dt = CLK.last ? Math.min(2, (now - CLK.last) / 1000) : 0;
+  var now = Date.now(), dt = CLK.last ? Math.max(0, Math.min(2, (now - CLK.last) / 1000)) : 0;   // never backwards, even when the phone's clock is set back
   CLK.last = now;
+  if (COUNTED && COUNTED !== dayStr() && TURNED !== dayStr() && !document.hidden && !/^(card|ear|more)$/.test(view.name)) { TURNED = dayStr(); render(); }   // a window left open on the Mac overnight shows the new day in the morning
   if (!(view.name === 'card' || view.name === 'ear') || document.hidden) return;
   var live = PLAYING || (cv && cv.phase === 'recording');
   if (!live && now - CLK.act > 90000) return;
@@ -1864,7 +1928,7 @@ function clockTick() {
 }
 setInterval(clockTick, 1000);
 ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, function () { CLK.act = Date.now(); }, { capture: true, passive: true }); });
-window.addEventListener('scroll', function () { CLK.act = Date.now(); }, { capture: true, passive: true });
+window.addEventListener('scroll', function () { SCROLLED = CLK.act = Date.now(); }, { capture: true, passive: true });
 function cleanupCard() {
   if (!cv) return;
   abortRec();
@@ -1917,7 +1981,7 @@ async function chooseLang() {   // open on the first language with something lef
 }
 window.addEventListener('hashchange', function () {
   var m = askedLang(); if (!m) return;
-  if (m[2] && m[1] !== 'es') { setSwap(m[1]); LOG = null; }
+  if (m[2] && m[1] !== 'es') { setSwap(m[1]); if (!practicing()) LOG = null; }
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   if (langCount(m[1]) && view.name !== 'card' && view.name !== 'ear') { ASKED = m[1]; CHOSEN = dayStr(); go('home'); }
 });
@@ -1929,29 +1993,47 @@ function go(name, extra) {
 }
 var FIELD = { fr: ['#D6E1FF', '#1A2247'], es: ['#FFD9E3', '#43192F'], fa: ['#C4EDE7', '#0D3B3B'] };   // the strip behind the phone's clock while he practices, by day and by night.  An iPhone reads it from .sky and html instead, so the styles have the same colors.
 var PAPER = { fr: ['#DDE7FF', '#19244F'], es: ['#FFE1EA', '#40172D'], fa: ['#CFF1EC', '#0C3739'] };   // the same strip on the other pages
-var DRAW = 0, COUNTED = '', SUNG = null;   // COUNTED: the day the numbers on hand were counted on.  SUNG: the page whose lines have already risen, so they don't do it again each time it is redrawn.
+var DRAW = 0, COUNTED = '', TURNED = '', SUNG = null;   // COUNTED: the day the numbers on hand were counted on.  SUNG: the page whose lines have already risen, so they don't do it again each time it is redrawn.
 function held() {   // the button the keyboard is on, so a redraw of Stats or Settings can leave it there
   var a = document.activeElement, d = a && a.dataset; if (!d || !d.act || !a.matches(':focus-visible')) return '';
   return a.tagName + ['act', 'go', 'l', 'k', 'd', 'id', 'tag', 'key'].map(function (k) { return d[k] === undefined ? '' : '[data-' + k + '="' + CSS.escape(d[k]) + '"]'; }).join('');
 }
 // A phone makes a tap only if the button the finger went down on is still there when the finger comes up.  A redraw in between puts a new button in its place, and the tap
 // does nothing at all (found Dec 25, 2026: “I click listen and it will not work”).  So nothing is redrawn under a finger: what is due is drawn right after the tap.
-var DOWN = 0, DUE = new Map();
-function fingerDown() { return DOWN > 0 && Date.now() - DOWN < 1500; }   // one that never comes up (a call, a swipe out of the app) isn't waited for
+var DOWN = 0, TAPPED = 0, DUE = new Map();
+function fingerDown() { return DOWN > 0 && Date.now() - DOWN < 3000; }   // one that never comes up (a call, a swipe out of the app) isn't waited for
 function whenUp(key, fn) {   // true: a finger is down, and fn runs once it is up
   if (!fingerDown()) { DUE.delete(key); return false; }
-  DUE.set(key, fn); setTimeout(function () { if (!fingerDown()) lifted(); }, 1550); return true;
+  DUE.set(key, fn); setTimeout(function () { if (!fingerDown()) lifted(); }, 3050); return true;
 }
 function lifted() { DOWN = 0; var l = Array.from(DUE.values()); DUE.clear(); l.forEach(function (fn) { fn(); }); }
-var PRESS = null;   // the press under way.  One on a button that never became a tap is noted (playbackProblems, sent along with his recordings), since nobody can watch his own phone
-document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button'); DOWN = b ? Date.now() : 0; PRESS = b && !b.disabled ? { at: DOWN, act: b.dataset.act, x: e.clientX, y: e.clientY } : null; }, true);
-document.addEventListener('pointerup', function (e) {
-  var d = DOWN, p = PRESS, held = d ? Date.now() - d : 0; if (!d) return;
-  setTimeout(function () { if (DOWN === d) lifted(); }, 160);   // the tap itself comes a moment after the finger is up
-  if (p && held < 700 && Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) < 14) setTimeout(function () { if (!p.done) noteFail('tap lost: ' + p.act + ', held ' + held + ' ms, on ' + view.name); }, 700);
+// And an iPhone doesn't make a tap of every press.  One held for half a second starts to select the words on the button instead (until 2.9 they could be selected), and of two quick
+// taps the second can be dropped (WebKit 214141 and 202917).  So a press on a button that no tap follows still does what the button says, a moment after the finger is up.  It is
+// noted as well (“tap late,” in playbackProblems), since nobody can watch his own phone.
+var PRESS = null, UP = [], GIVEN = null, SCROLLED = 0;   // PRESS: the press under way.  UP: the ones that are over and whose tap hasn't come yet.  GIVEN: the last one that was made up for.  SCROLLED: when a page last moved, since a finger that only stops it doesn't mean the button under it
+document.addEventListener('pointerdown', function (e) {
+  if (e.isPrimary === false) return; var b = !e.button && !e.ctrlKey && e.target.closest && e.target.closest('button'), now = Date.now();
+  DOWN = b ? now : 0; if (b) TAPPED = now; PRESS = b && !b.disabled ? { at: now, b: b, act: b.dataset.act, x: e.clientX, y: e.clientY, mouse: e.pointerType === 'mouse', stops: now - SCROLLED < 250 } : null;
 }, true);
+document.addEventListener('pointerup', function (e) {
+  if (e.isPrimary === false) return; var d = DOWN, p = PRESS; PRESS = null; if (!d && !p) return;
+  if (p && !p.stops && Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) < 16) { p.held = Date.now() - p.at; UP.push(p); } else p = null;
+  setTimeout(function () {   // the tap itself comes a moment after the finger is up
+    var i = p ? UP.indexOf(p) : -1; if (i >= 0) { UP.splice(i, 1); makeUp(p); }
+    if (DOWN === d) lifted();
+  }, 160);
+}, true);
+function makeUp(p) {
+  noteFail('tap late: ' + p.act + ', held ' + p.held + ' ms, on ' + view.name); if (!p.b.isConnected || p.b.disabled) return;
+  GIVEN = { b: p.b, at: Date.now() }; p.b.click();
+}
 document.addEventListener('pointercancel', function () { PRESS = null; lifted(); }, true);
-document.addEventListener('click', function () { DOWN = 0; if (PRESS) PRESS.done = true; if (DUE.size) setTimeout(lifted, 0); }, true);
+document.addEventListener('contextmenu', function (e) { if (PRESS && !PRESS.mouse) e.preventDefault(); else PRESS = null; }, true);   // the menu of a right click takes the place of a tap.  A finger held on a button opens none
+document.addEventListener('click', function (e) {
+  var b = e.isTrusted && e.target.closest ? e.target.closest('button') : null, i = b ? UP.findIndex(function (p) { return p.b === b; }) : -1; if (i >= 0) UP.splice(i, 1);
+  else if (b && GIVEN && GIVEN.b === b && Date.now() - GIVEN.at < 900) { GIVEN = null; e.stopImmediatePropagation(); e.preventDefault(); return; }   // the phone's own tap, after all: it has been made up for already
+  DOWN = 0; if (DUE.size) setTimeout(lifted, 0);
+}, true);
 function render() { return draw().then(null, lost); }
 function lost(e) {   // the page couldn't be drawn, which means the storage is out of reach.  The app opens itself again, once, and otherwise says so with a button to try.
   noteFail('page ' + (e && (e.name + ' ' + e.message)));
@@ -1964,6 +2046,7 @@ function onceMore() {
 function stuckHtml(says, more) { return '<div class="screen"><main class="scroll"><h1>Pronounce</h1><section class="card boxed"><p class="lead">' + says + '</p><p>' + more + '</p><button class="btn fill" data-act="reopen">Open it again</button></section></main></div>'; }
 async function draw() {   // when two are asked for at once, only the later one draws
   var me = ++DRAW; if (view.name !== 'card') setTimeout(function () { if (me === DRAW && $('.bar') && view.name !== 'ear') $('#app').innerHTML = '<div class="screen"><main class="scroll wait"><p class="lead">One moment…</p></main></div>'; }, 700);   // he has left the card, and nothing on it works any more
+  if (view.name === 'done' && dayOver()) view = { name: 'home' };   // until 2.9 the morning after a practice opened on “All done, 0 minutes today” (found Dec 26, 2026)
   if (!langCount(LANG)) { var has = LIST.filter(function (l) { return langCount(l); }); if (has.length) setLang(has[0]); }   // a device without this language's lessons
   var own = view.name === 'card' || view.name === 'ear' || view.name === 'more';   // the screens that need only the open language's day
   if (view.name === 'home' && CARDS.size && CHOSEN !== dayStr()) { await chooseLang(); if (syncState !== 'busy') CHOSEN = dayStr(); }   // a new day, or the first lessons on this device: open on what today holds
@@ -1975,11 +2058,11 @@ async function draw() {   // when two are asked for at once, only the later one 
   var hue = pageLang(); document.documentElement.setAttribute('data-lang', hue);   // each language has its own color
   var paper = view.name !== 'card' && view.name !== 'ear'; document.documentElement.classList.toggle('paper', paper);
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = (paper ? PAPER : FIELD)[hue][i]; });
+  if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };
   if (view.name === 'done' && SUM[LANG]) { SUM[LANG].state = 'done'; DIRTY = true; }
   if (view.name !== 'card' && STALE.sent) { STALE.sent = false; await countNew(); }
   if (fingerDown()) await new Promise(function (r) { if (!whenUp('page' + me, r)) r(); });
   if (me !== DRAW) return;
-  if (view.name === 'done' && !LOG.grades.length) view = { name: 'home' };   // the day turned over while this screen was open
   if (view.name === 'ear' && !ER) view = { name: 'home' };
   var fn = { home: vHome, learned: vLearned, time: vTime, listening: vHearing, voice: vVoice, work: vWork, changed: vChanged, more: vMore, card: vCard, ear: vEar, done: vDone }[view.name] || vHome;
   $('#app').className = SUNG === view ? '' : 'sing'; SUNG = view;
@@ -2704,35 +2787,34 @@ function levels(v) {
   return out;
 }
 function fair(a, b) { return a > 0.25 && b > 0.25 && a / b > 0.3 && a / b < 2.5; }   // a clip too short, or too far off to be the same phrase, says nothing about pace
+// Only a recording that is new since the last time is read, one at a time.  Until 2.9 all of them were, after every practice, and they stayed in memory through the next one.
 async function timeVoices() {
   if (TIMING || !STALE.voice) return;
   TIMING = true; STALE.voice = false;
   try {
-    var by = {}, keep = {}, news = 0, rows = [], ctx = null, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!SPANS) { var had = await get('meta', 'times'); SPANS = had && had.by || {}; }
-    (await getAll('recs')).forEach(function (r) {
-      var m = /^(.*)\|(first|last)$/.exec(r.k), c = m && CARDS.get(m[1]);
-      if (c && r.buf && c.kind === 'phrase' && c.voice !== 'computer' && c.audio && c.audio.buf) (by[m[1]] = by[m[1]] || {})[m[2]] = r;
-    });
-    var span = async function (key, buf) {   // the seconds from the first sound to the last at each level, from the lowest one this clip can hear, or 0 when there is no voice in it
-      key += '@' + buf.byteLength;
-      if (!(key in SPANS)) {
-        while (view.name === 'card' || view.name === 'ear') await rest(1500);
-        try {
-          ctx = ctx || new OAC(1, 16000, 16000);
-          SPANS[key] = levels(loudOf(await new Promise(function (res, rej) { setTimeout(function () { rej(new Error('slow')); }, 4000); var p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); })));
-        } catch (e) { SPANS[key] = 0; }
-        news++; await rest(0);
-      }
-      return keep[key] = SPANS[key];
+    var keep = {}, news = 0, rows = [], ctx = null, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, at = await haveRecs(), ids = Object.keys(at);
+    if (!SPANS) { var had = await get('meta', 'times'); SPANS = had && had.v === 2 && had.by || {}; }   // { id: { mn, m, at, yn, y, to, fn, f, from } }.  v 2: timed without the rumble under a voice, since 2.9
+    var span = async function (buf) {   // the seconds from the first sound to the last at each level, from the lowest one this clip can hear, or 0 when there is no voice in it
+      while (practicing()) await rest(1500);
+      news++; await rest(0);
+      try {
+        ctx = ctx || new OAC(1, 16000, 16000);
+        return levels(loudOf(await new Promise(function (res, rej) { setTimeout(function () { rej(new Error('slow')); }, 4000); var p = ctx.decodeAudioData(buf.slice(0), res, rej); if (p && p.then) p.then(res, rej); })));
+      } catch (e) { return 0; }
     };
-    for (var id in by) {
-      var o = by[id], c = CARDS.get(id); if (!o.last) continue;
-      var two = !!o.first && o.first.buf.byteLength !== o.last.buf.byteLength, clips = [await span('m|' + id, c.audio.buf), await span('y|' + id, o.last.buf), two ? await span('f|' + id, o.first.buf) : 0];
-      var few = Math.min.apply(null, clips.filter(Boolean).map(function (x) { return x.length; })), t = clips.map(function (x) { return x ? x[x.length - few] : 0; });   // t: a native speaker, him, and him the first time
-      if (fair(t[0], t[1])) rows.push({ id: id, l: langOf(c), m: t[0], y: t[1], f: fair(t[0], t[2]) ? t[2] : 0, from: o.first ? o.first.date : '', to: o.last.date });
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i], c = CARDS.get(id), ts = at[id], o = SPANS[id] || {}, r;
+      if (!c || ts === 'none' || c.kind !== 'phrase' || c.voice === 'computer' || !c.audio || !c.audio.buf) continue;
+      if (o.mn !== c.audio.buf.byteLength) { o.m = await span(c.audio.buf); o.mn = c.audio.buf.byteLength; }   // the speaker, and again when a lesson brings a new recording
+      if (o.at !== ts) { r = await get('recs', id + '|last'); if (!r || !r.buf) continue; o.y = await span(r.buf); o.yn = r.buf.byteLength; o.to = r.date; o.at = ts; }   // him, the last time
+      if (!o.fn || (o.f === undefined && o.fn !== o.yn)) {   // him, the first time, once that is another recording than the last
+        r = await get('recs', id + '|first'); if (r && r.buf) { o.fn = r.buf.byteLength; o.from = r.date; if (o.fn !== o.yn) o.f = await span(r.buf); }
+      }
+      keep[id] = o;
+      var clips = [o.m, o.y, o.fn && o.fn !== o.yn ? o.f : 0], few = Math.min.apply(null, clips.filter(Boolean).map(function (x) { return x.length; })), t = clips.map(function (x) { return x ? x[x.length - few] : 0; });   // t: a native speaker, him, and him the first time
+      if (fair(t[0], t[1])) rows.push({ id: id, l: langOf(c), m: t[0], y: t[1], f: fair(t[0], t[2]) ? t[2] : 0, from: o.from || '', to: o.to });
     }
-    if (news) { SPANS = keep; await put('meta', { k: 'times', by: keep }); del('meta', 'spans').catch(function () {}); }
+    if (news) { SPANS = keep; await put('meta', { k: 'times', v: 2, by: keep }); del('meta', 'spans').catch(function () {}); }
     VOICE = rows;
   } catch (e) { VOICE = VOICE || []; }
   TIMING = false; tellSpeed();
@@ -2946,7 +3028,7 @@ function buzzHear(x, sr, nsdf) {   // how loud a moment is, and how much it repe
 }
 function buzzStep(b, v, c) {   // one moment, twenty a second.  Returns what he is doing now: 'hum', 'air' or ''
   b.all.push(v); if (b.all.length > 160) b.all.shift(); b.peak = Math.max((b.peak || 0) * .995, v);
-  var room = b.room = Math.min(b.room || 1, b.all.slice().sort(function (p, q) { return p - q; })[Math.floor(b.all.length * .12)]) * 1.002, on = v > Math.max(room * 1.9, 0.0004);
+  var room = b.room = Math.min(b.room || 1, b.all.slice().sort(function (p, q) { return p - q; })[Math.floor(b.all.length * .12)]) * 1.002, on = v > Math.max(room * 1.9, 0.0004) || (v > 0.0015 && c >= .8);   // a clear hum is his, even if he was humming before the mic was open
   b.last.push(!on ? '' : c >= .62 ? 'hum' : c < .5 ? 'air' : '?'); if (b.last.length > 6) b.last.shift();
   var n = { hum: 0, air: 0, '': 0, '?': 0 }; b.last.forEach(function (k) { n[k]++; });
   return n.hum >= 4 ? 'hum' : n.air >= 4 ? 'air' : n[''] >= 3 ? '' : b.now || '';
@@ -3390,6 +3472,7 @@ function goOn() {   // the next phrase he hasn't said
   if (s.mode === 'daily') go(LOG.grades.length ? 'done' : 'home'); else if (s.from) go(s.from); else { go('home'); toast('Extra practice finished.'); }
 }
 function skipped() { return LOG && LOG.fin && LOG.skip ? left().filter(function (id) { return LOG.skip[id]; }) : []; }   // the phrases of today that he skipped and hasn't said since
+function dayOver() { return !!LOG && LOG.k !== logKey(); }   // what is on the screen belongs to a day that has ended
 function logTime() { if (LOG && LOG.k === logKey()) LOG.time = Math.max(LOG.time || 0, Math.round(clockAllDay(LANG))); }   // the whole clock, listening and extra practice too, for the minutes on Stats
 function addTime() { logTime();
   if (cv && session && session.mode === 'daily') {   // only the day's own phrases count toward his pace
@@ -3640,6 +3723,7 @@ document.addEventListener('click', function (e) {
   if (cv && Date.now() - cv.started < 400 && /^(skip|next|grade|back)$/.test(act)) return;   // and a card that has just opened isn't skipped by the tap that opened it
   if (REC && /^(listen|slow|mine|first|bit|word)$/.test(act)) abortRec();   // he would rather listen: the recording is let go
   if (ONCARD.test(act) && (!cv || !session)) { render(); return; }   // a button of a card that is already gone: the page he is on is drawn, and the tap does no more
+  if (!LOG && practicing()) { prime(); loadLog().then(function () { fn(el); }, lost); return; }   // the day isn't at hand, whatever took it: it is read again, and then the button does its work
   fn(el);
 });
 var ONCARD = /^(back|skip|next|grade|marks|listen|slow|rec|redo|mine|first|bit|word|cancel|nomic|usemic|rung-\w+)$/;
@@ -3658,13 +3742,17 @@ var CHOSEN = '';
 var AWAY = 0;   // when the app went out of sight
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { AWAY = Date.now(); stopAll(); buzzStop(); if (cv && cv.phase === 'recording') stopRec('hidden'); else if (cv && cv.phase === 'opening' && REC && REC.stream) actions.cancel(); return; }
+  if (catchUp()) return;
   CLK.act = Date.now(); DIRTY = true;
   if (AWAY && Date.now() - AWAY > 3000 && !REC) { remake(pA); remake(pB); pA.bad = pB.bad = 0; }   // whatever the phone has done to the players meanwhile, his next tap starts with new ones
-  if (view.name !== 'card') render();
+  if (AWAY && cv) cv.started += Date.now() - AWAY; AWAY = 0;   // the time he was away isn't time spent on the phrase, and the size of his day goes by that
+  if (dayOver() && /^(card|ear|done)$/.test(view.name)) go('home');   // last night's practice is over, and what he says now belongs to today
+  else if (view.name !== 'card') render();
   sync(false);
 });
 
 async function init() {
+  WROTE = lastMark();
   try {
     await dbLine(); await payBack();
     (await getAll('cards')).forEach(function (c) { CARDS.set(c.id, c); });
