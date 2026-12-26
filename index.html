@@ -802,7 +802,7 @@ function remake(p) {
   p.el = new Audio(); p.el.preload = 'auto'; p.el.setAttribute('playsinline', ''); p.woke = false;
 }
 function audioMode(type) {   // iPhone: 'playback' uses the loudspeaker and ignores the silent switch; recording needs 'play-and-record'
-  if (type === 'playback' && REC) return;   // a recording is on its way: a phone turns the mic down if the page says it only plays
+  if (type === 'playback' && (REC || GETS.some(function (g) { return Date.now() - g.at < 9000; }))) return;   // a recording is on its way, or a request he has given up on may still open the mic: a phone turns the mic down if the page says it only plays
   try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch (e) {}
 }
 function auto() { return SETTINGS.auto !== false; }   // plays each phrase when it opens, stops the recording when he stops talking, and plays both back
@@ -975,7 +975,7 @@ function getMic() {   // one request, and in a tap it has to be the first one.  
   return p.then(function (s) { over(); return s; }, function (e) { over(); throw e; });
 }
 function deadMic() { return GETS.some(function (g) { return Date.now() - g.at > 9000; }); }   // a request that was never answered.  The next one would wait behind it.
-function backToPlay() { if (!REC && !GETS.length) audioMode('playback'); }   // not while a request he has given up on may still open the mic
+function backToPlay() { audioMode('playback'); }
 function micIdle(n) { return !GETS.length || n > 20 ? Promise.resolve() : rest(60).then(function () { return micIdle((n || 0) + 1); }).then(function () { return n ? null : rest(250); }); }   // he went on while the mic was still opening: the next phrase waits a moment, until it has been shut again
 function ownMic(s) {   // Bluetooth headphones drop to the sound of a phone call while their mic is open, for him and for the recording.  The device's own mic takes its place.
   var t = s.getAudioTracks()[0];
@@ -1550,7 +1550,7 @@ async function importNotes(data) {   // what Claude found when it listened
 // The site is public, so lessons are stored on it only in encrypted form. Each device makes its own key pair.
 // The private half never leaves the device. Once the device's public code is registered on the site,
 // the site carries a copy of the lesson keys that only this device can open.
-var APP_V = '2.7.0', DEVICE = null;
+var APP_V = '2.7.1', DEVICE = null;
 function hexBytes(h) { var u = new Uint8Array(h.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
 function toHex(u) { return Array.prototype.map.call(u, function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
 async function loadDevice() {
@@ -1933,7 +1933,7 @@ function held() {   // the button the keyboard is on, so a redraw of Stats or Se
 function render() { return draw().then(null, lost); }
 function lost(e) {   // the page couldn't be drawn, which means the storage is out of reach.  The app opens itself again, once, and otherwise says so with a button to try.
   noteFail('page ' + (e && (e.name + ' ' + e.message)));
-  if (!onceMore()) $('#app').innerHTML = stuckHtml('Pronounce lost its place', 'Your practice is saved. Tap the button to go on.');
+  if (!onceMore()) $('#app').innerHTML = stuckHtml('Pronounce lost its place', 'Your practice is saved. Tap to go on.');
 }
 function onceMore() {
   try { if (Date.now() - (Number(sessionStorage.getItem('pron-again')) || 0) < 60000) return false; sessionStorage.setItem('pron-again', Date.now()); } catch (e) { return false; }
@@ -3247,7 +3247,7 @@ function renderPanel() {
   var on = main(done || !daily ? 'next' : 'grade', end ? 'check' : 'next', end ? (session.mode === 'daily' ? 'Finish' : 'Done') : 'Next phrase', { data: done || !daily ? '' : ' data-g="good"' }), again = daily ? side('grade', 'more', 'More of this', { data: ' data-g="again"', key: 'm' }) : side();
   var wrong = !cv.trouble ? '' : '<p class="hint say"><b>' + cv.trouble[0] + '.</b>' + (cv.trouble[2] ? wayOut(cv.trouble[2]) : cv.trouble[1]) + '</p>';
   if (cv.phase === 'opening') {
-    h = stepsHtml(2, 'Getting the mic ready') + ctl(side(), main('rec', 'mic', cv.asked ? askText().slice(0, -1) : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
+    h = stepsHtml(2) + ctl(side(), main('rec', 'mic', cv.asked ? askText().slice(0, -1) : 'One moment', { cls: 'y wait', aria: 'Getting the mic ready' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.phase === 'recording') {
     h = stepsHtml(2, 'Say it now') + liveHtml() + ctl(side(), main('rec', 'stop', 'Tap when you’re done', { cls: 'y on', aria: 'Stop recording' }), side()) + '<div class="nav"><span></span>' + quietLink('cancel', 'Cancel') + '<span></span></div>';
   } else if (cv.pieces && !cv.built) h = buildHtml();
@@ -3329,7 +3329,7 @@ function showCard() {   // all of it in one go, inside the tap that opened it, s
 function drawCard() {
   var d = document.documentElement; d.setAttribute('data-lang', LANG); d.classList.remove('paper');
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (m, i) { m.content = FIELD[LANG][i]; });
-  $('#app').className = 'sing'; SUNG = view; $('#app').innerHTML = vCard(); renderPanel(); fitPicture(); markPlaying();
+  TURN.at = 0; $('#app').className = 'sing'; SUNG = view; $('#app').innerHTML = vCard(); renderPanel(); fitPicture(); markPlaying();
 }
 function startSession(mode, ids, tag, from) {   // from: the screen to go back to when extra practice is over
   if (!ids.length) { toast('Nothing to practice here yet.'); return; }
@@ -3366,7 +3366,7 @@ function playModel(slow, name, quiet) {
 }
 function playRung(quiet) {   // one piece of a long word; once it has sounded, the big button adds the next
   var c = cv; stopAll(); setPlaying('rung');
-  playEl(pA, c.pieces[c.rung], 1, { quiet: quiet }).then(function (ok) { if (cv !== c) return; if (ok) setPlaying(null); if ((ok || !quiet) && !c.rungHeard && !c.built) { c.rungHeard = true; renderPanel(); } });
+  playEl(pA, c.pieces[c.rung], 1, { quiet: quiet }).then(function (ok) { if (cv !== c) return; if (ok) setPlaying(null); if ((ok || !quiet) && !c.rungHeard && !c.built) { c.rungHeard = true; turnPanel(); } });
 }
 function playStored(id, which, name) {
   stopAll(); setPlaying(name);
@@ -3387,7 +3387,11 @@ function playStored(id, which, name) {
 function heardAfter(slow, name, quiet) {   // Listen becomes Your turn once the model has played through
   var c = cv, first = !c.heard && c.phase === 'idle';
   c.trouble = null;
-  playModel(slow, name, quiet).then(function (ok) { if (ok && cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') renderPanel(); } });
+  playModel(slow, name, quiet).then(function (ok) { if (ok && cv === c && first && !c.heard) { c.heard = true; if (c.phase === 'idle') turnPanel(); } });
+}
+var TURN = { at: 0, acts: [] }, KEYED = false;   // KEYED: the click comes from a key, and a key means what it says, wherever its button stands
+function turnPanel() {   // the phrase has ended and the older screen's three buttons change by themselves.  A tap that lands right then was aimed at the button that stood there (found Dec 25, 2026: “Say it” became “Slower” under his thumb, and “Listen” became the mic).
+  TURN = { at: Date.now(), acts: Array.from(document.querySelectorAll('.walk .ctl > *')).map(function (b) { return b.dataset.act || ''; }) }; renderPanel();
 }
 function openLang(l) { if (LANGS[l] && l !== LANG && langCount(l)) setLang(l); }   // a button that belongs to one language opens it first
 async function beginDay() {   // the listening minute when it is due, then the phrases
@@ -3593,6 +3597,7 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]');
   if (!el || el.disabled) return;
   var act = el.dataset.act, fn = actions[act]; if (!fn) return;
+  if (Date.now() - TURN.at < 300 && el.parentNode.className === 'ctl' && (!KEYED || el.classList.contains('main'))) { var was = TURN.acts[Array.from(el.parentNode.children).indexOf(el)]; if (actions[was]) { act = was; fn = actions[was]; } }
   // a recording that has just stopped: this tap was meant for the stop button, which was there a moment ago, or is the second half of a double tap
   if (Date.now() - STOPPED < 800 && (steady() ? act === 'rec' : /^(rec|redo|grade|next|skip)$/.test(act))) return;
   if (cv && Date.now() - cv.started < 400 && /^(skip|next|grade|back)$/.test(act)) return;   // and a card that has just opened isn't skipped by the tap that opened it
@@ -3609,7 +3614,7 @@ document.addEventListener('keydown', function (e) {
   else if (k === 'Escape') b = $('.bar .round') || $('.bk') || $('.st .who [data-go="home"]');
   else if (/^Arrow(Left|Right)$/.test(k) && isStat(view.name)) { if (view.name === 'changed' && $('.turn')) b = k === 'ArrowLeft' ? $('.turn') : $('.fh .turn:last-child'); else { e.preventDefault(); beside(k === 'ArrowLeft' ? -1 : 1); return; } }
   else b = document.querySelector('.panel [data-key="' + (/^([a-z0-9]|Arrow(Left|Right))$/.test(k) ? k : '') + '"]');
-  if (b) { e.preventDefault(); b.click(); }
+  if (b) { e.preventDefault(); KEYED = true; b.click(); KEYED = false; }
 });
 $('#file').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; if (f) handleFile(f); });
 var CHOSEN = '';
